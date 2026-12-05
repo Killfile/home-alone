@@ -1,0 +1,94 @@
+# ============================================================================
+# EXAMPLE location file. The app IGNORES files named *.example.yaml.
+# Copy this to 60094.yaml (or your ZIP) and fill in real prices.
+#
+# Winnetka, IL is where Home Alone was filmed (Grand Food Center).
+# Two dated snapshots demonstrate the time axis: the same store, two dates.
+# ============================================================================
+
+version: 1
+
+location:
+  id: "60094"            # ZIP code, quoted to keep leading zeros
+  name: Winnetka
+  state: IL
+  country: US
+  lat: 42.0930
+  lng: -87.7700
+  store: Grand Food Center
+
+snapshots:
+  # --- Snapshot 1: a normal January shopping trip ---
+  - date: 2026-01-15
+    store: Grand Food Center
+    currency: USD
+    source: "Store shelf prices, observed 2026-01-15"
+    prices:
+      - item: milk
+        price: 2.49
+        unit: half-gallon
+      - item: orange-juice
+        price: 3.99
+        unit: carton
+      - item: bread
+        price: 1.98
+        unit: loaf
+      - item: macaroni-cheese
+        price: 2.49
+        unit: box
+      - item: tv-dinner
+        price: 5.99
+        unit: box
+      - item: laundry-detergent
+        price: 11.49
+        unit: bottle
+      - item: toilet-paper
+        price: 6.98
+        unit: pack
+      - item: dryer-sheets
+        price: 2.49
+        unit: pack
+      - item: plastic-wrap
+        price: 2.99
+        unit: roll
+      - item: army-men
+        price: 5.99
+        unit: bag
+
+  # --- Snapshot 2: a holiday trip, ~10 months later (prices drift up) ---
+  - date: 2026-11-20
+    store: Grand Food Center
+    currency: USD
+    source: "Store shelf prices, observed 2026-11-20"
+    prices:
+      - item: milk
+        price: 2.79
+        unit: half-gallon
+      - item: orange-juice
+        price: 4.29
+        unit: carton
+      - item: bread
+        price: 2.19
+        unit: loaf
+      - item: macaroni-cheese
+        price: 2.69
+        unit: box
+      - item: tv-dinner
+        price: 6.49
+        unit: box
+      - item: laundry-detergent
+        price: 12.29
+        unit: bottle
+      - item: toilet-paper
+        price: 7.49
+        unit: pack
+      - item: dryer-sheets
+        price: 2.79
+        unit: pack
+      - item: plastic-wrap
+        price: 3.19
+        unit: roll
+      - item: army-men
+        price: 6.49
+        unit: bag
+        notes: "Holiday toy markup"

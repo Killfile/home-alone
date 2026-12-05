@@ -1,0 +1,54 @@
+# ============================================================================
+# EXAMPLE location file. The app IGNORES files named *.example.yaml.
+# Copy this to 06035.yaml and fill in real prices.
+#
+# A single snapshot is enough to start — add more dated snapshots over time.
+# ============================================================================
+
+version: 1
+
+location:
+  id: "06035"
+  name: West Hartford
+  state: CT
+  country: US
+  lat: 41.7600
+  lng: -72.6900
+  store: Kroger
+
+snapshots:
+  - date: 2026-11-01
+    store: Kroger
+    currency: USD
+    source: "Kroger website, 2026-11-01"
+    prices:
+      - item: milk
+        price: 2.69
+        unit: half-gallon
+      - item: orange-juice
+        price: 4.19
+        unit: carton
+      - item: bread
+        price: 2.09
+        unit: loaf
+      - item: macaroni-cheese
+        price: 2.59
+        unit: box
+      - item: tv-dinner
+        price: 6.29
+        unit: box
+      - item: laundry-detergent
+        price: 11.99
+        unit: bottle
+      - item: toilet-paper
+        price: 7.29
+        unit: pack
+      - item: dryer-sheets
+        price: 2.69
+        unit: pack
+      - item: plastic-wrap
+        price: 3.09
+        unit: roll
+      - item: army-men
+        price: 6.29
+        unit: bag

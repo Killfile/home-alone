@@ -1,0 +1,124 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/Killfile/home-alone/schema/location.schema.json",
+  "title": "Home Alone — Location",
+  "description": "One location (a store in a ZIP code) with one or more dated, itemized price snapshots.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["version", "location", "snapshots"],
+  "properties": {
+    "version": {
+      "type": "integer",
+      "const": 1,
+      "description": "Schema version of the location file."
+    },
+    "location": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "name", "state", "country", "lat", "lng"],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[0-9]{5}(-[0-9A-Za-z]{4})?$",
+          "description": "US ZIP code, quoted to preserve leading zeros, e.g. \"06035\". May be ZIP+4."
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "description": "City or store name, e.g. 'West Hartford'."
+        },
+        "state": {
+          "type": "string",
+          "pattern": "^[A-Za-z]{2}$",
+          "description": "Two-letter US state/territory code, e.g. 'CT'."
+        },
+        "country": {
+          "type": "string",
+          "default": "US",
+          "description": "ISO 3166-1 alpha-2 country code. Defaults to 'US'."
+        },
+        "lat": {
+          "type": "number",
+          "minimum": -90,
+          "maximum": 90,
+          "description": "Latitude of the store."
+        },
+        "lng": {
+          "type": "number",
+          "minimum": -180,
+          "maximum": 180,
+          "description": "Longitude of the store."
+        },
+        "store": {
+          "type": "string",
+          "description": "Optional default store name for this location, e.g. 'Kroger'."
+        }
+      }
+    },
+    "snapshots": {
+      "type": "array",
+      "description": "Dated, itemized price records. The time axis is the `date` of each snapshot.",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["date", "prices"],
+        "properties": {
+          "date": {
+            "type": "string",
+            "format": "date",
+            "description": "ISO 8601 calendar date the prices were observed, e.g. '2026-01-15'."
+          },
+          "store": {
+            "type": "string",
+            "description": "Store this snapshot was taken at. Overrides location.store when present."
+          },
+          "currency": {
+            "type": "string",
+            "pattern": "^[A-Z]{3}$",
+            "default": "USD",
+            "description": "ISO 4217 currency code for the prices in this snapshot. Defaults to 'USD'."
+          },
+          "source": {
+            "type": "string",
+            "description": "Provenance for the whole snapshot, e.g. 'Kroger website, 2026-01-15'."
+          },
+          "prices": {
+            "type": "array",
+            "description": "One entry per catalog item that was observed.",
+            "minItems": 1,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["item", "price"],
+              "properties": {
+                "item": {
+                  "type": "string",
+                  "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+                  "description": "The catalog item id this price is for, e.g. 'milk'."
+                },
+                "price": {
+                  "type": "number",
+                  "minimum": 0,
+                  "description": "Unit price in the snapshot currency, quoted in `unit` (defaults to the catalog unit)."
+                },
+                "unit": {
+                  "type": "string",
+                  "description": "Size the price is quoted in. Omit to use the catalog's canonical unit."
+                },
+                "source": {
+                  "type": "string",
+                  "description": "Per-item provenance, e.g. 'shelf price' or 'online'."
+                },
+                "notes": {
+                  "type": "string",
+                  "description": "Optional free-text notes, e.g. 'on sale', 'store brand'."
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

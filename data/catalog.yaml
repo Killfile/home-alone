@@ -1,0 +1,94 @@
+# ============================================================================
+# Kevin McCallister Grocery List — Canonical Catalog
+# ============================================================================
+# This is the SINGLE SOURCE OF TRUTH for the items compared across locations
+# and over time. Every location file prices these items by their `id`.
+#
+# The list is the 10-item grocery trip from Home Alone (1990), filmed at the
+# Grand Food Center, Winnetka, IL. 1990 total: $19.83 (after a $1-off coupon).
+# Source: PolitiFact / NBC News (2023), item list cross-checked against the film.
+#
+# The "total cost of the list" is the sum over this basket of
+#   price * quantity
+# where each `price` is quoted in the item's `unit`.
+#
+# This list is LOCKED. Do not add, remove, or rename items here without a
+# coordinated schema change (see data/README.md). Data files may only reference
+# the `id` values defined below.
+# ============================================================================
+
+version: 1
+
+# The canonical shopping basket. Each entry is one item Kevin buys.
+# `quantity` is how many of that item are in the trip (almost always 1).
+# `unit` is the canonical size the item is priced in.
+basket:
+  - id: milk
+    name: Whole milk
+    category: dairy
+    unit: half-gallon
+    quantity: 1
+    notes: "Whole milk, 1/2 gallon"
+
+  - id: orange-juice
+    name: Orange juice
+    category: beverages
+    unit: carton
+    quantity: 1
+    notes: "Tropicana, ~52 oz"
+
+  - id: bread
+    name: White bread
+    category: bakery
+    unit: loaf
+    quantity: 1
+    notes: "Wonder, 20 oz"
+
+  - id: macaroni-cheese
+    name: Microwavable macaroni & cheese
+    category: frozen
+    unit: box
+    quantity: 1
+    notes: "Kraft, 12 oz"
+
+  - id: tv-dinner
+    name: Microwavable TV dinner
+    category: frozen
+    unit: box
+    quantity: 1
+    notes: "Stouffer's roast turkey"
+
+  - id: laundry-detergent
+    name: Laundry detergent
+    category: household
+    unit: bottle
+    quantity: 1
+    notes: "Tide, ~100 oz"
+
+  - id: toilet-paper
+    name: Toilet paper
+    category: household
+    unit: pack
+    quantity: 1
+    notes: "Quilted Northern, 4 rolls"
+
+  - id: dryer-sheets
+    name: Dryer sheets
+    category: household
+    unit: pack
+    quantity: 1
+    notes: "Snuggle, 20 count"
+
+  - id: plastic-wrap
+    name: Plastic wrap
+    category: household
+    unit: roll
+    quantity: 1
+    notes: "Wrappit!, 100 sq ft"
+
+  - id: army-men
+    name: Plastic army men
+    category: toys
+    unit: bag
+    quantity: 1
+    notes: "One bag"
