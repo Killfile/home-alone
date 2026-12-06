@@ -1,0 +1,633 @@
+// ============================================================================
+// app.js — frontend controller.
+//
+// This is a DUMB VIEW. It fetches the API and renders what the server returns.
+// All domain logic — filtering, totals, statistics, the time axis — lives
+// server-side (domain/model.js, behind the mapping seam). The browser never
+// computes a total or decides which locations pass a filter; it only plots and
+// formats.
+//
+// Data flow:
+//   load:  /api/meta, /api/dates, /api/catalog, /api/locations  (full dataset)
+//   filter: /api/summary, /api/rank, /api/items, /api/timeseries (filtered)
+//
+// The map markers come from /api/rank (the server-filtered set); lat/lng and
+// per-item prices are looked up from the full dataset fetched once on load.
+// ============================================================================
+
+const API = "/api";
+
+// ---------------------------------------------------------------------------
+// State
+// ---------------------------------------------------------------------------
+
+const state = {
+  catalog: null, // { items: [{id,name,unit,quantity,...}], itemCount }
+  locations: [], // full normalized dataset (for map lookups + popups)
+  locationById: new Map(),
+  meta: null, // { locationCount, snapshotCount, loadedAt, warnings }
+  dates: [], // sorted distinct snapshot dates
+  latest: null,
+  filters: { asOf: null, state: null, currency: null, store: null },
+};
+
+// Leaflet layer + marker registry (id -> marker) for click-to-fly.
+let map = null;
+let markerLayer = null;
+const markers = new Map();
+
+// ---------------------------------------------------------------------------
+// Small helpers
+// ---------------------------------------------------------------------------
+
+const $ = (id) => document.getElementById(id);
+
+async function getJSON(path) {
+  const res = await fetch(path);
+  if (!res.ok) {
+    let detail = "";
+    try {
+      const body = await res.json();
+      detail = body.error ? `: ${body.error}` : "";
+    } catch {
+      /* ignore */
+    }
+    throw new Error(`GET ${path} failed (${res.status})${detail}`);
+  }
+  return res.json();
+}
+
+function money(n, currency = "USD") {
+  if (n === null || n === undefined || Number.isNaN(n)) return "—";
+  try {
+    return new Intl.NumberFormat(undefined, {
+      style: "currency",
+      currency,
+      minimumFractionDigits: 2,
+      maximumFractionDigits: 2,
+    }).format(n);
+  } catch {
+    // Some currency codes aren't known to Intl; fall back to a manual format.
+    return `${currency} ${Number(n).toFixed(2)}`;
+  }
+}
+
+function esc(s) {
+  return String(s ?? "")
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
+}
+
+// Build the query string shared by every filtered endpoint.
+function buildQuery() {
+  const q = new URLSearchParams();
+  if (state.filters.asOf) q.set("asOf", state.filters.asOf);
+  if (state.filters.state) q.set("state", state.filters.state);
+  if (state.filters.currency) q.set("currency", state.filters.currency);
+  if (state.filters.store) q.set("store", state.filters.store);
+  const s = q.toString();
+  return s ? `?${s}` : "";
+}
+
+// ---------------------------------------------------------------------------
+// Cost -> color (green = cheap, yellow = mid, red = expensive)
+// ---------------------------------------------------------------------------
+
+const COLOR_STOPS = [
+  [0.0, [63, 185, 80]], //  #3fb950 green
+  [0.5, [210, 153, 34]], //  #d29922 yellow
+  [1.0, [248, 81, 73]], //  #f85149 red
+];
+
+function costColor(t) {
+  t = Math.max(0, Math.min(1, t));
+  for (let i = 0; i < COLOR_STOPS.length - 1; i++) {
+    const [t0, c0] = COLOR_STOPS[i];
+    const [t1, c1] = COLOR_STOPS[i + 1];
+    if (t >= t0 && t <= t1) {
+      const f = t1 === t0 ? 0 : (t - t0) / (t1 - t0);
+      const r = Math.round(c0[0] + (c1[0] - c0[0]) * f);
+      const g = Math.round(c0[1] + (c1[1] - c0[1]) * f);
+      const b = Math.round(c0[2] + (c1[2] - c0[2]) * f);
+      return `rgb(${r}, ${g}, ${b})`;
+    }
+  }
+  return `rgb(${COLOR_STOPS[COLOR_STOPS.length - 1][1].join(", ")})`;
+}
+
+// ---------------------------------------------------------------------------
+// Init
+// ---------------------------------------------------------------------------
+
+async function init() {
+  try {
+    // Load the full dataset + filter options in parallel.
+    const [meta, dates, catalog, locations] = await Promise.all([
+      getJSON(`${API}/meta`),
+      getJSON(`${API}/dates`),
+      getJSON(`${API}/catalog`),
+      getJSON(`${API}/locations`),
+    ]);
+
+    state.meta = meta;
+    state.dates = dates.dates || [];
+    state.latest = dates.latest;
+    state.catalog = catalog;
+    state.locations = locations.locations || [];
+    state.locationById = new Map(state.locations.map((l) => [l.id, l]));
+
+    initMap();
+    populateFilters();
+    wireEvents();
+    await refresh();
+  } catch (err) {
+    console.error(err);
+    showError(err.message);
+  }
+}
+
+function showError(message) {
+  const cards = $("cards");
+  if (cards) {
+    cards.innerHTML =
+      '<div class="card"><div class="label">Error</div>' +
+      `<div class="value" style="font-size:14px;color:var(--bad)">${esc(message)}</div></div>`;
+  }
+}
+
+// ---------------------------------------------------------------------------
+// Filters
+// ---------------------------------------------------------------------------
+
+function populateFilters() {
+  // Date: "Latest" + each distinct snapshot date (ascending).
+  const dateSel = $("f-date");
+  dateSel.innerHTML = "";
+  addOption(dateSel, "Latest", "");
+  for (const d of state.dates) addOption(dateSel, d, d);
+
+  // State, currency, store: "All" + distinct values from the full dataset.
+  const states = distinct(state.locations.map((l) => l.state).filter(Boolean));
+  const currencies = distinct(
+    state.locations.flatMap((l) => l.snapshots.map((s) => s.currency).filter(Boolean))
+  );
+  const stores = distinct(
+    state.locations.flatMap((l) => l.snapshots.map((s) => s.store).filter(Boolean))
+  );
+
+  fillSelect($("f-state"), "All states", states, (v) => v);
+  fillSelect($("f-currency"), "All currencies", currencies, (v) => v);
+  fillSelect($("f-store"), "All stores", stores, (v) => v);
+}
+
+function addOption(sel, label, value) {
+  const opt = document.createElement("option");
+  opt.value = value;
+  opt.textContent = label;
+  sel.appendChild(opt);
+}
+
+function fillSelect(sel, allLabel, values, format) {
+  sel.innerHTML = "";
+  addOption(sel, allLabel, "");
+  for (const v of values) addOption(sel, format(v), v);
+}
+
+function distinct(arr) {
+  return [...new Set(arr)].sort();
+}
+
+function wireEvents() {
+  for (const id of ["f-date", "f-state", "f-currency", "f-store"]) {
+    $(id).addEventListener("change", onFilterChange);
+  }
+  $("f-reset").addEventListener("click", () => {
+    $("f-date").value = "";
+    $("f-state").value = "";
+    $("f-currency").value = "";
+    $("f-store").value = "";
+    state.filters = { asOf: null, state: null, currency: null, store: null };
+    refresh();
+  });
+}
+
+function onFilterChange() {
+  state.filters = {
+    asOf: $("f-date").value || null,
+    state: $("f-state").value || null,
+    currency: $("f-currency").value || null,
+    store: $("f-store").value || null,
+  };
+  refresh();
+}
+
+// ---------------------------------------------------------------------------
+// Refresh: fetch filtered aggregates + re-render everything
+// ---------------------------------------------------------------------------
+
+async function refresh() {
+  const q = buildQuery();
+  setBusy(true);
+  try {
+    const [summary, rank, items, series] = await Promise.all([
+      getJSON(`${API}/summary${q}`),
+      getJSON(`${API}/rank${q}`),
+      getJSON(`${API}/items${q}`),
+      getJSON(`${API}/timeseries${q}`),
+    ]);
+    renderMeta();
+    renderFilterHint();
+    renderCards(summary);
+    renderRank(rank);
+    renderItems(items);
+    renderTimeseries(series);
+    renderMap(rank);
+  } catch (err) {
+    console.error(err);
+    showError(err.message);
+  } finally {
+    setBusy(false);
+  }
+}
+
+function setBusy(busy) {
+  const hint = $("filter-hint");
+  if (hint && busy) hint.textContent = "Loading…";
+}
+
+// ---------------------------------------------------------------------------
+// Render: header meta + filter hint
+// ---------------------------------------------------------------------------
+
+function renderMeta() {
+  const m = state.meta;
+  const host = $("meta");
+  if (!m || !host) return;
+  const warn = m.warnings && m.warnings.length
+    ? ` · <b style="color:var(--warn)">${m.warnings.length} warning(s)</b>`
+    : "";
+  host.innerHTML =
+    `<b>${m.locationCount}</b> location(s) · <b>${m.snapshotCount}</b> snapshot(s)` +
+    warn +
+    `<br>loaded ${new Date(m.loadedAt).toLocaleString()}`;
+
+  const footer = $("footer-note");
+  if (footer) {
+    footer.textContent =
+      `Kevin's 10-item grocery list (Home Alone, 1990 · Grand Food Center, Winnetka IL · ` +
+      `1990 total $19.83). Data: ${m.files ? m.files.length : 0} file(s). ` +
+      `Totals computed server-side from the catalog basket.`;
+  }
+}
+
+function renderFilterHint() {
+  const hint = $("filter-hint");
+  if (!hint) return;
+  const f = state.filters;
+  const active = [];
+  if (f.asOf) active.push(`as of ${f.asOf}`);
+  if (f.state) active.push(`state ${f.state}`);
+  if (f.currency) active.push(`currency ${f.currency}`);
+  if (f.store) active.push(`store “${f.store}”`);
+  hint.textContent = active.length
+    ? `Filtered: ${active.join(" · ")}`
+    : "Showing all locations, latest snapshot each.";
+}
+
+// ---------------------------------------------------------------------------
+// Render: summary cards
+// ---------------------------------------------------------------------------
+
+function renderCards(s) {
+  const host = $("cards");
+  if (!host) return;
+  const cur = s.currency || "USD";
+  const cards = [
+    {
+      cls: "highest",
+      label: "Highest",
+      value: money(s.highest, cur),
+      sub: s.maxLabel || "—",
+    },
+    {
+      cls: "lowest",
+      label: "Lowest",
+      value: money(s.lowest, cur),
+      sub: s.minLabel || "—",
+    },
+    {
+      cls: "average",
+      label: "Average",
+      value: money(s.average, cur),
+      sub: s.count ? `${s.count} location(s)` : "no data",
+    },
+    {
+      cls: "",
+      label: "Median",
+      value: money(s.median, cur),
+      sub: s.stdev !== null ? `± ${money(s.stdev, cur)} stdev` : "—",
+    },
+  ];
+  host.innerHTML = cards
+    .map(
+      (c) =>
+        `<div class="card ${c.cls}">` +
+        `<div class="label">${esc(c.label)}</div>` +
+        `<div class="value">${c.value}</div>` +
+        `<div class="sub">${esc(c.sub)}</div>` +
+        `</div>`
+    )
+    .join("");
+}
+
+// ---------------------------------------------------------------------------
+// Render: ranked table
+// ---------------------------------------------------------------------------
+
+function renderRank(rows) {
+  const body = $("rank-body");
+  if (!body) return;
+  if (!rows.length) {
+    body.innerHTML = '<tr><td colspan="5" class="ts-empty">No locations match this filter.</td></tr>';
+    return;
+  }
+  body.innerHTML = rows
+    .map((r, i) => {
+      const where = r.state ? `${esc(r.name)}, ${esc(r.state)}` : esc(r.name);
+      return (
+        `<tr data-id="${esc(r.id)}">` +
+        `<td class="col-rank">${i + 1}</td>` +
+        `<td class="col-loc">${where}</td>` +
+        `<td class="col-store">${esc(r.store || "—")}</td>` +
+        `<td class="col-date">${esc(r.date)}</td>` +
+        `<td class="col-total rank-total">${money(r.total, r.currency)}</td>` +
+        `</tr>`
+      );
+    })
+    .join("");
+
+  // Click a row -> fly the map to that location and open its popup.
+  body.querySelectorAll("tr[data-id]").forEach((tr) => {
+    tr.addEventListener("click", () => flyTo(tr.getAttribute("data-id")));
+  });
+}
+
+// ---------------------------------------------------------------------------
+// Render: per-item table
+// ---------------------------------------------------------------------------
+
+function renderItems(items) {
+  const body = $("items-body");
+  if (!body) return;
+  if (!items.length) {
+    body.innerHTML = '<tr><td colspan="5" class="ts-empty">No item data.</td></tr>';
+    return;
+  }
+  body.innerHTML = items
+    .map((it) => {
+      const has = it.count > 0;
+      return (
+        `<tr>` +
+        `<td>${esc(it.name)}</td>` +
+        `<td class="col-unit">${esc(it.unit)}</td>` +
+        `<td class="col-num">${has ? money(it.min, "USD") : "—"}</td>` +
+        `<td class="col-num">${has ? money(it.average, "USD") : "—"}</td>` +
+        `<td class="col-num">${has ? money(it.max, "USD") : "—"}</td>` +
+        `</tr>`
+      );
+    })
+    .join("");
+}
+
+// ---------------------------------------------------------------------------
+// Render: time-series line chart (SVG)
+// ---------------------------------------------------------------------------
+
+function renderTimeseries(series) {
+  const host = $("timeseries");
+  if (!host) return;
+  if (!series || series.length === 0) {
+    host.innerHTML = '<div class="ts-empty">No time-series data for this filter.</div>';
+    return;
+  }
+
+  const W = 380;
+  const H = 140;
+  const pad = { l: 44, r: 12, t: 12, b: 24 };
+  const iw = W - pad.l - pad.r;
+  const ih = H - pad.t - pad.b;
+
+  const xs = series.map((d) => d.ts);
+  const ys = series.map((d) => d.total);
+  const xMin = Math.min(...xs);
+  const xMax = Math.max(...xs);
+  const yMin = Math.min(...ys);
+  const yMax = Math.max(...ys);
+  const yPad = (yMax - yMin || yMax || 1) * 0.15;
+  const yLo = yMin - yPad;
+  const yHi = yMax + yPad;
+
+  const px = (ts) =>
+    pad.l + (xMax === xMin ? iw / 2 : ((ts - xMin) / (xMax - xMin)) * iw);
+  const py = (v) =>
+    pad.t + (yHi === yLo ? ih / 2 : (1 - (v - yLo) / (yHi - yLo)) * ih);
+
+  // Gridlines + y labels (min / max).
+  let grid = "";
+  for (const v of [yLo, yHi]) {
+    const y = py(v);
+    grid +=
+      `<line x1="${pad.l}" y1="${y}" x2="${W - pad.r}" y2="${y}" ` +
+      `stroke="rgba(159,176,192,0.15)" stroke-width="1"/>` +
+      `<text x="${pad.l - 6}" y="${y + 3}" text-anchor="end" ` +
+      `class="ts-axis">${money(v, "USD")}</text>`;
+  }
+
+  // X labels (first + last date).
+  const first = series[0];
+  const last = series[series.length - 1];
+  const xLabels =
+    `<text x="${px(first.ts)}" y="${H - 6}" text-anchor="start" class="ts-axis">${esc(first.date)}</text>` +
+    `<text x="${px(last.ts)}" y="${H - 6}" text-anchor="end" class="ts-axis">${esc(last.date)}</text>`;
+
+  // The line + points.
+  const points = series.map((d) => `${px(d.ts)},${py(d.total)}`).join(" ");
+  const dots = series
+    .map(
+      (d) =>
+        `<circle cx="${px(d.ts)}" cy="${py(d.total)}" r="3.5" ` +
+        `fill="var(--accent)" stroke="var(--bg)" stroke-width="1.5">` +
+        `<title>${esc(d.date)}: ${money(d.total, "USD")} (avg of ${d.count})</title></circle>`
+    )
+    .join("");
+
+  host.innerHTML =
+    `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid meet" role="img" ` +
+    `aria-label="Average total over time">` +
+    grid +
+    `<polyline points="${points}" fill="none" stroke="var(--accent)" ` +
+    `stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>` +
+    dots +
+    xLabels +
+    `</svg>`;
+}
+
+// ---------------------------------------------------------------------------
+// Render: map
+// ---------------------------------------------------------------------------
+
+function initMap() {
+  map = L.map("map", {
+    center: [39.5, -98.35], // continental US center
+    zoom: 4,
+    minZoom: 3,
+    worldCopyJump: true,
+  });
+
+  // OSM tiles load at runtime (needs internet). Dark-ish base.
+  L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
+    attribution: "&copy; OpenStreetMap contributors",
+    maxZoom: 18,
+  }).addTo(map);
+
+  markerLayer = L.layerGroup().addTo(map);
+
+  // The container is sized by CSS; nudge Leaflet to pick up its real size.
+  setTimeout(() => map.invalidateSize(), 0);
+
+  renderLegend();
+}
+
+function renderMap(rows) {
+  if (!markerLayer) return;
+  markerLayer.clearLayers();
+  markers.clear();
+
+  if (!rows.length) {
+    renderLegend(null, null);
+    return;
+  }
+
+  const totals = rows.map((r) => r.total);
+  const min = Math.min(...totals);
+  const max = Math.max(...totals);
+  const span = max - min || 1;
+
+  for (const r of rows) {
+    const loc = state.locationById.get(r.id);
+    if (!loc || loc.lat === null || loc.lng === null) continue; // can't plot
+
+    const t = (r.total - min) / span;
+    const color = costColor(t);
+    const marker = L.circleMarker([loc.lat, loc.lng], {
+      radius: 8,
+      color: "#0f1419",
+      weight: 1.5,
+      fillColor: color,
+      fillOpacity: 0.95,
+    });
+    marker.bindPopup(popupHtml(r), { closeButton: true, maxWidth: 320 });
+    marker.addTo(markerLayer);
+    markers.set(r.id, marker);
+  }
+
+  // Fit the view to the plotted markers.
+  if (markers.size) {
+    const group = L.featureGroup([...markers.values()]);
+    map.fitBounds(group.getBounds().pad(0.3));
+  }
+
+  renderLegend(min, max);
+}
+
+function flyTo(id) {
+  const marker = markers.get(id);
+  if (marker) {
+    map.flyTo(marker.getLatLng(), Math.max(map.getZoom(), 6), {
+      duration: 0.6,
+    });
+    marker.openPopup();
+  }
+}
+
+// Build a popup: location header, total, and the per-item breakdown.
+function popupHtml(row) {
+  const loc = state.locationById.get(row.id);
+  const snap = loc ? findSnapshot(loc, row.date, row.store) : null;
+  const where = loc && loc.state ? `${row.name}, ${loc.state}` : row.name;
+  const cur = row.currency || "USD";
+
+  let itemsHtml = "";
+  if (snap && state.catalog) {
+    itemsHtml = state.catalog.items
+      .map((item) => {
+        const p = snap.prices[item.id];
+        if (!p) return "";
+        const qty = item.quantity || 1;
+        const line = p.price * qty;
+        const qtyNote = qty > 1 ? ` ×${qty}` : "";
+        return (
+          `<div class="row"><span class="n">${esc(item.name)}${qtyNote}` +
+          `<span style="color:var(--text-faint)"> / ${esc(p.unit || item.unit)}</span></span>` +
+          `<span class="p">${money(line, cur)}</span></div>`
+        );
+      })
+      .join("");
+  }
+
+  const complete = snap ? snap.complete : null;
+  const warn =
+    complete === false
+      ? `<div class="popup-warn">⚠ ${snap.itemCount}/${state.catalog ? state.catalog.itemCount : "?"} items priced</div>`
+      : "";
+
+  return (
+    `<div class="popup-title">${esc(where)}</div>` +
+    `<div class="popup-sub">${esc(row.store || "—")} · ${esc(row.date)}</div>` +
+    `<div class="popup-total">${money(row.total, cur)}</div>` +
+    `<div class="popup-items">${itemsHtml || '<div class="popup-warn">No item detail</div>'}</div>` +
+    warn
+  );
+}
+
+// Find the snapshot a rank row refers to (match date, then store, then latest).
+function findSnapshot(loc, date, store) {
+  const s = loc.snapshots;
+  let m = s.find((x) => x.date === date && (!store || x.store === store));
+  if (m) return m;
+  m = s.find((x) => x.date === date);
+  return m || s[s.length - 1] || null;
+}
+
+// ---------------------------------------------------------------------------
+// Render: legend
+// ---------------------------------------------------------------------------
+
+function renderLegend(min, max) {
+  const host = $("legend");
+  if (!host) return;
+  if (min === null || max === null) {
+    host.innerHTML =
+      '<div class="legend-title">Cost</div><div class="ts-empty" style="padding:4px 0">no data</div>';
+    return;
+  }
+  host.innerHTML =
+    '<div class="legend-title">Total cost</div>' +
+    '<div class="scale"><div class="scale-bar"></div></div>' +
+    `<div class="scale-ends"><span>${money(min, "USD")}</span>` +
+    `<span>${money(max, "USD")}</span></div>`;
+}
+
+// ---------------------------------------------------------------------------
+// Boot
+// ---------------------------------------------------------------------------
+
+// A little style for the SVG axis labels, injected once.
+const styleEl = document.createElement("style");
+styleEl.textContent =
+  ".ts-axis{fill:var(--text-faint);font-size:10px;font-family:var(--mono)}";
+document.head.appendChild(styleEl);
+
+init();

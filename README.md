@@ -40,6 +40,64 @@ The canonical basket lives in [`data/catalog.yaml`](data/catalog.yaml):
 > **The full data specification is in [`data/README.md`](data/README.md).**
 > That is the contract for anyone adding data.
 
+## Architecture
+
+The pipeline has a clean **mapping seam** between the raw data and the rest of the
+app, so the YAML shape can change without touching domain or UI code:
+
+```
+data/*.yaml
+   │
+   ▼  loader.js        file I/O only — reads YAML, nothing else
+   ▼  mapping.js       THE SEAM — raw YAML → normalized domain model
+   │                   (defaults, total = Σ price·quantity, unknown-item
+   │                    rejection, date coercion all live here)
+   ▼  domain/model.js  pure functions over the normalized model
+   │                   (filter, summary, rank, per-item stats, time series)
+   ▼  api.js / public/ consume the normalized model only
+```
+
+If the YAML shape ever changes, only `loader.js` and `mapping.js` need to change;
+`domain/model.js` and the frontend never see raw YAML.
+
+## Running locally
+
+```bash
+npm install
+npm start          # http://localhost:3000
+npm run dev        # same, with --watch
+npm test           # node:test suites (mapping + domain)
+npm run validate   # check every data file against its JSON Schema
+```
+
+Configuration is environment-driven (see [`src/config.js`](src/config.js)):
+`DATA_DIR`, `SCHEMA_DIR`, `PUBLIC_DIR`, `PORT` (default `3000`),
+`INCLUDE_EXAMPLES` (default `true` — loads the `*.example.yaml` templates so the
+map isn't empty), and `VALIDATE` (default `true`).
+
+## Docker
+
+```bash
+docker build -t home-alone .
+docker run -p 3000:3000 home-alone   # http://localhost:3000
+```
+
+The image is a two-stage `node:20-alpine` build: dependencies are installed in a
+cached layer, then the source, frontend, and dataset are copied in. It runs as a
+non-root user and ships a `fetch`-based health check.
+
+## Deploy to Railway
+
+1. Push the repo to GitHub.
+2. In Railway, **New Project → Deploy from GitHub repo** and select it.
+3. Railway's Nixpacks auto-detects this Node service and runs the `web` process
+   from [`Procfile`](Procfile) (`node src/server.js`), assigning a public URL.
+4. The app reads the `PORT` Railway injects (default `3000`).
+
+No build step is needed — the dataset ships in the repo, so the deploy is a
+straightforward runtime. To stop showing the example templates in production, set
+the `INCLUDE_EXAMPLES` environment variable to `false`.
+
 ## Repo layout
 
 ```
@@ -51,6 +109,21 @@ home-alone/
   schema/
     catalog.schema.json     # JSON Schema for catalog.yaml
     location.schema.json    # JSON Schema for locations/*.yaml
+  src/
+    config.js               # paths + env (the only place that knows where data lives)
+    server.js               # Express app: API router + static frontend
+    api.js                  # HTTP surface (thin: delegates to the domain layer)
+    data/
+      loader.js             # file I/O only (reads YAML, nothing else)
+      mapping.js            # THE SEAM: raw YAML -> normalized domain model
+      validate.js           # JSON Schema validation at load time
+      dataset.js            # cached dataset + reload
+    domain/
+      model.js              # pure functions over the normalized model
+  public/                   # static frontend (Leaflet map, filters, chart)
+  test/                     # node:test suites (mapping + domain)
+  Dockerfile                # container image
+  Procfile                  # Railway / Nixpacks process definition
   README.md
 ```
 
@@ -58,9 +131,9 @@ home-alone/
 
 - [x] **Data model** — YAML structure, catalog, and JSON Schemas defined.
 - [ ] **Data gathering** — location files (in progress by other agents).
-- [ ] **App** — filterable map + summary UI.
-- [ ] **Local dev** — Docker container.
-- [ ] **Deploy** — Railway.
+- [x] **App** — filterable map + summary UI (Express API + Leaflet frontend).
+- [x] **Local dev** — Docker container.
+- [x] **Deploy** — Railway (config in `Procfile`; `railway.json` optional).
 
 ## Contributing data
 

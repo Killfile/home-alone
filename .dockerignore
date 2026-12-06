@@ -1,0 +1,26 @@
+# Dependencies are reinstalled inside the image.
+node_modules
+
+# VCS / CI metadata.
+.git
+.gitignore
+
+# Environment / secrets.
+.env
+.env.*
+!.env.example
+
+# Logs and local scratch.
+*.log
+npm-debug.log*
+*.tmp
+
+# OS / editor cruft.
+.DS_Store
+Thumbs.db
+*.swp
+.idea/
+.vscode/
+
+# Tests are not needed at runtime.
+test

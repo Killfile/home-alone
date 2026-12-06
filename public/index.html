@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Home Alone — Cost of Kevin's Grocery List</title>
+
+  <!-- Vendored Leaflet (no CDN dependency at runtime). -->
+  <link rel="stylesheet" href="/vendor/leaflet.css" />
+
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <header class="app-header">
+    <div class="app-title">
+      <h1>Home Alone</h1>
+      <p class="subtitle">The cost of Kevin McCallister's grocery list, by place and over time</p>
+    </div>
+    <div class="app-meta" id="meta"></div>
+  </header>
+
+  <!-- Filters -->
+  <section class="filters" aria-label="Filters">
+    <label class="filter">
+      <span>Date</span>
+      <select id="f-date"></select>
+    </label>
+    <label class="filter">
+      <span>State</span>
+      <select id="f-state"></select>
+    </label>
+    <label class="filter">
+      <span>Currency</span>
+      <select id="f-currency"></select>
+    </label>
+    <label class="filter">
+      <span>Store</span>
+      <select id="f-store"></select>
+    </label>
+    <button id="f-reset" class="btn" type="button">Reset</button>
+    <span class="filter-hint" id="filter-hint"></span>
+  </section>
+
+  <!-- Summary cards -->
+  <section class="cards" id="cards" aria-label="Summary statistics"></section>
+
+  <!-- Main content: map + side panel -->
+  <main class="layout">
+    <section class="map-wrap">
+      <div id="map"></div>
+      <div class="legend" id="legend"></div>
+    </section>
+
+    <aside class="panel">
+      <section class="panel-section">
+        <h2>Ranked by total</h2>
+        <div class="table-scroll">
+          <table class="rank-table" id="rank-table">
+            <thead>
+              <tr>
+                <th class="col-rank">#</th>
+                <th class="col-loc">Location</th>
+                <th class="col-store">Store</th>
+                <th class="col-date">Date</th>
+                <th class="col-total">Total</th>
+              </tr>
+            </thead>
+            <tbody id="rank-body"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="panel-section">
+        <h2>Cost over time</h2>
+        <div id="timeseries" class="timeseries"></div>
+      </section>
+
+      <section class="panel-section">
+        <h2>Per-item prices</h2>
+        <div class="table-scroll">
+          <table class="items-table" id="items-table">
+            <thead>
+              <tr>
+                <th>Item</th>
+                <th class="col-unit">Unit</th>
+                <th class="col-num">Low</th>
+                <th class="col-num">Avg</th>
+                <th class="col-num">High</th>
+              </tr>
+            </thead>
+            <tbody id="items-body"></tbody>
+          </table>
+        </div>
+      </section>
+    </aside>
+  </main>
+
+  <footer class="app-footer">
+    <span id="footer-note"></span>
+  </footer>
+
+  <script src="/vendor/leaflet.js"></script>
+  <script src="/app.js"></script>
+</body>
+</html>
