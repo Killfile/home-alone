@@ -1,0 +1,271 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://home-alone/schemas/prices.schema.json",
+  "title": "Kevin's List \u2014 prices-*.yaml data standard",
+  "description": "JSON Schema (draft 2020-12) encoding the data standard enforced by data/validate.py for the new prices-*.yaml files in data/locations/.\n\nThe schema is faithful to validate.py wherever JSON Schema can express the rule. Three classes of rule CANNOT be fully expressed in JSON Schema and are documented here rather than enforced:\n  1. Arithmetic totals \u2014 total_9_items / total_10_items / total_9_items_normalized / total_10_items_normalized must equal the sum of the (normalized) item prices within 1 cent. The schema checks their presence and type only.\n  2. First-match dispatch \u2014 validate.py dispatches on the FIRST present top-level key (stores > entries > inflation_only). This schema uses anyOf (at-least-one branch); a file carrying several top-level keys is validated by its highest-priority branch, matching the validator's behaviour.\n  3. Absent-vs-null coordinates \u2014 validate.py treats an absent latitude/longitude as null (via dict.get()). The schema reproduces this with if/then so that 'both absent' and 'both null' are equivalent, and a null coordinate (price-check files only) still requires a 'note'.\n\nOther approximations: a 'non-empty' string is checked with the regex ^\\s*\\S (the validator uses str.strip()); 'truthy' values (date_compiled, excluded_from_index[].reason) are approximated as 'not null, not false, not empty string'.",
+  "type": "object",
+  "required": ["currency", "basket"],
+  "properties": {
+    "currency": {
+      "const": "USD",
+      "description": "Must be exactly 'USD'."
+    },
+    "basket": {
+      "const": "home-alone-1990",
+      "description": "Must be exactly 'home-alone-1990'."
+    }
+  },
+  "anyOf": [
+    { "$ref": "#/$defs/priceCheck" },
+    { "$ref": "#/$defs/historic" }
+  ],
+  "$defs": {
+    "nonEmptyString": {
+      "type": "string",
+      "pattern": "^\\s*\\S",
+      "description": "A non-empty string. The validator treats a string as present only if str(value).strip() is non-empty, so whitespace-only strings fail."
+    },
+    "nonNegativeNumber": {
+      "type": ["number", "null"],
+      "minimum": 0,
+      "description": "A non-negative number (int or float, not bool), or null. 'minimum' is ignored for null."
+    },
+    "truthy": {
+      "description": "A truthy value (the validator checks Python truthiness, not format). Approximated as 'not null, not false, not empty string'.",
+      "not": { "enum": [null, false, ""] }
+    },
+    "date": {
+      "description": "Checked by the validator as DATE_RE.match(str(value)): a string 'YYYY', 'YYYY-MM' or 'YYYY-MM-DD', OR any value that str() renders to one of those. A bare 'YYYY-MM-DD' in YAML is parsed by PyYAML into a datetime.date object, which str() renders back to 'YYYY-MM-DD', so the validator accepts it. JSON Schema cannot call str(), so this accepts either a matching string or any non-string, non-null value (a date object that stringifies correctly). A null or a non-matching string fails, as in the validator.",
+      "anyOf": [
+        { "type": "string", "pattern": "^\\d{4}(-\\d{2}(-\\d{2})?)?$" },
+        { "not": { "type": ["string", "null"] } }
+      ]
+    },
+    "itemIds": {
+      "enum": [
+        "milk-1gal-whole",
+        "tropicana-oj-52oz",
+        "wonder-bread-white-loaf",
+        "kraft-mac-cheese-7.25oz",
+        "stouffers-turkey-dinner",
+        "tide-liquid",
+        "quilted-northern-toilet-paper",
+        "snuggle-dryer-sheets",
+        "plastic-wrap-roll",
+        "toy-soldiers"
+      ]
+    },
+    "storeTypes": {
+      "enum": ["national_chain", "regional_chain", "local", "online"]
+    },
+    "priceEntryBase": {
+      "type": "object",
+      "description": "A per-item price entry. 'price' and 'normalized_price' (when present) must be non-negative numbers; a priced item (price not null) must carry a non-empty 'product' name.",
+      "properties": {
+        "price": { "type": ["number", "null"], "minimum": 0 },
+        "normalized_price": { "type": ["number", "null"], "minimum": 0 },
+        "product": { "type": ["string", "null"], "description": "Non-empty only when price is set (see the if/then below); null/absent otherwise, matching validate.py L142." },
+        "include_in_index": { "type": "boolean" }
+      },
+      "if": {
+        "properties": { "price": { "type": "number" } },
+        "required": ["price"]
+      },
+      "then": {
+        "required": ["product"],
+        "properties": { "product": { "$ref": "#/$defs/nonEmptyString" } }
+      }
+    },
+    "toySoldiersEntry": {
+      "description": "The toy-soldiers entry must carry include_in_index: false. Applies in both price-check and historic files (the check precedes the brand exemption in validate.py).",
+      "allOf": [
+        { "$ref": "#/$defs/priceEntryBase" },
+        {
+          "required": ["include_in_index"],
+          "properties": { "include_in_index": { "const": false } }
+        }
+      ]
+    },
+    "priceMapCommon": {
+      "type": ["object", "null"],
+      "description": "A mapping of canonical item id -> price entry, or null/absent. The validator's _check_price_map returns early on None, so a missing or null map is allowed and skipped. Only the 10 canonical ids are allowed as keys (additionalProperties: false); the toy-soldiers entry must carry include_in_index: false; a null entry WITHIN a present map is still an error ('price entry is empty').",
+      "additionalProperties": false,
+      "patternProperties": {
+        "^(milk-1gal-whole|tropicana-oj-52oz|wonder-bread-white-loaf|kraft-mac-cheese-7\\.25oz|stouffers-turkey-dinner|tide-liquid|quilted-northern-toilet-paper|snuggle-dryer-sheets|plastic-wrap-roll|toy-soldiers)$": {
+          "$ref": "#/$defs/priceEntryBase"
+        }
+      },
+      "properties": {
+        "toy-soldiers": { "$ref": "#/$defs/toySoldiersEntry" }
+      }
+    },
+    "priceMap": {
+      "description": "Price map without brand rules. Used by historic entries, which record other people's substitutions and are brand-exempt (check_brands=False).",
+      "$ref": "#/$defs/priceMapCommon"
+    },
+    "priceMapBrands": {
+      "description": "Price map with brand rules (price-check files only). White bread must be a national name brand (Wonder / Sara Lee / Butternut), never a store brand; plastic wrap must be Saran or Glad.",
+      "allOf": [
+        { "$ref": "#/$defs/priceMapCommon" },
+        {
+          "properties": {
+            "wonder-bread-white-loaf": {
+              "if": { "properties": { "product": { "type": "string" } } },
+              "then": {
+                "properties": {
+                  "product": {
+                    "pattern": "([Ww][Oo][Nn][Dd][Ee][Rr]|[Ss][Aa][Rr][Aa] [Ll][Ee][Ee]|[Bb][Uu][Tt][Tt][Ee][Rr][Nn][Uu][Tt])",
+                    "not": { "pattern": "([Gg][Rr][Ee][Aa][Tt] [Vv][Aa][Ll][Uu][Ee]|[Ss][Ii][Gg][Nn][Aa][Tt][Uu][Rr][Ee] [Ss][Ee][Ll][Ee][Cc][Tt]|[Kk][Rr][Oo][Gg][Ee][Rr]|[Rr][Oo][Uu][Nn][Dd][Yy]'[Ss]|[Rr][Oo][Uu][Nn][Dd][Yy][Ss]|[Ee][Ss][Ss][Ee][Nn][Tt][Ii][Aa][Ll] [Ee][Vv][Ee][Rr][Yy][Dd][Aa][Yy]|[Ss][Tt][Oo][Rr][Ee] [Bb][Rr][Aa][Nn][Dd]|[Gg][Ee][Nn][Ee][Rr][Ii][Cc])" }
+                  }
+                }
+              }
+            },
+            "plastic-wrap-roll": {
+              "if": { "properties": { "product": { "type": "string" } } },
+              "then": {
+                "properties": {
+                  "product": { "pattern": "([Ss][Aa][Rr][Aa][Nn]|[Gg][Ll][Aa][Dd])" }
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "coordsBothSetOrNull": {
+      "description": "latitude and longitude must both be present (as numbers) or both be absent/null. The validator treats an absent coordinate as null, so 'both absent' and 'both null' are equivalent.",
+      "allOf": [
+        {
+          "if": { "properties": { "latitude": { "type": "number" } }, "required": ["latitude"] },
+          "then": { "required": ["longitude"], "properties": { "longitude": { "type": "number" } } }
+        },
+        {
+          "if": { "properties": { "longitude": { "type": "number" } }, "required": ["longitude"] },
+          "then": { "required": ["latitude"], "properties": { "latitude": { "type": "number" } } }
+        }
+      ]
+    },
+    "coordsNoteRequired": {
+      "description": "When latitude/longitude are null (or absent), a 'note' must explain why the store was not priced. Price-check files only; historic entries are exempt (require_note=False).",
+      "if": {
+        "anyOf": [
+          { "not": { "required": ["latitude"] } },
+          { "properties": { "latitude": { "type": "null" } } }
+        ]
+      },
+      "then": {
+        "required": ["note"],
+        "properties": { "note": { "$ref": "#/$defs/nonEmptyString" } }
+      }
+    },
+    "store": {
+      "type": "object",
+      "description": "A store in a price-check file. 'name' is optional (used only for the validator's 'store <name>' label). 'address', 'store_type', 'source' and 'source_url' are required.",
+      "required": ["address", "store_type", "source", "source_url"],
+      "properties": {
+        "name": { "type": "string", "description": "Optional; used only for the validator's 'store <name>' label. Not required." },
+        "address": { "$ref": "#/$defs/nonEmptyString" },
+        "store_type": { "$ref": "#/$defs/storeTypes" },
+        "source": { "$ref": "#/$defs/nonEmptyString" },
+        "source_url": { "$ref": "#/$defs/nonEmptyString" },
+        "latitude": { "type": ["number", "null"], "minimum": -90, "maximum": 90 },
+        "longitude": { "type": ["number", "null"], "minimum": -180, "maximum": 180 },
+        "note": { "type": "string", "description": "Required when coordinates are null (see coordsNoteRequired)." },
+        "prices": { "$ref": "#/$defs/priceMapBrands" },
+        "total_9_items": { "type": ["number", "null"], "description": "Arithmetic check (sum of the 9 non-toy prices within 1 cent) is NOT expressible in JSON Schema; presence/type only." },
+        "total_10_items": { "type": ["number", "null"], "description": "Arithmetic check (sum of all 10 prices within 1 cent) is NOT expressible in JSON Schema; presence/type only." },
+        "total_9_items_normalized": { "type": ["number", "null"], "description": "Arithmetic check (sum of the 9 normalized prices, normalized_price where present else price) is NOT expressible in JSON Schema; presence/type only." },
+        "total_10_items_normalized": { "type": ["number", "null"], "description": "Arithmetic check (sum of the 10 normalized prices, toy at shelf price) is NOT expressible in JSON Schema; presence/type only." }
+      },
+      "allOf": [
+        { "$ref": "#/$defs/coordsBothSetOrNull" },
+        { "$ref": "#/$defs/coordsNoteRequired" }
+      ]
+    },
+    "priceCheck": {
+      "type": "object",
+      "description": "A price-check file (top-level 'stores'). Dated, regioned, with the exact 10-item basket and a toy-soldiers exclusion, and one or more stores.",
+      "required": ["stores", "date", "region", "items", "excluded_from_index"],
+      "properties": {
+        "date": { "$ref": "#/$defs/date" },
+        "region": { "$ref": "#/$defs/nonEmptyString" },
+        "items": {
+          "type": "array",
+          "minItems": 10,
+          "maxItems": 10,
+          "uniqueItems": true,
+          "items": { "$ref": "#/$defs/itemIds" },
+          "description": "Exactly the 10 canonical item ids, in any order (the validator compares sorted lists)."
+        },
+        "excluded_from_index": {
+          "type": "array",
+          "items": { "type": "object" },
+          "contains": {
+            "type": "object",
+            "required": ["id", "reason"],
+            "properties": {
+              "id": { "const": "toy-soldiers" },
+              "reason": { "$ref": "#/$defs/truthy" }
+            }
+          },
+          "description": "Must contain at least one entry naming 'toy-soldiers' with a truthy reason."
+        },
+        "stores": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "$ref": "#/$defs/store" }
+        }
+      }
+    },
+    "historicEntry": {
+      "type": "object",
+      "description": "One entry in a historic file. Dated, attributed (who/source/source_url), with a non-negative total and a brand-exempt item map. Null coordinates need no note here.",
+      "required": ["date", "who", "source", "source_url", "total"],
+      "properties": {
+        "date": { "$ref": "#/$defs/date" },
+        "who": { "$ref": "#/$defs/nonEmptyString" },
+        "source": { "$ref": "#/$defs/nonEmptyString" },
+        "source_url": { "$ref": "#/$defs/nonEmptyString" },
+        "total": { "type": "number", "minimum": 0 },
+        "latitude": { "type": ["number", "null"], "minimum": -90, "maximum": 90 },
+        "longitude": { "type": ["number", "null"], "minimum": -180, "maximum": 180 },
+        "items": { "$ref": "#/$defs/priceMap" }
+      },
+      "allOf": [
+        { "$ref": "#/$defs/coordsBothSetOrNull" }
+      ]
+    },
+    "inflationRow": {
+      "type": "object",
+      "description": "A modelled inflation row: a numeric value and a non-empty source. 'year' and 'also_reported' are not checked.",
+      "required": ["value", "source"],
+      "properties": {
+        "value": { "type": "number" },
+        "source": { "$ref": "#/$defs/nonEmptyString" }
+      }
+    },
+    "historic": {
+      "type": "object",
+      "description": "A historic file (top-level 'entries' and/or 'inflation_only', never 'stores'). 'date_compiled' is required; at least one of 'entries' / 'inflation_only' must be present and non-empty.",
+      "not": { "required": ["stores"] },
+      "required": ["date_compiled"],
+      "anyOf": [
+        { "required": ["entries"] },
+        { "required": ["inflation_only"] }
+      ],
+      "properties": {
+        "date_compiled": { "$ref": "#/$defs/truthy" },
+        "entries": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "$ref": "#/$defs/historicEntry" }
+        },
+        "inflation_only": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "$ref": "#/$defs/inflationRow" }
+        }
+      }
+    }
+  }
+}
