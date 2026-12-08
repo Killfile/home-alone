@@ -60,6 +60,7 @@ export function locationTotalAsOf(location, asOf) {
  * @param {string} [query.state] — two-letter state code
  * @param {string} [query.currency] — ISO 4217 code
  * @param {string} [query.store] — substring match on store name
+ * @param {string} [query.kind] — "price-check" | "historic"; restrict to one kind
  * @returns {Array<{location: object, snapshot: object, total: number}>}
  *   Each entry pairs the location with its snapshot as of `asOf`.
  */
@@ -68,6 +69,7 @@ export function filterLocations(dataset, query = {}) {
   const out = [];
 
   for (const location of dataset.locations) {
+    if (query.kind && location.kind !== query.kind) continue;
     if (query.state && location.state !== query.state) continue;
 
     const snapshot = snapshotAsOf(location, asOf);
@@ -128,17 +130,21 @@ export function summarize(totals) {
  * }}
  */
 export function summary(dataset, query = {}) {
-  const rows = filterLocations(dataset, query);
-  const stats = summarize(rows.map((r) => r.total));
+  // Default to price-check snapshots only; a caller's explicit query.kind wins.
+  const rows = filterLocations(dataset, { kind: "price-check", ...query });
+
+  // Unpriced stores carry a null total; exclude them from the statistics.
+  const priced = rows.filter((r) => r.total != null);
+  const stats = summarize(priced.map((r) => r.total));
 
   let maxLabel = null;
   let minLabel = null;
-  for (const r of rows) {
+  for (const r of priced) {
     if (r.total === stats.highest) maxLabel = label(r);
     if (r.total === stats.lowest) minLabel = label(r);
   }
 
-  const currency = rows[0]?.snapshot.currency ?? "USD";
+  const currency = priced[0]?.snapshot.currency ?? "USD";
   return { ...stats, maxLabel, minLabel, currency };
 }
 
@@ -151,28 +157,38 @@ export function summary(dataset, query = {}) {
  *                  average:number, count:number}>}
  */
 export function perItemStats(dataset, query = {}) {
-  const rows = filterLocations(dataset, query);
+  // Default to price-check snapshots only; a caller's explicit query.kind wins.
+  const rows = filterLocations(dataset, { kind: "price-check", ...query });
 
-  return dataset.catalog.items.map((item) => {
-    const prices = [];
-    for (const r of rows) {
-      const p = r.snapshot.prices[item.id];
-      if (p) prices.push(p.price);
-    }
-    if (prices.length === 0) {
-      return { id: item.id, name: item.name, unit: item.unit, min: null, max: null, average: null, count: 0 };
-    }
-    const s = summarize(prices);
-    return {
-      id: item.id,
-      name: item.name,
-      unit: item.unit,
-      min: s.lowest,
-      max: s.highest,
-      average: s.average,
-      count: s.count,
-    };
-  });
+  // Only index the items that belong in the basket index (toy-soldiers is
+  // excluded via includeInIndex:false in the catalog).
+  return dataset.catalog.items
+    .filter((item) => item.includeInIndex !== false)
+    .map((item) => {
+      const prices = [];
+      for (const r of rows) {
+        const p = r.snapshot.prices[item.id];
+        if (p) {
+          // Prefer the normalized price when the source provides one; fall back
+          // to the raw price otherwise.
+          const value = p.normalizedPrice ?? p.price;
+          if (value != null) prices.push(value);
+        }
+      }
+      if (prices.length === 0) {
+        return { id: item.id, name: item.name, unit: item.unit, min: null, max: null, average: null, count: 0 };
+      }
+      const s = summarize(prices);
+      return {
+        id: item.id,
+        name: item.name,
+        unit: item.unit,
+        min: s.lowest,
+        max: s.highest,
+        average: s.average,
+        count: s.count,
+      };
+    });
 }
 
 /**
@@ -196,6 +212,7 @@ export function timeSeries(dataset, query = {}) {
 
   for (const location of locations) {
     for (const s of location.snapshots) {
+      if (s.total == null) continue; // unpriced stores carry no total
       if (!byDate.has(s.date)) byDate.set(s.date, { ts: s.ts, totals: [] });
       byDate.get(s.date).totals.push(s.total);
     }
@@ -220,9 +237,12 @@ export function timeSeries(dataset, query = {}) {
  * @returns {Array<{location:object, snapshot:object, total:number}>}
  */
 export function rankLocations(dataset, query = {}, order = "desc") {
-  const rows = filterLocations(dataset, query);
-  rows.sort((a, b) => (order === "asc" ? a.total - b.total : b.total - a.total));
-  return rows;
+  // Default to price-check snapshots only; a caller's explicit query.kind wins.
+  const rows = filterLocations(dataset, { kind: "price-check", ...query });
+  // Unpriced stores carry a null total; drop them so the sort stays well-ordered.
+  const priced = rows.filter((r) => r.total != null);
+  priced.sort((a, b) => (order === "asc" ? a.total - b.total : b.total - a.total));
+  return priced;
 }
 
 // ---------------------------------------------------------------------------
@@ -232,7 +252,13 @@ export function rankLocations(dataset, query = {}, order = "desc") {
 /** A human label for a location row, e.g. "Winnetka, IL". */
 function label(row) {
   const { location, snapshot } = row;
-  const where = location.state ? `${location.name}, ${location.state}` : location.name;
+  // Prefer the state code; fall back to the free-text region when the state
+  // couldn't be derived (e.g. a bare "Arizona" with no city); else just the name.
+  const where = location.state
+    ? `${location.name}, ${location.state}`
+    : location.region
+      ? `${location.name}, ${location.region}`
+      : location.name;
   const when = snapshot.date;
   return `${where} (${when})`;
 }

@@ -1,0 +1,178 @@
+# Kevin's List - Home Alone grocery basket price check
+# Date: 2026-12-05 (Saturday)
+# Region: Dewey County, SD (county seat Timber Lake)
+# Source: each store's own website / official channel, with that store selected.
+#   Nothing bought.
+# Basket: the 10 items from Kevin McCallister's grocery run in Home Alone (1990).
+#   In-film total was $19.83 after a $1 coupon.
+# Notes: sizes and brands vary by store; substitutions are flagged per item.
+#   Prices are the sale / "Your Price" shown on the site that day, before tax.
+#   A price counts only if the item is available for pickup / in-store at that
+#   store. Shipping-only or marketplace listings are not store prices: the
+#   item is recorded as unpriced with a note (Walmart Saran Wrap was
+#   shipping-only, not used; Glad is the national-brand fallback).
+#   Digital coupons were NOT applied.
+#   There is NO Walmart in Dewey County, SD, and none in Mobridge, the
+#   nearest town across the county line in Walworth County. One AI-generated
+#   county guide claims a Mobridge Walmart Supercenter, but no Walmart store
+#   list includes Mobridge: South Dakota has 15 Walmart stores and none is
+#   in Mobridge, and a place search around Timber Lake returns no Mobridge
+#   Walmart. The nearest Walmart is the Pierre Supercenter, roughly 100
+#   driving miles south of Timber Lake. The Walmart entry below is therefore
+#   an OUT-OF-COUNTY reference store, clearly flagged, not a Dewey County
+#   store. Prices are via the Walmart connector for ZIP 57656; the connector
+#   does not name the fulfilling store and Walmart's shopping assistant could
+#   not look it up, so the prices could not be confirmed as pinned to the
+#   Pierre store specifically. They are priced anyway with this caveat,
+#   following the Safeway/Fry's precedent.
+#   The in-county local store, Country Market in Timber Lake, could not be
+#   priced. It has no online shop and no per-item prices reachable by text
+#   fetch (no website of its own; it is an Associated Wholesale Grocers
+#   store). Family Dollar in Eagle Butte was checked as the substitute and
+#   also could not be priced: its product pages expose no real shelf price
+#   in a text fetch. Per the no-bot-defeat rule both were left unpriced
+#   rather than worked around. See the store notes and rollout-failures.md.
+# Toy: kept in the file for authenticity, but EXCLUDED from national
+#   comparisons - the substitute toy varies by store and is not nationally
+#   comparable. Filter it out with include_in_index: false (see
+#   excluded_from_index below and the per-store toy entries). The
+#   total_9_items_normalized figure is the comparable index total (see
+#   METHODOLOGY.md section 5 — prices normalized to reference sizes by unit price).
+# Store types: national_chain (same everywhere, easy to pull), regional_chain,
+#   local (independent / single-area shops, harder to pull), online.
+#
+date: 2026-12-05
+region: Dewey County, SD
+currency: USD
+basket: home-alone-1990
+items:
+- milk-1gal-whole
+- tropicana-oj-52oz
+- wonder-bread-white-loaf
+- kraft-mac-cheese-7.25oz
+- stouffers-turkey-dinner
+- tide-liquid
+- quilted-northern-toilet-paper
+- snuggle-dryer-sheets
+- plastic-wrap-roll
+- toy-soldiers
+excluded_from_index:
+- id: toy-soldiers
+  reason: Substitute toy varies by store; not nationally comparable. Kept in the file
+    for authenticity.
+stores:
+- name: Walmart
+  address: 1730 N Garfield Ave, Pierre, SD 57501
+  latitude: 44.38023
+  longitude: -100.31182
+  note: OUT-OF-COUNTY REFERENCE — there is no Walmart in Dewey County, SD,
+    and none in Mobridge either. The Pierre Supercenter (store 1685) is the
+    nearest Walmart to Timber Lake, roughly 100 driving miles south, per
+    place search. Prices are via the Walmart connector for ZIP 57656; the
+    connector does not name the fulfilling store and Walmart's shopping
+    assistant could not look it up, so the prices could not be confirmed as
+    pinned to the Pierre store specifically. They are priced anyway with
+    this caveat, following the Safeway/Fry's precedent. Do not present this
+    as a Dewey County store. 9-item total $52.92 (normalized $53.43)
+  prices:
+    milk-1gal-whole:
+      product: Great Value Whole Vitamin D Milk, Gallon, 128 fl oz
+      price: 3.62
+      url: https://www.walmart.com/ip/10450114
+    tropicana-oj-52oz:
+      product: Tropicana Pure Premium 100% Orange Juice Original, No Pulp, No Sugar Added, 46 fl oz
+      price: 3.88
+      normalized_price: 4.39
+      normalized_note: 46 fl oz at $3.88 → $0.0843/fl oz × 52 fl oz = $4.39
+      note: No 52 oz stocked for delivery
+      url: https://www.walmart.com/ip/5512318310
+    wonder-bread-white-loaf:
+      product: Wonder Bread Classic White Sandwich Bread, Sliced White Bread, 20 oz Loaf, Shelf-Stable
+      price: 2.47
+      url: https://www.walmart.com/ip/37858875
+    kraft-mac-cheese-7.25oz:
+      product: Kraft Mac and Cheese, 1 Box, for Easy Dinner or Dinner Sides, Original Flavor, No Artificial Flavors, Preservatives or Dyes, 7.25 oz
+      price: 0.98
+      url: https://www.walmart.com/ip/10295756
+    stouffers-turkey-dinner:
+      product: Stouffer's Roast Turkey, Single Serve Frozen Meal, Frozen Turkey Dinner, 9.625 oz (frozen)
+      price: 3.47
+      url: https://www.walmart.com/ip/10804761
+    tide-liquid:
+      product: Tide Laundry Detergent Liquid with 6X Boosted Cleaning Power, Original Scent, 100 fl oz, 80 Loads
+      price: 15.94
+      url: https://www.walmart.com/ip/5926769723
+    quilted-northern-toilet-paper:
+      product: Quilted Northern Ultra Soft & Strong 2-Ply Toilet Paper, 12 Mega Rolls, 255 Sheets Per Roll
+      price: 13.68
+      url: https://www.walmart.com/ip/19253819216
+    snuggle-dryer-sheets:
+      product: Snuggle Blue Sparkle Cuddle Up Fresh Dryer Sheets, 120 Count
+      price: 4.96
+      url: https://www.walmart.com/ip/13908607
+    plastic-wrap-roll:
+      product: Glad Cling'N Seal Food Wrap, 200 sq ft Roll
+      price: 3.92
+      note: National-brand fallback — Saran Cling Plus returned only a
+        shipping-only marketplace listing (single roll $6.68), nothing for
+        delivery from the store, so the Glad fallback was used per
+        BASKET_SPEC.md
+      url: https://www.walmart.com/ip/12442826
+    toy-soldiers:
+      product: Hot Wheels 1:64 Scale Basic Toy Car or Truck (1 Car, Styles and Colors May Vary)
+      price: 1.28
+      include_in_index: false
+      note: Substitute — Green Army Men listings were shipping-only
+        marketplace items, none available for delivery from the store; the
+        Hot Wheels basic car is the cheapest low-cost plastic toy for a kid
+      url: https://www.walmart.com/ip/34253677
+  total_9_items: 52.92
+  total_10_items: 54.20
+  total_9_items_normalized: 53.43
+  total_10_items_normalized: 54.71
+  store_type: national_chain
+  source: Walmart (connector, ZIP 57656, nearest store Pierre, SD)
+  source_url: https://www.walmart.com
+- name: Country Market
+  address: 412 9th St, Timber Lake, SD 57656
+  latitude: 45.43051
+  longitude: -101.0751
+  note: NOT PRICED — the hometown grocery store in Timber Lake (the Dewey
+    County seat) and the only full grocery store in the county. It has no
+    online shop and no per-item prices reachable by text fetch (no website
+    of its own; it is an Associated Wholesale Grocers store). Per the
+    project rules it was left unpriced rather than worked around. A retry
+    would need an in-person visit or a phone call, since there is no online
+    price list to select a store in.
+  prices: {}
+  total_9_items: null
+  total_10_items: null
+  total_9_items_normalized: null
+  total_10_items_normalized: null
+  store_type: local
+  source: Country Market, Timber Lake — no online shop or per-item prices, not priced
+  source_url: https://mrsbonsersnoodles.com/wp-content/uploads/2021/04/AWG-Stores-Locations.pdf
+- name: Family Dollar
+  address: US Hwy 212 W, Eagle Butte, SD 57625
+  latitude: 45.00765
+  longitude: -101.24258
+  note: NOT PRICED — checked as the substitute for Country Market. The
+    Eagle Butte store is in Dewey County, but its product pages expose no
+    real shelf price in a text fetch (the Tide Simply page shows a
+    placeholder price of 0.01 USD and out of stock) and prices are not
+    pinned to the Eagle Butte store. Per the project rules it was left
+    unpriced rather than worked around. A retry with a live browser or the
+    Family Dollar app may succeed.
+  prices: {}
+  total_9_items: null
+  total_10_items: null
+  total_9_items_normalized: null
+  total_10_items_normalized: null
+  store_type: national_chain
+  source: Family Dollar website — no real per-item prices readable, not priced
+  source_url: https://locations.familydollar.com/sd/eagle-butte/us-hwy-212-west
+totals:
+  cheapest_9_items: Walmart Pierre, SD (out-of-county reference) — $52.92 (Country Market Timber Lake and Family Dollar Eagle Butte not priced)
+  cheapest_9_items_normalized: Walmart Pierre, SD (out-of-county reference) — $53.43 (Country Market Timber Lake and Family Dollar Eagle Butte not priced)
+  with_toy_substitute: Walmart — $54.20 (Country Market Timber Lake and Family Dollar Eagle Butte not priced)
+  with_toy_substitute_normalized: Walmart — $54.71 (Country Market Timber Lake and Family Dollar Eagle Butte not priced)

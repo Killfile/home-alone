@@ -1,0 +1,65 @@
+# Kevin's List - Historic pricings of the Home Alone basket
+# Split from prices-historic.yaml on 2026-12-05: one file per store.
+# These are OTHER people's pricings, collected for the time axis. They are NOT
+# like-for-like with Kevin's List price checks: baskets vary by store, brand,
+# size and coupon, tax is sometimes included and sometimes not.
+# The toy is flagged include_in_index: false wherever it appears, per the
+# basket spec - kept for authenticity, excluded from national comparisons.
+# Local store, Dec 2024 (Mistress Melt).
+# FLAG: the source says only 'local store (presumably Kroger area)'; the
+# chain is a guess and is not confirmed.
+
+date_compiled: 2026-12-05
+basket: home-alone-1990
+currency: USD
+store: Local store (presumably Kroger area)
+entries:
+- date: 2024-12
+  who: Mistress Melt, TikTok
+  source: TikTok video
+  source_url: https://wegotthiscovered.com/social-media/and-we-still-get-paid-like-its-1990-this-breakdown-of-kevin-mccallisters-shopping-list-in-2024-dollars-might-just-ruin-your-christmas/
+  store: Local store (presumably Kroger area)
+  address: null
+  latitude: null
+  longitude: null
+  total: 55.99
+  total_note: null
+  items:
+    milk-1gal-whole:
+      product: Milk
+      price: 2.99
+    tropicana-oj-52oz:
+      product: Orange juice
+      price: 2.5
+      note: On sale
+    wonder-bread-white-loaf:
+      product: Butternut bread
+      price: 2.89
+    kraft-mac-cheese-7.25oz:
+      product: Kraft mac & cheese
+      price: 3.79
+    stouffers-turkey-dinner:
+      product: Stouffer's turkey dinner
+      price: 3.99
+      note: Sources disagree, $3.99 or $4.99
+    tide-liquid:
+      product: Tide
+      price: 15.99
+    quilted-northern-toilet-paper:
+      product: Toilet paper
+      price: 7.99
+    snuggle-dryer-sheets:
+      product: Snuggle sheets
+      price: 4.19
+    plastic-wrap-roll:
+      product: Plastic wrap
+      price: 4.49
+    toy-soldiers:
+      product: Chocolate penguin "soldiers"
+      price: 3.99
+      include_in_index: false
+      note: Chocolate stand-in for toy soldiers
+  note: Listed items sum to about $52.81-53.81, below the stated total. Original TikTok URL not found;
+    link is secondary coverage (We Got This Covered, 25 Dec 2024).
+  verification: index
+  store_type: national_chain

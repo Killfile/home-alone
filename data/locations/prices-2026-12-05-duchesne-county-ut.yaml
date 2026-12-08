@@ -1,0 +1,177 @@
+# Kevin's List - Home Alone grocery basket price check
+# Date: 2026-12-05 (Saturday)
+# Region: Duchesne County, UT
+# Source: each store's own website / official channel, with that store selected.
+#   Nothing bought.
+# Basket: the 10 items from Kevin McCallister's grocery run in Home Alone (1990).
+#   In-film total was $19.83 after a $1 coupon.
+# Notes: sizes and brands vary by store; substitutions are flagged per item.
+#   Prices are the sale / "Your Price" shown on the site that day, before tax.
+#   A price counts only if the item is available for pickup / in-store at that
+#   store. Shipping-only or marketplace listings are not store prices: the
+#   item is recorded as unpriced with a note (Walmart Saran Wrap was
+#   shipping-only, not used; Glad is the national-brand fallback).
+#   Digital coupons were NOT applied.
+#   There is NO Walmart in Duchesne County. The nearest Walmart is the
+#   Supercenter in Vernal, Uintah County, about 30 miles east of Roosevelt.
+#   It is priced below as an OUT-OF-COUNTY reference only, clearly flagged
+#   in its note, and must not be presented as a Duchesne County store.
+#   Lin's Marketplace has no Roosevelt or Duchesne County store — its
+#   locations are in southern Utah (Cedar City, St. George, Hurricane,
+#   Richfield, Price, Enoch) and Overton, Nevada — so it could not be the
+#   local store. Stewart's Marketplace (245 W Hwy 40, Roosevelt), the
+#   family-owned local grocer, was attempted instead: its online shop
+#   (shop.stewartsmarketplace.com) is a JavaScript app whose pages render
+#   only a promotional banner in a text fetch, with no products, prices, or
+#   store selection, and no Stewart's product pages surfaced in the search
+#   index. Davis Food and Drug (750 E 200 N, Roosevelt), the other full
+#   grocery store in Roosevelt, was checked as the substitute: its site
+#   (davisfoodanddrug.com) is an Instacart Storefront JavaScript app whose
+#   homepage and deals page render only promotional banners in a text fetch,
+#   with no products, prices, or store selection, and the Instacart
+#   connector is not connected. Per the project rules neither site was
+#   worked around. Both local stores are recorded below with prices: {}
+#   and null totals. A retry with a live browser may succeed.
+#   Walmart was priced via the Walmart connector for ZIP 84078 (Vernal),
+#   fulfilled by delivery from the Vernal Supercenter (store 1572).
+# Toy: kept in the file for authenticity, but EXCLUDED from national
+#   comparisons - the substitute toy varies by store and is not nationally
+#   comparable. Filter it out with include_in_index: false (see
+#   excluded_from_index below and the per-store toy entries). The
+#   total_9_items_normalized figure is the comparable index total (see
+#   METHODOLOGY.md section 5 — prices normalized to reference sizes by unit price).
+# Store types: national_chain (same everywhere, easy to pull), regional_chain,
+#   local (independent / single-area shops, harder to pull), online.
+#
+date: 2026-12-05
+region: Duchesne County, UT
+currency: USD
+basket: home-alone-1990
+items:
+- milk-1gal-whole
+- tropicana-oj-52oz
+- wonder-bread-white-loaf
+- kraft-mac-cheese-7.25oz
+- stouffers-turkey-dinner
+- tide-liquid
+- quilted-northern-toilet-paper
+- snuggle-dryer-sheets
+- plastic-wrap-roll
+- toy-soldiers
+excluded_from_index:
+- id: toy-soldiers
+  reason: Substitute toy varies by store; not nationally comparable. Kept in the file
+    for authenticity.
+stores:
+- name: Walmart
+  address: 1851 W Highway 40, Vernal, UT 84078
+  latitude: 40.43966
+  longitude: -109.564
+  note: Supercenter (Vernal, store 1572) — OUT-OF-COUNTY REFERENCE ONLY.
+    There is no Walmart in Duchesne County; this is the nearest Walmart to
+    Roosevelt, about 30 miles east in Uintah County. Do not present it as a
+    Duchesne County store. Prices via the Walmart connector for ZIP 84078,
+    fulfilled by delivery from the Vernal store. 9-item total $52.64
+    (normalized $53.15)
+  prices:
+    milk-1gal-whole:
+      product: Great Value Whole Vitamin D Milk, Gallon, 128 fl oz
+      price: 3.28
+      url: https://www.walmart.com/ip/10450114
+    tropicana-oj-52oz:
+      product: Tropicana Pure Premium 100% Orange Juice Original, No Pulp, No Sugar Added, 46 fl oz
+      price: 3.88
+      normalized_price: 4.39
+      normalized_note: 46 fl oz at $3.88 → $0.0843/fl oz × 52 fl oz = $4.39
+      note: No 52 oz stocked for pickup/delivery
+      url: https://www.walmart.com/ip/5512318310
+    wonder-bread-white-loaf:
+      product: Wonder Bread Classic White Sandwich Bread, Sliced White Bread, 20 oz Loaf, Shelf-Stable
+      price: 2.47
+      url: https://www.walmart.com/ip/37858875
+    kraft-mac-cheese-7.25oz:
+      product: Kraft Mac and Cheese, 1 Box, for Easy Dinner or Dinner Sides, Original Flavor, No Artificial Flavors, Preservatives or Dyes, 7.25 oz
+      price: 1.24
+      url: https://www.walmart.com/ip/10295756
+    stouffers-turkey-dinner:
+      product: Stouffer's Roast Turkey, Single Serve Frozen Meal, Frozen Turkey Dinner, 9.625 oz (frozen)
+      price: 3.47
+      url: https://www.walmart.com/ip/10804761
+    tide-liquid:
+      product: Tide Laundry Detergent Liquid with 6X Boosted Cleaning Power, Original Scent, 100 fl oz, 80 Loads
+      price: 15.94
+      url: https://www.walmart.com/ip/5926769723
+    quilted-northern-toilet-paper:
+      product: Quilted Northern Ultra Soft & Strong 2-Ply Toilet Paper, 12 Mega Rolls, 255 Sheets Per Roll
+      price: 13.68
+      note: 255 sheets per roll × 12 rolls = 3,060 sheets, the reference size,
+        so no normalization is needed
+      url: https://www.walmart.com/ip/19253819216
+    snuggle-dryer-sheets:
+      product: Snuggle Blue Sparkle Cuddle Up Fresh Dryer Sheets, 120 Count
+      price: 4.96
+      url: https://www.walmart.com/ip/13908607
+    plastic-wrap-roll:
+      product: Glad Cling'N Seal Food Wrap, 200 sq ft Roll
+      price: 3.72
+      note: National-brand fallback — Saran Cling Plus returned only
+        shipping-only listings (single roll $6.68), nothing for pickup or
+        delivery, so the Glad fallback was used per BASKET_SPEC.md
+      url: https://www.walmart.com/ip/12442826
+    toy-soldiers:
+      product: Hot Wheels 1:64 Scale Basic Toy Car or Truck (1 Car, Styles and Colors May Vary)
+      price: 1.28
+      include_in_index: false
+      note: Substitute — Green Army Men listings were shipping-only
+        marketplace items, none available for pickup or delivery; the
+        Hot Wheels basic car is the cheapest low-cost plastic toy for a kid
+      url: https://www.walmart.com/ip/34253677
+  total_9_items: 52.64
+  total_10_items: 53.92
+  total_9_items_normalized: 53.15
+  total_10_items_normalized: 54.43
+  store_type: national_chain
+  source: Walmart (connector, ZIP 84078) — out-of-county reference, Vernal UT
+  source_url: https://www.walmart.com
+- name: Stewart's Marketplace
+  address: 245 W Highway 40, Roosevelt, UT 84066
+  latitude: 40.28945
+  longitude: -109.99528
+  note: NOT PRICED — the family-owned local grocer in Roosevelt. Its online
+    shop (shop.stewartsmarketplace.com) is a JavaScript app whose pages
+    render only a promotional banner in a text fetch, with no products,
+    prices, or store selection, and no Stewart's product pages surfaced in
+    the search index. Per the project rules it was not worked around. A
+    retry with a live browser selecting this store may succeed.
+  prices: {}
+  total_9_items: null
+  total_10_items: null
+  total_9_items_normalized: null
+  total_10_items_normalized: null
+  store_type: local
+  source: Stewart's Marketplace website - shop is a JavaScript app, not priced
+  source_url: https://shop.stewartsmarketplace.com/
+- name: Davis Food & Drug
+  address: 750 E 200 N, Roosevelt, UT 84066
+  latitude: 40.301674
+  longitude: -109.98064
+  note: NOT PRICED — checked as the substitute local store after Stewart's
+    failed. Its site (davisfoodanddrug.com) is an Instacart Storefront
+    JavaScript app whose homepage and deals page render only promotional
+    banners in a text fetch, with no products, prices, or store selection,
+    and the Instacart connector is not connected. Per the project rules it
+    was not worked around. A retry with a live browser selecting this store
+    may succeed.
+  prices: {}
+  total_9_items: null
+  total_10_items: null
+  total_9_items_normalized: null
+  total_10_items_normalized: null
+  store_type: local
+  source: Davis Food & Drug website - Instacart Storefront app, not priced
+  source_url: https://www.davisfoodanddrug.com/
+totals:
+  cheapest_9_items: Walmart Vernal — $52.64 (Stewart's and Davis not priced)
+  cheapest_9_items_normalized: Walmart Vernal — $53.15 (Stewart's and Davis not priced)
+  with_toy_substitute: Walmart — $53.92 (Stewart's and Davis not priced)
+  with_toy_substitute_normalized: Walmart — $54.43 (Stewart's and Davis not priced)

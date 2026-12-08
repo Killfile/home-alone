@@ -3,7 +3,7 @@
 # Home Alone — grocery cost map.
 #
 # The app is a pure-runtime Node service: no build step. It reads the raw YAML
-# dataset (data/, schema/) and the static frontend (public/) at runtime, so all
+# dataset + schema (data/) and the static frontend (public/) at runtime, so all
 # of those directories are baked into the image.
 #
 # The server listens on $PORT (Railway injects it); it defaults to 3000 locally.
@@ -27,11 +27,10 @@ RUN addgroup -S app && adduser -S app -G app
 # Installed dependencies from the deps stage.
 COPY --from=deps /app/node_modules ./node_modules
 
-# Application source, static frontend, and the dataset + schemas.
+# Application source, static frontend, and the dataset + schema (data/).
 COPY src ./src
 COPY public ./public
 COPY data ./data
-COPY schema ./schema
 COPY package.json ./
 
 # Port to listen on. Railway overrides this at deploy time.

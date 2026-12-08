@@ -1,0 +1,208 @@
+# Kevin's List - Home Alone grocery basket price check
+# Date: 2026-12-05 (Saturday)
+# Region: Darlington County, SC (one of the 100 median-population counties;
+#   county seat Darlington, SC)
+# Source: each store's own website / official channel, with that store selected.
+#   Nothing bought.
+# Basket: the 10 items from Kevin McCallister's grocery run in Home Alone (1990).
+#   In-film total was $19.83 after a $1 coupon.
+# Notes: sizes and brands vary by store; substitutions are flagged per item.
+#   Prices are the sale / "Your Price" shown on the site that day, before tax.
+#   A price counts only if the item is available for pickup / in-store at that
+#   store. Shipping-only or marketplace listings are not store prices: the
+#   item is recorded as unpriced with a note (Walmart Saran Wrap was
+#   shipping-only, not used; Glad is the national-brand fallback).
+#   Digital coupons were NOT applied.
+#   Walmart was priced via the Walmart connector for ZIP 29550, fulfilled
+#   by delivery from the Hartsville Supercenter.
+#   Food Lion (819 W Carolina Ave, Hartsville) prices are foodlion.com
+#   site-default prices, NOT confirmed as pinned to the Hartsville store,
+#   so that total is flagged as not directly comparable to store-pinned
+#   totals, per the Safeway and Fry's precedent. All Food Lion prices were
+#   read fresh from foodlion.com product pages on 2026-12-05, except the
+#   milk and Kraft Mac & Cheese pages, whose latest readable copies were
+#   crawled on 2026-12-03 and showed the same prices as the foodlion.com
+#   search index on 2026-12-05.
+# Toy: kept in the file for authenticity, but EXCLUDED from national
+#   comparisons - the substitute toy varies by store and is not nationally
+#   comparable. Filter it out with include_in_index: false (see
+#   excluded_from_index below and the per-store toy entries). The
+#   total_9_items_normalized figure is the comparable index total (see
+#   METHODOLOGY.md section 5 — prices normalized to reference sizes by unit price).
+# Store types: national_chain (same everywhere, easy to pull), regional_chain,
+#   local (independent / single-area shops, harder to pull), online.
+#
+date: 2026-12-05
+region: Darlington County, SC
+currency: USD
+basket: home-alone-1990
+items:
+- milk-1gal-whole
+- tropicana-oj-52oz
+- wonder-bread-white-loaf
+- kraft-mac-cheese-7.25oz
+- stouffers-turkey-dinner
+- tide-liquid
+- quilted-northern-toilet-paper
+- snuggle-dryer-sheets
+- plastic-wrap-roll
+- toy-soldiers
+excluded_from_index:
+- id: toy-soldiers
+  reason: Substitute toy varies by store; not nationally comparable. Kept in the file
+    for authenticity.
+stores:
+- name: Walmart
+  address: 1200 W Bobo Newsom Hwy, Hartsville, SC 29550
+  latitude: 34.34713
+  longitude: -80.10188
+  note: Supercenter (Hartsville). Prices via the Walmart connector for ZIP
+    29550, fulfilled by delivery from the Hartsville store. 9-item total
+    $53.14 (normalized $53.65)
+  prices:
+    milk-1gal-whole:
+      product: Great Value Whole Vitamin D Milk, Gallon, 128 fl oz
+      price: 3.78
+      url: https://www.walmart.com/ip/10450114
+    tropicana-oj-52oz:
+      product: Tropicana Pure Premium 100% Orange Juice Original, No Pulp, No Sugar Added, 46 fl oz
+      price: 3.88
+      normalized_price: 4.39
+      normalized_note: 46 fl oz at $3.88 → $0.0843/fl oz × 52 fl oz = $4.39
+      note: No 52 oz stocked for pickup or delivery
+      url: https://www.walmart.com/ip/5512318310
+    wonder-bread-white-loaf:
+      product: Wonder Bread Classic White Sandwich Bread, Sliced White Bread, 20 oz Loaf, Shelf-Stable
+      price: 2.47
+      url: https://www.walmart.com/ip/37858875
+    kraft-mac-cheese-7.25oz:
+      product: Kraft Mac and Cheese, 1 Box, for Easy Dinner or Dinner Sides, Original Flavor, No Artificial Flavors, Preservatives or Dyes, 7.25 oz
+      price: 1.24
+      url: https://www.walmart.com/ip/10295756
+    stouffers-turkey-dinner:
+      product: Stouffer's Roast Turkey, Single Serve Frozen Meal, Frozen Turkey Dinner, 9.625 oz (frozen)
+      price: 3.47
+      url: https://www.walmart.com/ip/10804761
+    tide-liquid:
+      product: Tide Laundry Detergent Liquid with 6X Boosted Cleaning Power, Original Scent, 100 fl oz, 80 Loads
+      price: 15.94
+      url: https://www.walmart.com/ip/5926769723
+    quilted-northern-toilet-paper:
+      product: Quilted Northern Ultra Soft & Strong 2-Ply Toilet Paper, 12 Mega Rolls, 255 Sheets Per Roll
+      price: 13.68
+      url: https://www.walmart.com/ip/19253819216
+    snuggle-dryer-sheets:
+      product: Snuggle Blue Sparkle Cuddle Up Fresh Dryer Sheets, 120 Count
+      price: 4.96
+      url: https://www.walmart.com/ip/13908607
+    plastic-wrap-roll:
+      product: Glad Cling'N Seal Food Wrap, 200 sq ft Roll
+      price: 3.72
+      note: National-brand fallback — Saran Cling Plus returned only
+        shipping-only marketplace listings, nothing for pickup or delivery,
+        so the Glad fallback was used per BASKET_SPEC.md
+      url: https://www.walmart.com/ip/12442826
+    toy-soldiers:
+      product: Hot Wheels 1:64 Scale Basic Toy Car or Truck (1 Car, Styles and Colors May Vary)
+      price: 1.28
+      include_in_index: false
+      note: Substitute — Green Army Men listings were shipping-only
+        marketplace items, none available for pickup or delivery; the
+        Hot Wheels basic car is the cheapest low-cost plastic toy for a kid
+      url: https://www.walmart.com/ip/34253677
+  total_9_items: 53.14
+  total_10_items: 54.42
+  total_9_items_normalized: 53.65
+  total_10_items_normalized: 54.93
+  store_type: national_chain
+  source: Walmart (connector, ZIP 29550)
+  source_url: https://www.walmart.com
+- name: Food Lion
+  address: 819 W Carolina Ave, Hartsville, SC 29550
+  latitude: 34.36574
+  longitude: -80.09101
+  note: Food Lion (W Carolina Ave, Hartsville). Prices are foodlion.com
+    site-default prices, NOT confirmed as pinned to this store — no store
+    is named on the product pages and no store could be selected in a text
+    fetch — so this total is flagged as not directly comparable to
+    store-pinned totals, per the Safeway and Fry's precedent. All prices
+    were read fresh from foodlion.com product pages on 2026-12-05. 9-item
+    total $54.41 (normalized $55.19). The toy is unpriced (see its note).
+  prices:
+    milk-1gal-whole:
+      product: Food Lion Vitamin D Whole Milk, 1 gallon
+      price: 4.09
+      note: Food Lion house-brand milk, as with Lucerne at Safeway and Great
+        Value at Walmart; the national-brand Maola gallon was $5.29. The
+        page copy read was crawled on 2026-12-03 and showed the same price
+        as the foodlion.com search index on 2026-12-05
+      url: https://foodlion.com/product/food-lion-vitamin-d-whole-milk-1-gallon/296420
+    tropicana-oj-52oz:
+      product: Tropicana Pure Premium No Pulp 100% Orange Juice, 46 oz btl
+      price: 3.49
+      was: 4.79
+      normalized_price: 3.95
+      normalized_note: 46 fl oz at $3.49 → $0.0759/fl oz × 52 fl oz = $3.95
+      note: No 52 oz stocked; the 46 oz is the closest stocked size
+      url: https://foodlion.com/product/tropicana-pure-premium-no-pulp-100-orange-juice-46-oz-btl/366047
+    wonder-bread-white-loaf:
+      product: Wonder Classic White Bread Sliced, 20 oz pkg
+      price: 2.99
+      url: https://foodlion.com/groceries/product/wonder-classic-white-bread-sliced-20-oz-pkg/35923
+    kraft-mac-cheese-7.25oz:
+      product: Kraft Original Flavor Mac & Cheese Dinner, 7.25 oz box
+      price: 1.29
+      was: 1.59
+      note: The page copy read was crawled on 2026-12-03 and showed the same
+        price as the foodlion.com search index on 2026-12-05
+      url: https://foodlion.com/product/kraft-mac-cheese-dinner-original-7.25-oz-box/1858
+    stouffers-turkey-dinner:
+      product: Stouffer's Roast Turkey 18g Protein Frozen Meal, 9.62 oz box
+      price: 3.49
+      note: 9.62 oz box, effectively the 9.625 oz reference size, so no
+        normalization is needed
+      url: https://foodlion.com/product/stouffers-roast-turkey-18g-protein-frozen-meal-9.62-oz-box/18145
+    tide-liquid:
+      product: Tide Original Scent Liquid Laundry Detergent, 100 oz btl
+      price: 16.99
+      was: 19.99
+      url: https://foodlion.com/product/tide-original-scent-liquid-laundry-detergent-100-oz-btl/361750
+    quilted-northern-toilet-paper:
+      product: Quilted Northern Ultra Soft & Strong Mega Roll 2-Ply Toilet Paper, 12 Mega Rolls, 295 sheets per roll
+      price: 13.49
+      was: 14.99
+      normalized_price: 11.66
+      normalized_note: 295 sheets per roll × 12 rolls = 3,540 sheets at $13.49 → $0.0038/sheet × 3,060 sheets = $11.66
+      url: https://foodlion.com/product/quilted-northern-ultra-soft-strong-mega-roll-2-ply-toilet-paper-12-ct-373.6-sq-ft/222404
+    snuggle-dryer-sheets:
+      product: Snuggle Blue Sparkle Fabric Softener Dryer Sheets with Fresh Release, 80 ct box
+      price: 4.29
+      normalized_price: 6.44
+      normalized_note: 80 ct at $4.29 → $0.0536/sheet × 120 sheets = $6.44
+      note: No 120 ct stocked; the 80 ct is the closest stocked size
+      url: https://foodlion.com/groceries/product/snuggle-blue-sparkle-fabric-softener-dryer-sheets-with-fresh-release-80-ct-box/59940
+    plastic-wrap-roll:
+      product: Glad Cling'n Seal Clear Food Wrap, 200 sq ft
+      price: 4.29
+      note: National-brand fallback — no Saran wrap product surfaced on
+        foodlion.com, so the Glad fallback was used per BASKET_SPEC.md
+      url: https://foodlion.com/groceries/product/glad-clingn-seal-clear-food-wrap-200-sq-ft/554
+    toy-soldiers:
+      product: Toy soldiers (Green Army Men) — no Food Lion toy product found
+      price: null
+      include_in_index: false
+      note: Unpriced — no toy soldiers, Hot Wheels, or other low-cost plastic
+        toy for a kid could be found on foodlion.com; the grocery site
+        lists no toy aisle and no toy product page surfaced in search
+  total_9_items: 54.41
+  total_10_items: null
+  total_9_items_normalized: 55.19
+  total_10_items_normalized: null
+  store_type: regional_chain
+  source: Food Lion website
+  source_url: https://foodlion.com/
+totals:
+  cheapest_9_items: Walmart Hartsville — $53.14 (vs Food Lion Hartsville — $54.41)
+  cheapest_9_items_normalized: Walmart Hartsville — $53.65 (vs Food Lion Hartsville — $55.19)
+  with_toy_substitute: Walmart — $54.42 (Food Lion toy unpriced)
+  with_toy_substitute_normalized: Walmart — $54.93 (Food Lion toy unpriced)

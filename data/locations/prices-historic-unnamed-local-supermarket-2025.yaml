@@ -1,0 +1,61 @@
+# Kevin's List - Historic pricings of the Home Alone basket
+# Split from prices-historic.yaml on 2026-12-05: one file per store.
+# These are OTHER people's pricings, collected for the time axis. They are NOT
+# like-for-like with Kevin's List price checks: baskets vary by store, brand,
+# size and coupon, tax is sometimes included and sometimes not.
+# The toy is flagged include_in_index: false wherever it appears, per the
+# basket spec - kept for authenticity, excluded from national comparisons.
+# Unnamed local supermarket (Mistress Melt, Dec 2025).
+
+date_compiled: 2026-12-05
+basket: home-alone-1990
+currency: USD
+store: Unnamed local supermarket
+entries:
+- date: '2025-12-20'
+  who: Mistress Melt (@mistressmelt, Instagram Reel)
+  source: Instagram reel
+  source_url: https://www.instagram.com/reel/DSfWgmegHGm/
+  store: Unnamed local supermarket
+  address: null
+  latitude: null
+  longitude: null
+  total: 50.24
+  total_note: Stated total
+  items:
+    milk-1gal-whole:
+      product: Milk
+      price: 2.99
+    tropicana-oj-52oz:
+      product: Tropicana OJ
+      price: 4.99
+    wonder-bread-white-loaf:
+      product: Butternut bread
+      price: 3.29
+    kraft-mac-cheese-7.25oz:
+      product: Kraft mac & cheese
+      price: 3.29
+    stouffers-turkey-dinner:
+      product: Stouffer's turkey dinner
+      price: 3.79
+    tide-liquid:
+      product: Tide
+      price: 15.99
+    quilted-northern-toilet-paper:
+      product: Toilet paper
+      price: 7.99
+    snuggle-dryer-sheets:
+      product: Snuggle sheets
+      price: 5.99
+    plastic-wrap-roll:
+      product: Glad Cling 'N Seal
+      price: 4.49
+    toy-soldiers:
+      product: Kind Chocolate Penguins
+      price: 4.29
+      include_in_index: false
+      note: Chocolate stand-in for toy soldiers
+  note: Arithmetic flag - the ten listed prices sum to $57.10, not $50.24 (difference $6.86). Either a
+    price was mis-transcribed or the on-screen total differs from the item list. Do not quote $50.24 as
+    verified.
+  verification: index

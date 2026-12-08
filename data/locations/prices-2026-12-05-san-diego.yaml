@@ -1,0 +1,196 @@
+# Kevin's List - Home Alone grocery basket price check
+# Date: 2026-12-05 (Saturday)
+# Region: San Diego-Chula Vista-Carlsbad, CA
+# Source: each store's own website / official channel, with that store selected.
+#   Nothing bought.
+# Basket: the 10 items from Kevin McCallister's grocery run in Home Alone (1990).
+#   In-film total was $19.83 after a $1 coupon.
+# Notes: sizes and brands vary by store; substitutions are flagged per item.
+#   Prices are the sale / "Your Price" shown on the site that day, before tax.
+#   A price counts only if the item is available for pickup / in-store at that
+#   store. Shipping-only or marketplace listings are not store prices: the
+#   item is recorded as unpriced with a note (Walmart Saran Wrap was
+#   shipping-only, not used; Glad is the national-brand fallback).
+#   Digital coupons were NOT applied.
+#   Walmart was priced via the Walmart connector for ZIP 92115, served by the
+#   College Ave Supercenter (confirmed via Walmart's shopping assistant).
+#   Ralphs was priced from ralphs.com search and product pages via text
+#   fetch; the site's store selection could not be confirmed that way (the
+#   pages showed a default store in the Palm Desert / Indio area, not the
+#   G St San Diego store), so the Ralphs prices are site-listed prices with
+#   that caveat recorded in the store note, as in the Riverside file.
+# Toy: kept in the file for authenticity, but EXCLUDED from national
+#   comparisons - the substitute toy varies by store and is not nationally
+#   comparable. Filter it out with include_in_index: false (see
+#   excluded_from_index below and the per-store toy entries). The
+#   total_9_items_normalized figure is the comparable index total (see
+#   METHODOLOGY.md section 5 — prices normalized to reference sizes by unit price).
+# Store types: national_chain (same everywhere, easy to pull), regional_chain,
+#   local (independent / single-area shops, harder to pull), online.
+#
+date: 2026-12-05
+region: San Diego-Chula Vista-Carlsbad, CA
+currency: USD
+basket: home-alone-1990
+items:
+- milk-1gal-whole
+- tropicana-oj-52oz
+- wonder-bread-white-loaf
+- kraft-mac-cheese-7.25oz
+- stouffers-turkey-dinner
+- tide-liquid
+- quilted-northern-toilet-paper
+- snuggle-dryer-sheets
+- plastic-wrap-roll
+- toy-soldiers
+excluded_from_index:
+- id: toy-soldiers
+  reason: Substitute toy varies by store; not nationally comparable. Kept in the file
+    for authenticity.
+stores:
+- name: Walmart
+  address: 3412 College Ave, San Diego, CA 92115
+  latitude: 32.74164
+  longitude: -117.05306
+  note: Supercenter (San Diego College Ave) — the store serving ZIP 92115,
+    confirmed via Walmart's shopping assistant; it offers curbside and
+    in-store pickup. Prices via the Walmart connector for ZIP 92115.
+    9-item total $53.14 (normalized $53.65)
+  prices:
+    milk-1gal-whole:
+      product: Great Value Whole Vitamin D Milk, Gallon, 128 fl oz
+      price: 3.58
+      url: https://www.walmart.com/ip/10450114
+    tropicana-oj-52oz:
+      product: Tropicana Pure Premium 100% Orange Juice Original, No Pulp, No Sugar Added, 46 fl oz
+      price: 3.88
+      was: 4.34
+      normalized_price: 4.39
+      normalized_note: 46 fl oz at $3.88 → $0.0843/fl oz × 52 fl oz = $4.39
+      note: No 52 oz stocked for pickup/delivery
+      url: https://www.walmart.com/ip/5512318310
+    wonder-bread-white-loaf:
+      product: Wonder Bread Classic White Sandwich Bread, Sliced White Bread, 20 oz Loaf, Shelf-Stable
+      price: 2.47
+      url: https://www.walmart.com/ip/37858875
+    kraft-mac-cheese-7.25oz:
+      product: Kraft Mac and Cheese, 1 Box, for Easy Dinner or Dinner Sides, Original Flavor, No Artificial Flavors, Preservatives or Dyes, 7.25 oz
+      price: 1.24
+      url: https://www.walmart.com/ip/10295756
+    stouffers-turkey-dinner:
+      product: Stouffer's Roast Turkey, Single Serve Frozen Meal, Frozen Turkey Dinner, 9.625 oz (frozen)
+      price: 3.47
+      url: https://www.walmart.com/ip/10804761
+    tide-liquid:
+      product: Tide Laundry Detergent Liquid with 6X Boosted Cleaning Power, Original Scent, 100 fl oz, 80 Loads
+      price: 15.94
+      url: https://www.walmart.com/ip/5926769723
+    quilted-northern-toilet-paper:
+      product: Quilted Northern Ultra Soft & Strong 2-Ply Toilet Paper, 12 Mega Rolls, 255 Sheets Per Roll
+      price: 13.68
+      url: https://www.walmart.com/ip/19253819216
+    snuggle-dryer-sheets:
+      product: Snuggle Blue Sparkle Cuddle Up Fresh Dryer Sheets, 120 Count
+      price: 4.96
+      url: https://www.walmart.com/ip/13908607
+    plastic-wrap-roll:
+      product: Glad Cling'N Seal Food Wrap, 200 sq ft Roll
+      price: 3.92
+      note: National-brand fallback — Saran Cling Plus returned only
+        shipping-only marketplace listings (single roll $6.68), nothing for
+        pickup or delivery, so the Glad fallback was used per BASKET_SPEC.md
+      url: https://www.walmart.com/ip/12442826
+    toy-soldiers:
+      product: Hot Wheels 1:64 Scale Basic Toy Car or Truck (1 Car, Styles and Colors May Vary)
+      price: 1.28
+      include_in_index: false
+      note: Substitute — Green Army Men listings were shipping-only
+        marketplace items, none available for pickup or delivery; the
+        Hot Wheels basic car is the cheapest low-cost plastic toy for a kid
+      url: https://www.walmart.com/ip/34253677
+  total_9_items: 53.14
+  total_10_items: 54.42
+  total_9_items_normalized: 53.65
+  total_10_items_normalized: 54.93
+  store_type: national_chain
+  source: Walmart (connector, ZIP 92115)
+  source_url: https://www.walmart.com
+- name: Ralphs
+  address: 101 G St, San Diego, CA 92101
+  latitude: 32.71211
+  longitude: -117.16341
+  note: Ralphs (G St, downtown San Diego). Prices read from ralphs.com
+    search and product pages via text fetch; the site's store selection
+    could not be confirmed that way — the fetched pages showed a default
+    store in the Palm Desert / Indio area (42150 Washington St / 49908
+    Jefferson St), not the G St store — so these are site-listed Ralphs
+    prices with that caveat, as in the Riverside file. 9-item total $67.17
+    (normalized $67.82)
+  prices:
+    milk-1gal-whole:
+      product: Ralphs Vitamin D Whole Milk Gallon, 128 fl oz
+      price: 4.79
+      was: 4.99
+      url: https://www.ralphs.com/search?query=whole%20milk%20gallon&searchType=default_search
+    tropicana-oj-52oz:
+      product: Tropicana Pure Premium Original, No Pulp, 46 fl oz
+      price: 4.99
+      normalized_price: 5.64
+      normalized_note: 46 fl oz at $4.99 → $0.1085/fl oz × 52 fl oz = $5.64
+      note: No 52 oz stocked; the 46 oz is the closest stocked Tropicana
+      url: https://www.ralphs.com/search?query=tropicana%20orange%20juice%2046%20oz&searchType=default_search
+    wonder-bread-white-loaf:
+      product: Wonder Classic White Bread, 20 oz Loaf
+      price: 3.99
+      url: https://www.ralphs.com/search?query=wonder%20bread%20white%20loaf&searchType=default_search
+    kraft-mac-cheese-7.25oz:
+      product: Kraft Original Mac & Cheese, 7.25 oz
+      price: 1.25
+      was: 1.50
+      url: https://www.ralphs.com/search?query=kraft%20macaroni%20cheese%207.25%20oz&searchType=default_search
+    stouffers-turkey-dinner:
+      product: Stouffer's Roast Turkey Frozen Meal, 9.625 oz
+      price: 3.89
+      url: https://www.ralphs.com/search?query=stouffers%20roast%20turkey%20frozen%20meal&searchType=default_search
+    tide-liquid:
+      product: Tide Original Scent Liquid Laundry Detergent, 100 fl oz
+      price: 17.99
+      url: https://www.ralphs.com/search?query=tide%20liquid%20detergent%20original&searchType=default_search
+    quilted-northern-toilet-paper:
+      product: Quilted Northern Ultra Soft & Strong Toilet Paper, 12 Mega Rolls
+      price: 16.99
+      note: Sheet count not recorded, so this price is not normalized (see
+        METHODOLOGY.md section 5)
+      url: https://www.ralphs.com/search?query=quilted%20northern%20toilet%20paper%2012%20mega%20rolls&searchType=default_search
+    snuggle-dryer-sheets:
+      product: Snuggle Dryer Sheets Blue Sparkle Cuddle Up Fresh Scent, 120 ct
+      price: 6.99
+      note: Same 120 ct size as Walmart
+      url: https://www.ralphs.com/search?query=snuggle%20dryer%20sheets%20120&searchType=default_search
+    plastic-wrap-roll:
+      product: Glad Cling N Seal Plastic Food Wrap, 200 sq ft
+      price: 6.29
+      note: National-brand fallback — a "Saran Cling Plus" search returned no
+        Saran product at the store, so the Glad fallback was used per
+        BASKET_SPEC.md; price confirmed on the product page
+      url: https://www.ralphs.com/p/glad-cling-n-seal-plastic-food-wrap/0001258700020
+    toy-soldiers:
+      product: Mattel Hot Wheels Basic Car Assortment, 1 ct
+      price: 1.49
+      include_in_index: false
+      note: Substitute — "green army men toy soldiers" returned no results;
+        the Hot Wheels basic car is the cheapest low-cost plastic toy in
+        the "toy soldiers" search results
+      url: https://www.ralphs.com/search?query=toy%20soldiers&searchType=default_search
+  total_9_items: 67.17
+  total_10_items: 68.66
+  total_9_items_normalized: 67.82
+  total_10_items_normalized: 69.31
+  store_type: regional_chain
+  source: Ralphs website
+  source_url: https://www.ralphs.com
+totals:
+  cheapest_9_items: Walmart College Ave — $53.14 (vs Ralphs G St — $67.17)
+  cheapest_9_items_normalized: Walmart College Ave — $53.65 (vs Ralphs G St — $67.82)
+  with_toy_substitute: Walmart — $54.42 (vs Ralphs — $68.66)
+  with_toy_substitute_normalized: Walmart — $54.93 (vs Ralphs — $69.31)

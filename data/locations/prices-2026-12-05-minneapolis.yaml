@@ -1,0 +1,203 @@
+# Kevin's List - Home Alone grocery basket price check
+# Date: 2026-12-05 (Saturday)
+# Region: Minneapolis-St. Paul-Bloomington, MN-WI
+# Source: each store's own website / official channel, with that store selected.
+#   Nothing bought.
+# Basket: the 10 items from Kevin McCallister's grocery run in Home Alone (1990).
+#   In-film total was $19.83 after a $1 coupon.
+# Notes: sizes and brands vary by store; substitutions are flagged per item.
+#   Prices are the sale / "Your Price" shown on the site that day, before tax.
+#   A price counts only if the item is available for pickup / in-store at that
+#   store. Shipping-only or marketplace listings are not store prices: the
+#   item is recorded as unpriced with a note (Target's Green Army Men were
+#   marketplace-only, not used; a Matchbox car is the toy substitute).
+#   Digital coupons were NOT applied.
+#   Regional store: Cub Foods Uptown (1104 Lagoon Ave, Minneapolis) was the
+#   first regional pick, but its Instacart-powered online shop could not
+#   price the full basket — no Wonder / Sara Lee / Butternut white loaf in
+#   its indexed catalog (only Bimbo, which the validator does not accept as
+#   a national name brand, plus store brand), no Stouffer's Roast Turkey
+#   dinner, and no Snuggle dryer sheets — so Hy-Vee Eagan was used instead.
+#   Hy-Vee's Aisles Online pages and Target's product pages as fetched do
+#   not expose which store is selected; prices below are the list prices as
+#   published on each store's own site that day, products shown InStock.
+# Toy: kept in the file for authenticity, but EXCLUDED from national
+#   comparisons - the substitute toy varies by store and is not nationally
+#   comparable. Filter it out with include_in_index: false (see
+#   excluded_from_index below and the per-store toy entries). The
+#   total_9_items_normalized figure is the comparable index total (see
+#   METHODOLOGY.md section 5 — prices normalized to reference sizes by unit price).
+# Store types: national_chain (same everywhere, easy to pull), regional_chain,
+#   local (independent / single-area shops, harder to pull), online.
+#
+date: 2026-12-05
+region: Minneapolis-St. Paul-Bloomington, MN-WI
+currency: USD
+basket: home-alone-1990
+items:
+- milk-1gal-whole
+- tropicana-oj-52oz
+- wonder-bread-white-loaf
+- kraft-mac-cheese-7.25oz
+- stouffers-turkey-dinner
+- tide-liquid
+- quilted-northern-toilet-paper
+- snuggle-dryer-sheets
+- plastic-wrap-roll
+- toy-soldiers
+excluded_from_index:
+- id: toy-soldiers
+  reason: Substitute toy varies by store; not nationally comparable. Kept in the file
+    for authenticity.
+stores:
+- name: Target
+  address: 900 Nicollet Mall, Minneapolis, MN 55403
+  latitude: 44.97492
+  longitude: -93.2743
+  note: Target (Nicollet Mall, downtown Minneapolis; phone 612-338-0085).
+    9-item total $52.92 (normalized $52.17)
+  prices:
+    milk-1gal-whole:
+      product: Vitamin D Whole Milk - 1 gal - Good & Gather
+      price: 2.99
+      url: https://www.target.com/p/-/A-13276134
+    tropicana-oj-52oz:
+      product: Tropicana Pure Premium Pulp Free Orange Juice - 46 fl oz
+      price: 4.19
+      normalized_price: 4.74
+      normalized_note: 46 fl oz at $4.19 → $0.0911/fl oz × 52 fl oz = $4.74
+      note: No 52 oz stocked
+      url: https://www.target.com/p/tropicana-pure-premium-pulp-free-orange-juice-46oz/-/A-90777455
+    wonder-bread-white-loaf:
+      product: Wonder Round Top White Sliced Bread - 20oz
+      price: 2.69
+      url: https://www.target.com/p/wonder-round-top-white-sliced-bread-20oz/-/A-15077154
+    kraft-mac-cheese-7.25oz:
+      product: Kraft Original Mac and Cheese Dinner - 7.25oz
+      price: 1.39
+      url: https://www.target.com/p/kraft-original-mac-and-cheese-dinner-7-25oz/-/A-12954218
+    stouffers-turkey-dinner:
+      product: Stouffer's Roast Turkey & Mashed Potatoes Microwave Frozen Meal - 9.625oz
+      price: 3.59
+      url: https://www.target.com/p/stouffer-39-s-frozen-roast-turkey-9-625oz/-/A-86800705
+    tide-liquid:
+      product: Tide Original HE Deep Cleaning Concentrated Liquid Laundry Detergent Soap 80 Loads - 100 fl oz
+      price: 15.99
+      note: Page title says 100 fl oz; the URL slug says 105 fl oz. A
+        shrink-tracking page confirmed Tide Original 105 fl oz → 100 fl oz
+        at $15.99
+      url: https://www.target.com/p/tide-high-efficiency-liquid-laundry-detergent-original-105-fl-oz/-/A-84114515
+    quilted-northern-toilet-paper:
+      product: Quilted Northern Ultra Soft Strong Toilet Papers - 12 Mega Rolls, 255 sheets per roll
+      price: 12.99
+      note: 255 sheets per roll × 12 rolls = 3,060 sheets, the reference size,
+        so no normalization is needed
+      url: https://www.target.com/p/quilted-northern-ultra-soft-strong-toilet-papers-12-mega-rolls/-/A-93867395
+    snuggle-dryer-sheets:
+      product: Snuggle Blue Sparkle Fresh Scent Dryer Sheets - 120ct
+      price: 5.19
+      url: https://www.target.com/p/snuggle-blue-sparkle-fresh-scent-dryer-sheets-120ct/-/A-13185941
+    plastic-wrap-roll:
+      product: Glad Cling Wrap - 300 sq ft
+      price: 3.9
+      was: 4.59
+      normalized_price: 2.6
+      normalized_note: 300 sq ft at $3.90 → $0.0130/sq ft × 200 sq ft = $2.60
+      note: National-brand fallback — a "saran wrap" search on target.com
+        returned only Glad products, so no Saran stocked; no 200 sq ft
+        Glad stocked either, the closest Glad cling wrap is 300 sq ft
+      url: https://www.target.com/p/glad-cling-wrap-300-sq-ft/-/A-89299589
+    toy-soldiers:
+      product: Matchbox Jurassic World Rebirth Toy Car or Truck 1:64 Scale Die-Cast Toy Vehicle (Styles May Vary)
+      price: 1.99
+      include_in_index: false
+      note: Substitute — Green Army Men at Target are marketplace-only
+        (Bedwina 36-count $12.99, sold & shipped by Ama Sales USA), not a
+        store price; Hot Wheels Single Pack $1.39 was OutOfStock
+      url: https://www.target.com/p/matchbox-jurassic-world-rebirth-toy-car-or-truck-1-64-scale-die-cast-toy-vehicle-styles-may-vary/-/A-93628325
+  total_9_items: 52.92
+  total_10_items: 54.91
+  total_9_items_normalized: 52.17
+  total_10_items_normalized: 54.16
+  store_type: national_chain
+  source: Target website
+  source_url: https://www.target.com/
+- name: Hy-Vee
+  address: 1500 Central Park Commons Drive, Eagan, MN 55121
+  latitude: 44.83464
+  longitude: -93.17167
+  note: Hy-Vee (Eagan; phone 651-405-3660; open daily 6 a.m. to 11 p.m.,
+    online grocery pickup 7 a.m. to 10 p.m.). 9-item total $60.59
+    (normalized $67.73)
+  prices:
+    milk-1gal-whole:
+      product: Kemps Select Whole Milk, Gallon
+      price: 5.29
+      url: https://www.hy-vee.com/aisles-online/p/12685/kemps-select-whole-milk-gallon
+    tropicana-oj-52oz:
+      product: Tropicana Pure Premium Original No Pulp 100% Orange Juice, 46 Fl Oz Bottle
+      price: 4.98
+      normalized_price: 5.63
+      normalized_note: 46 fl oz at $4.98 → $0.1083/fl oz × 52 fl oz = $5.63
+      note: No 52 oz stocked; the 46 oz is the closest stocked size
+      url: https://www.hy-vee.com/aisles-online/p/3976876/tropicana-pure-premium-original-no-pulp-100-orange-juice-46-fl-oz-bottle
+    wonder-bread-white-loaf:
+      product: Wonder Bread Classic White Sandwich Bread, Sliced White Bread, 20 oz Loaf
+      price: 3.29
+      note: Price from Hy-Vee's own sliced-bread listing; the 20 oz loaf's
+        standalone product page was not separately indexed
+      url: https://www.hy-vee.com/aisles-online/browse/pantry/bread/sliced-bread-and-texas-toast
+    kraft-mac-cheese-7.25oz:
+      product: Kraft Original Flavor Dinners-Dry 7.25 oz
+      price: 1.24
+      url: https://www.hy-vee.com/aisles-online/p/41912/Kraft-Original-Mac-and-Cheese-Macaroni-and-Cheese-Dinner
+    stouffers-turkey-dinner:
+      product: Stouffer's Roast Turkey, Single Serve, Frozen Turkey Dinner, Single Frozen Meals, 9.625 oz
+      price: 3.99
+      url: https://www.hy-vee.com/aisles-online/p/38254/Stouffers-Roast-Turkey-Frozen-Meal
+    tide-liquid:
+      product: Tide Liquid Laundry Detergent, Original Scent, 80 Loads, 100 fl oz
+      price: 15.94
+      note: Product page title and description say 100 fl oz; Hy-Vee's
+        browse table lists the size attribute as 105 fl oz
+      url: https://www.hy-vee.com/aisles-online/p/3913805/tide-liquid-laundry-detergent-original-scent-80-loads-100-fl-oz-boosted-clean-even-in-cold-water-laundry-soap-concentrated-liquid-detergent
+    quilted-northern-toilet-paper:
+      product: Quilted Northern Ultra Soft & Strong Toilet Paper, 12 Mega Rolls, 255 sheets per roll
+      price: 15.88
+      note: 255 sheets per roll × 12 rolls = 3,060 sheets, the reference size,
+        so no normalization is needed (sheet count from Hy-Vee's product
+        attributes, "255 Sheets x 12")
+      url: https://www.hy-vee.com/aisles-online/p/4234892/quilted-northern-ultra-soft-and-strong-toilet-paper-12-mega-rolls
+    snuggle-dryer-sheets:
+      product: Snuggle Fabric Softener Dryer Sheets, Blue Sparkle, 80 Count
+      price: 6.99
+      normalized_price: 10.49
+      normalized_note: 80 ct at $6.99 → $0.0874/sheet × 120 sheets = $10.49
+      note: No 120 ct stocked; the 80 ct is the closest stocked size
+      url: https://www.hy-vee.com/aisles-online/p/20012/snuggle-fabric-softener-dryer-sheets-blue-sparkle-80-count
+    plastic-wrap-roll:
+      product: Saran Premium Wrap, 100 sq ft, 1 ea
+      price: 2.99
+      normalized_price: 5.98
+      normalized_note: 100 sq ft at $2.99 → $0.0299/sq ft × 200 sq ft = $5.98
+      note: Only the 100 sq ft Saran stocked; no 200 sq ft Saran at Hy-Vee
+      url: https://www.hy-vee.com/aisles-online/p/5999
+    toy-soldiers:
+      product: Hot Wheels Toy, Custom '53 Chevy, 3+
+      price: 1.99
+      include_in_index: false
+      note: Substitute — no Green Army Men found on hy-vee.com; the cheapest
+        low-cost single die-cast toy car for a kid
+      url: https://www.hy-vee.com/aisles-online/p/3643446/hot-wheels-toy-custom-53-chevy-3
+  total_9_items: 60.59
+  total_10_items: 62.58
+  total_9_items_normalized: 67.73
+  total_10_items_normalized: 69.72
+  store_type: regional_chain
+  source: Hy-Vee website (Aisles Online)
+  source_url: https://www.hy-vee.com/aisles-online/
+totals:
+  cheapest_9_items: Target Nicollet Mall — $52.92 (vs Hy-Vee Eagan — $60.59)
+  cheapest_9_items_normalized: Target Nicollet Mall — $52.17 (vs Hy-Vee Eagan — $67.73)
+  with_toy_substitute: Target — $54.91 (vs Hy-Vee — $62.58)
+  with_toy_substitute_normalized: Target — $54.16 (vs Hy-Vee — $69.72)

@@ -1,0 +1,154 @@
+# Kevin's List - Home Alone grocery basket price check
+# Date: 2026-12-05 (Saturday)
+# Region: Tampa-St. Petersburg-Clearwater, FL
+# Source: each store's own website / official channel, with that store selected.
+#   Nothing bought.
+# Basket: the 10 items from Kevin McCallister's grocery run in Home Alone (1990).
+#   In-film total was $19.83 after a $1 coupon.
+# Notes: sizes and brands vary by store; substitutions are flagged per item.
+#   Prices are the sale / "Your Price" shown on the site that day, before tax.
+#   A price counts only if the item is available for pickup / in-store at that
+#   store. Shipping-only or marketplace listings are not store prices: the
+#   item is recorded as unpriced with a note (Walmart Saran Wrap was
+#   shipping-only, not used; Glad is the national-brand fallback).
+#   Digital coupons were NOT applied.
+#   Walmart was priced via the Walmart connector for ZIP 33607 (Tampa),
+#   fulfilled by delivery from the store serving that ZIP; the Dale Mabry
+#   Supercenter is the Walmart in that ZIP.
+#   Publix could not be priced at all: this run had no live browser, so the
+#   Tampa store could not be selected on delivery.publix.com, Publix's
+#   Instacart-powered pickup storefront, and text fetches of its product
+#   pages return store-unpinned prices for an unidentified default store
+#   (e.g. Publix Milk Whole 1 gal fetched at $3.87, while the same product
+#   at the Miami store verified earlier today is $4.41). The Instacart
+#   connector is not connected. Per the project rules the store was left
+#   unpriced rather than attributing another store's prices to Tampa; a
+#   retry with a live browser selecting the West River store may succeed.
+#   Winn-Dixie was also checked as the alternate regional store: its site
+#   defaults to a Jacksonville store and its online shopping routes through
+#   DoorDash / UberEats / Shipt, so it could not be store-pinned either.
+# Toy: kept in the file for authenticity, but EXCLUDED from national
+#   comparisons - the substitute toy varies by store and is not nationally
+#   comparable. Filter it out with include_in_index: false (see
+#   excluded_from_index below and the per-store toy entries). The
+#   total_9_items_normalized figure is the comparable index total (see
+#   METHODOLOGY.md section 5 — prices normalized to reference sizes by unit price).
+# Store types: national_chain (same everywhere, easy to pull), regional_chain,
+#   local (independent / single-area shops, harder to pull), online.
+#
+date: 2026-12-05
+region: Tampa-St. Petersburg-Clearwater, FL
+currency: USD
+basket: home-alone-1990
+items:
+- milk-1gal-whole
+- tropicana-oj-52oz
+- wonder-bread-white-loaf
+- kraft-mac-cheese-7.25oz
+- stouffers-turkey-dinner
+- tide-liquid
+- quilted-northern-toilet-paper
+- snuggle-dryer-sheets
+- plastic-wrap-roll
+- toy-soldiers
+excluded_from_index:
+- id: toy-soldiers
+  reason: Substitute toy varies by store; not nationally comparable. Kept in the file
+    for authenticity.
+stores:
+- name: Walmart
+  address: 1505 N Dale Mabry Hwy, Tampa, FL 33607
+  latitude: 27.957218
+  longitude: -82.502589
+  note: Supercenter, store 1960 (Dale Mabry Hwy) — the Walmart in ZIP 33607. Prices
+    via the Walmart connector for ZIP 33607, fulfilled by delivery from the
+    store serving that ZIP. Phone (813) 872-6992. 9-item total $52.64
+    (normalized $53.15)
+  prices:
+    milk-1gal-whole:
+      product: Great Value Whole Vitamin D Milk, Gallon, 128 fl oz
+      price: 3.28
+      url: https://www.walmart.com/ip/10450114
+    tropicana-oj-52oz:
+      product: Tropicana Pure Premium 100% Orange Juice Original, No Pulp, No Sugar Added, 46 fl oz
+      price: 3.88
+      normalized_price: 4.39
+      normalized_note: 46 fl oz at $3.88 → $0.0843/fl oz × 52 fl oz = $4.39
+      note: No 52 oz stocked for pickup/delivery
+      url: https://www.walmart.com/ip/5512318310
+    wonder-bread-white-loaf:
+      product: Wonder Bread Classic White Sandwich Bread, Sliced White Bread, 20 oz Loaf, Shelf-Stable
+      price: 2.47
+      url: https://www.walmart.com/ip/37858875
+    kraft-mac-cheese-7.25oz:
+      product: Kraft Mac and Cheese, 1 Box, for Easy Dinner or Dinner Sides, Original Flavor, No Artificial Flavors, Preservatives or Dyes, 7.25 oz
+      price: 1.24
+      url: https://www.walmart.com/ip/10295756
+    stouffers-turkey-dinner:
+      product: Stouffer's Roast Turkey, Single Serve Frozen Meal, Frozen Turkey Dinner, 9.625 oz (frozen)
+      price: 3.47
+      url: https://www.walmart.com/ip/10804761
+    tide-liquid:
+      product: Tide Laundry Detergent Liquid with 6X Boosted Cleaning Power, Original Scent, 100 fl oz, 80 Loads
+      price: 15.94
+      url: https://www.walmart.com/ip/5926769723
+    quilted-northern-toilet-paper:
+      product: Quilted Northern Ultra Soft & Strong 2-Ply Toilet Paper, 12 Mega Rolls, 255 Sheets Per Roll
+      price: 13.68
+      note: 255 sheets per roll × 12 rolls = 3,060 sheets, the reference size,
+        so no normalization is needed
+      url: https://www.walmart.com/ip/19253819216
+    snuggle-dryer-sheets:
+      product: Snuggle Blue Sparkle Cuddle Up Fresh Dryer Sheets, 120 Count
+      price: 4.96
+      url: https://www.walmart.com/ip/13908607
+    plastic-wrap-roll:
+      product: Glad Cling'N Seal Food Wrap, 200 sq ft Roll
+      price: 3.72
+      note: National-brand fallback — Saran Cling Plus 200 sq ft ($6.68) was
+        shipping-only from a marketplace seller (Selamba LLC), nothing for
+        pickup or delivery, so the Glad fallback was used per BASKET_SPEC.md
+      url: https://www.walmart.com/ip/12442826
+    toy-soldiers:
+      product: Hot Wheels 1:64 Scale Basic Toy Car or Truck (1 Car, Styles and Colors May Vary)
+      price: 1.28
+      include_in_index: false
+      note: Substitute — Green Army Men listings were all shipping-only
+        marketplace items, none available for pickup or delivery; the
+        Hot Wheels basic car is the cheapest low-cost plastic toy for a kid
+      url: https://www.walmart.com/ip/34253677
+  total_9_items: 52.64
+  total_10_items: 53.92
+  total_9_items_normalized: 53.15
+  total_10_items_normalized: 54.43
+  store_type: national_chain
+  source: Walmart (connector, ZIP 33607)
+  source_url: https://www.walmart.com
+- name: Publix
+  address: 1700 N Blvd, Tampa, FL 33607
+  latitude: 27.957402
+  longitude: -82.469018
+  note: NOT PRICED — Publix Super Market at West River (store 1884, opened
+    Oct 23, 2025; phone (813) 462-4243). This run had no live browser, so
+    the Tampa store could not be selected on delivery.publix.com, Publix's
+    Instacart-powered pickup storefront; text fetches of its product pages
+    return store-unpinned prices for an unidentified default store (e.g.
+    Publix Milk Whole 1 gal fetched at $3.87, while the same product at
+    the Miami store verified earlier today is $4.41), and the Instacart
+    connector is not connected. No Tampa-store price could be verified, so
+    nothing was recorded rather than attributing another store's prices to
+    Tampa. A retry with a live browser selecting the West River store may
+    succeed.
+  prices: {}
+  total_9_items: null
+  total_10_items: null
+  total_9_items_normalized: null
+  total_10_items_normalized: null
+  store_type: regional_chain
+  source: Publix pickup storefront (delivery.publix.com, Instacart-powered) - not priced (Tampa store could not be selected; see note)
+  source_url: https://www.publix.com/locations/1884-publix-at-west-river
+totals:
+  cheapest_9_items: Walmart — $52.64 (Publix not priced)
+  cheapest_9_items_normalized: Walmart — $53.15 (Publix not priced)
+  with_toy_substitute: Walmart — $53.92
+  with_toy_substitute_normalized: Walmart — $54.43

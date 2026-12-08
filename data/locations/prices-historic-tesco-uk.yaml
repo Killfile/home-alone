@@ -1,0 +1,61 @@
+# Kevin's List - Historic pricings of the Home Alone basket
+# Split from prices-historic.yaml on 2026-12-05: one file per store.
+# These are OTHER people's pricings, collected for the time axis. They are NOT
+# like-for-like with Kevin's List price checks: baskets vary by store, brand,
+# size and coupon, tax is sometimes included and sometimes not.
+# The toy is flagged include_in_index: false wherever it appears, per the
+# basket spec - kept for authenticity, excluded from national comparisons.
+# Tesco, UK - FLAG: a UK store, not comparable to US baskets.
+
+date_compiled: 2026-12-05
+basket: home-alone-1990
+currency: USD
+store: Tesco, UK
+entries:
+- date: '2026-04-21'
+  who: Mark Tilbury, Instagram/Facebook
+  source: Instagram reel
+  source_url: https://www.instagram.com/reel/DXZB3GYjLx1/
+  store: Tesco, UK
+  address: null
+  latitude: null
+  longitude: null
+  total: 55.79
+  total_note: Prices shown in USD
+  items:
+    milk-1gal-whole:
+      product: Milk
+      price: null
+      note: Milk and OJ combined $7.98
+    tropicana-oj-52oz:
+      product: Orange juice
+      price: null
+      note: Milk and OJ combined $7.98
+    wonder-bread-white-loaf:
+      product: Hovis bread
+      price: 2.99
+    kraft-mac-cheese-7.25oz:
+      product: Mac & cheese
+      price: 5.99
+    stouffers-turkey-dinner:
+      product: TV dinner
+      price: 5.99
+    tide-liquid:
+      product: Detergent
+      price: 12.99
+    quilted-northern-toilet-paper:
+      product: Toilet paper
+      price: 3.99
+    snuggle-dryer-sheets:
+      product: Dryer sheets
+      price: 8.99
+    plastic-wrap-roll:
+      product: Cling film
+      price: 4.85
+    toy-soldiers:
+      product: Toy soldier
+      price: 2.02
+      include_in_index: false
+  note: UK store — not comparable to US baskets.
+  verification: index
+  store_type: national_chain

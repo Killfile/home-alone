@@ -1,0 +1,27 @@
+# Kevin's List - Historic pricings of the Home Alone basket
+# Split from prices-historic.yaml on 2026-12-05: one file per store.
+# These are OTHER people's pricings, collected for the time axis. They are NOT
+# like-for-like with Kevin's List price checks: baskets vary by store, brand,
+# size and coupon, tax is sometimes included and sometimes not.
+# The toy is flagged include_in_index: false wherever it appears, per the
+# basket spec - kept for authenticity, excluded from national comparisons.
+# In-store pricing, location unstated (Mistress Melt, Dec 2023).
+
+date_compiled: 2026-12-05
+basket: home-alone-1990
+currency: USD
+store: In-store, location unstated
+entries:
+- date: 2023-12
+  who: Mistress Melt / Jennifer Lapinski (@themistressmelt), TikTok
+  source: TikTok video
+  source_url: https://www.tiktok.com/@themistressmelt/video/7315522440606534958
+  store: In-store, location unstated
+  address: null
+  latitude: null
+  longitude: null
+  total: 49.4
+  total_note: Creator said she used $2.50 in digital coupons
+  items: null
+  note: No item breakdown in secondary coverage. 7.8m views.
+  verification: index

@@ -1,0 +1,160 @@
+# Kevin's List - Home Alone grocery basket price check
+# Date: 2026-12-05 (Saturday)
+# Region: Wayne County, NY (county seat Lyons)
+# Source: each store's own website / official channel, with that store selected.
+#   Nothing bought.
+# Basket: the 10 items from Kevin McCallister's grocery run in Home Alone (1990).
+#   In-film total was $19.83 after a $1 coupon.
+# Notes: sizes and brands vary by store; substitutions are flagged per item.
+#   Prices are the sale / "Your Price" shown on the site that day, before tax.
+#   A price counts only if the item is available for pickup / in-store at that
+#   store. Shipping-only or marketplace listings are not store prices: the
+#   item is recorded as unpriced with a note (Walmart Saran Wrap was
+#   shipping-only, not used; Glad is the national-brand fallback).
+#   Digital coupons were NOT applied.
+#   Only Walmart could be priced in this county. Wegmans Newark could not be
+#   priced: its shop is a JavaScript app and a text fetch of the store and
+#   category pages returned no product data or prices (cookie banner only, no
+#   bot check encountered). Tops Friendly Markets in Ontario was tried as the
+#   substitute second store and failed the same way: its site is also a
+#   JavaScript app with no prices reachable by text fetch, and the Instacart
+#   connector (which carries Tops) is not connected, so no prices could be
+#   read there either. Both are recorded below as unpriced, per the project
+#   rules, rather than worked around. A retry on another day may succeed.
+# Toy: kept in the file for authenticity, but EXCLUDED from national
+#   comparisons - the substitute toy varies by store and is not nationally
+#   comparable. Filter it out with include_in_index: false (see
+#   excluded_from_index below and the per-store toy entries). The
+#   total_9_items_normalized figure is the comparable index total (see
+#   METHODOLOGY.md section 5 — prices normalized to reference sizes by unit price).
+# Store types: national_chain (same everywhere, easy to pull), regional_chain,
+#   local (independent / single-area shops, harder to pull), online.
+#
+date: 2026-12-05
+region: Wayne County, NY
+currency: USD
+basket: home-alone-1990
+items:
+- milk-1gal-whole
+- tropicana-oj-52oz
+- wonder-bread-white-loaf
+- kraft-mac-cheese-7.25oz
+- stouffers-turkey-dinner
+- tide-liquid
+- quilted-northern-toilet-paper
+- snuggle-dryer-sheets
+- plastic-wrap-roll
+- toy-soldiers
+excluded_from_index:
+- id: toy-soldiers
+  reason: Substitute toy varies by store; not nationally comparable. Kept in the file
+    for authenticity.
+stores:
+- name: Walmart
+  address: 6788 State Route 31 E, Newark, NY 14513
+  latitude: 43.051671
+  longitude: -77.057707
+  note: Supercenter store 1813 - the only Walmart in Wayne County. Prices via
+    the Walmart connector for ZIP 14513, fulfilled by delivery from the Newark
+    store. 9-item total $52.99 (normalized $53.50)
+  prices:
+    milk-1gal-whole:
+      product: Great Value Whole Vitamin D Milk, Gallon
+      price: 3.63
+      url: https://www.walmart.com/ip/10450114
+    tropicana-oj-52oz:
+      product: Tropicana Pure Premium 100% Orange Juice Original, No Pulp, No Sugar Added, 46 fl oz
+      price: 3.88
+      was: 4.34
+      normalized_price: 4.39
+      normalized_note: 46 fl oz at $3.88 → $0.0843/fl oz × 52 fl oz = $4.39
+      note: No 52 oz stocked for pickup/delivery
+      url: https://www.walmart.com/ip/5512318310
+    wonder-bread-white-loaf:
+      product: Wonder Bread Classic White Sandwich Bread, Sliced White Bread, 20 oz Loaf, Shelf-Stable
+      price: 2.47
+      url: https://www.walmart.com/ip/37858875
+    kraft-mac-cheese-7.25oz:
+      product: Kraft Mac and Cheese, 1 Box, for Easy Dinner or Dinner Sides, Original Flavor, No Artificial Flavors, Preservatives or Dyes, 7.25 oz
+      price: 1.24
+      url: https://www.walmart.com/ip/10295756
+    stouffers-turkey-dinner:
+      product: Stouffers Roast Turkey, Single Serve Frozen Meal, Frozen Turkey Dinner, 9.625 oz (frozen)
+      price: 3.47
+      url: https://www.walmart.com/ip/10804761
+    tide-liquid:
+      product: Tide Laundry Detergent Liquid with 6X Boosted Cleaning Power, Original Scent, 100 fl oz, 80 Loads
+      price: 15.94
+      url: https://www.walmart.com/ip/5926769723
+    quilted-northern-toilet-paper:
+      product: Quilted Northern Ultra Soft & Strong 2-Ply Toilet Paper, 12 Mega Rolls, 255 Sheets Per Roll
+      price: 13.68
+      note: 255 sheets per roll × 12 rolls = 3,060 sheets, the reference size,
+        so no normalization is needed
+      url: https://www.walmart.com/ip/19253819216
+    snuggle-dryer-sheets:
+      product: Snuggle Blue Sparkle Cuddle Up Fresh Dryer Sheets, 120 Count
+      price: 4.96
+      url: https://www.walmart.com/ip/13908607
+    plastic-wrap-roll:
+      product: Glad Cling'N Seal Food Wrap, 200 sq ft Roll
+      price: 3.72
+      note: National-brand fallback - Saran Cling Plus returned only
+        shipping-only marketplace listings (single roll $6.68), nothing for
+        pickup or delivery, so the Glad fallback was used per BASKET_SPEC.md
+      url: https://www.walmart.com/ip/12442826
+    toy-soldiers:
+      product: Hot Wheels 1:64 Scale Basic Toy Car or Truck (1 Car, Styles and Colors May Vary, Item May not be Pictured)
+      price: 1.28
+      include_in_index: false
+      note: Substitute - Green Army Men listings were shipping-only
+        marketplace items, none available for pickup or delivery; the
+        Hot Wheels basic car is the cheapest low-cost plastic toy for a kid
+      url: https://www.walmart.com/ip/34253677
+  total_9_items: 52.99
+  total_10_items: 54.27
+  total_9_items_normalized: 53.50
+  total_10_items_normalized: 54.78
+  store_type: national_chain
+  source: Walmart (connector, ZIP 14513)
+  source_url: https://www.walmart.com
+- name: Wegmans
+  address: 800 West Miller St, Newark, NY 14513
+  latitude: 43.044885
+  longitude: -77.111842
+  note: NOT PRICED - Wegmans Newark could not be priced. Its shop is a
+    JavaScript app and a text fetch of the store page and the Dairy category
+    page returned no product data or prices, only a cookie banner. No bot
+    check was encountered and none was defeated. A retry on another day may
+    succeed.
+  prices: {}
+  total_9_items: null
+  total_10_items: null
+  total_9_items_normalized: null
+  total_10_items_normalized: null
+  store_type: regional_chain
+  source: Wegmans website - shop is a JavaScript app, no prices reachable by text fetch, not priced
+  source_url: https://www.wegmans.com/stores/newark-ny
+- name: Tops Friendly Markets
+  address: 6272 Furnace Road, Ontario, NY 14519
+  latitude: 43.226448
+  longitude: -77.279574
+  note: NOT PRICED - tried as the substitute second store after Wegmans
+    failed. Tops store 413 in Ontario is in Wayne County, but its site is
+    also a JavaScript app with no product prices reachable by text fetch,
+    and the Instacart connector, which carries Tops, is not connected, so
+    no prices could be read there either. No bot check was encountered and
+    none was defeated. A retry on another day may succeed.
+  prices: {}
+  total_9_items: null
+  total_10_items: null
+  total_9_items_normalized: null
+  total_10_items_normalized: null
+  store_type: regional_chain
+  source: Tops Friendly Markets website - shop is a JavaScript app, no prices reachable by text fetch, not priced
+  source_url: "https://www.topsmarkets.com/StoreLocator/Store/?L=413&S="
+totals:
+  cheapest_9_items: Walmart — $52.99 (Wegmans and Tops not priced)
+  cheapest_9_items_normalized: Walmart — $53.50 (Wegmans and Tops not priced)
+  with_toy_substitute: Walmart — $54.27
+  with_toy_substitute_normalized: Walmart — $54.78

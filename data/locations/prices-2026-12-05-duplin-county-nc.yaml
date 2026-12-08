@@ -1,0 +1,204 @@
+# Kevin's List - Home Alone grocery basket price check
+# Date: 2026-12-05 (Saturday)
+# Region: Duplin County, NC (county seat Kenansville)
+# Source: each store's own website / official channel, with that store selected.
+#   Nothing bought.
+# Basket: the 10 items from Kevin McCallister's grocery run in Home Alone (1990).
+#   In-film total was $19.83 after a $1 coupon.
+# Notes: sizes and brands vary by store; substitutions are flagged per item.
+#   Prices are the sale / "Your Price" shown on the site that day, before tax.
+#   A price counts only if the item is available for pickup / in-store at that
+#   store. Shipping-only or marketplace listings are not store prices: the
+#   item is recorded as unpriced with a note (Walmart Saran Wrap was
+#   shipping-only, not used; Glad is the national-brand fallback).
+#   Digital coupons were NOT applied.
+#   Walmart was priced via the Walmart connector for ZIP 28466, fulfilled
+#   by delivery from the Wallace Supercenter. Food Lion prices were read
+#   from foodlion.com product pages; the site does not expose a
+#   store-selected price, so Food Lion prices are site prices not pinned to
+#   the Kenansville store, per the Safeway/Fry's precedent, and are flagged
+#   as not directly comparable on that point.
+# Toy: kept in the file for authenticity, but EXCLUDED from national
+#   comparisons - the substitute toy varies by store and is not nationally
+#   comparable. Filter it out with include_in_index: false (see
+#   excluded_from_index below and the per-store toy entries). The
+#   total_9_items_normalized figure is the comparable index total (see
+#   METHODOLOGY.md section 5 — prices normalized to reference sizes by unit price).
+# Store types: national_chain (same everywhere, easy to pull), regional_chain,
+#   local (independent / single-area shops, harder to pull), online.
+#
+date: 2026-12-05
+region: Duplin County, NC
+currency: USD
+basket: home-alone-1990
+items:
+- milk-1gal-whole
+- tropicana-oj-52oz
+- wonder-bread-white-loaf
+- kraft-mac-cheese-7.25oz
+- stouffers-turkey-dinner
+- tide-liquid
+- quilted-northern-toilet-paper
+- snuggle-dryer-sheets
+- plastic-wrap-roll
+- toy-soldiers
+excluded_from_index:
+- id: toy-soldiers
+  reason: Substitute toy varies by store; not nationally comparable. Kept in the file
+    for authenticity.
+stores:
+- name: Walmart
+  address: 5625 S NC 41 Hwy, Wallace, NC 28466
+  latitude: 34.739452
+  longitude: -77.969004
+  note: Walmart Supercenter, store 1352, Wallace. Prices via the Walmart
+    connector for ZIP 28466, fulfilled by delivery from the Wallace store.
+    9-item total $53.32 (normalized $53.83)
+  prices:
+    milk-1gal-whole:
+      product: Great Value Whole Vitamin D Milk, Gallon, 128 fl oz
+      price: 3.96
+      url: https://www.walmart.com/ip/10450114
+    tropicana-oj-52oz:
+      product: Tropicana Pure Premium 100% Orange Juice Original, No Pulp, No Sugar Added, 46 fl oz
+      price: 3.88
+      was: 4.34
+      normalized_price: 4.39
+      normalized_note: 46 fl oz at $3.88 → $0.0843/fl oz × 52 fl oz = $4.39
+      note: No 52 oz stocked for pickup/delivery
+      url: https://www.walmart.com/ip/5512318310
+    wonder-bread-white-loaf:
+      product: Wonder Bread Classic White Sandwich Bread, Sliced White Bread, 20 oz Loaf, Shelf-Stable
+      price: 2.47
+      url: https://www.walmart.com/ip/37858875
+    kraft-mac-cheese-7.25oz:
+      product: Kraft Mac and Cheese, 1 Box, for Easy Dinner or Dinner Sides, Original Flavor, No Artificial Flavors, Preservatives or Dyes, 7.25 oz
+      price: 1.24
+      url: https://www.walmart.com/ip/10295756
+    stouffers-turkey-dinner:
+      product: Stouffers Roast Turkey, Single Serve Frozen Meal, Frozen Turkey Dinner, 9.625 oz (frozen)
+      price: 3.47
+      url: https://www.walmart.com/ip/10804761
+    tide-liquid:
+      product: Tide Laundry Detergent Liquid with 6X Boosted Cleaning Power, Original Scent, 100 fl oz, 80 Loads
+      price: 15.94
+      url: https://www.walmart.com/ip/5926769723
+    quilted-northern-toilet-paper:
+      product: Quilted Northern Ultra Soft & Strong 2-Ply Toilet Paper, 12 Mega Rolls, 255 Sheets Per Roll
+      price: 13.68
+      url: https://www.walmart.com/ip/19253819216
+    snuggle-dryer-sheets:
+      product: Snuggle Blue Sparkle Cuddle Up Fresh Dryer Sheets, 120 Count
+      price: 4.96
+      url: https://www.walmart.com/ip/13908607
+    plastic-wrap-roll:
+      product: Glad Cling'N Seal Food Wrap, 200 sq ft Roll
+      price: 3.72
+      note: National-brand fallback — Saran Cling Plus returned only
+        shipping-only listings (single roll $6.68), nothing for pickup or
+        delivery, so the Glad fallback was used per BASKET_SPEC.md
+      url: https://www.walmart.com/ip/12442826
+    toy-soldiers:
+      product: Hot Wheels 1:64 Scale Basic Toy Car or Truck (1 Car, Styles and Colors May Vary)
+      price: 1.28
+      include_in_index: false
+      note: Substitute — Green Army Men listings were shipping-only
+        marketplace items, none available for pickup or delivery; the
+        Hot Wheels basic car is the cheapest low-cost plastic toy for a kid
+      url: https://www.walmart.com/ip/34253677
+  total_9_items: 53.32
+  total_10_items: 54.60
+  total_9_items_normalized: 53.83
+  total_10_items_normalized: 55.11
+  store_type: national_chain
+  source: Walmart (connector, ZIP 28466)
+  source_url: https://www.walmart.com
+- name: Food Lion
+  address: 130 Liberty Square Shopping Center, Kenansville, NC 28349
+  latitude: 34.960321
+  longitude: -77.963347
+  note: Food Lion store 936, Kenansville (the county seat). Prices read from
+    foodlion.com product pages today; the site does not expose a
+    store-selected price, so these are Food Lion site prices not pinned to
+    the Kenansville store, per the Safeway/Fry's precedent. A 3-Day MVP
+    HotSale runs through Dec 6, so sale prices may reflect MVP card
+    pricing. 9-item total $54.41 (normalized $55.18)
+  prices:
+    milk-1gal-whole:
+      product: Food Lion Vitamin D Whole Milk, 1 gallon
+      price: 4.09
+      url: https://foodlion.com/product/food-lion-vitamin-d-whole-milk-1-gallon/296420
+    tropicana-oj-52oz:
+      product: Tropicana Pure Premium No Pulp 100% Orange Juice, 46 oz btl
+      price: 3.49
+      was: 4.79
+      normalized_price: 3.94
+      normalized_note: 46 fl oz at $3.49 → $0.0759/fl oz × 52 fl oz = $3.94
+      note: No 52 oz stocked
+      url: https://foodlion.com/product/tropicana-pure-premium-no-pulp-100-orange-juice-46-oz-btl/366047
+    wonder-bread-white-loaf:
+      product: Wonder Classic White Bread Sliced, 20 oz pkg
+      price: 2.99
+      url: https://foodlion.com/groceries/product/wonder-classic-white-bread-sliced-20-oz-pkg/35923
+    kraft-mac-cheese-7.25oz:
+      product: Kraft Original Flavor Mac & Cheese Dinner, 7.25 oz box
+      price: 1.29
+      was: 1.59
+      url: https://foodlion.com/product/kraft-mac-cheese-dinner-original-7.25-oz-box/1858
+    stouffers-turkey-dinner:
+      product: Stouffer's Roast Turkey 18g Protein Frozen Meal, 9.62 oz box
+      price: 3.49
+      note: 9.62 oz box, a fraction under the 9.625 oz reference size, so no
+        normalization was applied
+      url: https://foodlion.com/groceries/product/stouffers-roast-turkey-18g-protein-frozen-meal-9-62-oz-box/18145
+    tide-liquid:
+      product: Tide Original Scent Liquid Laundry Detergent, 100 oz btl
+      price: 16.99
+      was: 19.99
+      url: https://foodlion.com/product/tide-original-scent-liquid-laundry-detergent-100-oz-btl/361750
+    quilted-northern-toilet-paper:
+      product: Quilted Northern Ultra Soft & Strong Mega Roll 2-Ply Toilet Paper, 12 ct
+      price: 13.49
+      was: 14.99
+      normalized_price: 11.66
+      normalized_note: 12 Mega Rolls at 295 sheets per roll, 3,540 sheets at $13.49 → $0.0038/sheet × 3,060 sheets = $11.66
+      note: Each Mega Roll has 295 sheets, more than the 255-sheet reference
+        roll, so the 12-roll pack holds 3,540 sheets against the 3,060-sheet
+        reference size
+      url: https://foodlion.com/product/quilted-northern-ultra-soft-strong-mega-roll-2-ply-toilet-paper-12-ct-373.6-sq-ft/222404
+    snuggle-dryer-sheets:
+      product: Snuggle Blue Sparkle Fabric Softener Dryer Sheets with Fresh Release, 80 ct box
+      price: 4.29
+      normalized_price: 6.44
+      normalized_note: 80 ct at $4.29 → $0.0536/sheet × 120 sheets = $6.44
+      note: No 120 ct stocked; the 80 ct is the closest stocked size
+      url: https://foodlion.com/groceries/product/snuggle-blue-sparkle-fabric-softener-dryer-sheets-with-fresh-release-80-ct-box/59940
+    plastic-wrap-roll:
+      product: Glad Cling'n Seal Clear Food Wrap, 200 sq ft
+      price: 4.29
+      note: National-brand fallback — a Saran search on foodlion.com returned
+        no Saran product at all, so the Glad fallback was used per
+        BASKET_SPEC.md. A Dec 3 crawl of this page showed $3.99; $4.29 is
+        the price in the most recent crawl today
+      url: https://foodlion.com/product/glad-clingn-seal-clear-food-wrap-200-sq-ft/554
+    toy-soldiers:
+      product: Banzai Aqua Dive Sea Pals Ages 5+, 3 ct pkg
+      price: 3.99
+      include_in_index: false
+      note: Substitute — no toy soldiers are listed on foodlion.com; the
+        Toys and Games aisle holds a small seasonal range, and this is the
+        cheapest low-cost plastic toy for a kid in it (Ja-Ru Magic Grow
+        Capsules were $4.69)
+      url: https://foodlion.com/groceries/product/banzai-aqua-dive-sea-pals-ages-5-3-ct-pkg/324564
+  total_9_items: 54.41
+  total_10_items: 58.40
+  total_9_items_normalized: 55.18
+  total_10_items_normalized: 59.17
+  store_type: regional_chain
+  source: Food Lion website
+  source_url: https://foodlion.com/
+totals:
+  cheapest_9_items: Walmart Wallace — $53.32 (vs Food Lion Kenansville — $54.41)
+  cheapest_9_items_normalized: Walmart Wallace — $53.83 (vs Food Lion Kenansville — $55.18)
+  with_toy_substitute: Walmart — $54.60 (vs Food Lion — $58.40)
+  with_toy_substitute_normalized: Walmart — $55.11 (vs Food Lion — $59.17)

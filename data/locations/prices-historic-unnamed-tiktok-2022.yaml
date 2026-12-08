@@ -1,0 +1,27 @@
+# Kevin's List - Historic pricings of the Home Alone basket
+# Split from prices-historic.yaml on 2026-12-05: one file per store.
+# These are OTHER people's pricings, collected for the time axis. They are NOT
+# like-for-like with Kevin's List price checks: baskets vary by store, brand,
+# size and coupon, tax is sometimes included and sometimes not.
+# The toy is flagged include_in_index: false wherever it appears, per the
+# basket spec - kept for authenticity, excluded from national comparisons.
+# Unnamed store, TikTok pricing via DoYouRemember (no store named).
+
+date_compiled: 2026-12-05
+basket: home-alone-1990
+currency: USD
+store: Unnamed store (TikTok)
+entries:
+- date: 2022-11
+  who: Unnamed TikTok user (via DoYouRemember)
+  source: DoYouRemember
+  source_url: https://doyouremember.com/176926/someone-bought-kevins-home-alone-grocery-list?amp
+  store: null
+  address: null
+  latitude: null
+  longitude: null
+  total: 50.35
+  total_note: After tax, plus $0.10 for bags
+  items: null
+  note: Minor datapoint, no breakdown.
+  verification: index

@@ -112,6 +112,17 @@ export function createApiRouter() {
     }
   });
 
+  // Modelled inflation series (inflation-only files). These are NOT store
+  // pricings; they're a separate time series of modelled values.
+  router.get("/inflation", async (req, res, next) => {
+    try {
+      const ds = await getDataset();
+      res.json(ds.inflation);
+    } catch (err) {
+      next(err);
+    }
+  });
+
   // Ranked locations by total.
   router.get("/rank", async (req, res, next) => {
     try {

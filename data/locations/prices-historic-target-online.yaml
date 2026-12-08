@@ -1,0 +1,60 @@
+# Kevin's List - Historic pricings of the Home Alone basket
+# Split from prices-historic.yaml on 2026-12-05: one file per store.
+# These are OTHER people's pricings, collected for the time axis. They are NOT
+# like-for-like with Kevin's List price checks: baskets vary by store, brand,
+# size and coupon, tax is sometimes included and sometimes not.
+# The toy is flagged include_in_index: false wherever it appears, per the
+# basket spec - kept for authenticity, excluded from national comparisons.
+# Target online (US).
+
+date_compiled: 2026-12-05
+basket: home-alone-1990
+currency: USD
+store: Target (online)
+entries:
+- date: 2023-11
+  who: Geoffrey Lyons (@sellitlikelyons), TikTok
+  source: TikTok video
+  source_url: https://www.tiktok.com/@sellitlikelyons/video/7305957178521750830
+  store: Target (online, US)
+  address: null
+  latitude: null
+  longitude: null
+  total: 63.73
+  total_note: Pre-tax; $68.99 with tax ($5.25); about $68 after the $1 coupon (per UNILAD/Romper quoting
+    Lyons)
+  items:
+    milk-1gal-whole:
+      product: Milk
+      price: 4.6
+    tropicana-oj-52oz:
+      product: Orange juice
+      price: 4.5
+    wonder-bread-white-loaf:
+      product: Wonder Bread
+      price: 3.0
+    kraft-mac-cheese-7.25oz:
+      product: Frozen mac & cheese
+      price: 3.5
+    stouffers-turkey-dinner:
+      product: TV dinner
+      price: 5.0
+    tide-liquid:
+      product: Tide
+      price: 13.0
+    quilted-northern-toilet-paper:
+      product: Toilet paper
+      price: 8.0
+    snuggle-dryer-sheets:
+      product: Dryer sheets
+      price: 8.79
+    plastic-wrap-roll:
+      product: Plastic wrap
+      price: 4.5
+    toy-soldiers:
+      product: Toy soldiers
+      price: 9.0
+      include_in_index: false
+  note: Listed items sum to $63.89, $0.16 above the stated total.
+  verification: index
+  store_type: online

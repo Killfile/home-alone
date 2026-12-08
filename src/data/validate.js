@@ -1,10 +1,17 @@
 // ============================================================================
 // validate.js — schema validation for the RAW data.
 //
-// Validates the raw parsed objects (before mapping) against the JSON Schemas in
-// schema/. This is a *structural* check: it catches malformed files early.
-// Semantic checks (e.g. "is this item id in the catalog?") live in mapping.js,
-// because they need the catalog, not just the schema.
+// Validates the raw parsed objects (before mapping) against the single JSON
+// Schema in data/ (prices.schema.json). This is a *structural* check: it
+// catches malformed files early. Semantic checks (e.g. "is this item id in the
+// catalog?") live in mapping.js, because they need the catalog, not just the
+// schema.
+//
+// The new data standard is FILE-CENTRIC: each prices-*.yaml is validated as a
+// whole against one schema. The schema's anyOf dispatches on the first present
+// top-level key (stores > entries > inflation_only), mirroring validate.py's
+// first-match behaviour, so a single compiled validator handles all three file
+// classes.
 //
 // Also runnable as a CLI: `npm run validate`.
 // ============================================================================
@@ -26,32 +33,23 @@ function makeAjv() {
 }
 
 /**
- * Validate a raw catalog + raw locations against the JSON Schemas.
+ * Validate the raw dataset against the prices schema.
  *
- * @param {object} raw — { catalog, locations } from loadRawData
+ * @param {object} raw — { files: [{ file, raw }] } from loadRawData
  * @param {object} [opts]
- * @param {string} [opts.schemaDir]
+ * @param {string} [opts.schemaDir] — directory holding prices.schema.json
  * @returns {{ ok: boolean, errors: string[] }}
  */
 export function validateRaw(raw, { schemaDir = config.schemaDir } = {}) {
   const ajv = makeAjv();
   const errors = [];
 
-  const catalogSchema = JSON.parse(readFileSync(join(schemaDir, "catalog.schema.json")));
-  const locationSchema = JSON.parse(readFileSync(join(schemaDir, "location.schema.json")));
+  const schema = JSON.parse(readFileSync(join(schemaDir, "prices.schema.json")));
+  const validate = ajv.compile(schema);
 
-  const validateCatalog = ajv.compile(catalogSchema);
-  const validateLocation = ajv.compile(locationSchema);
-
-  if (!validateCatalog(raw.catalog)) {
-    for (const e of validateCatalog.errors) {
-      errors.push(`catalog.yaml: ${e.instancePath || "(root)"} ${e.message}`);
-    }
-  }
-
-  for (const { file, raw: loc } of raw.locations) {
-    if (!validateLocation(loc)) {
-      for (const e of validateLocation.errors) {
+  for (const { file, raw: doc } of raw.files) {
+    if (!validate(doc)) {
+      for (const e of validate.errors) {
         errors.push(`${file}: ${e.instancePath || "(root)"} ${e.message}`);
       }
     }
@@ -67,7 +65,7 @@ async function main() {
   const raw = await loadRawData(config);
   const { ok, errors } = validateRaw(raw);
 
-  console.log(`Checked ${raw.locations.length} location file(s) + catalog.`);
+  console.log(`Checked ${raw.files.length} price file(s) against prices.schema.json.`);
   if (ok) {
     console.log("All files are valid. ✓");
     process.exit(0);

@@ -1,0 +1,166 @@
+# Kevin's List - Home Alone grocery basket price check
+# Date: 2026-12-05 (Saturday)
+# Region: Jefferson Davis Parish, LA (parish seat Jennings)
+# Source: each store's own website / official channel, with that store selected.
+#   Nothing bought.
+# Basket: the 10 items from Kevin McCallister's grocery run in Home Alone (1990).
+#   In-film total was $19.83 after a $1 coupon.
+# Notes: sizes and brands vary by store; substitutions are flagged per item.
+#   Prices are the sale / "Your Price" shown on the site that day, before tax.
+#   A price counts only if the item is available for pickup / in-store at that
+#   store. Shipping-only or marketplace listings are not store prices: the
+#   item is recorded as unpriced with a note (Walmart Saran Wrap was
+#   shipping-only, not used; Glad is the national-brand fallback).
+#   Digital coupons were NOT applied.
+#   Walmart was priced via the Walmart connector for ZIP 70546, fulfilled by
+#   delivery from the Jennings Supercenter (store 386).
+#   There is NO Rouses Markets in Jefferson Davis Parish at all - the nearest
+#   is in Sulphur (Calcasieu Parish), about 25 miles from Jennings, and it
+#   could not be priced either: rouses.com/shop is a JavaScript app requiring
+#   store selection, and a text fetch renders only the store-selection step
+#   (enter a ZIP code, no results) with no stores, products, or prices. Kroger
+#   (nearest 1421 Beglis Pkwy, Sulphur) was checked as the substitute:
+#   kroger.com product pages render no price in a text fetch, and the
+#   Peristyle Kroger connector is not connected. Market Basket (518 E Russell
+#   Ave, Welsh, LA 70591), the regional chain with a store inside the parish,
+#   was also checked: its MB2GO shop returned no extractable text in a fetch.
+#   Lyons Market (1326 N Cutting Ave, Jennings) was checked too: its site
+#   errors on load. Instacart is not connected. Rouses is recorded below with
+#   prices: {} and null totals. A retry with a live browser selecting the
+#   Sulphur Rouses store, or the Welsh Market Basket store in MB2GO, may
+#   succeed. No bot check was defeated and no human was involved.
+# Toy: kept in the file for authenticity, but EXCLUDED from national
+#   comparisons - the substitute toy varies by store and is not nationally
+#   comparable. Filter it out with include_in_index: false (see
+#   excluded_from_index below and the per-store toy entries). The
+#   total_9_items_normalized figure is the comparable index total (see
+#   METHODOLOGY.md section 5 — prices normalized to reference sizes by unit price).
+# Store types: national_chain (same everywhere, easy to pull), regional_chain,
+#   local (independent / single-area shops, harder to pull), online.
+#
+date: 2026-12-05
+region: Jefferson Davis Parish, LA
+currency: USD
+basket: home-alone-1990
+items:
+- milk-1gal-whole
+- tropicana-oj-52oz
+- wonder-bread-white-loaf
+- kraft-mac-cheese-7.25oz
+- stouffers-turkey-dinner
+- tide-liquid
+- quilted-northern-toilet-paper
+- snuggle-dryer-sheets
+- plastic-wrap-roll
+- toy-soldiers
+excluded_from_index:
+- id: toy-soldiers
+  reason: Substitute toy varies by store; not nationally comparable. Kept in the file
+    for authenticity.
+stores:
+- name: Walmart
+  address: 303 E Interstate Dr, Jennings, LA 70546
+  latitude: 30.244533
+  longitude: -92.659068
+  note: Supercenter (store 386) — the only Walmart in Jefferson Davis Parish.
+    Prices via the Walmart connector for ZIP 70546, fulfilled by delivery
+    from the Jennings store. 9-item total $53.48 (normalized $53.95)
+  prices:
+    milk-1gal-whole:
+      product: Great Value Whole Vitamin D Milk, Gallon, 128 fl oz
+      price: 4.25
+      url: https://www.walmart.com/ip/10450114
+    tropicana-oj-52oz:
+      product: Tropicana Pure Premium 100% Orange Juice Original, No Pulp, No Sugar Added, 46 fl oz
+      price: 3.88
+      was: 4.34
+      normalized_price: 4.39
+      normalized_note: 46 fl oz at $3.88 → $0.0843/fl oz × 52 fl oz = $4.39
+      note: No 52 oz stocked for pickup/delivery
+      url: https://www.walmart.com/ip/5512318310
+    wonder-bread-white-loaf:
+      product: Wonder Bread Classic White Sandwich Bread, Sliced White Bread, 20 oz Loaf, Shelf-Stable
+      price: 2.47
+      url: https://www.walmart.com/ip/37858875
+    kraft-mac-cheese-7.25oz:
+      product: Kraft Mac and Cheese, 1 Box, for Easy Dinner or Dinner Sides, Original Flavor, No Artificial Flavors, Preservatives or Dyes, 7.25 oz
+      price: 1.24
+      url: https://www.walmart.com/ip/10295756
+    stouffers-turkey-dinner:
+      product: Lean Cuisine Roasted Turkey Breast Frozen Meal, 9.75 oz
+      price: 3.34
+      normalized_price: 3.30
+      normalized_note: 9.75 oz at $3.34 → $0.3426/oz × 9.625 oz = $3.30
+      note: Substitute — the Stouffer's Roast Turkey single-serve meal
+        (9.625 oz) is OUT_OF_STOCK at the Jennings store, with delivery
+        NOT_AVAILABLE, and no other Stouffer's turkey dinner is stocked
+        there; the Lean Cuisine Roasted Turkey Breast is the closest
+        national-brand single-serve frozen turkey meal available for delivery
+      url: https://www.walmart.com/ip/10804812
+    tide-liquid:
+      product: Tide Laundry Detergent Liquid with 6X Boosted Cleaning Power, Original Scent, 100 fl oz, 80 Loads
+      price: 15.94
+      url: https://www.walmart.com/ip/5926769723
+    quilted-northern-toilet-paper:
+      product: Quilted Northern Ultra Soft & Strong 2-Ply Toilet Paper, 12 Mega Rolls, 255 Sheets Per Roll
+      price: 13.68
+      note: 255 sheets per roll × 12 rolls = 3,060 sheets, the reference size,
+        so no normalization is needed
+      url: https://www.walmart.com/ip/19253819216
+    snuggle-dryer-sheets:
+      product: Snuggle Blue Sparkle Cuddle Up Fresh Dryer Sheets, 120 Count
+      price: 4.96
+      url: https://www.walmart.com/ip/13908607
+    plastic-wrap-roll:
+      product: Glad Cling'N Seal Food Wrap, 200 sq ft Roll
+      price: 3.72
+      note: National-brand fallback — Saran Cling Plus returned only
+        shipping-only marketplace listings, nothing for pickup or
+        delivery, so the Glad fallback was used per BASKET_SPEC.md
+      url: https://www.walmart.com/ip/12442826
+    toy-soldiers:
+      product: Hot Wheels 1:64 Scale Basic Toy Car or Truck (1 Car, Styles and Colors May Vary)
+      price: 1.28
+      include_in_index: false
+      note: Substitute — Green Army Men listings were shipping-only
+        marketplace items, none available for pickup or delivery; the
+        Hot Wheels basic car is the cheapest low-cost plastic toy for a kid
+      url: https://www.walmart.com/ip/34253677
+  total_9_items: 53.48
+  total_10_items: 54.76
+  total_9_items_normalized: 53.95
+  total_10_items_normalized: 55.23
+  store_type: national_chain
+  source: Walmart (connector, ZIP 70546)
+  source_url: https://www.walmart.com
+- name: Rouses Markets
+  address: 800 Carlyss Blvd, Sulphur, LA 70665
+  latitude: 30.201189
+  longitude: -93.375451
+  note: NOT PRICED — there is no Rouses Markets in Jefferson Davis Parish at
+    all; this Sulphur store (Calcasieu Parish, about 25 miles from Jennings)
+    is the nearest Rouses. Its shop at rouses.com/shop is a JavaScript app
+    requiring store selection, and a text fetch renders only the
+    store-selection step (enter a ZIP code, no results) with no stores,
+    products, or prices. Kroger (nearest 1421 Beglis Pkwy, Sulphur) was
+    checked as the substitute, but kroger.com product pages render no price in a
+    text fetch, and the Peristyle Kroger connector is not connected. Market
+    Basket (518 E Russell Ave, Welsh, LA 70591), the regional chain with a
+    store inside the parish, was also checked and its MB2GO shop returned no
+    extractable text in a fetch. Lyons Market (1326 N Cutting Ave, Jennings)
+    was checked too and its site errors on load. Instacart is not connected.
+    A retry with a live browser selecting the Sulphur Rouses store, or the
+    Welsh Market Basket store in MB2GO, may succeed.
+  prices: {}
+  total_9_items: null
+  total_10_items: null
+  total_9_items_normalized: null
+  total_10_items_normalized: null
+  store_type: regional_chain
+  source: Rouses Markets website - store could not be selected, not priced
+  source_url: https://www.rouses.com/shop/
+totals:
+  cheapest_9_items: Walmart Jennings — $53.48 (Rouses not priced)
+  cheapest_9_items_normalized: Walmart Jennings — $53.95 (Rouses not priced)
+  with_toy_substitute: Walmart — $54.76
+  with_toy_substitute_normalized: Walmart — $55.23

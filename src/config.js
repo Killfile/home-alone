@@ -19,7 +19,11 @@ const env = process.env;
 export const config = {
   // Where the raw YAML dataset lives.
   dataDir: resolve(env.DATA_DIR || join(ROOT, "data")),
-  schemaDir: resolve(env.SCHEMA_DIR || join(ROOT, "schema")),
+
+  // Where the JSON Schema lives. The new data standard (prices.schema.json)
+  // lives in data/ alongside the files it describes, so this defaults to the
+  // data directory. Overridable via SCHEMA_DIR.
+  schemaDir: resolve(env.SCHEMA_DIR || join(ROOT, "data")),
 
   // Where the static frontend lives.
   publicDir: resolve(env.PUBLIC_DIR || join(ROOT, "public")),
@@ -27,12 +31,7 @@ export const config = {
   // Port to listen on. Railway injects PORT; default to 3000 locally.
   port: Number(env.PORT || 3000),
 
-  // Whether to load *.example.yaml templates as if they were real data.
-  // Off by default (the spec says the app ignores examples), but on in the
-  // demo so the map isn't empty before real data is gathered.
-  includeExamples: (env.INCLUDE_EXAMPLES || "true").toLowerCase() === "true",
-
-  // Validate raw YAML against the JSON Schemas at load time.
+  // Validate raw YAML against the JSON Schema at load time.
   validate: (env.VALIDATE || "true").toLowerCase() === "true",
 };
 

@@ -1,0 +1,112 @@
+# Kevin's List - Historic pricings of the Home Alone basket
+# Split from prices-historic.yaml on 2026-12-05: one file per store.
+# These are OTHER people's pricings, collected for the time axis. They are NOT
+# like-for-like with Kevin's List price checks: baskets vary by store, brand,
+# size and coupon, tax is sometimes included and sometimes not.
+# The toy is flagged include_in_index: false wherever it appears, per the
+# basket spec - kept for authenticity, excluded from national comparisons.
+# Dollar General, chain-level (no specific store named in any entry).
+
+date_compiled: 2026-12-05
+basket: home-alone-1990
+currency: USD
+store: Dollar General
+entries:
+- date: '2023-12-19'
+  who: Joshua, Dollar Store Reviewer
+  source: Dollar Store Reviewer
+  source_url: https://dollarstorereviewer.com/how-much-would-kevins-grocery-trip-from-home-alone-cost-at-dollar-general/
+  store: Dollar General
+  address: Midwest
+  latitude: null
+  longitude: null
+  store_type: national_chain
+  total: 28.15
+  total_note: Subtotal; $30.48 with tax
+  items:
+    milk-1gal-whole:
+      product: Milk
+      price: 3.0
+    tropicana-oj-52oz:
+      product: Clover Valley orange juice
+      price: 3.95
+    wonder-bread-white-loaf:
+      product: Clover Valley bread
+      price: 1.5
+      note: House brand
+    kraft-mac-cheese-7.25oz:
+      product: Michelina's Frozen Cheeseburger Mac
+      price: 1.5
+      note: No frozen/refrigerated mac & cheese in store
+    stouffers-turkey-dinner:
+      product: Stouffer's Classic Meatloaf
+      price: 4.25
+      note: Meatloaf substituted for turkey dinner
+    tide-liquid:
+      product: True Living detergent
+      price: 4.75
+      note: Tide at about $10 passed over
+    quilted-northern-toilet-paper:
+      product: True Living toilet paper, 4-pack
+      price: 3.75
+    snuggle-dryer-sheets:
+      product: True Living dryer sheets
+      price: 1.95
+    plastic-wrap-roll:
+      product: True Living wrap, 200 sq ft
+      price: 2.5
+      note: Double Kevin's size
+    toy-soldiers:
+      product: Packet of creepy-crawlies
+      price: 1.0
+      include_in_index: false
+      note: Toy substitute; manager said soldiers routinely in $1 toy section
+  note: In-person, mostly house brands. Items sum exactly to $28.15.
+  verification: live
+- date: '2025-12-12'
+  who: Krazy Coupon Lady
+  source: The Krazy Coupon Lady
+  source_url: https://thekrazycouponlady.com/tips/store-hacks/home-alone-shopping-cart
+  store: Dollar General
+  address: null
+  latitude: null
+  longitude: null
+  total: 23.5
+  total_note: After rebate; $24.25 at register, $29.25 subtotal
+  items:
+    milk-1gal-whole:
+      product: Milk (store brand)
+      price: 2.85
+    tropicana-oj-52oz:
+      product: Orange juice (store brand)
+      price: 3.9
+    wonder-bread-white-loaf:
+      product: Bread (store brand)
+      price: 1.5
+    kraft-mac-cheese-7.25oz:
+      product: Michelina's mac & cheese
+      price: 1.5
+    stouffers-turkey-dinner:
+      product: Banquet dinner
+      price: 1.0
+    tide-liquid:
+      product: Tide, 2 units
+      price: 7.0
+    quilted-northern-toilet-paper:
+      product: Toilet paper, 2 units
+      price: 2.0
+    snuggle-dryer-sheets:
+      product: Dryer sheets
+      price: 1.0
+    plastic-wrap-roll:
+      product: Plastic wrap
+      price: 1.0
+    toy-soldiers:
+      product: Hot Wheels 5-pack
+      price: 6.75
+      include_in_index: false
+      note: Toy-car substitution for toy soldiers
+  note: Store brands plus a $5-off-$25 Saturday coupon. Updated 12 Dec 2025; original 21 Nov 2022. Proof
+    that store, brand and coupon choices move the total by tens of dollars.
+  verification: live
+  store_type: national_chain

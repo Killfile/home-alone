@@ -1,0 +1,172 @@
+# Kevin's List - Home Alone grocery basket price check
+# Date: 2026-12-05 (Saturday)
+# Region: Perry County, MO
+# Source: each store's own website / official channel, with that store selected.
+#   Nothing bought.
+# Basket: the 10 items from Kevin McCallister's grocery run in Home Alone (1990).
+#   In-film total was $19.83 after a $1 coupon.
+# Notes: sizes and brands vary by store; substitutions are flagged per item.
+#   Prices are the sale / "Your Price" shown on the site that day, before tax.
+#   A price counts only if the item is available for pickup / in-store at that
+#   store. Shipping-only or marketplace listings are not store prices: the
+#   item is recorded as unpriced with a note (Walmart Saran Wrap was
+#   shipping-only, not used; Glad is the national-brand fallback).
+#   Digital coupons were NOT applied.
+#   There is no Schnucks in Perry County at all: the nearest Schnucks is
+#   store 702 at 19 S Kingshighway, Cape Girardeau, MO 63703, in Cape
+#   Girardeau County, about 25 miles from Perryville. It was attempted as
+#   the regional store, but schnucks.com is a JavaScript shop whose milk
+#   category page renders no products or prices in a text fetch, and no
+#   Schnucks product pages surfaced in the search index, so no prices were
+#   reachable. It is recorded below with prices: {} and null totals. A
+#   retry with a live browser selecting the Cape Girardeau store may
+#   succeed. The Save-A-Lot in Perryville closed in 2024, so it could not
+#   serve as a second store either.
+#   Rozier's Food Centre (217 N Main St, Perryville), the in-county local
+#   grocer, was attempted as the substitute: its site is a brochure with
+#   weekly specials only and no online shop or per-item prices, and its
+#   grocery site renders only a loading shell in a text fetch. Its app
+#   offers coupons only. It is recorded below with prices: {} and null
+#   totals as well. No bot check was defeated and no human was involved.
+#   Walmart was priced via the Walmart connector for ZIP 63775, fulfilled
+#   by delivery from the Perryville Supercenter (store 82), which is in
+#   ZIP 63775 itself.
+# Toy: kept in the file for authenticity, but EXCLUDED from national
+#   comparisons - the substitute toy varies by store and is not nationally
+#   comparable. Filter it out with include_in_index: false (see
+#   excluded_from_index below and the per-store toy entries). The
+#   total_9_items_normalized figure is the comparable index total (see
+#   METHODOLOGY.md section 5 — prices normalized to reference sizes by unit price).
+# Store types: national_chain (same everywhere, easy to pull), regional_chain,
+#   local (independent / single-area shops, harder to pull), online.
+#
+date: 2026-12-05
+region: Perry County, MO
+currency: USD
+basket: home-alone-1990
+items:
+- milk-1gal-whole
+- tropicana-oj-52oz
+- wonder-bread-white-loaf
+- kraft-mac-cheese-7.25oz
+- stouffers-turkey-dinner
+- tide-liquid
+- quilted-northern-toilet-paper
+- snuggle-dryer-sheets
+- plastic-wrap-roll
+- toy-soldiers
+excluded_from_index:
+- id: toy-soldiers
+  reason: Substitute toy varies by store; not nationally comparable. Kept in the file
+    for authenticity.
+stores:
+- name: Walmart
+  address: 1750 S Perryville Blvd, Perryville, MO 63775
+  latitude: 37.70561
+  longitude: -89.89597
+  note: Supercenter (Perryville, store 82) — in ZIP 63775; the store serving
+    that ZIP. Prices via the Walmart connector for ZIP 63775, fulfilled by
+    delivery from the Perryville store. 9-item total $52.30
+    (normalized $52.81)
+  prices:
+    milk-1gal-whole:
+      product: Great Value Whole Vitamin D Milk, Gallon
+      price: 2.94
+      url: https://www.walmart.com/ip/10450114
+    tropicana-oj-52oz:
+      product: Tropicana Pure Premium 100% Orange Juice Original, No Pulp, No Sugar Added, 46 fl oz
+      price: 3.88
+      was: 4.34
+      normalized_price: 4.39
+      normalized_note: 46 fl oz at $3.88 → $0.0843/fl oz × 52 fl oz = $4.39
+      note: No 52 oz stocked for pickup/delivery
+      url: https://www.walmart.com/ip/5512318310
+    wonder-bread-white-loaf:
+      product: Wonder Bread Classic White Sandwich Bread, Sliced White Bread, 20 oz Loaf, Shelf-Stable
+      price: 2.47
+      url: https://www.walmart.com/ip/37858875
+    kraft-mac-cheese-7.25oz:
+      product: Kraft Mac and Cheese, 1 Box, for Easy Dinner or Dinner Sides, Original Flavor, No Artificial Flavors, Preservatives or Dyes, 7.25 oz
+      price: 1.24
+      url: https://www.walmart.com/ip/10295756
+    stouffers-turkey-dinner:
+      product: Stouffer's Roast Turkey, Single Serve Frozen Meal, Frozen Turkey Dinner, 9.625 oz (frozen)
+      price: 3.47
+      url: https://www.walmart.com/ip/10804761
+    tide-liquid:
+      product: Tide Laundry Detergent Liquid with 6X Boosted Cleaning Power, Original Scent, 100 fl oz, 80 Loads
+      price: 15.94
+      url: https://www.walmart.com/ip/5926769723
+    quilted-northern-toilet-paper:
+      product: Quilted Northern Ultra Soft & Strong 2-Ply Toilet Paper, 12 Mega Rolls, 255 Sheets Per Roll
+      price: 13.68
+      url: https://www.walmart.com/ip/19253819216
+    snuggle-dryer-sheets:
+      product: Snuggle Blue Sparkle Cuddle Up Fresh Dryer Sheets, 120 Count
+      price: 4.96
+      url: https://www.walmart.com/ip/13908607
+    plastic-wrap-roll:
+      product: Glad Cling'N Seal Food Wrap, 200 sq ft Roll
+      price: 3.72
+      note: National-brand fallback — Saran Cling Plus returned only
+        shipping-only marketplace listings (single roll $6.68), nothing for
+        pickup or delivery, so the Glad fallback was used per BASKET_SPEC.md
+      url: https://www.walmart.com/ip/12442826
+    toy-soldiers:
+      product: Hot Wheels 1:64 Scale Basic Toy Car or Truck (1 Car, Styles and Colors May Vary)
+      price: 1.28
+      include_in_index: false
+      note: Substitute — Green Army Men listings were shipping-only
+        marketplace items, none available for pickup or delivery; the
+        Hot Wheels basic car is the cheapest low-cost plastic toy for a kid
+      url: https://www.walmart.com/ip/34253677
+  total_9_items: 52.30
+  total_10_items: 53.58
+  total_9_items_normalized: 52.81
+  total_10_items_normalized: 54.09
+  store_type: national_chain
+  source: Walmart (connector, ZIP 63775)
+  source_url: https://www.walmart.com
+- name: Schnucks
+  address: 19 S Kingshighway, Cape Girardeau, MO 63703
+  latitude: 37.30525
+  longitude: -89.554
+  note: NOT PRICED — there is no Schnucks in Perry County; this is the
+    nearest Schnucks, store 702 in Cape Girardeau County, about 25 miles
+    from Perryville, recorded here as the out-of-county regional reference.
+    Its shop is a JavaScript app whose milk category page renders no
+    products or prices in a text fetch, and no Schnucks product pages
+    surfaced in the search index, so no prices were reachable. No bot
+    check was defeated and no human was involved. A retry with a live
+    browser selecting the Cape Girardeau store may succeed.
+  prices: {}
+  total_9_items: null
+  total_10_items: null
+  total_9_items_normalized: null
+  total_10_items_normalized: null
+  store_type: regional_chain
+  source: Schnucks website - not priced, JS shop with no prices by text fetch
+  source_url: https://schnucks.com/
+- name: Rozier's Food Centre
+  address: 217 N Main St, Perryville, MO 63775
+  latitude: 37.72723
+  longitude: -89.86178
+  note: NOT PRICED — the in-county local grocer. Its site is a brochure
+    with weekly specials only and no online shop or per-item prices, and
+    its grocery site renders only a loading shell in a text fetch. Its
+    app offers coupons only, no per-item prices. No bot check was defeated
+    and no human was involved. A retry with a live browser, or an in-store
+    visit, may succeed.
+  prices: {}
+  total_9_items: null
+  total_10_items: null
+  total_9_items_normalized: null
+  total_10_items_normalized: null
+  store_type: local
+  source: Rozier's website - not priced, no online shop or per-item prices
+  source_url: https://www.roziersgrocery.com/
+totals:
+  cheapest_9_items: Walmart Perryville — $52.30 (Schnucks and Rozier's not priced)
+  cheapest_9_items_normalized: Walmart Perryville — $52.81 (Schnucks and Rozier's not priced)
+  with_toy_substitute: Walmart — $53.58 (Schnucks and Rozier's not priced)
+  with_toy_substitute_normalized: Walmart — $54.09 (Schnucks and Rozier's not priced)

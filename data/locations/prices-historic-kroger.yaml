@@ -1,0 +1,79 @@
+# Kevin's List - Historic pricings of the Home Alone basket
+# Split from prices-historic.yaml on 2026-12-05: one file per store.
+# These are OTHER people's pricings, collected for the time axis. They are NOT
+# like-for-like with Kevin's List price checks: baskets vary by store, brand,
+# size and coupon, tax is sometimes included and sometimes not.
+# The toy is flagged include_in_index: false wherever it appears, per the
+# basket spec - kept for authenticity, excluded from national comparisons.
+# Kroger, chain-level.
+# FLAG: the 2026-12-05 Mistress Melt entry says the store only 'appears to be'
+# Kroger; the chain attribution is not confirmed.
+
+date_compiled: 2026-12-05
+basket: home-alone-1990
+currency: USD
+store: Kroger
+entries:
+- date: 2022-11
+  who: Rochelle Chalmers (@doughnutmama), TikTok
+  source: TikTok video
+  source_url: https://knowyourmeme.com/memes/home-alone-grocery-prices
+  store: Kroger (website, online, US)
+  address: null
+  latitude: null
+  longitude: null
+  total: 44.4
+  total_note: null
+  items: null
+  note: First viral pricing. No item breakdown published. Original TikTok URL not found; link is the Know
+    Your Meme documentation of the meme.
+  verification: index
+  store_type: online
+- date: '2026-12-05'
+  who: Mistress Melt, TikTok/Instagram
+  source: Instagram reel
+  source_url: https://www.instagram.com/reel/DgkfuUbh1qj/
+  store: Kroger (appears to be)
+  address: null
+  latitude: null
+  longitude: null
+  total: 65.21
+  total_note: From a self-checkout screen
+  items:
+    milk-1gal-whole:
+      product: Kemps milk
+      price: 3.19
+    tropicana-oj-52oz:
+      product: Tropicana OJ
+      price: 4.79
+    wonder-bread-white-loaf:
+      product: Butternut Whole Grain White bread
+      price: 3.79
+    kraft-mac-cheese-7.25oz:
+      product: Stouffer's mac & cheese
+      price: 3.29
+      note: Stouffer's, not Kraft
+    stouffers-turkey-dinner:
+      product: Stouffer's turkey dinner
+      price: 3.69
+    tide-liquid:
+      product: Tide
+      price: 15.99
+    quilted-northern-toilet-paper:
+      product: Quilted Northern toilet paper
+      price: 7.99
+    snuggle-dryer-sheets:
+      product: Snuggle sheets
+      price: 5.49
+    plastic-wrap-roll:
+      product: Glad wrap
+      price: 4.99
+    toy-soldiers:
+      product: Lindt Teddy chocolate
+      price: 6.99
+      include_in_index: false
+      note: Chocolate stand-in for toy soldiers; finger lights also mentioned in some summaries
+  note: Listed items sum to $60.20, $5.01 below the on-screen total. Totals and item prices rest on search-index
+    summaries of the video, not on watching it.
+  verification: index
+  store_type: national_chain

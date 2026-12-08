@@ -1,0 +1,159 @@
+# Kevin's List - Home Alone grocery basket price check
+# Date: 2026-12-05 (Saturday)
+# Region: Mingo County, WV (one of the 100 median-population counties;
+#   county seat Williamson, WV)
+# Source: each store's own website / official channel, with that store selected.
+#   Nothing bought.
+# Basket: the 10 items from Kevin McCallister's grocery run in Home Alone (1990).
+#   In-film total was $19.83 after a $1 coupon.
+# Notes: sizes and brands vary by store; substitutions are flagged per item.
+#   Prices are the sale / "Your Price" shown on the site that day, before tax.
+#   A price counts only if the item is available for pickup / in-store at that
+#   store. Shipping-only or marketplace listings are not store prices: the
+#   item is recorded as unpriced with a note (Walmart Saran Wrap was
+#   shipping-only, not used; Glad is the national-brand fallback).
+#   Digital coupons were NOT applied.
+#   Mingo County has no Walmart and no full-service supermarket inside the
+#   county line; the county's grocery hub is just across the Tug Fork River
+#   in South Williamson, KY (Pike County), about 1.5 miles from downtown
+#   Williamson. Both stores below are there, so both are flagged as
+#   out-of-county references serving Mingo County shoppers.
+#   Walmart was priced via the Walmart connector for ZIP 41503, fulfilled
+#   by delivery from the South Williamson Supercenter.
+#   Food City (store 425, South Williamson) could not be priced: no live
+#   browser on this run, so the store could not be selected on
+#   foodcity.com; the shop shows "Select a store to see pricing" for every
+#   product and no price without a store selected, on the store page fetch,
+#   the Tropicana search page fetch and in search-indexed copies, and
+#   Instacart is not connected (status checked 2026-12-05: not_connected)
+#   and DoorDash is not available for this account (terminal). Save A Lot
+#   (28640 US-119, Belfry) was considered as the substitute and could not
+#   be priced either: listings conflict on whether it is still open and
+#   savealot.com publishes no per-item prices. Per the no-bot-defeat rule
+#   Food City was left unpriced rather than worked around; see
+#   rollout-failures.md.
+# Toy: kept in the file for authenticity, but EXCLUDED from national
+#   comparisons - the substitute toy varies by store and is not nationally
+#   comparable. Filter it out with include_in_index: false (see
+#   excluded_from_index below and the per-store toy entries). The
+#   total_9_items_normalized figure is the comparable index total (see
+#   METHODOLOGY.md section 5 — prices normalized to reference sizes by unit price).
+# Store types: national_chain (same everywhere, easy to pull), regional_chain,
+#   local (independent / single-area shops, harder to pull), online.
+#
+date: 2026-12-05
+region: Mingo County, WV
+currency: USD
+basket: home-alone-1990
+items:
+- milk-1gal-whole
+- tropicana-oj-52oz
+- wonder-bread-white-loaf
+- kraft-mac-cheese-7.25oz
+- stouffers-turkey-dinner
+- tide-liquid
+- quilted-northern-toilet-paper
+- snuggle-dryer-sheets
+- plastic-wrap-roll
+- toy-soldiers
+excluded_from_index:
+- id: toy-soldiers
+  reason: Substitute toy varies by store; not nationally comparable. Kept in the file
+    for authenticity.
+stores:
+- name: Walmart
+  address: 28402 US Hwy 119 N, South Williamson, KY 41503
+  latitude: 37.65893
+  longitude: -82.27106
+  note: Supercenter (South Williamson) — OUT OF COUNTY, in Pike County, KY,
+    just across the Tug Fork River from Williamson, WV, about 1.5 miles from
+    downtown Williamson; there is no Walmart in Mingo County. Prices via the
+    Walmart connector for ZIP 41503, fulfilled by delivery from this store.
+    9-item total $52.98 (normalized $53.49)
+  prices:
+    milk-1gal-whole:
+      product: Great Value Whole Vitamin D Milk, Gallon, 128 fl oz
+      price: 3.62
+      url: https://www.walmart.com/ip/10450114
+    tropicana-oj-52oz:
+      product: Tropicana Pure Premium 100% Orange Juice Original, No Pulp, No Sugar Added, 46 fl oz
+      price: 3.88
+      was: 4.34
+      normalized_price: 4.39
+      normalized_note: 46 fl oz at $3.88 → $0.0843/fl oz × 52 fl oz = $4.39
+      note: No 52 oz stocked for pickup or delivery
+      url: https://www.walmart.com/ip/5512318310
+    wonder-bread-white-loaf:
+      product: Wonder Bread Classic White Sandwich Bread, Sliced White Bread, 20 oz Loaf, Shelf-Stable
+      price: 2.47
+      url: https://www.walmart.com/ip/37858875
+    kraft-mac-cheese-7.25oz:
+      product: Kraft Mac and Cheese, 1 Box, for Easy Dinner or Dinner Sides, Original Flavor, No Artificial Flavors, Preservatives or Dyes, 7.25 oz
+      price: 1.24
+      url: https://www.walmart.com/ip/10295756
+    stouffers-turkey-dinner:
+      product: Stouffers Roast Turkey, Single Serve Frozen Meal, Frozen Turkey Dinner, 9.625 oz (frozen)
+      price: 3.47
+      url: https://www.walmart.com/ip/10804761
+    tide-liquid:
+      product: Tide Laundry Detergent Liquid with 6X Boosted Cleaning Power, Original Scent, 100 fl oz, 80 Loads
+      price: 15.94
+      url: https://www.walmart.com/ip/5926769723
+    quilted-northern-toilet-paper:
+      product: Quilted Northern Ultra Soft & Strong 2-Ply Toilet Paper, 12 Mega Rolls, 255 Sheets Per Roll
+      price: 13.68
+      note: 255 sheets per roll × 12 rolls = 3,060 sheets, the reference size,
+        so no normalization is needed
+      url: https://www.walmart.com/ip/19253819216
+    snuggle-dryer-sheets:
+      product: Snuggle Blue Sparkle Cuddle Up Fresh Dryer Sheets, 120 Count
+      price: 4.96
+      url: https://www.walmart.com/ip/13908607
+    plastic-wrap-roll:
+      product: Glad Cling'N Seal Food Wrap, 200 sq ft Roll
+      price: 3.72
+      note: National-brand fallback — Saran Cling Plus returned only
+        shipping-only listings (single roll $6.68), nothing for pickup or
+        delivery, so the Glad fallback was used per BASKET_SPEC.md
+      url: https://www.walmart.com/ip/12442826
+    toy-soldiers:
+      product: Hot Wheels 1:64 Scale Basic Toy Car or Truck (1 Car, Styles and Colors May Vary)
+      price: 1.28
+      include_in_index: false
+      note: Substitute — Green Army Men listings were shipping-only
+        marketplace items, none available for pickup or delivery; the
+        Hot Wheels basic car is the cheapest low-cost plastic toy for a kid
+      url: https://www.walmart.com/ip/34253677
+  total_9_items: 52.98
+  total_10_items: 54.26
+  total_9_items_normalized: 53.49
+  total_10_items_normalized: 54.77
+  store_type: national_chain
+  source: Walmart (connector, ZIP 41503)
+  source_url: https://www.walmart.com
+- name: Food City
+  address: 28093 Thompson Plaza, South Williamson, KY 41503
+  latitude: 37.65386
+  longitude: -82.27038
+  note: NOT PRICED — Food City (South Williamson Store 425), the regional
+    grocer serving Mingo County, also just across the river in Pike County,
+    KY. This run had no live browser, so the store could not be selected on
+    foodcity.com; the shop shows "Select a store to see pricing" for every
+    product and no price without a store selected, on the store page fetch,
+    the Tropicana search page fetch and in search-indexed copies, and
+    Instacart is not connected and DoorDash is not available for this
+    account. No Food City price could be verified, so nothing was recorded.
+    A retry with a live browser selecting this store may succeed.
+  prices: {}
+  total_9_items: null
+  total_10_items: null
+  total_9_items_normalized: null
+  total_10_items_normalized: null
+  store_type: regional_chain
+  source: Food City website - not priced (South Williamson store could not be selected; see note)
+  source_url: https://www.foodcity.com/
+totals:
+  cheapest_9_items: Walmart South Williamson — $52.98 (Food City unpriced)
+  cheapest_9_items_normalized: Walmart South Williamson — $53.49 (Food City unpriced)
+  with_toy_substitute: Walmart — $54.26 (Food City unpriced)
+  with_toy_substitute_normalized: Walmart — $54.77 (Food City unpriced)

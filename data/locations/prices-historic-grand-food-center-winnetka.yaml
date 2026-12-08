@@ -1,0 +1,101 @@
+# Kevin's List - Historic pricings of the Home Alone basket
+# Split from prices-historic.yaml on 2026-12-05: one file per store.
+# These are OTHER people's pricings, collected for the time axis. They are NOT
+# like-for-like with Kevin's List price checks: baskets vary by store, brand,
+# size and coupon, tax is sometimes included and sometimes not.
+# The toy is flagged include_in_index: false wherever it appears, per the
+# basket spec - kept for authenticity, excluded from national comparisons.
+# Grand Food Center, 606 Green Bay Rd, Winnetka, IL - the film's store.
+# The 2023-12-15 Dispatch entry is a BLENDED total (Grand Food Center prices
+# plus Target/Walmart/Safeway averages); it is kept in this file because its
+# named store and address are Grand Food Center, but do not treat it as a
+# pure single-store pricing.
+
+date_compiled: 2026-12-05
+basket: home-alone-1990
+currency: USD
+store: Grand Food Center, Winnetka, IL
+entries:
+- date: '1990'
+  who: Home Alone (20th Century Fox)
+  source: The film itself
+  source_url: https://www.imdb.com/title/tt0099785
+  store: Grand Food Center (filming location; fictional in the story)
+  address: 606 Green Bay Rd, Winnetka, IL 60093
+  latitude: 42.10793
+  longitude: -87.73584
+  total: 19.83
+  total_note: After a $1 orange-juice coupon; $20.83 before coupon
+  items: null
+  note: Scripted total, not a receipt. The film shows no per-item prices, exact sizes for several items,
+    or the plastic-wrap brand beyond the fictional "Wrappit!".
+  verification: film
+  store_type: local
+- date: '2023-12-13'
+  who: PolitiFact / Poynter (Sara Swann)
+  source: Poynter (PolitiFact fact check)
+  source_url: https://www.poynter.org/fact-checking/2023/how-much-kevin-home-alone-shopping-trip-cost-now-inflation/
+  store: Grand Food Center
+  address: 606 Green Bay Rd, Winnetka, IL 60093
+  latitude: 42.10793
+  longitude: -87.73584
+  total: 56.84
+  total_note: Size/per-unit adjusted, tax included, coupon inflation-adjusted to $2.35. Unadjusted total
+    $72.63. Rated the "$72.28 in 2023" claim False.
+  items:
+    milk-1gal-whole:
+      product: Whole milk, half-gallon
+      price: 3.29
+      note: Film size is half-gallon, not 1 gallon
+    tropicana-oj-52oz:
+      product: Tropicana OJ, 52-oz jug adjusted to the 64-oz size common in 1990
+      price: 7.62
+    wonder-bread-white-loaf:
+      product: Butternut white bread, 20 oz
+      price: 2.99
+      note: Wonder Bread unavailable
+    kraft-mac-cheese-7.25oz:
+      product: Kraft microwavable mac & cheese, 12 oz
+      price: 4.64
+    stouffers-turkey-dinner:
+      product: Stouffer's microwavable roast turkey dinner
+      price: 5.85
+      note: Adjusted for about 2.5 oz shrink
+    tide-liquid:
+      product: Tide, adjusted to 64 oz
+      price: 11.12
+    quilted-northern-toilet-paper:
+      product: Quilted Northern toilet paper, 4 rolls
+      price: 7.33
+      note: Adjusted from a 6-roll pack
+    snuggle-dryer-sheets:
+      product: Bounty dryer sheets, priced from a 120-count pack
+      price: 1.37
+      note: Snuggle unavailable
+    plastic-wrap-roll:
+      product: Glad cling wrap, 100 sq ft
+      price: 2.69
+      note: Fictional Wrappit! unavailable anywhere
+    toy-soldiers:
+      product: Plastic army figurines, 50-piece bag (at Walmart; not sold at Grand Food Center)
+      price: 8.91
+      include_in_index: false
+  note: Tax $3.38 (2.25% on food, 9% on nonfood, per the store). The unadjusted $72.63 is essentially
+    the $72.28 figure, suggesting the NewsNation total reflected larger/modern pack sizes and an unadjusted
+    coupon.
+  verification: live
+  store_type: local
+- date: '2023-12-15'
+  who: The Dispatch (Alex Demas)
+  source: The Dispatch
+  source_url: https://thedispatch.com/article/how-much-would-kevin-mccallisters-shopping-trip-cost-in-2023/
+  store: Grand Food Center, Winnetka, IL + Target/Walmart/Safeway averages
+  address: 606 Green Bay Rd, Winnetka, IL 60093
+  latitude: 42.10793
+  longitude: -87.73584
+  total: 50.43
+  total_note: Pre-tax; $52.64 with tax
+  items: null
+  note: Printed item prices sum to $52.43, $2.00 above the stated $50.43 — discrepancy in the source.
+  verification: live
+  store_type: local

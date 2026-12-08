@@ -1,0 +1,160 @@
+# Kevin's List - Home Alone grocery basket price check
+# Date: 2026-12-05 (Saturday)
+# Region: Chugach Census Area, AK (Valdez and Cordova)
+# Source: each store's own website / official channel, with that store selected.
+#   Nothing bought.
+# Basket: the 10 items from Kevin McCallister's grocery run in Home Alone (1990).
+#   In-film total was $19.83 after a $1 coupon.
+# Notes: sizes and brands vary by store; substitutions are flagged per item.
+#   Prices are the sale / "Your Price" shown on the site that day, before tax.
+#   A price counts only if the item is available for pickup / in-store at that
+#   store. Shipping-only or marketplace listings are not store prices: the
+#   item is recorded as unpriced with a note.
+#   Digital coupons were NOT applied.
+#   Safeway Valdez was priced via safeway.com product pages by text fetch.
+#   Every price fetched is identical to the San Francisco Safeway prices
+#   fetched the same day and no store is named on the pages, so these are
+#   site-default prices, not prices pinned to the Valdez store, and the
+#   total is not directly comparable to store-pinned totals. Recorded with
+#   that caveat per the Safeway precedent (Honolulu, Colorado Springs).
+#   AC Value Center Cordova could not be priced: its online shop
+#   (shopalaskacommercial.com) requires a ZIP code to select a store, and
+#   without a live browser the Cordova store cannot be selected; text
+#   fetches show only a few default sale items with no store named, no
+#   basket items, and no indexed product pages. The Valdez Food Cache
+#   (301 Egan Dr) has no online shop or prices (Facebook page only) and
+#   Nichols Back Door Co in Cordova (512 1st St) has a brochure site with
+#   no shop or prices. All three were checked and left unpriced per the
+#   no-bot-defeat rule.
+# Toy: kept in the file for authenticity, but EXCLUDED from national
+#   comparisons - the substitute toy varies by store and is not nationally
+#   comparable. Filter it out with include_in_index: false (see
+#   excluded_from_index below and the per-store toy entries). The
+#   total_9_items_normalized figure is the comparable index total (see
+#   METHODOLOGY.md section 5 — prices normalized to reference sizes by unit price).
+# Store types: national_chain (same everywhere, easy to pull), regional_chain,
+#   local (independent / single-area shops, harder to pull), online.
+#
+date: 2026-12-05
+region: Chugach Census Area, AK
+currency: USD
+basket: home-alone-1990
+items:
+- milk-1gal-whole
+- tropicana-oj-52oz
+- wonder-bread-white-loaf
+- kraft-mac-cheese-7.25oz
+- stouffers-turkey-dinner
+- tide-liquid
+- quilted-northern-toilet-paper
+- snuggle-dryer-sheets
+- plastic-wrap-roll
+- toy-soldiers
+excluded_from_index:
+- id: toy-soldiers
+  reason: Substitute toy varies by store; not nationally comparable. Kept in the file
+    for authenticity.
+stores:
+- name: Safeway
+  address: 1313 Meals St, Valdez, AK 99686
+  latitude: 61.131362
+  longitude: -146.349166
+  note: Safeway (Meals St, Valdez). Site-default prices, NOT pinned to the
+    Valdez store — every price fetched is identical to the San Francisco
+    Safeway prices fetched the same day and no store is named on the
+    product pages, so the total is not directly comparable to store-pinned
+    totals. 9-item total $58.92 (normalized $63.53)
+  prices:
+    milk-1gal-whole:
+      product: Lucerne Milk Whole 1 Gallon - 128 Fl. Oz.
+      price: 4.99
+      url: https://www.safeway.com/shop/pd/lucerne-milk-whole-1-gallon-128-fl-oz/136010121
+    tropicana-oj-52oz:
+      product: Tropicana Pure Premium 100% Orange Juice Original No Pulp with Calcium and Vitamin D, 46 fl oz
+      price: 4.99
+      normalized_price: 5.64
+      normalized_note: 46 fl oz at $4.99 → $0.1085/fl oz × 52 fl oz = $5.64
+      note: No 52 oz stocked; the 46 oz with Calcium and Vitamin D is the
+        closest stocked Tropicana
+      url: https://www.safeway.com/shop/pd/tropicana-pure-premium-100-percent-orange-juice-original-no-pulp-with-calcium-and-vitamin-d-46-fl-oz/971032948
+    wonder-bread-white-loaf:
+      product: Wonder Bread Classic White Sandwich Bread Sliced White Bread Loaf - 20 Oz
+      price: 4.99
+      url: https://www.safeway.com/shop/pd/wonder-bread-classic-white-sandwich-bread-sliced-white-bread-loaf-20-oz/960094483
+    kraft-mac-cheese-7.25oz:
+      product: Kraft Original Mac & Cheese Macaroni and Cheese Dinner - 7.25 Oz
+      price: 1.50
+      url: https://www.safeway.com/shop/pd/kraft-original-mac-and-cheese-macaroni-and-cheese-dinner-7-25-oz/126250016
+    stouffers-turkey-dinner:
+      product: Stouffer's Roast Turkey Frozen Meal - 9.625 Oz
+      price: 2.99
+      url: https://www.safeway.com/shop/pd/stouffers-roast-turkey-frozen-meal-9-625-oz/148010381
+    tide-liquid:
+      product: Tide Liquid Detergent Original, 80 fl oz
+      price: 12.99
+      normalized_price: 16.24
+      normalized_note: 80 fl oz at $12.99 → $0.1624/fl oz × 100 fl oz = $16.24
+      note: No 100 oz stocked; the 80 oz is the closest stocked size
+      url: https://www.safeway.com/shop/pd/tide-liquid-detergent-original-80-fl-oz/970745597
+    quilted-northern-toilet-paper:
+      product: Quilted Northern Ultra Soft & Strong Bath Tissue, 12 Mega Rolls, 255 sheets per roll
+      price: 16.99
+      note: 255 sheets per roll × 12 rolls = 3,060 sheets, the reference size,
+        so no normalization is needed
+      url: https://www.safeway.com/shop/pd/quilted-northern-ultra-soft-and-strong-bath-tissue-12-mega-rolls-12-rl/971388714
+    snuggle-dryer-sheets:
+      product: Snuggle Dryer Sheets 5 In 1 Super Fresh Original - 105 Count
+      price: 4.99
+      normalized_price: 5.70
+      normalized_note: 105 ct at $4.99 → $0.0475/sheet × 120 sheets = $5.70
+      note: No 120 ct stocked; the 105 ct is the closest stocked size
+      url: https://www.safeway.com/shop/pd/snuggle-dryer-sheets-5-in-1-super-fresh-original-105-ct/970746301
+    plastic-wrap-roll:
+      product: Glad Cling 'N Seal Plastic Food Wrap, 200 sq ft Roll
+      price: 4.49
+      note: National-brand fallback — a Saran search on safeway.com returned no
+        Saran product, so the Glad fallback was used per BASKET_SPEC.md
+      url: https://www.safeway.com/shop/pd/glad-cling-n-seal-plastic-food-wrap-200-square-foot-roll/130050215
+    toy-soldiers:
+      product: Cis/jaru Sidewalk Chalk - EA
+      price: 2.49
+      include_in_index: false
+      note: Substitute — "Green Army Men" and "toy soldiers" searches returned
+        no toy soldiers on safeway.com; the sidewalk chalk is the cheapest
+        low-cost plastic toy for a kid (age 4 and up) found on the site
+      url: https://www.safeway.com/shop/pd/cis-jaru-sidewalk-chalk-ea/970415855
+  total_9_items: 58.92
+  total_10_items: 61.41
+  total_9_items_normalized: 63.53
+  total_10_items_normalized: 66.02
+  store_type: regional_chain
+  source: Safeway website (site-default prices, not pinned to the Valdez store)
+  source_url: https://www.safeway.com/
+- name: AC Value Center
+  address: 106 Nicholoff Way, Cordova, AK 99574
+  latitude: 60.54299
+  longitude: -145.76391
+  note: NOT PRICED — AC's online shop (shopalaskacommercial.com) requires a
+    ZIP code to select a store, and without a live browser the Cordova store
+    cannot be selected; text fetches show only a few default sale items with
+    no store named, no basket items, and no indexed product pages, and the
+    shop search page returned no extractable content. The Valdez Food Cache
+    (301 Egan Dr, Valdez) was checked as the substitute local store and has
+    no online shop or prices (Facebook page only); Nichols Back Door Co
+    (512 1st St, Cordova) was also checked and its site is a brochure with
+    no shop or prices. Per the project rules none of these was worked
+    around. A retry with a live browser selecting the Cordova store in the
+    AC shop may succeed.
+  prices: {}
+  total_9_items: null
+  total_10_items: null
+  total_9_items_normalized: null
+  total_10_items_normalized: null
+  store_type: regional_chain
+  source: Alaska Commercial Company online shop - store could not be selected, not priced
+  source_url: https://www.shopalaskacommercial.com/
+totals:
+  cheapest_9_items: Safeway Valdez — $58.92 (AC Value Center Cordova not priced)
+  cheapest_9_items_normalized: Safeway Valdez — $63.53 (AC Value Center Cordova not priced)
+  with_toy_substitute: Safeway — $61.41 (AC Value Center Cordova not priced)
+  with_toy_substitute_normalized: Safeway — $66.02 (AC Value Center Cordova not priced)

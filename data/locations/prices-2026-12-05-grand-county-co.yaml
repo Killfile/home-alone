@@ -1,0 +1,207 @@
+# Kevin's List - Home Alone grocery basket price check
+# Date: 2026-12-05 (Saturday)
+# Region: Grand County, CO (county seat Hot Sulphur Springs; largest town Granby)
+# Source: each store's own website / official channel, with that store selected.
+#   Nothing bought.
+# Basket: the 10 items from Kevin McCallister's grocery run in Home Alone (1990).
+#   In-film total was $19.83 after a $1 coupon.
+# Notes: sizes and brands vary by store; substitutions are flagged per item.
+#   Prices are the sale / "Your Price" shown on the site that day, before tax.
+#   A price counts only if the item is available for pickup / in-store at that
+#   store. Shipping-only or marketplace listings are not store prices: the
+#   item is recorded as unpriced with a note (Walmart Saran Wrap was
+#   shipping-only, not used; Glad is the national-brand fallback).
+#   Digital coupons were NOT applied.
+#   There is NO Walmart in Grand County. The nearest Walmart Supercenter is
+#   in Silverthorne (Summit County), about 30.6 miles straight-line from
+#   Granby; the Steamboat Springs Supercenter is farther (about 54.6 miles).
+#   Walmart was priced via the Walmart connector for ZIP 80446 (Granby).
+#   The connector does not name the serving store, so the Walmart prices are
+#   connector prices for that ZIP, recorded against the nearest Supercenter
+#   (Silverthorne) with that caveat — see the Walmart store note. The
+#   Silverthorne store is OUTSIDE Grand County; do not present it as a
+#   county store.
+#   City Market (Granby) is a Kroger banner. Its own site (citymarket.com)
+#   returns no price in text fetch without a store selected, so its prices
+#   were read from kroger.com product pages by text fetch (same Kroger
+#   platform, same UPCs) — see the City Market store note for the caveat.
+#   The City Market toy substitute is unpriced: both Hot Wheels product
+#   pages returned no price in their offer data.
+# Toy: kept in the file for authenticity, but EXCLUDED from national
+#   comparisons - the substitute toy varies by store and is not nationally
+#   comparable. Filter it out with include_in_index: false (see
+#   excluded_from_index below and the per-store toy entries). The
+#   total_9_items_normalized figure is the comparable index total (see
+#   METHODOLOGY.md section 5 — prices normalized to reference sizes by unit price).
+# Store types: national_chain (same everywhere, easy to pull), regional_chain,
+#   local (independent / single-area shops, harder to pull), online.
+#
+date: 2026-12-05
+region: Grand County, CO
+currency: USD
+basket: home-alone-1990
+items:
+- milk-1gal-whole
+- tropicana-oj-52oz
+- wonder-bread-white-loaf
+- kraft-mac-cheese-7.25oz
+- stouffers-turkey-dinner
+- tide-liquid
+- quilted-northern-toilet-paper
+- snuggle-dryer-sheets
+- plastic-wrap-roll
+- toy-soldiers
+excluded_from_index:
+- id: toy-soldiers
+  reason: Substitute toy varies by store; not nationally comparable. Kept in the file
+    for authenticity.
+stores:
+- name: City Market
+  address: 1001 Thompson Rd, Granby, CO 80446
+  latitude: 40.06282
+  longitude: -105.9294
+  note: City Market 446 (Granby), a Kroger banner and the only full-service
+    supermarket in Grand County. CAVEAT — prices NOT confirmed store-pinned;
+    City Market's own site (citymarket.com) returns no price in text fetch
+    without a store selected, so prices were read from kroger.com product
+    pages by text fetch (same Kroger platform, same UPCs), and the fetched
+    pages name no store, so they could not be confirmed as the Granby
+    store's prices; they are kroger.com prices as fetched today. Do not
+    present them as confirmed Granby shelf prices without a live-browser
+    check selecting this store. 9-item total $53.47 (normalized $54.06) on
+    that basis. Toy substitute unpriced (see below).
+  prices:
+    milk-1gal-whole:
+      product: Kroger Vitamin D Whole Milk Gallon, 1 gal
+      price: 2.49
+      url: https://www.kroger.com/p/kroger-vitamin-d-whole-milk-gallon/0001111040101
+    tropicana-oj-52oz:
+      product: Tropicana Pure Premium Original No Pulp No Sugar Added 100% Orange Juice, 46 fl oz
+      price: 4.49
+      normalized_price: 5.08
+      normalized_note: 46 fl oz at $4.49 → $0.0976/fl oz × 52 fl oz = $5.08
+      note: No 52 oz stocked; the 46 oz is the closest stocked Tropicana
+      url: https://www.kroger.com/p/tropicana-pure-premium-original-no-pulp-no-sugar-added-100-orange-juice/0004850020571
+    wonder-bread-white-loaf:
+      product: Wonder Classic White Bread, 20 oz
+      price: 2.79
+      url: https://www.kroger.com/p/wonder-classic-white-bread/0007225001137
+    kraft-mac-cheese-7.25oz:
+      product: Kraft Original Mac & Cheese, 7.25 oz
+      price: 1.25
+      url: https://www.kroger.com/p/kraft-original-mac-cheese/0002100065883
+    stouffers-turkey-dinner:
+      product: Stouffer's Roast Turkey Frozen Meal, 9.625 oz
+      price: 3.49
+      url: https://www.kroger.com/p/stouffer-s-roast-turkey-frozen-meal/0001380010172
+    tide-liquid:
+      product: Tide Original Scent Liquid Laundry Detergent, 100 fl oz
+      price: 15.99
+      url: https://www.kroger.com/p/tide-original-scent-liquid-laundry-detergent/0003077212104
+    quilted-northern-toilet-paper:
+      product: Quilted Northern Ultra Soft & Strong Toilet Paper, 12 Mega Rolls, 255 Sheets Per Roll
+      price: 13.99
+      note: 255 sheets per roll × 12 rolls = 3,060 sheets, the reference size,
+        so no normalization is needed
+      url: https://www.kroger.com/p/quilted-northern-ultra-soft-strong-toilet-paper-12-mega-rolls/0004200094676
+    snuggle-dryer-sheets:
+      product: Snuggle Dryer Sheets Blue Sparkle Cuddle Up Fresh Scent, 120 ct
+      price: 5.39
+      url: https://www.kroger.com/p/snuggle-dryer-sheets-blue-sparkle-cuddle-up-fresh-scent/0007261345115
+    plastic-wrap-roll:
+      product: Glad Cling N Seal Plastic Food Wrap, 200 sf
+      price: 3.59
+      note: National-brand fallback — no Saran product page exists on
+        kroger.com and a web search returns no Saran wrap on citymarket.com,
+        so Saran is not stocked; the Glad fallback was used per BASKET_SPEC.md
+      url: https://www.kroger.com/p/glad-cling-n-seal-plastic-food-wrap/0001258700020
+    toy-soldiers:
+      price: null
+      include_in_index: false
+      note: Unpriced — the Hot Wheels Basic Car and Hot Wheels XL Car
+        Assortment product pages returned no price in their offer data, so
+        no toy-substitute price could be confirmed at this store
+      url: https://www.kroger.com/p/mattel-hot-wheels-basic-car-assorted/0088796179242
+  total_9_items: 53.47
+  total_10_items: null
+  total_9_items_normalized: 54.06
+  total_10_items_normalized: null
+  store_type: regional_chain
+  source: City Market website via Kroger platform (prices read from kroger.com product pages by text fetch — see note)
+  source_url: https://www.citymarket.com/
+- name: Walmart
+  address: 501 Blue River Pkwy, Silverthorne, CO 80498
+  latitude: 39.63415
+  longitude: -106.07568
+  note: Supercenter (Silverthorne) — OUTSIDE Grand County (Summit County);
+    there is no Walmart in Grand County. This is the nearest Walmart
+    Supercenter to Grand County, about 30.6 miles straight-line from Granby
+    (the Steamboat Springs Supercenter is about 54.6 miles). Prices via the
+    Walmart connector for ZIP 80446 (Granby); the connector does not name
+    the serving store, so these are connector prices for that ZIP, not
+    confirmed Silverthorne shelf prices. 9-item total $52.92 (normalized $53.43)
+  prices:
+    milk-1gal-whole:
+      product: Great Value Whole Vitamin D Milk, Gallon, 128 fl oz
+      price: 3.62
+      url: https://www.walmart.com/ip/10450114
+    tropicana-oj-52oz:
+      product: Tropicana Pure Premium 100% Orange Juice Original, No Pulp, No Sugar Added, 46 fl oz
+      price: 3.88
+      was: 4.34
+      normalized_price: 4.39
+      normalized_note: 46 fl oz at $3.88 → $0.0843/fl oz × 52 fl oz = $4.39
+      note: No 52 oz stocked for pickup/delivery
+      url: https://www.walmart.com/ip/5512318310
+    wonder-bread-white-loaf:
+      product: Wonder Bread Classic White Sandwich Bread, Sliced White Bread, 20 oz Loaf, Shelf-Stable
+      price: 2.47
+      url: https://www.walmart.com/ip/37858875
+    kraft-mac-cheese-7.25oz:
+      product: Kraft Mac and Cheese, 1 Box, for Easy Dinner or Dinner Sides, Original Flavor, No Artificial Flavors, Preservatives or Dyes, 7.25 oz
+      price: 0.98
+      was: 1.24
+      url: https://www.walmart.com/ip/10295756
+    stouffers-turkey-dinner:
+      product: Stouffer's Roast Turkey, Single Serve Frozen Meal, Frozen Turkey Dinner, 9.625 oz (frozen)
+      price: 3.47
+      url: https://www.walmart.com/ip/10804761
+    tide-liquid:
+      product: Tide Laundry Detergent Liquid with 6X Boosted Cleaning Power, Original Scent, 100 fl oz, 80 Loads
+      price: 15.94
+      url: https://www.walmart.com/ip/5926769723
+    quilted-northern-toilet-paper:
+      product: Quilted Northern Ultra Soft & Strong 2-Ply Toilet Paper, 12 Mega Rolls, 255 Sheets Per Roll
+      price: 13.68
+      url: https://www.walmart.com/ip/19253819216
+    snuggle-dryer-sheets:
+      product: Snuggle Blue Sparkle Cuddle Up Fresh Dryer Sheets, 120 Count
+      price: 4.96
+      url: https://www.walmart.com/ip/13908607
+    plastic-wrap-roll:
+      product: Glad Cling'N Seal Food Wrap, 200 sq ft Roll
+      price: 3.92
+      note: National-brand fallback — Saran Cling Plus returned only
+        shipping-only listings (single roll $6.68), nothing for pickup or
+        delivery, so the Glad fallback was used per BASKET_SPEC.md
+      url: https://www.walmart.com/ip/12442826
+    toy-soldiers:
+      product: Hot Wheels 1:64 Scale Basic Toy Car or Truck (1 Car, Styles and Colors May Vary)
+      price: 1.28
+      include_in_index: false
+      note: Substitute — Green Army Men listings were shipping-only
+        marketplace items, none available for pickup or delivery; the
+        Hot Wheels basic car is the cheapest low-cost plastic toy for a kid
+      url: https://www.walmart.com/ip/34253677
+  total_9_items: 52.92
+  total_10_items: 54.20
+  total_9_items_normalized: 53.43
+  total_10_items_normalized: 54.71
+  store_type: national_chain
+  source: Walmart (connector, ZIP 80446)
+  source_url: https://www.walmart.com
+totals:
+  cheapest_9_items: Walmart Silverthorne — $52.92 (vs City Market Granby — $53.47)
+  cheapest_9_items_normalized: Walmart Silverthorne — $53.43 (vs City Market Granby — $54.06)
+  with_toy_substitute: Walmart — $54.20 (vs City Market — unpriced toy, no 10-item total)
+  with_toy_substitute_normalized: Walmart — $54.71 (vs City Market — unpriced toy, no 10-item total)

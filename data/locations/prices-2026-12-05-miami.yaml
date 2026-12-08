@@ -1,0 +1,206 @@
+# Kevin's List - Home Alone grocery basket price check
+# Date: 2026-12-05 (Saturday)
+# Region: Miami-Fort Lauderdale-Pompano Beach, FL
+# Source: each store's own website, with that store selected. Nothing bought.
+# Basket: the 10 items from Kevin McCallister's grocery run in Home Alone (1990).
+#   In-film total was $19.83 after a $1 coupon.
+# Notes: sizes and brands vary by store; substitutions are flagged per item.
+#   Prices are the sale / "Your Price" shown on the site that day, before tax.
+#   A price counts only if the item is available for pickup / in-store at that
+#   store. Shipping-only or marketplace listings are not store prices: the
+#   item is recorded as unpriced with a note (Walmart Saran Wrap, $8.41
+#   shipping-only, was not used; Glad is the national-brand fallback).
+#   Publix pricing channel: publix.com itself shows no prices — it routes
+#   pickup pricing through its official Instacart-powered storefront
+#   (delivery.publix.com), and Publix states pickup prices are higher than
+#   in-store prices. The Publix figures below are that storefront's pickup
+#   prices for the store, NOT in-store shelf prices, so the Publix total is
+#   not directly comparable to the other stores' shelf totals.
+#   Walmart's site repeatedly reset the store to the browser's IP location
+#   (Alexandria, VA / East Point, GA) on full page loads; every Walmart price
+#   was read from a view whose header confirmed "Pickup Miami NW 79TH ST
+#   Supercenter".
+# Toy: kept in the file for authenticity, but EXCLUDED from national
+#   comparisons - the substitute toy varies by store and is not nationally
+#   comparable. Filter it out with include_in_index: false (see
+#   excluded_from_index below and the per-store toy entries). The
+#   total_9_items_normalized figure is the comparable index total (see
+#   METHODOLOGY.md section 5 — prices normalized to reference sizes by unit price).
+# Store types: national_chain (same everywhere, easy to pull), regional_chain,
+#   local (independent / single-area shops, harder to pull), online.
+#
+date: 2026-12-05
+region: Miami-Fort Lauderdale-Pompano Beach, FL
+currency: USD
+basket: home-alone-1990
+items:
+- milk-1gal-whole
+- tropicana-oj-52oz
+- wonder-bread-white-loaf
+- kraft-mac-cheese-7.25oz
+- stouffers-turkey-dinner
+- tide-liquid
+- quilted-northern-toilet-paper
+- snuggle-dryer-sheets
+- plastic-wrap-roll
+- toy-soldiers
+excluded_from_index:
+- id: toy-soldiers
+  reason: Substitute toy varies by store; not nationally comparable. Kept in the file
+    for authenticity.
+stores:
+- name: Walmart
+  address: 3200 NW 79th St, Miami, FL 33147
+  latitude: 25.8432684
+  longitude: -80.2512929
+  note: Supercenter, Miami NW 79th St. Phone (305) 913-8439. 9-item total
+    $52.59 (normalized $53.10)
+  prices:
+    milk-1gal-whole:
+      product: Great Value Whole Vitamin D Milk, Gallon, 128 fl oz
+      price: 3.28
+      note: The milk product page under the East Point store showed $3.22; the
+        Miami-store price used is $3.28, read with Miami in the header
+      url: https://www.walmart.com/ip/Great-Value-Whole-Vitamin-D-Milk-Gallon-Plastic-Jug-128-Fl-Oz/10450114
+    tropicana-oj-52oz:
+      product: Tropicana Pure Premium 100% Orange Juice Original, No Pulp, No Sugar Added, 46 fl oz
+      price: 3.88
+      normalized_price: 4.39
+      normalized_note: 46 fl oz at $3.88 → $0.0843/fl oz × 52 fl oz = $4.39
+      note: No 52 oz Tropicana stocked; Rollback price
+      url: https://www.walmart.com/ip/Tropicana-Pure-Premium-100-Orange-Juice-Original-No-Pulp-nbsp-No-Sugar-Added-46-Fl-oz-Bottle/5512318310
+    wonder-bread-white-loaf:
+      product: Wonder Bread Classic White Sandwich Bread, Sliced White Bread, 20 oz loaf
+      price: 2.47
+      url: https://www.walmart.com/ip/Wonder-Bread-Classic-White-Sandwich-Bread-Sliced-White-Bread-20-oz-Loaf-Shelf-Stable/37858875
+    kraft-mac-cheese-7.25oz:
+      product: Kraft Mac and Cheese, 1 Box, Original Flavor, Single, 7.25 oz
+      price: 1.24
+      url: https://www.walmart.com/ip/Kraft-Mac-and-Cheese-1-Box-for-Easy-Dinner-or-Dinner-Sides-Original-Flavor-No-Artificial-Flavors-Preservatives-or-Dyes-7-25-oz/10295756
+    stouffers-turkey-dinner:
+      product: Stouffer's Roast Turkey, Single Serve Frozen Meal, 9.625 oz
+      price: 3.47
+      url: https://www.walmart.com/ip/Stouffer-s-Roast-Turkey-Single-Serve-Frozen-Meal-Frozen-Turkey-Dinner-9-625-oz-frozen/10804761
+    tide-liquid:
+      product: Tide Laundry Detergent Liquid, Original, 80 Loads, 100 fl oz
+      price: 15.94
+      note: Page URL slug says 105 fl oz, but the 100 fl oz variant was selected
+      url: https://www.walmart.com/ip/Tide-Laundry-Detergent-Liquid-with-6X-Boosted-Cleaning-Power-Original-Scent-105-fl-oz/5926769723
+    quilted-northern-toilet-paper:
+      product: Quilted Northern Ultra Soft & Strong 2-Ply Toilet Paper, 12 Mega Rolls, 255 sheets/roll
+      price: 13.68
+      note: A 295-sheets/roll variant of the same 12 Mega Rolls pack was also
+        listed at the same $13.68; the 255-sheet variant matches the 3,060-sheet
+        reference
+      url: https://www.walmart.com/ip/Quilted-Northern-Ultra-Soft-Strong-2-Ply-Toilet-Paper-12-Mega-Rolls-255-Sheets-Per-Roll/19253819216
+    snuggle-dryer-sheets:
+      product: Snuggle Blue Sparkle Cuddle Up Fresh Dryer Sheets, 120 Count
+      price: 4.96
+      url: https://www.walmart.com/ip/Snuggle-Blue-Sparkle-Cuddle-Up-Fresh-Dryer-Sheets-120-Count/13908607
+    plastic-wrap-roll:
+      product: Glad Cling'N Seal Plastic Food Wrap, 200 sq ft Roll
+      price: 3.67
+      note: National-brand fallback — Saran Cling Plus was not stocked for
+        pickup ("No pickup results found"); it appeared only under "Available
+        for shipping" at $8.41, so the Glad fallback was used per
+        BASKET_SPEC.md
+      url: https://www.walmart.com/ip/Glad-Cling-N-Seal-Plastic-Food-Wrap-200-sq-ft-Roll/12442826
+    toy-soldiers:
+      product: Adventure Force Covert Ops Roleplay Set, 4 Pieces
+      price: 12.97
+      include_in_index: false
+      note: Substitute — Green Army Men were not stocked for pickup ("No pickup
+        results found"); the 36-pack was shipping-only at $10.99. This set was
+        the sole pickup result for the toy-soldier search; it is a toy
+        blaster/roleplay set, so treat the substitution with caution
+      url: https://www.walmart.com/ip/Adventure-Force-Covert-Ops-Roleplay-Set-4-Pieces/19355965073
+  total_9_items: 52.59
+  total_10_items: 65.56
+  total_9_items_normalized: 53.10
+  total_10_items_normalized: 66.07
+  store_type: national_chain
+  source: Walmart website
+  source_url: https://www.walmart.com
+- name: Publix
+  address: 2270 SW 27th Ave, Miami, FL 33145
+  latitude: 25.7489394
+  longitude: -80.2390344
+  note: Publix Super Market 127. There is NO Publix at the brief's example
+    address, 1830 Coral Way, Miami — Publix's own store locator returns no
+    store there; the nearest Publix (0.9 miles away) was used instead. Phone
+    (305) 445-9661. PRICES ARE THE OFFICIAL PICKUP STOREFRONT PRICES
+    (delivery.publix.com, Instacart-powered), NOT in-store shelf prices —
+    Publix states pickup prices are higher than in-store prices, so this
+    total is not directly comparable to the other stores' shelf totals.
+    9-item total $78.95 (normalized $79.67)
+  prices:
+    milk-1gal-whole:
+      product: Publix Milk, Whole, 1 gal, 128 fl oz
+      price: 4.41
+      url: https://delivery.publix.com/store/publix/products/324942-publix-milk-whole-1-ea
+    tropicana-oj-52oz:
+      product: Tropicana Pure Premium 100% Orange Juice Original, No Pulp, No Sugar Added, 46 fl oz
+      price: 5.53
+      normalized_price: 6.25
+      normalized_note: 46 fl oz at $5.53 → $0.1202/fl oz × 52 fl oz = $6.25
+      note: No 52 oz Tropicana stocked; Florida's Natural 52 fl oz at $5.69 is
+        a different brand
+      url: https://delivery.publix.com/store/publix/products/48118930-tropicana-100-orange-juice-no-pulp-46-fl-oz
+    wonder-bread-white-loaf:
+      product: Wonder Bread Classic White Sandwich Bread, Sliced White Bread, 20 oz
+      price: 3.51
+      note: A "Buy 1 get 1 free" promo was shown; $3.51 is the single-loaf
+        shelf price, the BOGO was NOT applied
+      url: https://delivery.publix.com/store/publix/products/3425518-wonder-bread-classic-white-bread-20-oz
+    kraft-mac-cheese-7.25oz:
+      product: Kraft Original Mac & Cheese Macaroni and Cheese Dinner, 7.25 oz
+      price: 1.93
+      url: https://delivery.publix.com/store/publix/products/16850770-kraft-original-macaroni-cheese-dinner-7-25-oz
+    stouffers-turkey-dinner:
+      product: Stouffer's Roast Turkey, 9.625 oz
+      price: 3.71
+      note: 16 oz Large Size also stocked at $6.87
+      url: https://delivery.publix.com/store/publix/products/93288-stouffer-s-roast-turkey-9-625-oz
+    tide-liquid:
+      product: Tide Liquid Detergent, Original, 80 Loads, 100 fl oz
+      price: 21.89
+      note: Page URL slug says 105 fl oz, but the 100 fl oz variant was selected
+      url: https://delivery.publix.com/store/publix/products/37005342-tide-liquid-laundry-detergent-105-fl-oz
+    quilted-northern-toilet-paper:
+      product: Quilted Northern Bathroom Tissue, Unscented, Mega Rolls, 2-Ply (Ultra Soft & Strong), 12 Mega Rolls, 255 sheets/roll
+      price: 22.39
+      note: Sheet count read from the enlarged pack image ("255 2-PLY SHEETS
+        PER ROLL"); detail text says "Mega 12 rolls = 48 regular rolls"
+      url: https://delivery.publix.com/store/publix/products/20968710-quilted-northern-bathroom-tissue-mega-rolls-2-ply-12-ea
+    snuggle-dryer-sheets:
+      product: Snuggle Fabric Softener Dryer Sheets, Blue Sparkle, 120 Count
+      price: 10.09
+      url: https://delivery.publix.com/store/publix/products/88861-snuggle-fabric-softener-dryer-sheets-120-ct
+    plastic-wrap-roll:
+      product: Glad Clingwrap Plastic Food Wrap, Winter Edition, 200 sq ft
+      price: 5.49
+      note: National-brand fallback — Saran Wrap returned "No results" and Glad
+        Cling'N Seal 200 sq ft also returned "No results" at this store, so
+        the stocked Glad 200 sq ft wrap (Clingwrap) was used; deviation from
+        the named Cling'N Seal fallback is flagged here
+      url: https://delivery.publix.com/store/publix/products/23062097-glad-clingwrap-54-200sf-sidekick-ea
+    toy-soldiers:
+      product: Hot Wheels Toy, Nissan, R390 GTI, 1 each
+      price: 1.83
+      include_in_index: false
+      note: Substitute — "Green Army Men" and "toy soldiers" both returned "No
+        results" at Publix; this single low-cost toy car was the cheapest
+        kid-appropriate plastic toy among the related results
+      url: https://delivery.publix.com/store/publix/products/219981-hot-wheels-toy-surf-n-turf-1-ea
+  total_9_items: 78.95
+  total_10_items: 80.78
+  total_9_items_normalized: 79.67
+  total_10_items_normalized: 81.50
+  store_type: regional_chain
+  source: Publix pickup storefront (delivery.publix.com, Instacart-powered) — Publix states pickup prices are higher than in-store prices
+  source_url: https://delivery.publix.com/store/publix/storefront
+totals:
+  cheapest_9_items: Walmart Miami — $52.59 (vs Publix — $78.95)
+  cheapest_9_items_normalized: Walmart Miami — $53.10 (vs Publix — $79.67)
+  with_toy_substitute: Walmart — $65.56 (vs Publix — $80.78)
+  with_toy_substitute_normalized: Walmart — $66.07 (vs Publix — $81.50)

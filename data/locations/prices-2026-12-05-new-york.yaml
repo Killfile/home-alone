@@ -1,0 +1,193 @@
+# Kevin's List - Home Alone grocery basket price check
+# Date: 2026-12-05 (Saturday)
+# Region: New York-Newark-Jersey City, NY-NJ
+# Source: each store's own website, with that store selected. Nothing bought.
+# Basket: the 10 items from Kevin McCallister's grocery run in Home Alone (1990).
+#   In-film total was $19.83 after a $1 coupon.
+# Notes: sizes and brands vary by store; substitutions are flagged per item.
+#   Prices are the sale / "Your Price" shown on the site that day, before tax.
+#   A price counts only if the item is available for pickup / in-store at that
+#   store. Shipping-only or marketplace listings are not store prices: the
+#   item is recorded as unpriced with a note. Walmart Secaucus Saran Wrap
+#   ($8.41 online-only) was not used; Glad Cling'N Seal 200 sq ft is the
+#   national-brand fallback for that store's wrap slot, per BASKET_SPEC.md.
+# Toy: kept in the file for authenticity, but EXCLUDED from national
+#   comparisons - the substitute toy varies by store and is not nationally
+#   comparable. Filter it out with include_in_index: false (see
+#   excluded_from_index below and the per-store toy entries). The
+#   total_9_items figure is the comparable index total.
+# Store types: national_chain (same everywhere, easy to pull), regional_chain,
+#   local (independent / single-area shops, harder to pull), online.
+#
+date: 2026-12-05
+region: New York-Newark-Jersey City, NY-NJ
+currency: USD
+basket: home-alone-1990
+items:
+- milk-1gal-whole
+- tropicana-oj-52oz
+- wonder-bread-white-loaf
+- kraft-mac-cheese-7.25oz
+- stouffers-turkey-dinner
+- tide-liquid
+- quilted-northern-toilet-paper
+- snuggle-dryer-sheets
+- plastic-wrap-roll
+- toy-soldiers
+excluded_from_index:
+- id: toy-soldiers
+  reason: Substitute toy varies by store; not nationally comparable. Kept in the file
+    for authenticity.
+stores:
+- name: Walmart
+  address: 400 Park Place, Secaucus, NJ 07094
+  latitude: 40.7929803
+  longitude: -74.0423136
+  note: Supercenter 3520; store selected as "My store" for Pickup. 9-item
+    total $42.87 (normalized $55.55)
+  prices:
+    milk-1gal-whole:
+      product: Great Value Whole Vitamin D Milk, Gallon, 128 fl oz
+      price: 4.48
+      url: https://www.walmart.com/ip/Great-Value-Whole-Vitamin-D-Milk-Gallon-Plastic-Jug-128-Fl-Oz/10450114
+    tropicana-oj-52oz:
+      product: Tropicana Pure Premium 100% Orange Juice, Original, No Pulp, 46 fl oz
+      price: 3.88
+      normalized_price: 4.39
+      normalized_note: 46 fl oz at $3.88 → $0.0843/fl oz × 52 fl oz = $4.39
+      note: Rollback. 52 oz out of stock at Secaucus (listed $3.38); 46 oz used
+      url: https://www.walmart.com/ip/Tropicana-Pure-Premium-100-Orange-Juice-Original-No-Pulp-nbsp-No-Sugar-Added-46-Fl-oz-Bottle/5512318310
+    wonder-bread-white-loaf:
+      product: Wonder Bread Classic White Sandwich Bread, 20 oz loaf
+      price: 2.47
+      url: https://www.walmart.com/ip/Wonder-Bread-Classic-White-Sandwich-Bread-Sliced-White-Bread-20-oz-Loaf-Shelf-Stable/37858875
+    kraft-mac-cheese-7.25oz:
+      product: Kraft Mac and Cheese, Original Flavor, 7.25 oz box
+      price: 1.24
+      url: https://www.walmart.com/ip/Kraft-Mac-and-Cheese-1-Box-for-Easy-Dinner-or-Dinner-Sides-Original-Flavor-No-Artificial-Flavors-Preservatives-or-Dyes-7-25-oz/10295756
+    stouffers-turkey-dinner:
+      product: Stouffer's Roast Turkey, Single Serve Frozen Meal, 9.625 oz
+      price: 3.47
+      url: https://www.walmart.com/ip/Stouffer-s-Roast-Turkey-Single-Serve-Frozen-Meal-Frozen-Turkey-Dinner-9-625-oz-frozen/10804761
+    tide-liquid:
+      product: Tide Laundry Detergent Liquid, 6X Boosted Clean, Original Scent, 29 fl oz, 23 loads
+      price: 4.97
+      normalized_price: 17.14
+      normalized_note: 29 fl oz at $4.97 → $0.1714/fl oz × 100 fl oz = $17.14
+      note: Pickup-available Original size; a 92 fl oz Original listing was
+        shipping-only
+      url: https://www.walmart.com/ip/Tide-Laundry-Detergent-Liquid-with-6X-Boosted-Cleaning-Power-Original-Scent-29-fl-oz-23-Loads/18051617578
+    quilted-northern-toilet-paper:
+      product: Quilted Northern Ultra Soft & Strong, 2-Ply, 12 Mega Rolls, 255 sheets/roll
+      price: 13.68
+      url: https://www.walmart.com/ip/Quilted-Northern-Ultra-Soft-Strong-2-Ply-Toilet-Paper-12-Mega-Rolls-255-Sheets-Per-Roll/19253819216
+    snuggle-dryer-sheets:
+      product: Snuggle Blue Sparkle Cuddle Up Fresh Dryer Sheets, 120 count
+      price: 4.96
+      url: https://www.walmart.com/ip/Snuggle-Blue-Sparkle-Cuddle-Up-Fresh-Dryer-Sheets-120-Count/13908607
+    plastic-wrap-roll:
+      product: Glad Cling'N Seal Food Wrap, 200 sq ft Roll
+      price: 3.72
+      note: National-brand fallback — Saran Cling Plus 200 sq ft $8.41
+        online-only, sold by marketplace seller JDT Essentials, not available
+        for pickup or delivery at Secaucus; Glad is the accepted fallback
+        per BASKET_SPEC.md
+      url: https://www.walmart.com/ip/Glad-Cling-N-Seal-Plastic-Food-Wrap-200-sq-ft-Roll/12442826
+    toy-soldiers:
+      product: Adventure Force Mini Military Vehicles with Lights and Sounds, 3 Pack
+      price: 12.98
+      include_in_index: false
+      note: Substitute — Green Army Men not available for pickup (shipping only
+        from $10.99)
+      url: https://www.walmart.com/ip/Adventure-Force-Mini-Military-Vehicles-with-Lights-and-Sounds-3-Pack/18884803917
+  total_9_items: 42.87
+  total_10_items: 55.85
+  total_9_items_normalized: 55.55
+  total_10_items_normalized: 68.53
+  store_type: national_chain
+  source: Walmart website
+  source_url: https://www.walmart.com
+- name: ShopRite
+  address: 900 Madison St, Hoboken, NJ 07030
+  latitude: 40.7495476
+  longitude: -74.0364395
+  note: ShopRite of Hoboken; nearest ShopRite to Secaucus in the site's store
+    search, selected as the Pickup store
+  prices:
+    milk-1gal-whole:
+      product: Bowl & Basket Whole Milk, one gallon
+      price: 4.79
+      url: https://www.shoprite.com/sm/pickup/rsid/118/product/bowl-&-basket-whole-milk-one-gallon-id-00041190467150
+    tropicana-oj-52oz:
+      product: Tropicana Pure Premium No Pulp 100% Orange Juice, 46 fl oz
+      price: 4.59
+      normalized_price: 5.19
+      normalized_note: 46 fl oz at $4.59 → $0.0998/fl oz × 52 fl oz = $5.19
+      note: No 52 oz stocked (sizes shown 46, 89, 11, 128 fl oz); 46 oz used
+      url: https://www.shoprite.com/sm/pickup/rsid/118/product/tropicana-pure-premium-no-pulp-100-orange-juice-46-fl-oz-id-00048500205716
+    wonder-bread-white-loaf:
+      product: Wonder Classic White Calcium Fortified Enriched Bread, 20 oz
+      price: 3.79
+      note: Price Plus Club Card price; also on sale 2 for $5.00 (=$2.50/loaf),
+        sale valid 11/29-12/05/2026. Total uses the $3.79 single-loaf Price Plus
+        price
+      url: https://www.shoprite.com/sm/pickup/rsid/118/product/wonder-classic-white-calcium-fortified-enriched-bread-20-oz-id-00072250011372
+    kraft-mac-cheese-7.25oz:
+      product: Kraft Original Mac & Cheese Macaroni and Cheese Dinner, 7.25 oz box
+      price: 1.29
+      was: 1.49
+      note: Locked-in price, sale valid 11/29-12/05/2026
+      url: https://www.shoprite.com/sm/pickup/rsid/118/product/kraft-original-mac-&-cheese-macaroni-and-cheese-dinner-725-oz-box-id-00021000658831
+    stouffers-turkey-dinner:
+      product: Stouffer's Roast Turkey, 9 5/8 oz
+      price: 4.19
+      url: https://www.shoprite.com/sm/pickup/rsid/118/product/stouffers-roast-turkey-9-oz-id-00013800101723
+    tide-liquid:
+      product: Tide Liquid Laundry Detergent, Original Scent, 80 fl oz, 64 loads
+      price: 12.99
+      was: 13.99
+      normalized_price: 16.24
+      normalized_note: 80 fl oz at $12.99 → $0.1624/fl oz × 100 fl oz = $16.24
+      note: On sale, sale valid 11/29-12/05/2026. 80 fl oz was the standard
+        Original size; 29 fl oz not stocked
+      url: https://www.shoprite.com/sm/pickup/rsid/118/product/tide-liquid-laundry-detergent-original-scent-80-fl-oz-64-loads-id-00030772121085
+    quilted-northern-toilet-paper:
+      product: Quilted Northern Ultra Soft & Strong 2-Ply Toilet Paper, 12 Mega Rolls, 295 sheets/roll
+      price: 16.99
+      normalized_price: 14.69
+      normalized_note: 3,540 sheets at $16.99 → $0.0048/sheet × 3,060 sheets = $14.69
+      note: Same variant as Walmart but 295 sheets/roll vs Walmart's 255
+      url: https://www.shoprite.com/sm/pickup/rsid/118/product/quilted-northern-ultra-soft-&-strong-2ply-toilet-paper-12-mega-rolls-295-sheets-per-roll-id-00042000946766
+    snuggle-dryer-sheets:
+      product: Snuggle Blue Sparkle Cuddle Up Fresh Dryer Sheets, 80 count
+      price: 4.79
+      normalized_price: 7.19
+      normalized_note: 80 sheets at $4.79 → $0.0599/sheet × 120 sheets = $7.19
+      note: 120 count not stocked; 80 count was the closest Blue Sparkle size
+      url: https://www.shoprite.com/sm/pickup/rsid/118/product/snuggle-blue-sparkle-cuddleup-fresh-dryer-sheets-80-count-id-00072613451111
+    plastic-wrap-roll:
+      product: Saran Cling Plus Clear 200 sq ft Plastic Wrap
+      price: 3.59
+      note: In-store price, same 200 sq ft size as Walmart's online-only listing
+      url: https://www.shoprite.com/sm/pickup/rsid/118/product/saran-cling-plus-clear-200-sq-ft-plastic-wrap-id-00025700002406
+    toy-soldiers:
+      product: Ja-Ru Army Command Big Bag with Jeep, 2 Tanks, Soldiers & Accessories, Age 4+, 40 count
+      price: 4.99
+      include_in_index: false
+      note: Substitute — Green Army Men not stocked; this set includes toy
+        soldiers
+      url: https://www.shoprite.com/sm/pickup/rsid/118/product/jaru-army-command-big-bag-with-jeep-2-tanks-soldiers-&-accessories-age-4-40-count-id-00075656004443
+  total_9_items: 57.01
+  total_10_items: 62.0
+  total_9_items_normalized: 60.96
+  total_10_items_normalized: 65.95
+  store_type: regional_chain
+  source: ShopRite website
+  source_url: https://www.shoprite.com
+totals:
+  cheapest_9_items: Walmart Secaucus — $42.87 (vs ShopRite Hoboken — $57.01)
+  priced_8_items: Walmart Secaucus — $39.15
+  priced_8_items_normalized: Walmart Secaucus — $51.83
+  with_toy_substitute: Walmart — $55.85 (vs ShopRite — $62.00)
+  cheapest_9_items_normalized: Walmart Secaucus — $55.55 (vs ShopRite Hoboken — $60.96)
+  with_toy_substitute_normalized: Walmart — $68.53 (vs ShopRite — $65.95)

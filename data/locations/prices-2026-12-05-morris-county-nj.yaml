@@ -1,0 +1,199 @@
+# Kevin's List - Home Alone grocery basket price check
+# Date: 2026-12-05 (Saturday)
+# Region: Morris County, NJ (county seat Morristown)
+# Source: each store's own website / official channel, with that store selected.
+#   Nothing bought.
+# Basket: the 10 items from Kevin McCallister's grocery run in Home Alone (1990).
+#   In-film total was $19.83 after a $1 coupon.
+# Notes: sizes and brands vary by store; substitutions are flagged per item.
+#   Prices are the sale / "Your Price" shown on the site that day, before tax.
+#   A price counts only if the item is available for pickup / in-store at that
+#   store. Shipping-only or marketplace listings are not store prices: the
+#   item is recorded as unpriced with a note (Walmart Saran Wrap was
+#   shipping-only, not used; Glad is the national-brand fallback).
+#   Digital coupons were NOT applied.
+#   Walmart was priced via the Walmart connector for ZIP 07960 (Morristown),
+#   fulfilled by delivery from the Rockaway Supercenter.
+#   ShopRite was priced from shoprite.com product pages with the ShopRite of
+#   Greater Morristown store selected (rsid 245). Its prices differ from the
+#   Hoboken store (rsid 118) priced the same day, confirming the store
+#   selection: milk $4.48 here vs $4.79 at Hoboken, OJ $4.49 vs $4.59.
+# Toy: kept in the file for authenticity, but EXCLUDED from national
+#   comparisons - the substitute toy varies by store and is not nationally
+#   comparable. Filter it out with include_in_index: false (see
+#   excluded_from_index below and the per-store toy entries). The
+#   total_9_items_normalized figure is the comparable index total (see
+#   METHODOLOGY.md section 5 — prices normalized to reference sizes by unit price).
+# Store types: national_chain (same everywhere, easy to pull), regional_chain,
+#   local (independent / single-area shops, harder to pull), online.
+#
+date: 2026-12-05
+region: Morris County, NJ
+currency: USD
+basket: home-alone-1990
+items:
+- milk-1gal-whole
+- tropicana-oj-52oz
+- wonder-bread-white-loaf
+- kraft-mac-cheese-7.25oz
+- stouffers-turkey-dinner
+- tide-liquid
+- quilted-northern-toilet-paper
+- snuggle-dryer-sheets
+- plastic-wrap-roll
+- toy-soldiers
+excluded_from_index:
+- id: toy-soldiers
+  reason: Substitute toy varies by store; not nationally comparable. Kept in the file
+    for authenticity.
+stores:
+- name: Walmart
+  address: 220 Enterprise Dr, Rockaway, NJ 07866
+  latitude: 40.90755
+  longitude: -74.56228
+  note: Supercenter (Rockaway) — in Morris County, about 9 miles from
+    Morristown. Prices via the Walmart connector for ZIP 07960, fulfilled
+    by delivery from the Rockaway store. 9-item total $53.84 (normalized $54.35)
+  prices:
+    milk-1gal-whole:
+      product: Great Value Whole Vitamin D Milk, Gallon
+      price: 4.48
+      url: https://www.walmart.com/ip/10450114
+    tropicana-oj-52oz:
+      product: Tropicana Pure Premium 100% Orange Juice Original, No Pulp, No Sugar Added, 46 fl oz
+      price: 3.88
+      normalized_price: 4.39
+      normalized_note: 46 fl oz at $3.88 → $0.0843/fl oz × 52 fl oz = $4.39
+      note: No 52 oz stocked for pickup/delivery
+      url: https://www.walmart.com/ip/5512318310
+    wonder-bread-white-loaf:
+      product: Wonder Bread Classic White Sandwich Bread, Sliced White Bread, 20 oz Loaf, Shelf-Stable
+      price: 2.47
+      url: https://www.walmart.com/ip/37858875
+    kraft-mac-cheese-7.25oz:
+      product: Kraft Mac and Cheese, 1 Box, for Easy Dinner or Dinner Sides, Original Flavor, No Artificial Flavors, Preservatives or Dyes, 7.25 oz
+      price: 1.24
+      url: https://www.walmart.com/ip/10295756
+    stouffers-turkey-dinner:
+      product: Stouffer's Roast Turkey, Single Serve Frozen Meal, Frozen Turkey Dinner, 9.625 oz (frozen)
+      price: 3.47
+      url: https://www.walmart.com/ip/10804761
+    tide-liquid:
+      product: Tide Laundry Detergent Liquid with 6X Boosted Cleaning Power, Original Scent, 100 fl oz, 80 Loads
+      price: 15.94
+      url: https://www.walmart.com/ip/5926769723
+    quilted-northern-toilet-paper:
+      product: Quilted Northern Ultra Soft & Strong 2-Ply Toilet Paper, 12 Mega Rolls, 255 Sheets Per Roll
+      price: 13.68
+      url: https://www.walmart.com/ip/19253819216
+    snuggle-dryer-sheets:
+      product: Snuggle Blue Sparkle Cuddle Up Fresh Dryer Sheets, 120 Count
+      price: 4.96
+      url: https://www.walmart.com/ip/13908607
+    plastic-wrap-roll:
+      product: Glad Cling'N Seal Food Wrap, 200 sq ft Roll
+      price: 3.72
+      note: National-brand fallback — Saran Cling Plus returned only
+        shipping-only marketplace listings (single roll $6.68), nothing for
+        pickup or delivery, so the Glad fallback was used per BASKET_SPEC.md
+      url: https://www.walmart.com/ip/12442826
+    toy-soldiers:
+      product: Hot Wheels 1:64 Scale Basic Toy Car or Truck (1 Car, Styles and Colors May Vary)
+      price: 1.28
+      include_in_index: false
+      note: Substitute — Green Army Men listings were shipping-only
+        marketplace items, none available for pickup or delivery; the
+        Hot Wheels basic car is the cheapest low-cost plastic toy for a kid
+      url: https://www.walmart.com/ip/34253677
+  total_9_items: 53.84
+  total_10_items: 55.12
+  total_9_items_normalized: 54.35
+  total_10_items_normalized: 55.63
+  store_type: national_chain
+  source: Walmart (connector, ZIP 07960)
+  source_url: https://www.walmart.com
+- name: ShopRite
+  address: 178 E Hanover Ave, Cedar Knolls, NJ 07927
+  latitude: 40.813689
+  longitude: -74.469031
+  note: ShopRite of Greater Morristown (Cedar Knolls, Hanover Township) —
+    the Morristown-area ShopRite, selected as the Pickup store on
+    shoprite.com (rsid 245). 9-item total $56.60 (normalized $60.54)
+  prices:
+    milk-1gal-whole:
+      product: Bowl & Basket Whole Milk, one gallon
+      price: 4.48
+      url: https://www.shoprite.com/sm/pickup/rsid/245/product/bowl-&-basket-whole-milk-one-gallon-id-00041190467150
+    tropicana-oj-52oz:
+      product: Tropicana Pure Premium No Pulp 100% Orange Juice, 46 fl oz
+      price: 4.49
+      normalized_price: 5.08
+      normalized_note: 46 fl oz at $4.49 → $0.0976/fl oz × 52 fl oz = $5.08
+      note: No 52 oz stocked; the 46 oz is the closest stocked Tropicana
+      url: https://www.shoprite.com/sm/pickup/rsid/245/product/tropicana-pure-premium-no-pulp-100-orange-juice-46-fl-oz-id-00048500205716
+    wonder-bread-white-loaf:
+      product: Wonder Classic White Calcium Fortified Enriched Bread, 20 oz
+      price: 3.79
+      note: Price Plus Club Card price; also on sale 2 for $5.00, sale valid
+        11/29-12/05/2026. Total uses the $3.79 single-loaf Price Plus price
+      url: https://www.shoprite.com/sm/pickup/rsid/245/product/wonder-classic-white-calcium-fortified-enriched-bread-20-oz-id-00072250011372
+    kraft-mac-cheese-7.25oz:
+      product: Kraft Original Mac & Cheese Macaroni and Cheese Dinner, 7.25 oz Box
+      price: 1.29
+      was: 1.49
+      note: Locked-in price, sale valid 11/29-12/05/2026
+      url: https://www.shoprite.com/sm/pickup/rsid/245/product/kraft-original-mac-&-cheese-macaroni-and-cheese-dinner-725-oz-box-id-00021000658831
+    stouffers-turkey-dinner:
+      product: Stouffer's Roast Turkey, 9.625 oz
+      price: 4.19
+      url: https://www.shoprite.com/sm/pickup/rsid/245/product/stouffers-roast-turkey-9-oz-id-00013800101723
+    tide-liquid:
+      product: Tide Liquid Laundry Detergent, Original Scent, 80 fl oz, 64 Loads
+      price: 12.99
+      was: 13.99
+      normalized_price: 16.24
+      normalized_note: 80 fl oz at $12.99 → $0.1624/fl oz × 100 fl oz = $16.24
+      note: On sale, sale valid 11/29-12/05/2026. No 100 oz stocked; the 80 oz
+        is the closest stocked size
+      url: https://www.shoprite.com/sm/pickup/rsid/245/product/tide-liquid-laundry-detergent-original-scent-80-fl-oz-64-loads-id-00030772121085
+    quilted-northern-toilet-paper:
+      product: Quilted Northern Ultra Soft & Strong 2-Ply Toilet Paper, 12 Mega Rolls, 295 Sheets Per Roll
+      price: 16.99
+      normalized_price: 14.69
+      normalized_note: 3,540 sheets at $16.99 → $0.0048/sheet × 3,060 sheets = $14.69
+      note: 295 sheets per roll × 12 rolls = 3,540 sheets, more than the
+        3,060-sheet reference, so the price normalizes down
+      url: https://www.shoprite.com/sm/pickup/rsid/245/product/quilted-northern-ultra-soft-&-strong-2ply-toilet-paper-12-mega-rolls-295-sheets-per-roll-id-00042000946766
+    snuggle-dryer-sheets:
+      product: Snuggle Blue Sparkle Cuddle-Up Fresh Dryer Sheets, 80 count
+      price: 4.79
+      normalized_price: 7.19
+      normalized_note: 80 sheets at $4.79 → $0.0599/sheet × 120 sheets = $7.19
+      note: 120 count not stocked; 80 count was the closest Blue Sparkle size
+      url: https://www.shoprite.com/sm/pickup/rsid/245/product/snuggle-blue-sparkle-cuddleup-fresh-dryer-sheets-80-count-id-00072613451111
+    plastic-wrap-roll:
+      product: Saran Cling Plus Clear 200 sq ft Plastic Wrap
+      price: 3.59
+      note: Saran stocked at this store, so no Glad fallback was needed
+      url: https://www.shoprite.com/sm/pickup/rsid/245/product/saran-cling-plus-clear-200-sq-ft-plastic-wrap-id-00025700002406
+    toy-soldiers:
+      product: Crayola Nontoxic Crayons, 24 count
+      price: 1.99
+      include_in_index: false
+      note: Substitute — no Green Army Men and no toy-soldier listing was
+        found at this store; the Ja-Ru Army Command set stocked at Hoboken
+        returned "product unavailable or missing from your store" here. The
+        crayons are the low-cost kid's item in stock on the store's site
+      url: https://www.shoprite.com/sm/pickup/rsid/245/product/crayola-crayons-24-ct-id-00071662000240
+  total_9_items: 56.6
+  total_10_items: 58.59
+  total_9_items_normalized: 60.54
+  total_10_items_normalized: 62.53
+  store_type: regional_chain
+  source: ShopRite website
+  source_url: https://www.shoprite.com
+totals:
+  cheapest_9_items: Walmart Rockaway — $53.84 (vs ShopRite Greater Morristown — $56.60)
+  cheapest_9_items_normalized: Walmart Rockaway — $54.35 (vs ShopRite Greater Morristown — $60.54)
+  with_toy_substitute: Walmart — $55.12 (vs ShopRite — $58.59)
+  with_toy_substitute_normalized: Walmart — $55.63 (vs ShopRite — $62.53)

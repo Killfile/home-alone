@@ -1,0 +1,204 @@
+# Kevin's List - Home Alone grocery basket price check
+# Date: 2026-12-05 (Saturday)
+# Region: Omaha-Council Bluffs, NE-IA
+# Source: each store's own website / official channel, with that store selected.
+#   Nothing bought.
+# Basket: the 10 items from Kevin McCallister's grocery run in Home Alone (1990).
+#   In-film total was $19.83 after a $1 coupon.
+# Notes: sizes and brands vary by store; substitutions are flagged per item.
+#   Prices are the sale / "Your Price" shown on the site that day, before tax.
+#   A price counts only if the item is available for pickup / in-store at that
+#   store. Shipping-only or marketplace listings are not store prices: the
+#   item is recorded as unpriced with a note (Walmart Saran Wrap was
+#   shipping-only, not used; Glad is the national-brand fallback).
+#   Digital coupons were NOT applied.
+#   Hy-Vee's Aisles Online pages as fetched do not expose which store is
+#   selected; prices below are the list prices as published on Hy-Vee's own
+#   site that day, products shown InStock (same caveat as the Minneapolis
+#   Hy-Vee check, 2026-12-05). The Hy-Vee milk and bread prices are from
+#   Hy-Vee's own category/brand listings (no standalone product page is
+#   indexed for those two items); the milk price was corroborated across
+#   multiple crawls of the milk listing.
+# Toy: kept in the file for authenticity, but EXCLUDED from national
+#   comparisons - the substitute toy varies by store and is not nationally
+#   comparable. Filter it out with include_in_index: false (see
+#   excluded_from_index below and the per-store toy entries). The
+#   total_9_items_normalized figure is the comparable index total (see
+#   METHODOLOGY.md section 5 — prices normalized to reference sizes by unit price).
+# Store types: national_chain (same everywhere, easy to pull), regional_chain,
+#   local (independent / single-area shops, harder to pull), online.
+#
+date: 2026-12-05
+region: Omaha-Council Bluffs, NE-IA
+currency: USD
+basket: home-alone-1990
+items:
+- milk-1gal-whole
+- tropicana-oj-52oz
+- wonder-bread-white-loaf
+- kraft-mac-cheese-7.25oz
+- stouffers-turkey-dinner
+- tide-liquid
+- quilted-northern-toilet-paper
+- snuggle-dryer-sheets
+- plastic-wrap-roll
+- toy-soldiers
+excluded_from_index:
+- id: toy-soldiers
+  reason: Substitute toy varies by store; not nationally comparable. Kept in the file
+    for authenticity.
+stores:
+- name: Walmart
+  address: 1606 S 72nd St, Omaha, NE 68124
+  latitude: 41.244287
+  longitude: -96.025379
+  note: Supercenter (S 72nd St, store 4358) — in ZIP 68124. Prices via the
+    Walmart connector for ZIP 68124, delivery from the store. 9-item total
+    $52.54 (normalized $53.05)
+  prices:
+    milk-1gal-whole:
+      product: Great Value Whole Vitamin D Milk, Gallon, 128 fl oz
+      price: 3.18
+      url: https://www.walmart.com/ip/10450114
+    tropicana-oj-52oz:
+      product: Tropicana Pure Premium 100% Orange Juice Original, No Pulp, No Sugar Added, 46 fl oz
+      price: 3.88
+      was: 4.34
+      normalized_price: 4.39
+      normalized_note: 46 fl oz at $3.88 → $0.0843/fl oz × 52 fl oz = $4.39
+      note: No 52 oz stocked for pickup/delivery
+      url: https://www.walmart.com/ip/5512318310
+    wonder-bread-white-loaf:
+      product: Wonder Bread Classic White Sandwich Bread, Sliced White Bread, 20 oz Loaf, Shelf-Stable
+      price: 2.47
+      url: https://www.walmart.com/ip/37858875
+    kraft-mac-cheese-7.25oz:
+      product: Kraft Mac and Cheese, 1 Box, for Easy Dinner or Dinner Sides, Original Flavor, No Artificial Flavors, Preservatives or Dyes, 7.25 oz
+      price: 1.24
+      url: https://www.walmart.com/ip/10295756
+    stouffers-turkey-dinner:
+      product: Stouffer's Roast Turkey, Single Serve Frozen Meal, Frozen Turkey Dinner, 9.625 oz (frozen)
+      price: 3.47
+      url: https://www.walmart.com/ip/10804761
+    tide-liquid:
+      product: Tide Laundry Detergent Liquid with 6X Boosted Cleaning Power, Original Scent, 100 fl oz, 80 Loads
+      price: 15.94
+      url: https://www.walmart.com/ip/5926769723
+    quilted-northern-toilet-paper:
+      product: Quilted Northern Ultra Soft & Strong 2-Ply Toilet Paper, 12 Mega Rolls, 255 Sheets Per Roll
+      price: 13.68
+      note: 255 sheets per roll × 12 rolls = 3,060 sheets, the reference size,
+        so no normalization is needed
+      url: https://www.walmart.com/ip/19253819216
+    snuggle-dryer-sheets:
+      product: Snuggle Blue Sparkle Cuddle Up Fresh Dryer Sheets, 120 Count
+      price: 4.96
+      url: https://www.walmart.com/ip/13908607
+    plastic-wrap-roll:
+      product: Glad Cling'N Seal Food Wrap, 200 sq ft Roll
+      price: 3.72
+      note: National-brand fallback — Saran Cling Plus returned only
+        shipping-only listings (single roll $6.68), nothing for pickup or
+        delivery, so the Glad fallback was used per BASKET_SPEC.md
+      url: https://www.walmart.com/ip/12442826
+    toy-soldiers:
+      product: Hot Wheels 1:64 Scale Basic Toy Car or Truck (1 Car, Styles and Colors May Vary)
+      price: 1.28
+      include_in_index: false
+      note: Substitute — Green Army Men listings were shipping-only
+        marketplace items, none available for pickup or delivery; the
+        Hot Wheels basic car is the cheapest low-cost plastic toy for a kid
+      url: https://www.walmart.com/ip/34253677
+  total_9_items: 52.54
+  total_10_items: 53.82
+  total_9_items_normalized: 53.05
+  total_10_items_normalized: 54.33
+  store_type: national_chain
+  source: Walmart (connector, ZIP 68124)
+  source_url: https://www.walmart.com
+- name: Hy-Vee
+  address: 8809 W Center Rd, Omaha, NE 68124
+  latitude: 41.232919
+  longitude: -96.051379
+  note: Hy-Vee (Omaha No. 3, W Center Rd, store 1469). Prices are Hy-Vee's
+    published Aisles Online list prices as read from hy-vee.com product
+    pages today; the pages do not expose which store is selected, so these
+    are not confirmed as pinned to this specific store (see file header).
+    9-item total $61.12 (normalized $68.26)
+  prices:
+    milk-1gal-whole:
+      product: Anderson Erickson Whole Milk Gallon
+      price: 5.32
+      note: Price from Hy-Vee's own milk listing (no standalone product page
+        is indexed for this item); Anderson Erickson is the Iowa dairy
+        Hy-Vee stocks in Omaha. Milk carries no brand constraint in the
+        basket spec
+      url: https://www.hy-vee.com/aisles-online/browse/dairy/milk?li=2869495
+    tropicana-oj-52oz:
+      product: Tropicana Pure Premium Original No Pulp 100% Orange Juice, 46 Fl Oz Bottle
+      price: 4.98
+      normalized_price: 5.63
+      normalized_note: 46 fl oz at $4.98 → $0.1083/fl oz × 52 fl oz = $5.63
+      note: No 52 oz stocked; the 46 oz is the closest stocked size
+      url: https://www.hy-vee.com/aisles-online/p/3976876/tropicana-pure-premium-original-no-pulp-100-orange-juice-46-fl-oz-bottle
+    wonder-bread-white-loaf:
+      product: Sara Lee Classic Bread, 20 oz
+      price: 3.79
+      note: National-brand fallback per BASKET_SPEC.md — the Wonder 20 oz
+        loaf's price was not separately verifiable on Hy-Vee today (only
+        the 12 oz Wonder mini loaf has an indexed product page), so Sara
+        Lee Classic Bread 20 oz was used; price from Hy-Vee's own Sara Lee
+        brand listing
+      url: https://www.hy-vee.com/aisles-online/brands/sara-lee/bread/lunchbox?adInteractionId=01a02402-9c05-7000-b6ee-b7cd6b711819
+    kraft-mac-cheese-7.25oz:
+      product: Kraft Original Flavor Dinners-Dry 7.25 oz
+      price: 1.24
+      url: https://www.hy-vee.com/aisles-online/p/41912/Kraft-Original-Mac-and-Cheese-Macaroni-and-Cheese-Dinner
+    stouffers-turkey-dinner:
+      product: Stouffer's Roast Turkey, Single Serve, Frozen Turkey Dinner, Single Frozen Meals, 9.625 oz
+      price: 3.99
+      url: https://www.hy-vee.com/aisles-online/p/38254/Stouffers-Roast-Turkey-Frozen-Meal
+    tide-liquid:
+      product: Tide Liquid Laundry Detergent, Original Scent, 80 Loads, 100 fl oz
+      price: 15.94
+      url: https://www.hy-vee.com/aisles-online/p/3913805/tide-liquid-laundry-detergent-original-scent-80-loads-100-fl-oz-boosted-clean-even-in-cold-water-laundry-soap-concentrated-liquid-detergent
+    quilted-northern-toilet-paper:
+      product: Quilted Northern Ultra Soft & Strong Toilet Paper, 12 Mega Rolls, 255 sheets per roll
+      price: 15.88
+      note: 255 sheets per roll × 12 rolls = 3,060 sheets, the reference size,
+        so no normalization is needed (sheet count from Hy-Vee's product
+        attributes, "255 Sheets x 12")
+      url: https://www.hy-vee.com/aisles-online/p/4234892/quilted-northern-ultra-soft-and-strong-toilet-paper-12-mega-rolls
+    snuggle-dryer-sheets:
+      product: Snuggle Fabric Softener Dryer Sheets, Blue Sparkle, 80 Count
+      price: 6.99
+      normalized_price: 10.49
+      normalized_note: 80 ct at $6.99 → $0.0874/sheet × 120 sheets = $10.49
+      note: No 120 ct stocked; the 80 ct is the closest stocked size
+      url: https://www.hy-vee.com/aisles-online/p/20012/snuggle-fabric-softener-dryer-sheets-blue-sparkle-80-count
+    plastic-wrap-roll:
+      product: Saran Premium Wrap, 100 sq ft, 1 ea
+      price: 2.99
+      normalized_price: 5.98
+      normalized_note: 100 sq ft at $2.99 → $0.0299/sq ft × 200 sq ft = $5.98
+      note: Only the 100 sq ft Saran stocked; no 200 sq ft Saran at Hy-Vee
+      url: https://www.hy-vee.com/aisles-online/p/5999
+    toy-soldiers:
+      product: Hot Wheels Toy, Custom '53 Chevy, 3+
+      price: 1.99
+      include_in_index: false
+      note: Substitute — no Green Army Men found on hy-vee.com; the cheapest
+        low-cost single die-cast toy car for a kid
+      url: https://www.hy-vee.com/aisles-online/p/3643446/hot-wheels-toy-custom-53-chevy-3
+  total_9_items: 61.12
+  total_10_items: 63.11
+  total_9_items_normalized: 68.26
+  total_10_items_normalized: 70.25
+  store_type: regional_chain
+  source: Hy-Vee website (Aisles Online)
+  source_url: https://www.hy-vee.com/aisles-online/
+totals:
+  cheapest_9_items: Walmart S 72nd St — $52.54 (vs Hy-Vee W Center Rd — $61.12)
+  cheapest_9_items_normalized: Walmart S 72nd St — $53.05 (vs Hy-Vee W Center Rd — $68.26)
+  with_toy_substitute: Walmart — $53.82 (vs Hy-Vee — $63.11)
+  with_toy_substitute_normalized: Walmart — $54.33 (vs Hy-Vee — $70.25)

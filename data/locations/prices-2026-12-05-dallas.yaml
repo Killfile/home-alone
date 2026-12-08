@@ -1,0 +1,190 @@
+# Kevin's List - Home Alone grocery basket price check
+# Date: 2026-12-05 (Saturday)
+# Region: Dallas-Fort Worth-Arlington, TX
+# Source: each store's own website, with that store selected. Nothing bought.
+# Basket: the 10 items from Kevin McCallister's grocery run in Home Alone (1990).
+#   In-film total was $19.83 after a $1 coupon.
+# Notes: sizes and brands vary by store; substitutions are flagged per item.
+#   Prices are the sale / "Your Price" shown on the site that day, before tax.
+#   A price counts only if the item is available for pickup / in-store at that
+#   store. Shipping-only or marketplace listings are not store prices: the
+#   item is recorded as unpriced with a note. Walmart Saran Wrap ($8.41
+#   shipping-only) was not used; Glad Cling'N Seal 200 sq ft is the
+#   national-brand fallback for the wrap slot at both stores, per
+#   BASKET_SPEC.md.
+#   Kroger digital coupons were NOT applied (they require signing in and
+#   clipping).
+#   Tom Thumb (522 Royal Ln, Dallas) was the first regional store attempted,
+#   but its product search never returned results — the page stayed on an
+#   endless loading spinner — so per the project rules it was skipped and
+#   Kroger used instead. No prices are reported for Tom Thumb.
+#   Walmart's site intermittently reverted the store to Long Beach, CA on
+#   reloads; the Dallas N Coit store was re-selected and each price re-verified
+#   with Dallas shown as the pickup store.
+# Toy: kept in the file for authenticity, but EXCLUDED from national
+#   comparisons - the substitute toy varies by store and is not nationally
+#   comparable. Filter it out with include_in_index: false (see
+#   excluded_from_index below and the per-store toy entries). The
+#   total_9_items_normalized figure is the comparable index total (see
+#   METHODOLOGY.md section 5 — prices normalized to reference sizes by unit price).
+# Store types: national_chain (same everywhere, easy to pull), regional_chain,
+#   local (independent / single-area shops, harder to pull), online.
+#
+date: 2026-12-05
+region: Dallas-Fort Worth-Arlington, TX
+currency: USD
+basket: home-alone-1990
+items:
+- milk-1gal-whole
+- tropicana-oj-52oz
+- wonder-bread-white-loaf
+- kraft-mac-cheese-7.25oz
+- stouffers-turkey-dinner
+- tide-liquid
+- quilted-northern-toilet-paper
+- snuggle-dryer-sheets
+- plastic-wrap-roll
+- toy-soldiers
+excluded_from_index:
+- id: toy-soldiers
+  reason: Substitute toy varies by store; not nationally comparable. Kept in the file
+    for authenticity.
+stores:
+- name: Walmart
+  address: 15757 Coit Rd, Dallas, TX 75248
+  latitude: 32.963411
+  longitude: -96.770343
+  note: Supercenter, Dallas N Coit; Pickup at this store. 9-item total $52.10
+    (normalized $52.61)
+  prices:
+    milk-1gal-whole:
+      product: Great Value Whole Vitamin D Milk, Gallon, 128 fl oz
+      price: 2.74
+      url: https://www.walmart.com/ip/Great-Value-Whole-Vitamin-D-Milk-Gallon-Plastic-Jug-128-Fl-Oz/10450114
+    tropicana-oj-52oz:
+      product: Tropicana Pure Premium 100% Orange Juice, Original, No Pulp, 46 fl oz
+      price: 3.88
+      was: 4.34
+      normalized_price: 4.39
+      normalized_note: 46 fl oz at $3.88 → $0.0843/fl oz × 52 fl oz = $4.39
+      note: Rollback. 52 oz not stocked in the standard variety; the only 52 oz
+        listing, Tropicana Low Acid, was $3.38 and out of stock; 46 oz used
+      url: https://www.walmart.com/ip/Tropicana-Pure-Premium-100-Orange-Juice-Original-No-Pulp-nbsp-No-Sugar-Added-46-Fl-oz-Bottle/5512318310
+    wonder-bread-white-loaf:
+      product: Wonder Classic White Sandwich Bread, 20 oz loaf
+      price: 2.47
+      url: https://www.walmart.com/ip/Wonder-Bread-Classic-White-Sandwich-Bread-Sliced-White-Bread-20-oz-Loaf-Shelf-Stable/37858875
+    kraft-mac-cheese-7.25oz:
+      product: Kraft Mac and Cheese, Original, 7.25 oz box
+      price: 1.24
+      url: https://www.walmart.com/ip/Kraft-Mac-and-Cheese-1-Box-for-Easy-Dinner-or-Dinner-Sides-Original-Flavor-No-Artificial-Flavors-Preservatives-or-Dyes-7-25-oz/10295756
+    stouffers-turkey-dinner:
+      product: Stouffer's Roast Turkey, Single Serve Frozen Meal, 9.625 oz
+      price: 3.47
+      url: https://www.walmart.com/ip/Stouffer-s-Roast-Turkey-Single-Serve-Frozen-Meal-Frozen-Turkey-Dinner-9-625-oz-frozen/10804761
+    tide-liquid:
+      product: Tide Laundry Detergent Liquid, Original Scent, 100 fl oz, 80 loads
+      price: 15.94
+      note: Page URL slug says 105 fl oz; product listed as 100 fl oz
+      url: https://www.walmart.com/ip/Tide-Laundry-Detergent-Liquid-Original-Scent-105-fl-oz-80-Loads-HE-Compatible/5926769723
+    quilted-northern-toilet-paper:
+      product: Quilted Northern Ultra Soft & Strong, 2-Ply, 12 Mega Rolls, 255 sheets/roll
+      price: 13.68
+      url: https://www.walmart.com/ip/Quilted-Northern-Ultra-Soft-Strong-2-Ply-Toilet-Paper-12-Mega-Rolls-255-Sheets-Per-Roll/19253819216
+    snuggle-dryer-sheets:
+      product: Snuggle Blue Sparkle Cuddle Up Fresh Dryer Sheets, 120 count
+      price: 4.96
+      url: https://www.walmart.com/ip/Snuggle-Blue-Sparkle-Cuddle-Up-Fresh-Dryer-Sheets-120-Count/13908607
+    plastic-wrap-roll:
+      product: Glad Cling'N Seal Food Wrap, 200 sq ft Roll
+      price: 3.72
+      note: National-brand fallback — Saran Cling Plus 200 sq ft $8.41
+        shipping-only, not available for pickup ("No pickup results found");
+        Glad is the accepted fallback per BASKET_SPEC.md
+      url: https://www.walmart.com/ip/Glad-Cling-N-Seal-Plastic-Food-Wrap-200-sq-ft-Roll/12442826
+    toy-soldiers:
+      product: Green Army Men Toy Soldiers, 36-pack
+      price: 10.99
+      include_in_index: false
+      note: Shipping-only, no pickup results at this store
+      url: https://www.walmart.com/ip/Green-Army-Men-Toy-Soldiers-36-Pack-Classic-Military-Action-Figures-Kids-Plastic-Army-Toys-Set-Battle-Play-Party-Favors-Cake-Toppers-Goodie-Bags/18723309792
+  total_9_items: 52.10
+  total_10_items: 63.09
+  total_9_items_normalized: 52.61
+  total_10_items_normalized: 63.60
+  store_type: national_chain
+  source: Walmart website
+  source_url: https://www.walmart.com
+- name: Kroger
+  address: 5665 E Mockingbird Ln, Dallas, TX 75206
+  latitude: 32.838144
+  longitude: -96.770625
+  note: Pickup at this store. 9-item total $56.57 (normalized $57.19)
+  prices:
+    milk-1gal-whole:
+      product: Kroger Vitamin D Whole Milk, Gallon, 1 gal
+      price: 3.29
+      url: https://www.kroger.com/p/kroger-vitamin-d-whole-milk-gallon/0001111040101
+    tropicana-oj-52oz:
+      product: Tropicana Pure Premium Original No Pulp, 46 fl oz
+      price: 4.79
+      normalized_price: 5.41
+      normalized_note: 46 fl oz at $4.79 → $0.1041/fl oz × 52 fl oz = $5.41
+      note: No 52 oz Tropicana listed at this store; 46 oz used
+      url: https://www.kroger.com/p/tropicana-pure-premium-original-no-pulp-no-sugar-added-100-orange-juice/0004850020571
+    wonder-bread-white-loaf:
+      product: Wonder Classic White Bread, 20 oz
+      price: 2.79
+      url: https://www.kroger.com/p/wonder-classic-white-bread/0007225001137
+    kraft-mac-cheese-7.25oz:
+      product: Kraft Original Mac & Cheese, 7.25 oz
+      price: 1.25
+      was: 1.29
+      note: Sale; also "4 for $5.00"
+      url: https://www.kroger.com/p/kraft-original-mac-cheese/0002100065883
+    stouffers-turkey-dinner:
+      product: Stouffer's Roast Turkey Frozen Meal, 9.625 oz
+      price: 3.69
+      url: https://www.kroger.com/p/stouffer-s-roast-turkey-frozen-meal/0001380010172
+    tide-liquid:
+      product: Tide Original Scent Liquid Laundry Detergent, 100 fl oz
+      price: 15.99
+      url: https://www.kroger.com/p/tide-original-scent-liquid-laundry-detergent/0003077212104
+    quilted-northern-toilet-paper:
+      product: Quilted Northern Ultra Soft & Strong Toilet Paper, 12 Mega Rolls
+      price: 14.99
+      note: Sheet count not recorded, so this price is not normalized (see
+        METHODOLOGY.md section 5)
+      url: https://www.kroger.com/p/quilted-northern-ultra-soft-strong-toilet-paper-12-mega-rolls/0004200094676
+    snuggle-dryer-sheets:
+      product: Snuggle Dryer Sheets Blue Sparkle Cuddle Up Fresh Scent, 120 ct
+      price: 5.49
+      was: 6.79
+      url: https://www.kroger.com/p/snuggle-dryer-sheets-blue-sparkle-cuddle-up-fresh-scent/0007261345115
+    plastic-wrap-roll:
+      product: Glad Cling N Seal Plastic Food Wrap, 200 sf
+      price: 4.29
+      was: 4.49
+      note: National-brand fallback — Saran Wrap not carried at this Kroger
+        (search returned only Glad/Reynolds/Kroger wraps, no Saran in the
+        brand filter); Glad is the accepted fallback per BASKET_SPEC.md
+      url: https://www.kroger.com/p/glad-cling-n-seal-plastic-food-wrap/0001258700020
+    toy-soldiers:
+      product: Hot Wheels XL Car Assortment, 1 each
+      price: 4.99
+      include_in_index: false
+      note: Substitute — Green Army Men not stocked; low-cost plastic toy,
+        pickup available, Aisle 20
+      url: https://www.kroger.com/p/hot-wheels-xl-car-assortment/0019473535182
+  total_9_items: 56.57
+  total_10_items: 61.56
+  total_9_items_normalized: 57.19
+  total_10_items_normalized: 62.18
+  store_type: regional_chain
+  source: Kroger website
+  source_url: https://www.kroger.com
+totals:
+  cheapest_9_items: Walmart Dallas N Coit — $52.10 (vs Kroger Mockingbird — $56.57)
+  cheapest_9_items_normalized: Walmart Dallas N Coit — $52.61 (vs Kroger Mockingbird — $57.19)
+  with_toy_substitute: Walmart — $63.09 (vs Kroger — $61.56)
+  with_toy_substitute_normalized: Walmart — $63.60 (vs Kroger — $62.18)

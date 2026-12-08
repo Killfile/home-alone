@@ -1,0 +1,148 @@
+# Kevin's List - Home Alone grocery basket price check
+# Date: 2026-12-05 (Saturday)
+# Region: Texas County, OK (county seat Guymon)
+# Source: each store's own website / official channel, with that store selected.
+#   Nothing bought.
+# Basket: the 10 items from Kevin McCallister's grocery run in Home Alone (1990).
+#   In-film total was $19.83 after a $1 coupon.
+# Notes: sizes and brands vary by store; substitutions are flagged per item.
+#   Prices are the sale / "Your Price" shown on the site that day, before tax.
+#   A price counts only if the item is available for pickup / in-store at that
+#   store. Shipping-only or marketplace listings are not store prices: the
+#   item is recorded as unpriced with a note (Walmart Saran Wrap was
+#   shipping-only, not used; Glad is the national-brand fallback).
+#   Digital coupons were NOT applied.
+#   Walmart was priced via the Walmart connector for ZIP 73942, which serves
+#   the Guymon Supercenter, store 1437, the only Walmart in Texas County.
+#   Wonder Bread was not stocked as a Walmart-sold item for pickup or
+#   delivery at Guymon (only marketplace sellers at inflated prices), so the
+#   national-brand fallback Sara Lee Classic White 20 oz was used.
+#   The second store could not be priced: the Homeland at 1402 N Main St,
+#   Guymon, is closed (the address now houses Anytime Fitness), and the
+#   local substitute, Nuestra Tierra Supermarket, has no online pricing and
+#   its domain now serves an unrelated Chinese pharmaceutical site. See the
+#   Homeland entry below and rollout-failures.md.
+# Toy: kept in the file for authenticity, but EXCLUDED from national
+#   comparisons - the substitute toy varies by store and is not nationally
+#   comparable. Filter it out with include_in_index: false (see
+#   excluded_from_index below and the per-store toy entries). The
+#   total_9_items_normalized figure is the comparable index total (see
+#   METHODOLOGY.md section 5 — prices normalized to reference sizes by unit price).
+# Store types: national_chain (same everywhere, easy to pull), regional_chain,
+#   local (independent / single-area shops, harder to pull), online.
+#
+date: 2026-12-05
+region: Texas County, OK
+currency: USD
+basket: home-alone-1990
+items:
+- milk-1gal-whole
+- tropicana-oj-52oz
+- wonder-bread-white-loaf
+- kraft-mac-cheese-7.25oz
+- stouffers-turkey-dinner
+- tide-liquid
+- quilted-northern-toilet-paper
+- snuggle-dryer-sheets
+- plastic-wrap-roll
+- toy-soldiers
+excluded_from_index:
+- id: toy-soldiers
+  reason: Substitute toy varies by store; not nationally comparable. Kept in the file
+    for authenticity.
+stores:
+- name: Walmart
+  address: 2600 N Highway 64, Guymon, OK 73942
+  latitude: 36.705461
+  longitude: -101.487969
+  note: Supercenter (Guymon, store 1437) — the only Walmart in Texas County.
+    Prices via the Walmart connector for ZIP 73942, fulfilled by delivery
+    from the Guymon store. 9-item total $53.98 (normalized $54.49)
+  prices:
+    milk-1gal-whole:
+      product: Great Value Whole Vitamin D Milk, Gallon, 128 fl oz
+      price: 4.27
+      url: https://www.walmart.com/ip/10450114
+    tropicana-oj-52oz:
+      product: Tropicana Pure Premium 100% Orange Juice Original, No Pulp, No Sugar Added, 46 fl oz
+      price: 3.88
+      was: 4.34
+      normalized_price: 4.39
+      normalized_note: 46 fl oz at $3.88 → $0.0843/fl oz × 52 fl oz = $4.39
+      note: No 52 oz stocked for pickup/delivery
+      url: https://www.walmart.com/ip/5512318310
+    wonder-bread-white-loaf:
+      product: Sara Lee Classic Bread, 20 oz
+      price: 2.82
+      note: National-brand fallback — Wonder Bread was not stocked as a
+        Walmart-sold item for pickup or delivery at Guymon, only marketplace
+        sellers at inflated prices, so Sara Lee Classic White was used per
+        BASKET_SPEC.md
+      url: https://www.walmart.com/ip/10533915
+    kraft-mac-cheese-7.25oz:
+      product: Kraft Mac and Cheese, 1 Box, for Easy Dinner or Dinner Sides, Original Flavor, No Artificial Flavors, Preservatives or Dyes, 7.25 oz
+      price: 1.24
+      url: https://www.walmart.com/ip/10295756
+    stouffers-turkey-dinner:
+      product: Stouffer's Roast Turkey, Single Serve Frozen Meal, Frozen Turkey Dinner, 9.625 oz (frozen)
+      price: 3.47
+      url: https://www.walmart.com/ip/10804761
+    tide-liquid:
+      product: Tide Laundry Detergent Liquid with 6X Boosted Cleaning Power, Original Scent, 100 fl oz, 80 Loads
+      price: 15.94
+      url: https://www.walmart.com/ip/5926769723
+    quilted-northern-toilet-paper:
+      product: Quilted Northern Ultra Soft & Strong 2-Ply Toilet Paper, 12 Mega Rolls, 255 Sheets Per Roll
+      price: 13.68
+      url: https://www.walmart.com/ip/19253819216
+    snuggle-dryer-sheets:
+      product: Snuggle Blue Sparkle Cuddle Up Fresh Dryer Sheets, 120 Count
+      price: 4.96
+      url: https://www.walmart.com/ip/13908607
+    plastic-wrap-roll:
+      product: Glad Cling'N Seal Food Wrap, 200 sq ft Roll
+      price: 3.72
+      note: National-brand fallback — Saran Cling Plus returned only
+        shipping-only marketplace listings (single roll $6.68), nothing for
+        pickup or delivery, so the Glad fallback was used per BASKET_SPEC.md
+      url: https://www.walmart.com/ip/12442826
+    toy-soldiers:
+      product: Hot Wheels 1:64 Scale Basic Toy Car or Truck (1 Car, Styles and Colors May Vary)
+      price: 1.28
+      include_in_index: false
+      note: Substitute — Green Army Men listings were shipping-only
+        marketplace items, none available for pickup or delivery; the
+        Hot Wheels basic car is the cheapest low-cost plastic toy for a kid
+      url: https://www.walmart.com/ip/34253677
+  total_9_items: 53.98
+  total_10_items: 55.26
+  total_9_items_normalized: 54.49
+  total_10_items_normalized: 55.77
+  store_type: national_chain
+  source: Walmart (connector, ZIP 73942)
+  source_url: https://www.walmart.com
+- name: Homeland
+  address: 1402 N Main St, Guymon, OK 73942
+  latitude: 36.69208
+  longitude: -101.48234
+  note: NOT PRICED — the Homeland at 1402 N Main St, Guymon, is closed. The
+    address now houses Anytime Fitness (1402-B Main St) and no Guymon
+    Homeland appears in current listings. Homeland's own site is a JS app
+    with no per-item prices reachable by text fetch. The local substitute,
+    Nuestra Tierra Supermarket at 412 US-54, Guymon, has no online pricing
+    and its domain now serves an unrelated Chinese pharmaceutical site, so
+    it could not be priced either. A retry on another day may find a local
+    grocer with reachable online prices.
+  prices: {}
+  total_9_items: null
+  total_10_items: null
+  total_9_items_normalized: null
+  total_10_items_normalized: null
+  store_type: regional_chain
+  source: Homeland website - store closed, not priced
+  source_url: https://homelandstores.com/
+totals:
+  cheapest_9_items: Walmart — $53.98 (Homeland not priced)
+  cheapest_9_items_normalized: Walmart — $54.49 (Homeland not priced)
+  with_toy_substitute: Walmart — $55.26
+  with_toy_substitute_normalized: Walmart — $55.77

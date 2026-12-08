@@ -1,0 +1,200 @@
+# Kevin's List - Home Alone grocery basket price check
+# Date: 2026-12-05 (Saturday)
+# Region: Clatsop County, OR (county seat Astoria)
+# Source: each store's own website / official channel, with that store selected
+#   where possible. Nothing bought.
+# Basket: the 10 items from Kevin McCallister's grocery run in Home Alone (1990).
+#   In-film total was $19.83 after a $1 coupon.
+# Notes: sizes and brands vary by store; substitutions are flagged per item.
+#   Prices are the sale / "Your Price" shown on the site that day, before tax.
+#   A price counts only if the item is available for pickup / in-store at that
+#   store. Shipping-only or marketplace listings are not store prices: the
+#   item is recorded as unpriced with a note (Walmart Saran Wrap was
+#   shipping-only, not used; Glad is the national-brand fallback).
+#   Digital coupons were NOT applied.
+#   Walmart was priced via the Walmart connector for ZIP 97146, fulfilled by
+#   delivery from the Warrenton Supercenter.
+#   Fred Meyer could not be priced store-pinned: fredmeyer.com product pages
+#   do not show prices without a store selected, and no store selection is
+#   reachable from a text fetch, so prices were read from the shared Kroger
+#   Co. catalog on kroger.com (the same product pages, same UPCs) as
+#   site-default division prices. They are NOT confirmed as the Warrenton
+#   store's shelf prices; see the Fred Meyer store note. The Fred Meyer
+#   house-brand milk gallon showed no price on any Kroger Co. site without a
+#   store selected, so the shared Kroger Co. house-brand gallon is priced
+#   instead. No Fred Meyer toy price was reachable the same way, so the toy
+#   is unpriced at Fred Meyer; it is excluded from the index anyway.
+# Toy: kept in the file for authenticity, but EXCLUDED from national
+#   comparisons - the substitute toy varies by store and is not nationally
+#   comparable. Filter it out with include_in_index: false (see
+#   excluded_from_index below and the per-store toy entries). The
+#   total_9_items_normalized figure is the comparable index total (see
+#   METHODOLOGY.md section 5 — prices normalized to reference sizes by unit price).
+# Store types: national_chain (same everywhere, easy to pull), regional_chain,
+#   local (independent / single-area shops, harder to pull), online.
+#
+date: 2026-12-05
+region: Clatsop County, OR
+currency: USD
+basket: home-alone-1990
+items:
+- milk-1gal-whole
+- tropicana-oj-52oz
+- wonder-bread-white-loaf
+- kraft-mac-cheese-7.25oz
+- stouffers-turkey-dinner
+- tide-liquid
+- quilted-northern-toilet-paper
+- snuggle-dryer-sheets
+- plastic-wrap-roll
+- toy-soldiers
+excluded_from_index:
+- id: toy-soldiers
+  reason: Substitute toy varies by store; not nationally comparable. Kept in the file
+    for authenticity.
+stores:
+- name: Walmart
+  address: 1791 SE Ensign Ln, Warrenton, OR 97146
+  latitude: 46.145395
+  longitude: -123.917649
+  note: Supercenter store 5861 in Warrenton. Prices via the Walmart connector
+    for ZIP 97146, fulfilled by delivery from this store. 9-item total $53.34
+    (normalized $53.85)
+  prices:
+    milk-1gal-whole:
+      product: Great Value Whole Vitamin D Milk, Gallon, 128 fl oz
+      price: 3.98
+      url: https://www.walmart.com/ip/10450114
+    tropicana-oj-52oz:
+      product: Tropicana Pure Premium 100% Orange Juice Original, No Pulp, No Sugar Added, 46 fl oz
+      price: 3.88
+      was: 4.34
+      normalized_price: 4.39
+      normalized_note: 46 fl oz at $3.88 → $0.0843/fl oz × 52 fl oz = $4.39
+      note: No 52 oz stocked for pickup or delivery
+      url: https://www.walmart.com/ip/5512318310
+    wonder-bread-white-loaf:
+      product: Wonder Bread Classic White Sandwich Bread, Sliced White Bread, 20 oz Loaf, Shelf-Stable
+      price: 2.47
+      url: https://www.walmart.com/ip/37858875
+    kraft-mac-cheese-7.25oz:
+      product: Kraft Mac and Cheese, 1 Box, for Easy Dinner or Dinner Sides, Original Flavor, No Artificial Flavors, Preservatives or Dyes, 7.25 oz
+      price: 1.24
+      url: https://www.walmart.com/ip/10295756
+    stouffers-turkey-dinner:
+      product: Stouffer's Roast Turkey, Single Serve Frozen Meal, Frozen Turkey Dinner, 9.625 oz (frozen)
+      price: 3.47
+      url: https://www.walmart.com/ip/10804761
+    tide-liquid:
+      product: Tide Laundry Detergent Liquid with 6X Boosted Cleaning Power, Original Scent, 100 fl oz, 80 Loads
+      price: 15.94
+      url: https://www.walmart.com/ip/5926769723
+    quilted-northern-toilet-paper:
+      product: Quilted Northern Ultra Soft & Strong 2-Ply Toilet Paper, 12 Mega Rolls, 255 Sheets Per Roll
+      price: 13.68
+      url: https://www.walmart.com/ip/19253819216
+    snuggle-dryer-sheets:
+      product: Snuggle Blue Sparkle Cuddle Up Fresh Dryer Sheets, 120 Count
+      price: 4.96
+      url: https://www.walmart.com/ip/13908607
+    plastic-wrap-roll:
+      product: Glad Cling'N Seal Food Wrap, 200 sq ft Roll
+      price: 3.72
+      note: National-brand fallback — Saran Cling Plus returned only
+        shipping-only marketplace listings (single roll $6.68), nothing for
+        pickup or delivery, so the Glad fallback was used per BASKET_SPEC.md
+      url: https://www.walmart.com/ip/12442826
+    toy-soldiers:
+      product: Hot Wheels 1:64 Scale Basic Toy Car or Truck (1 Car, Styles and Colors May Vary)
+      price: 1.28
+      include_in_index: false
+      note: Substitute — Green Army Men listings were shipping-only
+        marketplace items, none available for pickup or delivery; the
+        Hot Wheels basic car is the cheapest low-cost plastic toy for a kid
+      url: https://www.walmart.com/ip/34253677
+  total_9_items: 53.34
+  total_10_items: 54.62
+  total_9_items_normalized: 53.85
+  total_10_items_normalized: 55.13
+  store_type: national_chain
+  source: Walmart (connector, ZIP 97146)
+  source_url: https://www.walmart.com
+- name: Fred Meyer
+  address: 695 S Hwy 101, Warrenton, OR 97146
+  latitude: 46.160462
+  longitude: -123.903135
+  note: Fred Meyer North Coast store 218 in Warrenton. Prices are Kroger Co.
+    site-default prices read from kroger.com product pages today. The
+    fredmeyer.com pages do not show prices without a store selected and the
+    Warrenton store could not be pinned from a text fetch, so these prices
+    are not confirmed as this store's shelf prices. 9-item total $54.71
+    (normalized $55.33)
+  prices:
+    milk-1gal-whole:
+      product: Kroger Vitamin D Whole Milk Gallon, 1 gal
+      price: 3.19
+      note: The Fred Meyer brand gallon is the house brand at this store but
+        its product page shows no price on any Kroger Co. site without a
+        store selected, so the shared Kroger Co. house-brand gallon is
+        priced instead at the site-default price
+      url: https://www.kroger.com/p/kroger-vitamin-d-whole-milk-gallon/0001111040101
+    tropicana-oj-52oz:
+      product: Tropicana Pure Premium Original No Pulp No Sugar Added 100% Orange Juice, 46 fl oz
+      price: 4.79
+      normalized_price: 5.41
+      normalized_note: 46 fl oz at $4.79 → $0.1041/fl oz × 52 fl oz = $5.41
+      note: No 52 oz stocked; the 46 oz is the closest stocked Tropicana
+      url: https://www.kroger.com/p/tropicana-pure-premium-original-no-pulp-no-sugar-added-100-orange-juice/0004850020571
+    wonder-bread-white-loaf:
+      product: Wonder Classic White Bread, 20 oz
+      price: 2.79
+      url: https://www.kroger.com/p/wonder-classic-white-bread/0007225001137
+    kraft-mac-cheese-7.25oz:
+      product: Kraft Original Mac & Cheese, 7.25 OZ
+      price: 1.29
+      url: https://www.kroger.com/p/kraft-original-mac-cheese/0002100065883
+    stouffers-turkey-dinner:
+      product: Stouffer's Roast Turkey Frozen Meal, 9.625 OZ
+      price: 3.69
+      url: https://www.kroger.com/p/stouffer-s-roast-turkey-frozen-meal/0001380010172
+    tide-liquid:
+      product: Tide Original Scent Liquid Laundry Detergent, 100 fl oz
+      price: 15.99
+      url: https://www.kroger.com/p/tide-original-scent-liquid-laundry-detergent/0003077212104
+    quilted-northern-toilet-paper:
+      product: Quilted Northern Ultra Soft & Strong Toilet Paper, 12 Mega Rolls
+      price: 13.99
+      note: 255 sheets per roll per the product description, 12 rolls =
+        3,060 sheets, the reference size, so this price is not normalized
+      url: https://www.kroger.com/p/quilted-northern-ultra-soft-strong-toilet-paper-12-mega-rolls/0004200094676
+    snuggle-dryer-sheets:
+      product: Snuggle Dryer Sheets Blue Sparkle Cuddle Up Fresh Scent, 120 ct
+      price: 5.39
+      url: https://www.kroger.com/p/snuggle-dryer-sheets-blue-sparkle-cuddle-up-fresh-scent/0007261345115
+    plastic-wrap-roll:
+      product: Glad Cling N Seal Plastic Food Wrap, 200 sf
+      price: 3.59
+      note: National-brand fallback — a fredmeyer.com search for Saran
+        returned no Saran product at all, so the Glad fallback was used per
+        BASKET_SPEC.md
+      url: https://www.kroger.com/p/glad-cling-n-seal-plastic-food-wrap/0001258700020
+    toy-soldiers:
+      product: Mattel Hot Wheels Mario Kart Standard Bowser Kart Vehicle, 1 ct
+      price: null
+      include_in_index: false
+      note: Substitute toy unpriced — Green Army Men are not stocked at Fred
+        Meyer, and no Hot Wheels price is shown on the Kroger Co. product
+        pages without a store selected, so no toy price was reachable
+      url: https://www.fredmeyer.com/p/mattel-hot-wheels-mario-kart-standard-bowser-kart-vehicle/0088796190841
+  total_9_items: 54.71
+  total_10_items: null
+  total_9_items_normalized: 55.33
+  total_10_items_normalized: null
+  store_type: regional_chain
+  source: Kroger website, Fred Meyer division prices, site-default, not pinned to the Warrenton store
+  source_url: https://www.kroger.com
+totals:
+  cheapest_9_items: Walmart Warrenton — $53.34 (vs Fred Meyer Warrenton — $54.71)
+  cheapest_9_items_normalized: Walmart Warrenton — $53.85 (vs Fred Meyer Warrenton — $55.33)
+  with_toy_substitute: Walmart — $54.62 (vs Fred Meyer — toy unpriced)
+  with_toy_substitute_normalized: Walmart — $55.13 (vs Fred Meyer — toy unpriced)

@@ -1,12 +1,19 @@
 // ============================================================================
 // loader.js — RAW DATA ACCESS (file I/O only).
 //
-// This module knows how to *find and read* the YAML files and turn them into
-// plain JS objects. It has ZERO domain knowledge: it does not interpret
-// prices, compute totals, or know what a "catalog item" is. It returns the
-// raw parsed objects exactly as they appear in the files.
+// This module knows how to *find and read* the price YAML files and turn them
+// into plain JS objects. It has ZERO domain knowledge: it does not interpret
+// prices, compute totals, or know what a "catalog item" is. It returns the raw
+// parsed objects exactly as they appear in the files.
 //
-// The interpretation of those raw objects is the job of mapping.js (the seam).
+// The new data standard (data/prices.schema.json) is FILE-CENTRIC: each
+// `prices-*.yaml` in data/locations/ describes either a price-check
+// (stores[]), a historic price point (entries[]), or an inflation series
+// (inflation_only[]). Classifying which of the three a file is — and interpreting
+// its contents — is the job of mapping.js (the seam).
+//
+// There is no catalog.yaml: the 10-item basket is fixed by BASKET_SPEC.md /
+// METHODOLOGY.md and lives statically in catalog.js.
 // ============================================================================
 
 import { readdir, readFile, stat } from "node:fs/promises";
@@ -18,56 +25,39 @@ const __dirname = fileURLToPath(new URL(".", import.meta.url));
 
 // Parse with the JSON schema so unquoted ISO dates (e.g. `date: 2026-01-15`)
 // stay STRINGS rather than being auto-coerced into Date objects. The data
-// contract (schema + README) treats `date` as an ISO 8601 string, and this
-// keeps the raw layer faithful to that contract. Numbers/booleans/nulls still
-// parse normally.
+// contract (schema) treats `date` as an ISO 8601 string, and this keeps the raw
+// layer faithful to that contract. Numbers/booleans/nulls still parse normally.
 const YAML_OPTIONS = { schema: yaml.JSON_SCHEMA };
 
 /**
- * Read and parse the catalog YAML into a raw object.
- * @param {string} dataDir
- * @returns {Promise<object>} the raw catalog object
- */
-export async function loadCatalogRaw(dataDir) {
-  const path = join(dataDir, "catalog.yaml");
-  const text = await readFile(path, "utf8");
-  const raw = yaml.load(text, YAML_OPTIONS);
-  if (raw === null || typeof raw !== "object") {
-    throw new Error(`catalog.yaml did not parse to an object: ${path}`);
-  }
-  return raw;
-}
-
-/**
- * Read and parse every location YAML file in `dataDir/locations/`.
+ * Read and parse every `prices-*.yaml` file in `dataDir/locations/`.
  *
- * Files matching `*.example.yaml` are templates; they are included only when
- * `includeExamples` is true so the demo map isn't empty before real data
- * exists.
+ * Each file is returned as `{ file, raw }` where `raw` is the parsed object.
+ * The loader does NOT classify files (price-check / historic / inflation) — that
+ * dispatch happens in the mapping seam. Restricting to the `prices-` prefix keeps
+ * stray files out of the dataset; the old `*.example.yaml` / `catalog.yaml` are
+ * gone, so this glob is the whole data contract.
  *
  * @param {object} opts
  * @param {string} opts.dataDir
- * @param {boolean} [opts.includeExamples=true]
  * @returns {Promise<Array<{file: string, raw: object}>>}
- *   One entry per location file, with its raw parsed object.
  */
-export async function loadLocationsRaw({ dataDir, includeExamples = true } = {}) {
+export async function loadFiles({ dataDir } = {}) {
   const dir = join(dataDir, "locations");
 
   let entries;
   try {
     entries = await readdir(dir);
   } catch (err) {
-    if (err.code === "ENOENT") return []; // no locations yet — that's fine
+    if (err.code === "ENOENT") return []; // no data yet — that's fine
     throw err;
   }
 
   const results = [];
   for (const entry of entries) {
+    // Only the new standard's price files.
+    if (!entry.startsWith("prices-")) continue;
     if (!entry.endsWith(".yaml") && !entry.endsWith(".yml")) continue;
-
-    const isExample = entry.endsWith(".example.yaml") || entry.endsWith(".example.yml");
-    if (isExample && !includeExamples) continue;
 
     // Skip anything that isn't a regular file (e.g. a nested dir).
     const full = join(dir, entry);
@@ -93,14 +83,12 @@ export async function loadLocationsRaw({ dataDir, includeExamples = true } = {})
 }
 
 /**
- * Load the full raw dataset: catalog + all location files.
+ * Load the full raw dataset: every price file. The catalog is static
+ * (catalog.js), so it is not loaded here.
  * @param {object} config — from config.js
- * @returns {Promise<{catalog: object, locations: Array<{file: string, raw: object}>}>}
+ * @returns {Promise<{files: Array<{file: string, raw: object}>}>}
  */
 export async function loadRawData(config) {
-  const [catalog, locations] = await Promise.all([
-    loadCatalogRaw(config.dataDir),
-    loadLocationsRaw({ dataDir: config.dataDir, includeExamples: config.includeExamples }),
-  ]);
-  return { catalog, locations };
+  const files = await loadFiles({ dataDir: config.dataDir });
+  return { files };
 }

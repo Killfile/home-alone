@@ -1,0 +1,174 @@
+# Rosebud County, MT — Home Alone basket, priced 2026-12-05
+# No Walmart in Rosebud County. The nearest Walmart is the Supercenter in
+# Miles City, Custer County, about 42 miles straight-line (roughly 45 miles by
+# road on I-94) east of the county seat, Forsyth. It is priced here as a clearly
+# flagged OUT-OF-COUNTY reference, not as a Rosebud County store.
+# The regional store is Albertsons in Miles City, also out-of-county, also about
+# 42 miles east of Forsyth. Its prices were read from albertsons.com product
+# pages by text fetch and could not be confirmed as pinned to the Miles City
+# store; see the store note for the full site-default caveat.
+# The only full-service grocer in Rosebud County is Picchioni's IGA in Forsyth,
+# which has no online shop or per-item prices, so it is recorded unpriced.
+date: 2026-12-05
+region: Rosebud County, MT
+currency: USD
+basket: home-alone-1990
+items:
+  - milk-1gal-whole
+  - tropicana-oj-52oz
+  - wonder-bread-white-loaf
+  - kraft-mac-cheese-7.25oz
+  - stouffers-turkey-dinner
+  - tide-liquid
+  - quilted-northern-toilet-paper
+  - snuggle-dryer-sheets
+  - plastic-wrap-roll
+  - toy-soldiers
+excluded_from_index:
+  - id: toy-soldiers
+    reason: The toy is not a grocery/household item; it is priced for the 10-item total only and excluded from the national comparison.
+stores:
+  - name: Walmart Supercenter
+    address: 3205 Stower St, Miles City, MT 59301
+    lat: 46.40358
+    lon: -105.81862
+    store_type: national_chain
+    source: Walmart connector (walmart.com)
+    source_url: https://www.walmart.com/
+    note: OUT OF COUNTY — there is no Walmart in Rosebud County. This is the nearest Walmart, a Supercenter in Miles City, Custer County, about 42 miles straight-line (roughly 45 miles by road on I-94) east of the county seat, Forsyth. Prices were read through the Walmart connector with ZIP 59301 and are Walmart-sold, in stock, and available for delivery from this store. 9-item total $52.99 (normalized $53.50).
+    prices:
+      milk-1gal-whole:
+        product: Great Value Whole Vitamin D Milk, Gallon, 128 fl oz
+        price: 3.68
+        url: https://www.walmart.com/ip/10450114
+      tropicana-oj-52oz:
+        product: Tropicana Pure Premium 100% Orange Juice Original, No Pulp, No Sugar Added, 46 fl oz
+        price: 3.88
+        was: 4.34
+        normalized_price: 4.39
+        normalized_note: 46 fl oz at $3.88 → $0.0843/fl oz × 52 fl oz = $4.39
+        note: No 52 oz stocked for pickup or delivery
+        url: https://www.walmart.com/ip/5512318310
+      wonder-bread-white-loaf:
+        product: Sara Lee Classic Bread, 20 oz
+        price: 2.82
+        note: National-brand fallback — Wonder Bread Classic White 20 oz was out of stock for pickup and delivery at this store, so Sara Lee was used per BASKET_SPEC.md
+        url: https://www.walmart.com/ip/10533915
+      kraft-mac-cheese-7.25oz:
+        product: Kraft Mac and Cheese, 1 Box, for Easy Dinner or Dinner Sides, Original Flavor, No Artificial Flavors, Preservatives or Dyes, 7.25 oz
+        price: 1.24
+        url: https://www.walmart.com/ip/10295756
+      stouffers-turkey-dinner:
+        product: Stouffers Roast Turkey, Single Serve Frozen Meal, Frozen Turkey Dinner, 9.625 oz (frozen)
+        price: 3.47
+        url: https://www.walmart.com/ip/10804761
+      tide-liquid:
+        product: Tide Laundry Detergent Liquid with 6X Boosted Cleaning Power, Original Scent, 100 fl oz, 80 Loads
+        price: 15.94
+        url: https://www.walmart.com/ip/5926769723
+      quilted-northern-toilet-paper:
+        product: Quilted Northern Ultra Soft & Strong 2-Ply Toilet Paper, 12 Mega Rolls, 255 Sheets Per Roll
+        price: 13.68
+        url: https://www.walmart.com/ip/19253819216
+      snuggle-dryer-sheets:
+        product: Snuggle Blue Sparkle Cuddle Up Fresh Dryer Sheets, 120 Count
+        price: 4.96
+        url: https://www.walmart.com/ip/13908607
+      plastic-wrap-roll:
+        product: Glad Cling'N Seal Food Wrap, 200 sq ft Roll
+        price: 3.32
+        note: National-brand fallback — Saran Cling Plus returned only marketplace listings (single roll $6.68), nothing for pickup or delivery, so the Glad fallback was used per BASKET_SPEC.md
+        url: https://www.walmart.com/ip/12442826
+      toy-soldiers:
+        product: Hot Wheels 1:64 Scale Basic Toy Car or Truck (1 Car, Styles and Colors May Vary)
+        price: 1.28
+        include_in_index: false
+        note: Substitute — Green Army Men listings were shipping-only marketplace items, none available for pickup or delivery; the Hot Wheels basic car is the cheapest low-cost plastic toy for a kid
+        url: https://www.walmart.com/ip/34253677
+    total_9_items: 52.99
+    total_9_items_normalized: 53.50
+    total_10_items: 54.27
+    total_10_items_normalized: 54.78
+  - name: Albertsons
+    address: 519 S Haynes Ave, Miles City, MT 59301
+    lat: 46.403229
+    lon: -105.824439
+    store_type: regional_chain
+    source: Albertsons website
+    source_url: https://www.albertsons.com/
+    note: OUT OF COUNTY — there is no Albertsons or Safeway in Rosebud County. This is the nearest Albertsons, in Miles City, Custer County, about 42 miles straight-line east of the county seat, Forsyth. Prices were read from albertsons.com product pages by text fetch; the pages name no store, and the prices could not be confirmed as pinned to this Miles City store. Every one of the nine prices is identical to the Albertsons prices fetched for Valley County MT, Las Vegas NV, Albuquerque NM, and Baton Rouge LA the same day, so these are site-default or division prices; they are recorded here with this caveat, per the Albertsons precedent. The toy was not priced because Albertsons search results do not render in a text fetch, so no toy-soldiers substitute price could be confirmed at this store. 9-item total $54.71 (normalized $59.32).
+    prices:
+      milk-1gal-whole:
+        product: Lucerne Milk Whole 1 Gallon - 128 Fl. Oz.
+        price: 3.49
+        url: https://www.albertsons.com/shop/pd/lucerne-milk-whole-1-gallon-128-fl-oz/136010121
+      tropicana-oj-52oz:
+        product: Tropicana Pure Premium 100% Orange Juice Original No Pulp with Calcium and Vitamin D, 46 fl oz
+        price: 4.99
+        normalized_price: 5.64
+        normalized_note: 46 fl oz at $4.99 → $0.1085/fl oz × 52 fl oz = $5.64
+        note: No 52 oz stocked; the 46 oz with Calcium and Vitamin D is the closest stocked Tropicana
+        url: https://www.albertsons.com/shop/pd/tropicana-pure-premium-100-percent-orange-juice-original-no-pulp-with-calcium-and-vitamin-d-46-fl-oz/971032948
+      wonder-bread-white-loaf:
+        product: Wonder Bread Classic White Sandwich Bread Sliced White Bread Loaf - 20 Oz
+        price: 3.99
+        url: https://www.albertsons.com/shop/pd/wonder-bread-classic-white-sandwich-bread-sliced-white-bread-loaf-20-oz/960094483
+      kraft-mac-cheese-7.25oz:
+        product: Kraft Original Mac & Cheese Macaroni and Cheese Dinner - 7.25 Oz
+        price: 1.79
+        url: https://www.albertsons.com/shop/pd/kraft-original-mac-and-cheese-macaroni-and-cheese-dinner-7-25-oz/126250016
+      stouffers-turkey-dinner:
+        product: Stouffer's Roast Turkey Frozen Meal - 9.625 Oz
+        price: 2.99
+        url: https://www.albertsons.com/shop/pd/stouffers-roast-turkey-frozen-meal-9-625-oz/148010381
+      tide-liquid:
+        product: Tide Liquid Detergent Original, 80 fl oz
+        price: 12.99
+        normalized_price: 16.24
+        normalized_note: 80 fl oz at $12.99 → $0.1624/fl oz × 100 fl oz = $16.24
+        note: No 100 oz stocked; the 80 oz is the closest stocked size
+        url: https://www.albertsons.com/shop/pd/tide-liquid-detergent-original-80-fl-oz/970745597
+      quilted-northern-toilet-paper:
+        product: Quilted Northern Ultra Soft & Strong Bath Tissue, 12 Mega Rolls, 255 sheets per roll
+        price: 13.99
+        note: 255 sheets per roll × 12 rolls = 3,060 sheets, the reference size, so no normalization is needed
+        url: https://www.albertsons.com/shop/pd/quilted-northern-ultra-soft-and-strong-bath-tissue-12-mega-rolls-12-rl/971388714
+      snuggle-dryer-sheets:
+        product: Snuggle Dryer Sheets 5 In 1 Super Fresh Original - 105 Count
+        price: 4.99
+        normalized_price: 5.70
+        normalized_note: 105 ct at $4.99 → $0.0475/sheet × 120 sheets = $5.70
+        note: No 120 ct stocked; the 105 ct is the closest stocked size
+        url: https://www.albertsons.com/shop/pd/snuggle-dryer-sheets-5-in-1-super-fresh-original-105-ct/970746301
+      plastic-wrap-roll:
+        product: Glad Cling 'N Seal Plastic Food Wrap, 200 sq ft Roll
+        price: 5.49
+        note: National-brand fallback — no Saran product found on albertsons.com (a web search for an Albertsons Saran listing returned no Saran product page), so the Glad fallback was used per BASKET_SPEC.md
+        url: https://www.albertsons.com/shop/pd/glad-cling-n-seal-plastic-food-wrap-200-square-foot-roll/130050215
+      toy-soldiers:
+        price: null
+        include_in_index: false
+        note: Unpriced — Albertsons search results do not render in a text fetch, so no toy-soldiers substitute price could be confirmed at this store
+        url: https://www.albertsons.com/shop/search-results.html?q=toy%20soldiers&tab=products
+    total_9_items: 54.71
+    total_9_items_normalized: 59.32
+    total_10_items: null
+    total_10_items_normalized: null
+  - name: Picchioni's IGA
+    address: 1026 Main St, Forsyth, MT 59327
+    lat: 46.266256
+    lon: -106.67696
+    store_type: local
+    source: Picchioni's IGA website
+    source_url: https://www.picchionisiga.com/
+    note: NOT PRICED — the only full-service grocer in Rosebud County, in the county seat of Forsyth. Its website is a brochure site with no online shop and no per-item prices; its Shop All Items link leads only to a weekly-ad page that renders no products or prices in a text fetch. No prices are reachable online, so no basket item could be priced. A retry would need a live browser or an in-store visit.
+    prices: {}
+    total_9_items: null
+    total_9_items_normalized: null
+    total_10_items: null
+    total_10_items_normalized: null
+totals:
+  cheapest_9_items: Walmart Miles City — $52.99 (vs Albertsons Miles City — $54.71; both are out-of-county references, not Rosebud County stores)
+  cheapest_9_items_normalized: Walmart Miles City — $53.50 (vs Albertsons Miles City — $59.32; both are out-of-county references, not Rosebud County stores)
+  with_toy_substitute: Walmart Miles City — $54.27 (vs Albertsons Miles City — unpriced toy, no 10-item total)
+  with_toy_substitute_normalized: Walmart Miles City — $54.78 (vs Albertsons Miles City — unpriced toy, no 10-item total)

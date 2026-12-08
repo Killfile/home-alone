@@ -1,0 +1,207 @@
+# Kevin's List - Home Alone grocery basket price check
+# Date: 2026-12-05 (Saturday)
+# Region: Bennington County, VT (county seat Bennington)
+# Source: each store's own website / official channel, with that store selected.
+#   Nothing bought.
+# Basket: the 10 items from Kevin McCallister's grocery run in Home Alone (1990).
+#   In-film total was $19.83 after a $1 coupon.
+# Notes: sizes and brands vary by store; substitutions are flagged per item.
+#   Prices are the sale / "Your Price" shown on the site that day, before tax.
+#   A price counts only if the item is available for pickup / in-store at that
+#   store. Shipping-only or marketplace listings are not store prices: the
+#   item is recorded as unpriced with a note (Walmart Saran Wrap was
+#   shipping-only, not used; Glad is the national-brand fallback).
+#   Digital coupons were NOT applied.
+#   Walmart was priced via the Walmart connector for ZIP 05201, fulfilled
+#   by delivery from Walmart Supercenter 2289 in Bennington.
+#   Hannaford was priced from hannaford.com product pages read today. The
+#   site shows prices without a store selected, so the Hannaford prices
+#   could not be confirmed as pinned to the Bennington store specifically;
+#   they are priced anyway with that caveat, per the Safeway/Fry's
+#   precedent. One Hannaford price is stale: the Quilted Northern 12 ct
+#   page, freshest copy crawled Nov 22, with the $13.99 price matching an
+#   Oct 6 copy as well.
+# Toy: kept in the file for authenticity, but EXCLUDED from national
+#   comparisons - the substitute toy varies by store and is not nationally
+#   comparable. Filter it out with include_in_index: false (see
+#   excluded_from_index below and the per-store toy entries). The
+#   total_9_items_normalized figure is the comparable index total (see
+#   METHODOLOGY.md section 5 — prices normalized to reference sizes by unit price).
+# Store types: national_chain (same everywhere, easy to pull), regional_chain,
+#   local (independent / single-area shops, harder to pull), online.
+#
+date: 2026-12-05
+region: Bennington County, VT
+currency: USD
+basket: home-alone-1990
+items:
+- milk-1gal-whole
+- tropicana-oj-52oz
+- wonder-bread-white-loaf
+- kraft-mac-cheese-7.25oz
+- stouffers-turkey-dinner
+- tide-liquid
+- quilted-northern-toilet-paper
+- snuggle-dryer-sheets
+- plastic-wrap-roll
+- toy-soldiers
+excluded_from_index:
+- id: toy-soldiers
+  reason: Substitute toy varies by store; not nationally comparable. Kept in the file
+    for authenticity.
+stores:
+- name: Walmart
+  address: 210 Northside Dr, Bennington, VT 05201
+  latitude: 42.897579
+  longitude: -73.212168
+  note: Supercenter 2289 — prices via the Walmart connector for ZIP 05201,
+    fulfilled by delivery from the Bennington store. 9-item total $52.02
+    (normalized $52.53)
+  prices:
+    milk-1gal-whole:
+      product: Great Value Whole Vitamin D Milk, Gallon, 128 fl oz
+      price: 2.66
+      url: https://www.walmart.com/ip/10450114
+    tropicana-oj-52oz:
+      product: Tropicana Pure Premium 100% Orange Juice Original, No Pulp, No Sugar Added, 46 fl oz
+      price: 3.88
+      was: 4.34
+      normalized_price: 4.39
+      normalized_note: 46 fl oz at $3.88 → $0.0843/fl oz × 52 fl oz = $4.39
+      note: No 52 oz stocked for pickup/delivery
+      url: https://www.walmart.com/ip/5512318310
+    wonder-bread-white-loaf:
+      product: Wonder Bread Classic White Sandwich Bread, Sliced White Bread, 20 oz Loaf, Shelf-Stable
+      price: 2.47
+      url: https://www.walmart.com/ip/37858875
+    kraft-mac-cheese-7.25oz:
+      product: Kraft Mac and Cheese, 1 Box, for Easy Dinner or Dinner Sides, Original Flavor, No Artificial Flavors, Preservatives or Dyes, 7.25 oz
+      price: 1.24
+      url: https://www.walmart.com/ip/10295756
+    stouffers-turkey-dinner:
+      product: Stouffer's Roast Turkey, Single Serve Frozen Meal, Frozen Turkey Dinner, 9.625 oz (frozen)
+      price: 3.47
+      url: https://www.walmart.com/ip/10804761
+    tide-liquid:
+      product: Tide Laundry Detergent Liquid with 6X Boosted Cleaning Power, Original Scent, 100 fl oz, 80 Loads
+      price: 15.94
+      url: https://www.walmart.com/ip/5926769723
+    quilted-northern-toilet-paper:
+      product: Quilted Northern Ultra Soft & Strong 2-Ply Toilet Paper, 12 Mega Rolls, 255 Sheets Per Roll
+      price: 13.68
+      note: 255 sheets per roll × 12 rolls = 3,060 sheets, the reference size,
+        so no normalization is needed
+      url: https://www.walmart.com/ip/19253819216
+    snuggle-dryer-sheets:
+      product: Snuggle Blue Sparkle Cuddle Up Fresh Dryer Sheets, 120 Count
+      price: 4.96
+      url: https://www.walmart.com/ip/13908607
+    plastic-wrap-roll:
+      product: Glad Cling'N Seal Food Wrap, 200 sq ft Roll
+      price: 3.72
+      note: National-brand fallback — Saran Cling Plus returned only
+        shipping-only marketplace listings (single roll $6.68), nothing for
+        pickup or delivery, so the Glad fallback was used per BASKET_SPEC.md
+      url: https://www.walmart.com/ip/12442826
+    toy-soldiers:
+      product: Hot Wheels 1:64 Scale Basic Toy Car or Truck (1 Car, Styles and Colors May Vary)
+      price: 1.28
+      include_in_index: false
+      note: Substitute — Green Army Men listings were shipping-only
+        marketplace items, none available for pickup or delivery; the
+        Hot Wheels basic car is the cheapest low-cost plastic toy for a kid
+      url: https://www.walmart.com/ip/34253677
+  total_9_items: 52.02
+  total_10_items: 53.3
+  total_9_items_normalized: 52.53
+  total_10_items_normalized: 53.81
+  store_type: national_chain
+  source: Walmart (connector, ZIP 05201)
+  source_url: https://www.walmart.com
+- name: Hannaford
+  address: 141 Hannaford Sq Ste 2, Bennington, VT 05201
+  latitude: 42.906918
+  longitude: -73.222293
+  note: Hannaford Supermarkets store 8301. Prices read from hannaford.com
+    product pages today; the site shows prices without a store selected, so
+    these could not be confirmed as pinned to the Bennington store
+    specifically — priced anyway with this caveat, per the Safeway/Fry's
+    precedent. 9-item total $55.04 (normalized $61.90)
+  prices:
+    milk-1gal-whole:
+      product: Hannaford Vitamin C & D Whole Milk, 1 gallon
+      price: 4.85
+      note: Store-brand gallon, as at Walmart and Safeway in earlier checks;
+        the national-brand Hood gallon was $5.67
+      url: https://hannaford.com/groceries/product/hannaford-vitamin-c-d-whole-milk-1-gallon/292472
+    tropicana-oj-52oz:
+      product: Tropicana Pure Premium No Pulp 100% Orange Juice, 46 fl oz btl
+      price: 4.39
+      normalized_price: 4.96
+      normalized_note: 46 fl oz at $4.39 → $0.0954/fl oz × 52 fl oz = $4.96
+      note: No 52 oz stocked
+      url: https://hannaford.com/groceries/product/tropicana-pure-premium-no-pulp-100-orange-juice-46-oz-btl/366047
+    wonder-bread-white-loaf:
+      product: Wonder Classic White Bread Sliced, 20 oz pkg
+      price: 3.29
+      url: https://hannaford.com/groceries/product/wonder-classic-white-bread-sliced-20-oz-pkg/35923
+    kraft-mac-cheese-7.25oz:
+      product: Kraft Original Flavor Mac & Cheese Dinner, 7.25 oz box
+      price: 1.25
+      url: https://hannaford.com/groceries/product/kraft-original-flavor-mac-cheese-dinner-7-25-oz-box/1858
+    stouffers-turkey-dinner:
+      product: Stouffer's Roast Turkey 18g Protein Frozen Meal, 9.62 oz box
+      price: 3.5
+      note: 9.62 oz against the 9.625 oz reference, a 0.005 oz difference,
+        so no normalization is needed
+      url: https://hannaford.com/groceries/product/stouffers-roast-turkey-18g-protein-frozen-meal-9-62-oz-box/18145
+    tide-liquid:
+      product: Tide Original Scent Liquid Laundry Detergent, 80 fl oz btl
+      price: 14.49
+      normalized_price: 18.11
+      normalized_note: 80 fl oz at $14.49 → $0.1811/fl oz × 100 fl oz = $18.11
+      note: No 100 oz stocked; the 80 oz Original is the closest stocked
+        size of the plain Original variant
+      url: https://hannaford.com/groceries/product/tide-original-scent-liquid-laundry-detergent-80-oz-btl/361751
+    quilted-northern-toilet-paper:
+      product: Quilted Northern Ultra Soft & Strong 2-Ply Mega Roll Toilet Paper, 12 ct
+      price: 13.99
+      normalized_price: 14.16
+      normalized_note: 3,024 sheets at $13.99 → $0.0046/sheet × 3,060 sheets = $14.16
+      note: Sheet count derived from the listing details, 12 mega equals 48
+        regular rolls at 63 sheets each, 3,024 sheets in the pack. Freshest
+        page copy crawled Nov 22; the $13.99 price matches an Oct 6 copy too
+      url: https://hannaford.com/groceries/product/quilted-northern-ultra-soft-strong-2-ply-mega-roll-toilet-paper-12-ct-323-sq-ft/409624
+    snuggle-dryer-sheets:
+      product: Snuggle Blue Sparkle Fabric Softener Dryer Sheets with Fresh Release, 80 ct box
+      price: 4.99
+      normalized_price: 7.49
+      normalized_note: 80 ct at $4.99 → $0.0624/sheet × 120 sheets = $7.49
+      note: No 120 ct stocked; the 80 ct is the closest stocked Snuggle size
+      url: https://hannaford.com/groceries/product/snuggle-blue-sparkle-fabric-softener-dryer-sheets-with-fresh-release-80-ct-box/59940
+    plastic-wrap-roll:
+      product: Glad Cling'n Seal Clear Food Wrap, 200 sq ft
+      price: 4.29
+      note: National-brand fallback — no Saran product surfaced in a search
+        of hannaford.com, so the Glad fallback was used per BASKET_SPEC.md
+      url: https://hannaford.com/groceries/product/glad-clingn-seal-clear-food-wrap-200-sq-ft/554
+    toy-soldiers:
+      product: Kinder Joy Eggs Christmas Candy with Toy Inside, 3 ct, 2.1 oz pkg
+      price: 4.99
+      include_in_index: false
+      note: Substitute — no toy soldiers or Green Army Men surfaced in a
+        search of hannaford.com; each egg holds a small plastic holiday toy
+        for a kid
+      url: https://hannaford.com/groceries/product/kinder-joy-eggs-christmas-candy-with-toy-inside-3-ct-2-1-oz-pkg/372121
+  total_9_items: 55.04
+  total_10_items: 60.03
+  total_9_items_normalized: 61.9
+  total_10_items_normalized: 66.89
+  store_type: regional_chain
+  source: Hannaford website
+  source_url: https://www.hannaford.com/
+totals:
+  cheapest_9_items: Walmart Bennington — $52.02 (vs Hannaford Bennington — $55.04)
+  cheapest_9_items_normalized: Walmart Bennington — $52.53 (vs Hannaford Bennington — $61.90)
+  with_toy_substitute: Walmart — $53.30 (vs Hannaford — $60.03)
+  with_toy_substitute_normalized: Walmart — $53.81 (vs Hannaford — $66.89)

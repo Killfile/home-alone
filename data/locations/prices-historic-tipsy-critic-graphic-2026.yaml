@@ -1,0 +1,28 @@
+# Kevin's List - Historic pricings of the Home Alone basket
+# Split from prices-historic.yaml on 2026-12-05: one file per store.
+# These are OTHER people's pricings, collected for the time axis. They are NOT
+# like-for-like with Kevin's List price checks: baskets vary by store, brand,
+# size and coupon, tax is sometimes included and sometimes not.
+# The toy is flagged include_in_index: false wherever it appears, per the
+# basket spec - kept for authenticity, excluded from national comparisons.
+# Unsourced social-media graphic (The Tipsy Critic) - no store named.
+
+date_compiled: 2026-12-05
+basket: home-alone-1990
+currency: USD
+store: No store named (graphic)
+entries:
+- date: '2026-08-16'
+  who: The Tipsy Critic (@thetipsycriticreview, Instagram)
+  source: Instagram
+  source_url: https://www.instagram.com/p/DcGDxyRCHOp/
+  store: null
+  address: null
+  latitude: null
+  longitude: null
+  total: 76.83
+  total_note: Graphic - $19.83 (1990) to $44.40 (2022) to $76.83 (2026), +287%
+  items: null
+  note: Unsourced graphic; no store named, no per-item prices; commenters dispute it, citing their own
+    $30-50 Walmart/Aldi totals.
+  verification: index

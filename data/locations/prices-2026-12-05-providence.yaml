@@ -1,0 +1,227 @@
+# Kevin's List - Home Alone grocery basket price check
+# Date: 2026-12-05 (Saturday)
+# Region: Providence-Warwick, RI-MA
+# Source: each store's own website / official channel, with that store selected.
+#   Nothing bought.
+# Basket: the 10 items from Kevin McCallister's grocery run in Home Alone (1990).
+#   In-film total was $19.83 after a $1 coupon.
+# Notes: sizes and brands vary by store; substitutions are flagged per item.
+#   Prices are the sale / "Your Price" shown on the site that day, before tax.
+#   A price counts only if the item is available for pickup / in-store at that
+#   store. Shipping-only or marketplace listings are not store prices: the
+#   item is recorded as unpriced with a note (Walmart Saran Wrap was
+#   shipping-only, not used; Glad is the national-brand fallback).
+#   Digital coupons were NOT applied (Stop & Shop showed a $3 Tide coupon,
+#   excluded).
+#   Walmart: priced via the Walmart connector for ZIP 02904, fulfilled by
+#   delivery from the Providence store (51 Silver Spring St, store 3301).
+#   A direct text fetch of walmart.com returned a "Robot or human?" bot
+#   check; it was not defeated and no workaround was attempted — the
+#   connector is the source. Stouffer's Roast Turkey 9.625 oz is OUT OF
+#   STOCK at the Providence store (confirmed twice via the connector:
+#   delivery NOT_AVAILABLE, shipping OUT_OF_STOCK), and no other
+#   national-brand frozen turkey dinner is stocked for delivery there, so
+#   Walmart Providence has no 9-item total.
+#   Stop & Shop: priced from stopandshop.com product pages (JSON-LD offer
+#   prices, crawled today). CAVEAT: the text fetch renders no store
+#   selection, so these prices could not be confirmed as pinned to the
+#   333 West River St store — they are Stop & Shop's site prices as read
+#   today, recorded here with that caveat rather than presented as
+#   store-pinned prices. A retry with a live browser selecting the West
+#   River St store could confirm them.
+# Toy: kept in the file for authenticity, but EXCLUDED from national
+#   comparisons - the substitute toy varies by store and is not nationally
+#   comparable. Filter it out with include_in_index: false (see
+#   excluded_from_index below and the per-store toy entries). The
+#   total_9_items_normalized figure is the comparable index total (see
+#   METHODOLOGY.md section 5 — prices normalized to reference sizes by unit price).
+# Store types: national_chain (same everywhere, easy to pull), regional_chain,
+#   local (independent / single-area shops, harder to pull), online.
+#
+date: 2026-12-05
+region: Providence-Warwick, RI-MA
+currency: USD
+basket: home-alone-1990
+items:
+- milk-1gal-whole
+- tropicana-oj-52oz
+- wonder-bread-white-loaf
+- kraft-mac-cheese-7.25oz
+- stouffers-turkey-dinner
+- tide-liquid
+- quilted-northern-toilet-paper
+- snuggle-dryer-sheets
+- plastic-wrap-roll
+- toy-soldiers
+excluded_from_index:
+- id: toy-soldiers
+  reason: Substitute toy varies by store; not nationally comparable. Kept in the file
+    for authenticity.
+stores:
+- name: Walmart
+  address: 51 Silver Spring St, Providence, RI 02904
+  latitude: 41.845233
+  longitude: -71.416387
+  note: Walmart (Providence Store 3301). Prices via the Walmart connector
+    for ZIP 02904, fulfilled by delivery from this store. No 9-item total
+    — Stouffer's Roast Turkey 9.625 oz is out of stock at this store (see
+    the stouffers-turkey-dinner note). The 8 priced index items sum to
+    $49.23 raw ($49.74 normalized)
+  prices:
+    milk-1gal-whole:
+      product: Great Value Whole Vitamin D Milk, Gallon, 128 fl oz
+      price: 3.34
+      url: https://www.walmart.com/ip/10450114
+    tropicana-oj-52oz:
+      product: Tropicana Pure Premium 100% Orange Juice Original, No Pulp, No Sugar Added, 46 fl oz
+      price: 3.88
+      normalized_price: 4.39
+      normalized_note: 46 fl oz at $3.88 → $0.0843/fl oz × 52 fl oz = $4.39
+      note: No 52 oz stocked for pickup/delivery
+      url: https://www.walmart.com/ip/5512318310
+    wonder-bread-white-loaf:
+      product: Wonder Bread Classic White Sandwich Bread, Sliced White Bread, 20 oz Loaf, Shelf-Stable
+      price: 2.47
+      url: https://www.walmart.com/ip/37858875
+    kraft-mac-cheese-7.25oz:
+      product: Kraft Mac and Cheese, 1 Box, for Easy Dinner or Dinner Sides, Original Flavor, No Artificial Flavors, Preservatives or Dyes, 7.25 oz
+      price: 1.24
+      url: https://www.walmart.com/ip/10295756
+    stouffers-turkey-dinner:
+      product: Stouffer's Roast Turkey, Single Serve Frozen Meal, Frozen Turkey Dinner, 9.625 oz (frozen)
+      price: null
+      note: UNPRICED — out of stock at the Providence store. The connector
+        reports OUT_OF_STOCK with delivery NOT_AVAILABLE for ZIP 02904,
+        confirmed on a retry. No family-size Stouffer's turkey variant is
+        stocked for delivery, and the only other turkey meals found for
+        delivery were a Banquet Turkey Pot Pie ($1.00) and a shelf-stable
+        Hormel Compleats Turkey & Dressing tray ($2.58) — neither is a
+        frozen turkey dinner, so no national-brand substitute was used
+      url: https://www.walmart.com/ip/10804761
+    tide-liquid:
+      product: Tide Laundry Detergent Liquid with 6X Boosted Cleaning Power, Original Scent, 100 fl oz, 80 Loads
+      price: 15.94
+      url: https://www.walmart.com/ip/5926769723
+    quilted-northern-toilet-paper:
+      product: Quilted Northern Ultra Soft & Strong 2-Ply Toilet Paper, 12 Mega Rolls, 255 Sheets Per Roll
+      price: 13.68
+      url: https://www.walmart.com/ip/19253819216
+    snuggle-dryer-sheets:
+      product: Snuggle Blue Sparkle Cuddle Up Fresh Dryer Sheets, 120 Count
+      price: 4.96
+      url: https://www.walmart.com/ip/13908607
+    plastic-wrap-roll:
+      product: Glad Cling'N Seal Food Wrap, 200 sq ft Roll
+      price: 3.72
+      note: National-brand fallback — a "Saran Cling Plus" search returned
+        only shipping-only marketplace listings (single roll $6.68), nothing
+        for pickup or delivery, so the Glad fallback was used per
+        BASKET_SPEC.md
+      url: https://www.walmart.com/ip/12442826
+    toy-soldiers:
+      product: Hot Wheels 1:64 Scale Basic Toy Car or Truck (1 Car, Styles and Colors May Vary)
+      price: 1.28
+      include_in_index: false
+      note: Substitute — Green Army Men listings were shipping-only
+        marketplace items, none available for pickup or delivery; the
+        Hot Wheels basic car is the cheapest low-cost plastic toy for a kid
+      url: https://www.walmart.com/ip/34253677
+  total_9_items: null
+  total_10_items: null
+  total_9_items_normalized: null
+  total_10_items_normalized: null
+  store_type: national_chain
+  source: Walmart (connector, ZIP 02904)
+  source_url: https://www.walmart.com
+- name: Stop & Shop
+  address: 333 West River St, Providence, RI 02904
+  latitude: 41.84551
+  longitude: -71.412514
+  note: Stop & Shop (West River St, Providence). Prices read from
+    stopandshop.com product pages (JSON-LD offer prices) today — CAVEAT,
+    the text fetch names no store, so these prices could not be confirmed
+    as pinned to the West River St store; they are recorded with that
+    caveat. A live-browser re-check selecting this store could confirm
+    them. 9-item total $58.11 (normalized $69.04)
+  prices:
+    milk-1gal-whole:
+      product: Stop & Shop Vitamin D Whole Milk, 1 gallon
+      price: 4.39
+      url: https://stopandshop.com/groceries/product/stop-shop-vitamin-d-whole-milk-1-gallon/58049
+    tropicana-oj-52oz:
+      product: Tropicana Pure Premium No Pulp 100% Orange Juice, 46 oz
+      price: 4.49
+      normalized_price: 5.08
+      normalized_note: 46 fl oz at $4.49 → $0.0976/fl oz × 52 fl oz = $5.08
+      note: No 52 oz stocked
+      url: https://stopandshop.com/groceries/product/tropicana-pure-premium-no-pulp-100-orange-juice-46-oz-btl/366047
+    wonder-bread-white-loaf:
+      product: Wonder Classic White Bread Sliced, 20 oz
+      price: 3.79
+      url: https://stopandshop.com/groceries/product/wonder-classic-white-bread-sliced-20-oz-pkg/35923
+    kraft-mac-cheese-7.25oz:
+      product: Kraft Original Flavor Mac & Cheese Dinner, 7.25 oz box
+      price: 1.39
+      url: https://stopandshop.com/groceries/product/kraft-original-flavor-mac-cheese-dinner-7-25-oz-box/1858
+    stouffers-turkey-dinner:
+      product: Stouffer's Roast Turkey 18g Protein Frozen Meal, 9.62 oz box
+      price: 4.29
+      note: 9.62 oz box — the reference size is 9.625 oz, so the normalized
+        price is the same $4.29
+      url: https://stopandshop.com/groceries/product/stouffers-roast-turkey-18g-protein-frozen-meal-9-62-oz-box/18145
+    tide-liquid:
+      product: Tide Turbo Clean Original Scent Liquid Laundry Detergent, 84 oz
+      price: 14.99
+      normalized_price: 17.85
+      normalized_note: 84 fl oz at $14.99 → $0.1785/fl oz × 100 fl oz = $17.85
+      note: No 100 oz stocked; the 84 oz is the closest stocked size of the
+        same Original-scent line (a 92 oz Tide + Ultra Downy April Fresh
+        variant exists but is a different variant). A "Save $3.00" coupon
+        shown on the page was NOT applied. Variant differs from the
+        reference Original (Turbo Clean) — normalization adjusts size only,
+        not formulation
+      url: https://stopandshop.com/groceries/product/tide-turbo-clean-original-scent-liquid-laundry-detergent-84-oz-btl/361752
+    quilted-northern-toilet-paper:
+      product: Quilted Northern Ultra Soft & Strong Mega Rolls 2-Ply Toilet Paper, 9 Mega Rolls, 255 sheets per roll
+      price: 14.49
+      normalized_price: 19.32
+      normalized_note: Product details state 255 2-ply sheets per roll, so
+        9 × 255 = 2,295 sheets — $14.49 / 2,295 sheets = $0.006314/sheet
+        × 3,060 sheets = $19.32
+      note: No 12 Mega Rolls stocked; sizes found were 6, 9, 18 ct. The 9 ct
+        is the closest to 12
+      url: https://stopandshop.com/groceries/product/quilted-northern-ultra-soft-strong-mega-rolls-2-ply-toilet-paper-9-ct-242.2-sq-ft/402444
+    snuggle-dryer-sheets:
+      product: Snuggle Blue Sparkle Fabric Softener Dryer Sheets with Fresh Release, 80 ct box
+      price: 5.29
+      normalized_price: 7.94
+      normalized_note: 80 ct at $5.29 → $0.0661/sheet × 120 sheets = $7.94
+      note: No 120 ct stocked; the 80 ct is the closest stocked size
+      url: https://stopandshop.com/groceries/product/snuggle-blue-sparkle-fabric-softener-dryer-sheets-with-fresh-release-80-ct-box/59940
+    plastic-wrap-roll:
+      product: Glad Cling'N Seal Clear Food Wrap, 200 sq ft
+      price: 4.99
+      note: National-brand fallback — no Saran product was found at Stop &
+        Shop (a "Saran" search returned no stopandshop.com Saran listing),
+        so the Glad fallback was used per BASKET_SPEC.md
+      url: https://stopandshop.com/groceries/product/glad-clingn-seal-clear-food-wrap-200-sq-ft/554
+    toy-soldiers:
+      product: Hot Wheels Pull-Back Speeders GMC Hummer EV Toy, 1 ct box
+      price: 7.99
+      include_in_index: false
+      note: Substitute — "Green Army Men" and "toy soldiers" searches
+        returned no toy soldiers at Stop & Shop; this low-cost plastic toy
+        was used, as at the Boston Stop & Shop
+      url: https://stopandshop.com/groceries/product/hot-wheels-pull-back-speeders-gmc-hummer-ev-toy-1-ct-box/392918
+  total_9_items: 58.11
+  total_10_items: 66.10
+  total_9_items_normalized: 69.04
+  total_10_items_normalized: 77.03
+  store_type: regional_chain
+  source: Stop & Shop website (text fetch; store-unpinned — see note)
+  source_url: https://stopandshop.com/
+totals:
+  cheapest_9_items: Stop & Shop — $58.11 (Walmart not priced — Stouffer's turkey dinner out of stock at the Providence store)
+  cheapest_9_items_normalized: Stop & Shop — $69.04 (Walmart not priced — Stouffer's turkey dinner out of stock at the Providence store)
+  with_toy_substitute: Stop & Shop — $66.10 (Walmart not priced)
+  with_toy_substitute_normalized: Stop & Shop — $77.03 (Walmart not priced)

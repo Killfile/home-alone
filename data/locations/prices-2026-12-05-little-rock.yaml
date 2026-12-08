@@ -1,0 +1,196 @@
+# Kevin's List - Home Alone grocery basket price check
+# Date: 2026-12-05 (Saturday)
+# Region: Little Rock-North Little Rock-Conway, AR
+# Source: each store's own website / official channel, with that store selected.
+#   Nothing bought.
+# Basket: the 10 items from Kevin McCallister's grocery run in Home Alone (1990).
+#   In-film total was $19.83 after a $1 coupon.
+# Notes: sizes and brands vary by store; substitutions are flagged per item.
+#   Prices are the sale / "Your Price" shown on the site that day, before tax.
+#   A price counts only if the item is available for pickup / in-store at that
+#   store. Shipping-only or marketplace listings are not store prices: the
+#   item is recorded as unpriced with a note (Walmart Saran Wrap was
+#   shipping-only, not used; Glad is the national-brand fallback).
+#   Digital coupons were NOT applied.
+#   Walmart was priced via the Walmart connector for ZIP 72209, which serves
+#   the Baseline Rd Supercenter. Kroger was priced from kroger.com product
+#   pages by text fetch (see the Kroger store note for the caveat).
+# Toy: kept in the file for authenticity, but EXCLUDED from national
+#   comparisons - the substitute toy varies by store and is not nationally
+#   comparable. Filter it out with include_in_index: false (see
+#   excluded_from_index below and the per-store toy entries). The
+#   total_9_items_normalized figure is the comparable index total (see
+#   METHODOLOGY.md section 5 — prices normalized to reference sizes by unit price).
+# Store types: national_chain (same everywhere, easy to pull), regional_chain,
+#   local (independent / single-area shops, harder to pull), online.
+#
+date: 2026-12-05
+region: Little Rock-North Little Rock-Conway, AR
+currency: USD
+basket: home-alone-1990
+items:
+- milk-1gal-whole
+- tropicana-oj-52oz
+- wonder-bread-white-loaf
+- kraft-mac-cheese-7.25oz
+- stouffers-turkey-dinner
+- tide-liquid
+- quilted-northern-toilet-paper
+- snuggle-dryer-sheets
+- plastic-wrap-roll
+- toy-soldiers
+excluded_from_index:
+- id: toy-soldiers
+  reason: Substitute toy varies by store; not nationally comparable. Kept in the file
+    for authenticity.
+stores:
+- name: Walmart
+  address: 8801 Baseline Rd, Little Rock, AR 72209
+  latitude: 34.66717
+  longitude: -92.37699
+  note: Walmart Supercenter 124 (Baseline Rd). Prices via the Walmart
+    connector for ZIP 72209, fulfilled by delivery from this store. 9-item
+    total $53.75 (normalized $52.28)
+  prices:
+    milk-1gal-whole:
+      product: Great Value Whole Vitamin D Milk, Gallon, 128 fl oz
+      price: 3.60
+      url: https://www.walmart.com/ip/10450114
+    tropicana-oj-52oz:
+      product: Tropicana Pure Premium 100% Orange Juice Original, No Pulp, No Sugar Added, 46 fl oz
+      price: 3.88
+      was: 4.34
+      normalized_price: 4.39
+      normalized_note: 46 fl oz at $3.88 → $0.0843/fl oz × 52 fl oz = $4.39
+      note: No 52 oz stocked for pickup/delivery
+      url: https://www.walmart.com/ip/5512318310
+    wonder-bread-white-loaf:
+      product: Wonder Bread Classic White Sandwich Bread, Sliced White Bread, 20 oz Loaf, Shelf-Stable
+      price: 2.47
+      url: https://www.walmart.com/ip/37858875
+    kraft-mac-cheese-7.25oz:
+      product: Kraft Mac and Cheese, 1 Box, for Easy Dinner or Dinner Sides, Original Flavor, No Artificial Flavors, Preservatives or Dyes, 7.25 oz
+      price: 1.24
+      url: https://www.walmart.com/ip/10295756
+    stouffers-turkey-dinner:
+      product: Stouffer's Roast Turkey Dinner Frozen Meal, 16 oz (Frozen)
+      price: 4.97
+      normalized_price: 2.99
+      normalized_note: 16 oz at $4.97 → $0.3106/oz × 9.625 oz = $2.99
+      note: No 9.625 oz single-serve stocked for pickup/delivery; the 16 oz
+        is the closest stocked size
+      url: https://www.walmart.com/ip/10318307
+    tide-liquid:
+      product: Tide Laundry Detergent Liquid with 6X Boosted Cleaning Power, Original Scent, 100 fl oz, 80 Loads
+      price: 15.94
+      url: https://www.walmart.com/ip/5926769723
+    quilted-northern-toilet-paper:
+      product: Quilted Northern Ultra Soft & Strong 2-Ply Toilet Paper, 12 Mega Rolls, 255 Sheets Per Roll
+      price: 12.97
+      note: 255 sheets per roll × 12 rolls = 3,060 sheets, the reference size,
+        so no normalization is needed. The connector lists this Walmart-sold
+        pack as shipping fulfillment for ZIP 72209; the same product and
+        connector channel were used for Walmart in the Atlanta and Boston
+        files
+      url: https://www.walmart.com/ip/19253819216
+    snuggle-dryer-sheets:
+      product: Snuggle Blue Sparkle Cuddle Up Fresh Dryer Sheets, 120 Count
+      price: 4.96
+      url: https://www.walmart.com/ip/13908607
+    plastic-wrap-roll:
+      product: Glad Cling'N Seal Food Wrap, 200 sq ft Roll
+      price: 3.72
+      note: National-brand fallback — Saran Cling Plus returned only
+        shipping-only marketplace listings, nothing for pickup or delivery,
+        so the Glad fallback was used per BASKET_SPEC.md
+      url: https://www.walmart.com/ip/12442826
+    toy-soldiers:
+      product: Hot Wheels 1:64 Scale Basic Toy Car or Truck (1 Car, Styles and Colors May Vary)
+      price: 1.28
+      include_in_index: false
+      note: Substitute — Green Army Men listings were shipping-only
+        marketplace items, none available for pickup or delivery; the
+        Hot Wheels basic car is the cheapest low-cost plastic toy for a kid
+      url: https://www.walmart.com/ip/34253677
+  total_9_items: 53.75
+  total_10_items: 55.03
+  total_9_items_normalized: 52.28
+  total_10_items_normalized: 53.56
+  store_type: national_chain
+  source: Walmart (connector, ZIP 72209)
+  source_url: https://www.walmart.com
+- name: Kroger
+  address: 10300 N Rodney Parham Rd, Little Rock, AR 72227
+  latitude: 34.7672
+  longitude: -92.38693
+  note: Kroger 582 (Rodney Parham). CAVEAT — prices NOT confirmed
+    store-pinned; they were read from kroger.com product pages by text fetch,
+    and the fetched pages name no store, so they could not be confirmed as
+    the Rodney Parham store's prices; they are kroger.com prices as fetched
+    today. Do not present them as confirmed Rodney Parham shelf prices
+    without a live-browser check selecting this store. 9-item total $53.47
+    (normalized $54.06) on that basis. Toy substitute unpriced (see below).
+  prices:
+    milk-1gal-whole:
+      product: Kroger Vitamin D Whole Milk Gallon, 1 gal
+      price: 2.49
+      url: https://www.kroger.com/p/kroger-vitamin-d-whole-milk-gallon/0001111040101
+    tropicana-oj-52oz:
+      product: Tropicana Pure Premium Original No Pulp No Sugar Added 100% Orange Juice, 46 fl oz
+      price: 4.49
+      normalized_price: 5.08
+      normalized_note: 46 fl oz at $4.49 → $0.0976/fl oz × 52 fl oz = $5.08
+      note: No 52 oz stocked; the 46 oz is the closest stocked Tropicana
+      url: https://www.kroger.com/p/tropicana-pure-premium-original-no-pulp-no-sugar-added-100-orange-juice/0004850020571
+    wonder-bread-white-loaf:
+      product: Wonder Classic White Bread, 20 oz
+      price: 2.79
+      url: https://www.kroger.com/p/wonder-classic-white-bread/0007225001137
+    kraft-mac-cheese-7.25oz:
+      product: Kraft Original Mac & Cheese, 7.25 oz
+      price: 1.25
+      url: https://www.kroger.com/p/kraft-original-mac-cheese/0002100065883
+    stouffers-turkey-dinner:
+      product: Stouffer's Roast Turkey Frozen Meal, 9.625 oz
+      price: 3.49
+      url: https://www.kroger.com/p/stouffer-s-roast-turkey-frozen-meal/0001380010172
+    tide-liquid:
+      product: Tide Original Scent Liquid Laundry Detergent, 100 fl oz
+      price: 15.99
+      url: https://www.kroger.com/p/tide-original-scent-liquid-laundry-detergent/0003077212104
+    quilted-northern-toilet-paper:
+      product: Quilted Northern Ultra Soft & Strong Toilet Paper, 12 Mega Rolls, 255 Sheets Per Roll
+      price: 13.99
+      note: 255 sheets per roll × 12 rolls = 3,060 sheets, the reference size,
+        so no normalization is needed
+      url: https://www.kroger.com/p/quilted-northern-ultra-soft-strong-toilet-paper-12-mega-rolls/0004200094676
+    snuggle-dryer-sheets:
+      product: Snuggle Dryer Sheets Blue Sparkle Cuddle Up Fresh Scent, 120 ct
+      price: 5.39
+      url: https://www.kroger.com/p/snuggle-dryer-sheets-blue-sparkle-cuddle-up-fresh-scent/0007261345115
+    plastic-wrap-roll:
+      product: Glad Cling N Seal Plastic Food Wrap, 200 sf
+      price: 3.59
+      note: National-brand fallback — no Saran product page exists on
+        kroger.com (a web search returns no Saran wrap on kroger.com), so
+        Saran is not stocked; the Glad fallback was used per BASKET_SPEC.md
+      url: https://www.kroger.com/p/glad-cling-n-seal-plastic-food-wrap/0001258700020
+    toy-soldiers:
+      price: null
+      include_in_index: false
+      note: Unpriced — the Hot Wheels Basic Car and Hot Wheels XL Car
+        Assortment product pages returned no price in their offer data, so
+        no toy-substitute price could be confirmed at this store
+      url: https://www.kroger.com/p/mattel-hot-wheels-basic-car-assorted/0088796179242
+  total_9_items: 53.47
+  total_10_items: null
+  total_9_items_normalized: 54.06
+  total_10_items_normalized: null
+  store_type: national_chain
+  source: Kroger website
+  source_url: https://www.kroger.com/
+totals:
+  cheapest_9_items: Kroger Rodney Parham — $53.47 (vs Walmart Baseline Rd — $53.75)
+  cheapest_9_items_normalized: Walmart Baseline Rd — $52.28 (vs Kroger Rodney Parham — $54.06)
+  with_toy_substitute: Walmart — $55.03 (vs Kroger — toy unpriced)
+  with_toy_substitute_normalized: Walmart — $53.56 (vs Kroger — toy unpriced)

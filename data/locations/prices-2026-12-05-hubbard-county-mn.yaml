@@ -1,0 +1,154 @@
+# Kevin's List - Home Alone grocery basket price check
+# Date: 2026-12-05 (Saturday)
+# Region: Hubbard County, MN (county seat Park Rapids)
+# Source: each store's own website / official channel, with that store selected.
+#   Nothing bought.
+# Basket: the 10 items from Kevin McCallister's grocery run in Home Alone (1990).
+#   In-film total was $19.83 after a $1 coupon.
+# Notes: sizes and brands vary by store; substitutions are flagged per item.
+#   Prices are the sale / "Your Price" shown on the site that day, before tax.
+#   A price counts only if the item is available for pickup / in-store at that
+#   store. Shipping-only or marketplace listings are not store prices: the
+#   item is recorded as unpriced with a note (Walmart Saran Wrap was
+#   shipping-only, not used; Glad is the national-brand fallback).
+#   Digital coupons were NOT applied.
+#   Walmart was priced via the Walmart connector for ZIP 56470, fulfilled by
+#   delivery from the Park Rapids store (store 4244). Every Walmart item
+#   below was verified as delivery-available at that ZIP; shipping-only
+#   marketplace listings were excluded.
+#   Second store: there is no Marketplace Foods in Park Rapids (the nearest
+#   Marketplace Foods locations are elsewhere in Minnesota), so Coborn's
+#   Park Rapids was tried as the substitute. Its shop at shop.coborns.com
+#   is a JavaScript app and its product pages return no prices in a text
+#   fetch, and the Instacart connector is not connected, so Coborn's could
+#   not be priced. Hugo's Family Marketplace (101 4th St E, Park Rapids)
+#   was also checked and its shop at shop.gohugos.com is likewise a
+#   JavaScript app with no prices reachable by text fetch. Both are
+#   recorded in rollout-failures.md. A retry on another day, or via a
+#   connected Instacart account, may succeed.
+# Toy: kept in the file for authenticity, but EXCLUDED from national
+#   comparisons - the substitute toy varies by store and is not nationally
+#   comparable. Filter it out with include_in_index: false (see
+#   excluded_from_index below and the per-store toy entries). The
+#   total_9_items_normalized figure is the comparable index total (see
+#   METHODOLOGY.md section 5 — prices normalized to reference sizes by unit price).
+# Store types: national_chain (same everywhere, easy to pull), regional_chain,
+#   local (independent / single-area shops, harder to pull), online.
+#
+date: 2026-12-05
+region: Hubbard County, MN
+currency: USD
+basket: home-alone-1990
+items:
+- milk-1gal-whole
+- tropicana-oj-52oz
+- wonder-bread-white-loaf
+- kraft-mac-cheese-7.25oz
+- stouffers-turkey-dinner
+- tide-liquid
+- quilted-northern-toilet-paper
+- snuggle-dryer-sheets
+- plastic-wrap-roll
+- toy-soldiers
+excluded_from_index:
+- id: toy-soldiers
+  reason: Substitute toy varies by store; not nationally comparable. Kept in the file
+    for authenticity.
+stores:
+- name: Walmart
+  address: 1303 Charles St, Park Rapids, MN 56470
+  latitude: 46.924915
+  longitude: -95.033568
+  note: Walmart Supercenter (store 4244), Park Rapids. Prices via the Walmart
+    connector for ZIP 56470, fulfilled by delivery from this store. 9-item
+    total $52.94 (normalized $53.45)
+  prices:
+    milk-1gal-whole:
+      product: Great Value Whole Vitamin D Milk, Gallon, 128 fl oz
+      price: 3.23
+      url: https://www.walmart.com/ip/10450114
+    tropicana-oj-52oz:
+      product: Tropicana Pure Premium 100% Orange Juice Original, No Pulp, No Sugar Added, 46 fl oz
+      price: 3.88
+      normalized_price: 4.39
+      normalized_note: 46 fl oz at $3.88 → $0.0843/fl oz × 52 fl oz = $4.39
+      note: No 52 oz stocked for pickup or delivery
+      url: https://www.walmart.com/ip/5512318310
+    wonder-bread-white-loaf:
+      product: Sara Lee Classic Bread, 20 oz
+      price: 2.82
+      note: National-brand fallback — the Wonder Bread 20 oz loaf was out of
+        stock at ZIP 56470, and the other Wonder listings were shipping-only
+        marketplace multi-packs, so Sara Lee Classic was used per
+        BASKET_SPEC.md
+      url: https://www.walmart.com/ip/10533915
+    kraft-mac-cheese-7.25oz:
+      product: Kraft Mac and Cheese, 1 Box, for Easy Dinner or Dinner Sides, Original Flavor, No Artificial Flavors, Preservatives or Dyes, 7.25 oz
+      price: 1.24
+      url: https://www.walmart.com/ip/10295756
+    stouffers-turkey-dinner:
+      product: Stouffer's Roast Turkey, Single Serve Frozen Meal, Frozen Turkey Dinner, 9.625 oz (frozen)
+      price: 3.47
+      url: https://www.walmart.com/ip/10804761
+    tide-liquid:
+      product: Tide Laundry Detergent Liquid with 6X Boosted Cleaning Power, Original Scent, 100 fl oz, 80 Loads
+      price: 15.94
+      url: https://www.walmart.com/ip/5926769723
+    quilted-northern-toilet-paper:
+      product: Quilted Northern Ultra Soft & Strong 2-Ply Toilet Paper, 12 Mega Rolls, 255 Sheets Per Roll
+      price: 13.68
+      note: 255 sheets per roll × 12 rolls = 3,060 sheets, the reference size,
+        so no normalization is needed
+      url: https://www.walmart.com/ip/19253819216
+    snuggle-dryer-sheets:
+      product: Snuggle Blue Sparkle Cuddle Up Fresh Dryer Sheets, 120 Count
+      price: 4.96
+      url: https://www.walmart.com/ip/13908607
+    plastic-wrap-roll:
+      product: Glad Cling'N Seal Food Wrap, 200 sq ft Roll
+      price: 3.72
+      note: National-brand fallback — the Saran Cling Plus single roll was a
+        shipping-only marketplace listing with delivery not available, so the
+        Glad fallback was used per BASKET_SPEC.md
+      url: https://www.walmart.com/ip/12442826
+    toy-soldiers:
+      product: Hot Wheels 1:64 Scale Basic Toy Car or Truck (1 Car, Styles and Colors May Vary)
+      price: 1.28
+      include_in_index: false
+      note: Substitute — Green Army Men listings were shipping-only
+        marketplace items, none available for delivery; the Hot Wheels basic
+        car is the cheapest low-cost plastic toy for a kid
+      url: https://www.walmart.com/ip/34253677
+  total_9_items: 52.94
+  total_10_items: 54.22
+  total_9_items_normalized: 53.45
+  total_10_items_normalized: 54.73
+  store_type: national_chain
+  source: Walmart (connector, ZIP 56470)
+  source_url: https://www.walmart.com
+- name: Coborn's
+  address: 209 1st St W, Park Rapids, MN 56470
+  latitude: 46.922728
+  longitude: -95.06168
+  note: NOT PRICED — Coborn's online shop at shop.coborns.com is a
+    JavaScript app and its product pages return no prices in a text fetch.
+    The Instacart connector is not connected, so no Instacart storefront
+    prices were reachable either. There is no Marketplace Foods in Park
+    Rapids, so Coborn's was the substitute local store. Hugo's Family
+    Marketplace (101 4th St E, Park Rapids) was also checked and its shop
+    at shop.gohugos.com is likewise a JavaScript app with no prices
+    reachable by text fetch. A retry on another day, or via a connected
+    Instacart account, may succeed.
+  prices: {}
+  total_9_items: null
+  total_10_items: null
+  total_9_items_normalized: null
+  total_10_items_normalized: null
+  store_type: regional_chain
+  source: Coborn's website - prices not reachable by text fetch, not priced
+  source_url: https://shop.coborns.com/
+totals:
+  cheapest_9_items: Walmart — $52.94 (Coborn's not priced)
+  cheapest_9_items_normalized: Walmart — $53.45 (Coborn's not priced)
+  with_toy_substitute: Walmart — $54.22
+  with_toy_substitute_normalized: Walmart — $54.73

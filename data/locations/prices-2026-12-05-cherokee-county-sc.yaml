@@ -1,0 +1,208 @@
+# Kevin's List - Home Alone grocery basket price check
+# Date: 2026-12-05 (Saturday)
+# Region: Cherokee County, SC (county seat Gaffney)
+# Source: each store's own website / official channel, with that store selected.
+#   Nothing bought.
+# Basket: the 10 items from Kevin McCallister's grocery run in Home Alone (1990).
+#   In-film total was $19.83 after a $1 coupon.
+# Notes: sizes and brands vary by store; substitutions are flagged per item.
+#   Prices are the sale / "Your Price" shown on the site that day, before tax.
+#   A price counts only if the item is available for pickup / in-store at that
+#   store. Shipping-only or marketplace listings are not store prices: the
+#   item is recorded as unpriced with a note (Walmart Saran Wrap was
+#   shipping-only, not used; Glad is the national-brand fallback).
+#   Digital coupons were NOT applied.
+#   Ingles Markets in Gaffney was attempted first as the regional store, but
+#   its prices could not be reached by text fetch. The Ingles online shop at
+#   shop.ingles-markets.com is a JS app that requires an account and store
+#   selection, and its basket product pages could not be discovered through
+#   search, so no Ingles prices could be confirmed. Instacart, which serves
+#   Ingles, is not connected. Food Lion in Gaffney was priced instead as the
+#   regional store. The Ingles failure is recorded in rollout-failures.md.
+#   Food Lion prices were read from foodlion.com product pages. The site
+#   shows division-level pricing and the pages do not confirm the price is
+#   pinned to the Gaffney store specifically, so Food Lion is priced with
+#   that caveat, following the Safeway and Fry's precedent.
+# Toy: kept in the file for authenticity, but EXCLUDED from national
+#   comparisons - the substitute toy varies by store and is not nationally
+#   comparable. Filter it out with include_in_index: false (see
+#   excluded_from_index below and the per-store toy entries). The
+#   total_9_items_normalized figure is the comparable index total (see
+#   METHODOLOGY.md section 5 — prices normalized to reference sizes by unit price).
+# Store types: national_chain (same everywhere, easy to pull), regional_chain,
+#   local (independent / single-area shops, harder to pull), online.
+#
+date: 2026-12-05
+region: Cherokee County, SC
+currency: USD
+basket: home-alone-1990
+items:
+- milk-1gal-whole
+- tropicana-oj-52oz
+- wonder-bread-white-loaf
+- kraft-mac-cheese-7.25oz
+- stouffers-turkey-dinner
+- tide-liquid
+- quilted-northern-toilet-paper
+- snuggle-dryer-sheets
+- plastic-wrap-roll
+- toy-soldiers
+excluded_from_index:
+- id: toy-soldiers
+  reason: Substitute toy varies by store; not nationally comparable. Kept in the file
+    for authenticity.
+stores:
+- name: Walmart
+  address: 165 Walton Dr, Gaffney, SC 29341
+  latitude: 35.087543
+  longitude: -81.665623
+  note: Walmart Supercenter store 638 — the only Walmart in Cherokee County.
+    Prices via the Walmart connector for ZIP 29341, which serves the Gaffney
+    Supercenter; every item below was available for delivery from the store.
+    9-item total $52.59 (normalized $53.10)
+  prices:
+    milk-1gal-whole:
+      product: Great Value Whole Vitamin D Milk, Gallon, 128 fl oz
+      price: 3.23
+      url: https://www.walmart.com/ip/10450114
+    tropicana-oj-52oz:
+      product: Tropicana Pure Premium 100% Orange Juice Original, No Pulp, No Sugar Added, 46 fl oz
+      price: 3.88
+      was: 4.34
+      normalized_price: 4.39
+      normalized_note: 46 fl oz at $3.88 → $0.0843/fl oz × 52 fl oz = $4.39
+      note: No 52 oz stocked for pickup or delivery
+      url: https://www.walmart.com/ip/5512318310
+    wonder-bread-white-loaf:
+      product: Wonder Bread Classic White Sandwich Bread, Sliced White Bread, 20 oz Loaf, Shelf-Stable
+      price: 2.47
+      url: https://www.walmart.com/ip/37858875
+    kraft-mac-cheese-7.25oz:
+      product: Kraft Mac and Cheese, 1 Box, for Easy Dinner or Dinner Sides, Original Flavor, No Artificial Flavors, Preservatives or Dyes, 7.25 oz
+      price: 1.24
+      url: https://www.walmart.com/ip/10295756
+    stouffers-turkey-dinner:
+      product: Stouffer's Roast Turkey, Single Serve Frozen Meal, Frozen Turkey Dinner, 9.625 oz (frozen)
+      price: 3.47
+      url: https://www.walmart.com/ip/10804761
+    tide-liquid:
+      product: Tide Laundry Detergent Liquid with 6X Boosted Cleaning Power, Original Scent, 100 fl oz, 80 Loads
+      price: 15.94
+      url: https://www.walmart.com/ip/5926769723
+    quilted-northern-toilet-paper:
+      product: Quilted Northern Ultra Soft & Strong 2-Ply Toilet Paper, 12 Mega Rolls, 255 Sheets Per Roll
+      price: 13.68
+      url: https://www.walmart.com/ip/19253819216
+    snuggle-dryer-sheets:
+      product: Snuggle Blue Sparkle Cuddle Up Fresh Dryer Sheets, 120 Count
+      price: 4.96
+      url: https://www.walmart.com/ip/13908607
+    plastic-wrap-roll:
+      product: Glad Cling'N Seal Food Wrap, 200 sq ft Roll
+      price: 3.72
+      note: National-brand fallback — Saran Cling Plus returned only
+        shipping-only marketplace listings (single roll $6.68), nothing for
+        pickup or delivery, so the Glad fallback was used per BASKET_SPEC.md
+      url: https://www.walmart.com/ip/12442826
+    toy-soldiers:
+      product: Hot Wheels 1:64 Scale Basic Toy Car or Truck (1 Car, Styles and Colors May Vary)
+      price: 1.28
+      include_in_index: false
+      note: Substitute — Green Army Men listings were shipping-only
+        marketplace items, none available for pickup or delivery; the
+        Hot Wheels basic car is the cheapest low-cost plastic toy for a kid
+      url: https://www.walmart.com/ip/34253677
+  total_9_items: 52.59
+  total_10_items: 53.87
+  total_9_items_normalized: 53.10
+  total_10_items_normalized: 54.38
+  store_type: national_chain
+  source: Walmart (connector, ZIP 29341)
+  source_url: https://www.walmart.com
+- name: Food Lion
+  address: 1405 E Frederick St, Gaffney, SC 29340
+  latitude: 35.060253
+  longitude: -81.640377
+  note: Food Lion store 63 in Gaffney. Prices read from foodlion.com product
+    pages on 2026-12-05. The site shows division-level pricing and the pages
+    do not confirm the price is pinned to the Gaffney store specifically, so
+    these are priced with that caveat, following the Safeway and Fry's
+    precedent. The Tide $3.00 digital coupon was not applied. No Saran Wrap
+    is stocked at Food Lion, so the Glad fallback was used. 9-item total
+    $54.41 (normalized $55.19)
+  prices:
+    milk-1gal-whole:
+      product: Food Lion Vitamin D Whole Milk, 1 Gallon
+      price: 4.09
+      url: https://foodlion.com/product/food-lion-vitamin-d-whole-milk-1-gallon/296420
+    tropicana-oj-52oz:
+      product: Tropicana Pure Premium No Pulp 100% Orange Juice, 46 oz Bottle
+      price: 3.49
+      was: 4.79
+      normalized_price: 3.95
+      normalized_note: 46 fl oz at $3.49 → $0.0759/fl oz × 52 fl oz = $3.95
+      note: No 52 oz stocked
+      url: https://foodlion.com/product/tropicana-pure-premium-no-pulp-100-orange-juice-46-oz-btl/366047
+    wonder-bread-white-loaf:
+      product: Wonder Classic White Bread Sliced, 20 oz
+      price: 2.99
+      url: https://foodlion.com/groceries/product/wonder-classic-white-bread-sliced-20-oz-pkg/35923
+    kraft-mac-cheese-7.25oz:
+      product: Kraft Original Flavor Mac & Cheese Dinner, 7.25 oz Box
+      price: 1.29
+      was: 1.59
+      url: https://foodlion.com/product/kraft-mac-cheese-dinner-original-7.25-oz-box/1858
+    stouffers-turkey-dinner:
+      product: Stouffer's Roast Turkey 18g Protein Frozen Meal, 9.62 oz Box
+      price: 3.49
+      note: 9.62 oz box, the single-serve meal; effectively the 9.625 oz
+        reference size, so no normalization is needed
+      url: https://foodlion.com/product/stouffers-roast-turkey-18g-protein-frozen-meal-9.62-oz-box/18145
+    tide-liquid:
+      product: Tide Original Scent Liquid Laundry Detergent, 100 fl oz
+      price: 16.99
+      note: A $3.00 digital coupon was shown on the page and was not applied
+      url: https://foodlion.com/product/tide-original-scent-liquid-laundry-detergent-100-oz-btl/361750
+    quilted-northern-toilet-paper:
+      product: Quilted Northern Ultra Soft & Strong Mega Roll 2-Ply Toilet Paper, 12 Mega Rolls, 295 Sheets Per Roll
+      price: 13.49
+      was: 14.99
+      normalized_price: 11.66
+      normalized_note: 12 Mega Rolls x 295 sheets = 3,540 sheets at $13.49 → $0.0038/sheet x 3,060 sheets = $11.66
+      note: The stocked 12 Mega Roll pack has 295 sheets per roll, not the
+        255-sheet reference pack
+      url: https://foodlion.com/product/quilted-northern-ultra-soft-strong-mega-roll-2-ply-toilet-paper-12-ct-373.6-sq-ft/222404
+    snuggle-dryer-sheets:
+      product: Snuggle Blue Sparkle Fabric Softener Dryer Sheets with Fresh Release, 80 ct Box
+      price: 4.29
+      normalized_price: 6.44
+      normalized_note: 80 ct at $4.29 → $0.0536/sheet × 120 sheets = $6.44
+      note: No 120 ct stocked; the 80 ct is the closest stocked size
+      url: https://foodlion.com/groceries/product/snuggle-blue-sparkle-fabric-softener-dryer-sheets-with-fresh-release-80-ct-box/59940
+    plastic-wrap-roll:
+      product: Glad Cling'n Seal Clear Food Wrap, 200 sq ft Roll
+      price: 4.29
+      note: National-brand fallback — a Saran search returned no Saran
+        product at the store, so the Glad fallback was used per
+        BASKET_SPEC.md
+      url: https://foodlion.com/groceries/product/glad-clingn-seal-clear-food-wrap-200-sq-ft/554
+    toy-soldiers:
+      product: Ja-Ru Magic Grow Capsules, 18 ct Pkg
+      price: 4.69
+      include_in_index: false
+      note: Substitute — no Green Army Men or other toy soldiers are stocked
+        at Food Lion; the Ja-Ru Magic Grow Capsules are the cheapest low-cost
+        plastic toy for a kid in the Toys and Games aisle, ages 4 and up
+      url: https://foodlion.com/groceries/product/ja-ru-magic-grow-capsules-18-ct-pkg/326461
+  total_9_items: 54.41
+  total_10_items: 59.10
+  total_9_items_normalized: 55.19
+  total_10_items_normalized: 59.88
+  store_type: regional_chain
+  source: Food Lion website
+  source_url: https://foodlion.com/
+totals:
+  cheapest_9_items: Walmart Gaffney — $52.59 (vs Food Lion Gaffney — $54.41)
+  cheapest_9_items_normalized: Walmart Gaffney — $53.10 (vs Food Lion Gaffney — $55.19)
+  with_toy_substitute: Walmart — $53.87 (vs Food Lion — $59.10)
+  with_toy_substitute_normalized: Walmart — $54.38 (vs Food Lion — $59.88)

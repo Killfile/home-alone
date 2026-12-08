@@ -1,0 +1,162 @@
+# Kevin's List - Home Alone grocery basket price check
+# Date: 2026-12-05 (Saturday)
+# Region: Claiborne County, TN (county seat Tazewell)
+# Source: each store's own website / official channel, with that store selected.
+#   Nothing bought.
+# Basket: the 10 items from Kevin McCallister's grocery run in Home Alone (1990).
+#   In-film total was $19.83 after a $1 coupon.
+# Notes: sizes and brands vary by store; substitutions are flagged per item.
+#   Prices are the sale / "Your Price" shown on the site that day, before tax.
+#   A price counts only if the item is available for pickup / in-store at that
+#   store. Shipping-only or marketplace listings are not store prices: the
+#   item is recorded as unpriced with a note (Walmart Saran Wrap was
+#   shipping-only / marketplace-only, not used; Glad is the national-brand
+#   fallback).
+#   Digital coupons were NOT applied.
+#   Walmart New Tazewell could be priced for only 7 of the 9 index items:
+#   the Stouffer's roast turkey single serve is out of stock at the store and
+#   no plastic wrap of any kind is available for pickup or delivery there, so
+#   there is no 9-item total for this county. The 7 priced index items sum to
+#   $46.39 at shelf prices ($46.90 normalized).
+#   Food City (1410 N Broad St, Tazewell) could not be priced: no live
+#   browser on this run, so the Tazewell store could not be selected on
+#   foodcity.com; the shop shows "Select a store to see pricing" for every
+#   product and no price without a store selected, on the milk search page
+#   fetch and in search-indexed copies. United Grocery Outlet (507 Cross St,
+#   New Tazewell) was checked as the substitute local grocer: myugo.com
+#   publishes no per-item prices (weekly ad images only, no online shop), so
+#   it could not be priced either. Per the no-bot-defeat rule both were left
+#   unpriced rather than worked around; see rollout-failures.md.
+# Toy: kept in the file for authenticity, but EXCLUDED from national
+#   comparisons - the substitute toy varies by store and is not nationally
+#   comparable. Filter it out with include_in_index: false (see
+#   excluded_from_index below and the per-store toy entries). The
+#   total_9_items_normalized figure is the comparable index total (see
+#   METHODOLOGY.md section 5 — prices normalized to reference sizes by unit price).
+# Store types: national_chain (same everywhere, easy to pull), regional_chain,
+#   local (independent / single-area shops, harder to pull), online.
+#
+date: 2026-12-05
+region: Claiborne County, TN
+currency: USD
+basket: home-alone-1990
+items:
+- milk-1gal-whole
+- tropicana-oj-52oz
+- wonder-bread-white-loaf
+- kraft-mac-cheese-7.25oz
+- stouffers-turkey-dinner
+- tide-liquid
+- quilted-northern-toilet-paper
+- snuggle-dryer-sheets
+- plastic-wrap-roll
+- toy-soldiers
+excluded_from_index:
+- id: toy-soldiers
+  reason: Substitute toy varies by store; not nationally comparable. Kept in the file
+    for authenticity.
+stores:
+- name: Walmart
+  address: 432 S Broad St, New Tazewell, TN 37825
+  latitude: 36.439234
+  longitude: -83.60909
+  note: Supercenter (New Tazewell, store 1159). Prices via the Walmart connector
+    for ZIP 37825, fulfilled by delivery from this store. Only 7 of the 9 index
+    items could be priced — the Stouffer's roast turkey single serve is out of
+    stock and no plastic wrap is available for pickup or delivery — so there is
+    no 9-item total. The 7 priced index items sum to $46.39 at shelf prices
+    ($46.90 normalized)
+  prices:
+    milk-1gal-whole:
+      product: Great Value Whole Vitamin D Milk, Gallon, 128 fl oz
+      price: 4.22
+      url: https://www.walmart.com/ip/10450114
+    tropicana-oj-52oz:
+      product: Tropicana Pure Premium 100% Orange Juice Original, No Pulp, No Sugar Added, 46 fl oz
+      price: 3.88
+      was: 4.34
+      normalized_price: 4.39
+      normalized_note: 46 fl oz at $3.88 → $0.0843/fl oz × 52 fl oz = $4.39
+      note: No 52 oz stocked for pickup/delivery
+      url: https://www.walmart.com/ip/5512318310
+    wonder-bread-white-loaf:
+      product: Wonder Bread Classic White Sandwich Bread, Sliced White Bread, 20 oz Loaf, Shelf-Stable
+      price: 2.47
+      url: https://www.walmart.com/ip/37858875
+    kraft-mac-cheese-7.25oz:
+      product: Kraft Mac and Cheese, 1 Box, for Easy Dinner or Dinner Sides, Original Flavor, No Artificial Flavors, Preservatives or Dyes, 7.25 oz
+      price: 1.24
+      url: https://www.walmart.com/ip/10295756
+    stouffers-turkey-dinner:
+      product: Stouffer's Roast Turkey, Single Serve Frozen Meal, Frozen Turkey Dinner, 9.625 oz (frozen)
+      price: null
+      note: Unpriced — the single-serve roast turkey is OUT_OF_STOCK at the
+        store with delivery not available, and no family-size Stouffer's turkey
+        and no other national-brand frozen turkey dinner was available for
+        pickup or delivery
+      url: https://www.walmart.com/ip/10804761
+    tide-liquid:
+      product: Tide Laundry Detergent Liquid with 6X Boosted Cleaning Power, Original Scent, 100 fl oz, 80 Loads
+      price: 15.94
+      url: https://www.walmart.com/ip/5926769723
+    quilted-northern-toilet-paper:
+      product: Quilted Northern Ultra Soft & Strong 2-Ply Toilet Paper, 12 Mega Rolls, 255 Sheets Per Roll
+      price: 13.68
+      note: 255 sheets per roll × 12 rolls = 3,060 sheets, the reference size,
+        so no normalization is needed
+      url: https://www.walmart.com/ip/19253819216
+    snuggle-dryer-sheets:
+      product: Snuggle Blue Sparkle Cuddle Up Fresh Dryer Sheets, 120 Count
+      price: 4.96
+      url: https://www.walmart.com/ip/13908607
+    plastic-wrap-roll:
+      product: Saran Cling Plus Clear Plastic Food Wrap, 200 Sq Ft Roll
+      price: null
+      note: Unpriced — Saran returned only shipping-only marketplace listings
+        (single roll $6.68), and the Glad fallback was shipping-only too
+        (Glad Cling'N Seal 200 sq ft $8.87 via a marketplace seller with
+        delivery not available; Glad 50% Plant-Based $6.09 and Reynolds Quick
+        Cut $4.33 also shipping-only with delivery not available), so no wrap
+        could be priced for pickup or delivery per BASKET_SPEC.md
+      url: https://www.walmart.com/ip/38471460
+    toy-soldiers:
+      product: Hot Wheels 1:64 Scale Basic Toy Car or Truck (1 Car, Styles and Colors May Vary)
+      price: 1.28
+      include_in_index: false
+      note: Substitute — Green Army Men listings were shipping-only
+        marketplace items, none available for pickup or delivery; the
+        Hot Wheels basic car is the cheapest low-cost plastic toy for a kid
+      url: https://www.walmart.com/ip/34253677
+  total_9_items: null
+  total_10_items: null
+  total_9_items_normalized: null
+  total_10_items_normalized: null
+  store_type: national_chain
+  source: Walmart (connector, ZIP 37825)
+  source_url: https://www.walmart.com
+- name: Food City
+  address: 1410 N Broad St, Tazewell, TN 37879
+  latitude: 36.44834
+  longitude: -83.5774
+  note: NOT PRICED — Food City (Tazewell). This run had no live browser, so the
+    Tazewell store could not be selected on foodcity.com; the shop shows
+    "Select a store to see pricing" for every product and no price without a
+    store selected, on the milk search page fetch and in search-indexed copies.
+    United Grocery Outlet (507 Cross St, New Tazewell) was checked as the
+    substitute local grocer and publishes no per-item prices (weekly ad images
+    only, no online shop), so it could not be priced either. No Food City price
+    could be verified, so nothing was recorded. A retry with a live browser
+    selecting this store may succeed.
+  prices: {}
+  total_9_items: null
+  total_10_items: null
+  total_9_items_normalized: null
+  total_10_items_normalized: null
+  store_type: regional_chain
+  source: Food City website - not priced (Tazewell store could not be selected; see note)
+  source_url: https://www.foodcity.com/
+totals:
+  cheapest_9_items: No 9-item total at either store - Walmart New Tazewell has 7 of 9 items priced (Stouffer's and wrap unpriced) and Food City is unpriced
+  cheapest_9_items_normalized: No normalized 9-item total at either store (same reason)
+  with_toy_substitute: Walmart - no 10-item total (Stouffer's and wrap unpriced); Food City unpriced
+  with_toy_substitute_normalized: Walmart - no normalized 10-item total; Food City unpriced

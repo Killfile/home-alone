@@ -1,0 +1,152 @@
+# Kevin's List - Home Alone grocery basket price check
+# Date: 2026-12-05 (Saturday)
+# Region: Houghton County, MI (one of the 100 median-population counties;
+#   county seat Houghton, MI)
+# Source: each store's own website / official channel, with that store selected.
+#   Nothing bought.
+# Basket: the 10 items from Kevin McCallister's grocery run in Home Alone (1990).
+#   In-film total was $19.83 after a $1 coupon.
+# Notes: sizes and brands vary by store; substitutions are flagged per item.
+#   Prices are the sale / "Your Price" shown on the site that day, before tax.
+#   A price counts only if the item is available for pickup / in-store at that
+#   store. Shipping-only or marketplace listings are not store prices: the
+#   item is recorded as unpriced with a note (Walmart Saran Wrap was
+#   shipping-only, not used; Glad is the national-brand fallback).
+#   Digital coupons were NOT applied.
+#   Walmart was priced via the Walmart connector for ZIP 49931, fulfilled
+#   by delivery from the Houghton Supercenter (store 2192).
+#   Tadych's Marketplace Foods (Econo Foods) could not be priced at all:
+#   its shop at shop.shopmarketplacefoods.com is a JavaScript app whose
+#   search page returned 401 in a text fetch, its other online routes are
+#   Instacart (connector not connected) and DoorDash (bot check on the
+#   storefront page), and Pat's Foods IGA in Hancock, checked as the
+#   substitute second store, carries no online shopping or prices. Per the
+#   no-bot-defeat rule it was left unpriced rather than worked around;
+#   see rollout-failures.md.
+# Toy: kept in the file for authenticity, but EXCLUDED from national
+#   comparisons - the substitute toy varies by store and is not nationally
+#   comparable. Filter it out with include_in_index: false (see
+#   excluded_from_index below and the per-store toy entries). The
+#   total_9_items_normalized figure is the comparable index total (see
+#   METHODOLOGY.md section 5 — prices normalized to reference sizes by unit price).
+# Store types: national_chain (same everywhere, easy to pull), regional_chain,
+#   local (independent / single-area shops, harder to pull), online.
+#
+date: 2026-12-05
+region: Houghton County, MI
+currency: USD
+basket: home-alone-1990
+items:
+- milk-1gal-whole
+- tropicana-oj-52oz
+- wonder-bread-white-loaf
+- kraft-mac-cheese-7.25oz
+- stouffers-turkey-dinner
+- tide-liquid
+- quilted-northern-toilet-paper
+- snuggle-dryer-sheets
+- plastic-wrap-roll
+- toy-soldiers
+excluded_from_index:
+- id: toy-soldiers
+  reason: Substitute toy varies by store; not nationally comparable. Kept in the file
+    for authenticity.
+stores:
+- name: Walmart
+  address: 995 Razorback Dr, Houghton, MI 49931
+  latitude: 47.106526
+  longitude: -88.588403
+  note: Supercenter (Houghton Store 2192). Prices via the Walmart connector
+    for ZIP 49931, fulfilled by delivery from the Houghton store. 9-item
+    total $53.75 (normalized $54.26)
+  prices:
+    milk-1gal-whole:
+      product: Great Value Whole Vitamin D Milk, Gallon
+      price: 4.04
+      url: https://www.walmart.com/ip/10450114
+    tropicana-oj-52oz:
+      product: Tropicana Pure Premium 100% Orange Juice Original, No Pulp, No Sugar Added, 46 fl oz
+      price: 3.88
+      was: 4.34
+      normalized_price: 4.39
+      normalized_note: 46 fl oz at $3.88 → $0.0843/fl oz × 52 fl oz = $4.39
+      note: No 52 oz stocked for pickup or delivery
+      url: https://www.walmart.com/ip/5512318310
+    wonder-bread-white-loaf:
+      product: Sara Lee Classic Bread, 20 oz, Plain White Bread
+      price: 2.82
+      note: National-brand fallback — Wonder Bread listings for pickup or
+        delivery were all shipping-only marketplace sellers, so Sara Lee
+        Classic White was used per BASKET_SPEC.md
+      url: https://www.walmart.com/ip/10533915
+    kraft-mac-cheese-7.25oz:
+      product: Kraft Mac and Cheese, 1 Box, for Easy Dinner or Dinner Sides, Original Flavor, No Artificial Flavors, Preservatives or Dyes, 7.25 oz
+      price: 1.24
+      url: https://www.walmart.com/ip/10295756
+    stouffers-turkey-dinner:
+      product: Stouffers Roast Turkey, Single Serve Frozen Meal, Frozen Turkey Dinner, 9.625 oz (frozen)
+      price: 3.47
+      url: https://www.walmart.com/ip/10804761
+    tide-liquid:
+      product: Tide Laundry Detergent Liquid with 6X Boosted Cleaning Power, Original Scent, 100 fl oz, 80 Loads
+      price: 15.94
+      url: https://www.walmart.com/ip/5926769723
+    quilted-northern-toilet-paper:
+      product: Quilted Northern Ultra Soft & Strong 2-Ply Toilet Paper, 12 Mega Rolls, 255 Sheets Per Roll
+      price: 13.68
+      note: 255 sheets per roll × 12 rolls = 3,060 sheets, the reference size,
+        so no normalization is needed
+      url: https://www.walmart.com/ip/19253819216
+    snuggle-dryer-sheets:
+      product: Snuggle Blue Sparkle Cuddle Up Fresh Dryer Sheets, 120 Count
+      price: 4.96
+      url: https://www.walmart.com/ip/13908607
+    plastic-wrap-roll:
+      product: Glad Cling'N Seal Food Wrap, 200 sq ft Roll
+      price: 3.72
+      note: National-brand fallback — Saran Cling Plus listings were
+        shipping-only marketplace sellers, nothing for pickup or delivery,
+        so the Glad fallback was used per BASKET_SPEC.md
+      url: https://www.walmart.com/ip/12442826
+    toy-soldiers:
+      product: Hot Wheels 1:64 Scale Basic Toy Car or Truck (1 Car, Styles and Colors May Vary)
+      price: 1.28
+      include_in_index: false
+      note: Substitute — Green Army Men listings were shipping-only
+        marketplace sellers, none available for pickup or delivery; the
+        Hot Wheels basic car is the cheapest low-cost plastic toy for a kid
+      url: https://www.walmart.com/ip/34253677
+  total_9_items: 53.75
+  total_10_items: 55.03
+  total_9_items_normalized: 54.26
+  total_10_items_normalized: 55.54
+  store_type: national_chain
+  source: Walmart (connector, ZIP 49931)
+  source_url: https://www.walmart.com
+- name: Tadych's Marketplace Foods (Econo Foods)
+  address: 1000 W Sharon Ave, Houghton, MI 49931
+  latitude: 47.11359
+  longitude: -88.59013
+  note: NOT PRICED — The store trades as Tadych's Marketplace Foods
+    (formerly Tadych's Econofoods) under Coborn's. Its shop at
+    shop.shopmarketplacefoods.com is a JavaScript app whose search page
+    returned 401 in a text fetch, and its other online routes are Instacart
+    (connector not connected) and DoorDash (bot check on the storefront
+    page). Pat's Foods IGA at 801 Market St in Hancock was checked as the
+    substitute second store, but its site carries no online shopping or
+    prices. Per the no-bot-defeat rule the store was left unpriced rather
+    than worked around. A retry with a live browser selecting the Houghton
+    store may succeed.
+  prices: {}
+  total_9_items: null
+  total_10_items: null
+  total_9_items_normalized: null
+  total_10_items_normalized: null
+  store_type: regional_chain
+  source: MarketPlace Foods website - search failed, not priced
+  source_url: https://shopmarketplacefoods.com/
+totals:
+  cheapest_9_items: Walmart — $53.75 (Tadych's Marketplace Foods not priced)
+  cheapest_9_items_normalized: Walmart — $54.26 (Tadych's Marketplace Foods not priced)
+  with_toy_substitute: Walmart — $55.03
+  with_toy_substitute_normalized: Walmart — $55.54

@@ -1,0 +1,184 @@
+# Kevin's List - Home Alone grocery basket price check
+# Date: 2026-12-05 (Saturday)
+# Region: Henry County, TN (county seat Paris)
+# Source: each store's own website / official channel, with that store selected.
+#   Nothing bought.
+# Basket: the 10 items from Kevin McCallister's grocery run in Home Alone (1990).
+#   In-film total was $19.83 after a $1 coupon.
+# Notes: sizes and brands vary by store; substitutions are flagged per item.
+#   Prices are the sale / "Your Price" shown on the site that day, before tax.
+#   A price counts only if the item is available for pickup / in-store at that
+#   store. Shipping-only or marketplace listings are not store prices: the
+#   item is recorded as unpriced with a note (Walmart Saran Wrap was
+#   shipping-only, not used; Glad is the national-brand fallback).
+#   Digital coupons were NOT applied.
+# Toy: kept in the file for authenticity, but EXCLUDED from national
+#   comparisons - the substitute toy varies by store and is not nationally
+#   comparable. Filter it out with include_in_index: false (see
+#   excluded_from_index below and the per-store toy entries). The
+#   total_9_items_normalized figure is the comparable index total (see
+#   METHODOLOGY.md section 5 — prices normalized to reference sizes by unit price).
+# Store types: national_chain (same everywhere, easy to pull), regional_chain,
+#   local (independent / single-area shops, harder to pull), online.
+#
+date: 2026-12-05
+region: Henry County, TN
+currency: USD
+basket: home-alone-1990
+items:
+- milk-1gal-whole
+- tropicana-oj-52oz
+- wonder-bread-white-loaf
+- kraft-mac-cheese-7.25oz
+- stouffers-turkey-dinner
+- tide-liquid
+- quilted-northern-toilet-paper
+- snuggle-dryer-sheets
+- plastic-wrap-roll
+- toy-soldiers
+excluded_from_index:
+- id: toy-soldiers
+  reason: Substitute toy varies by store; not nationally comparable. Kept in the file
+    for authenticity.
+stores:
+- name: Walmart
+  address: 1210 Mineral Wells Ave, Paris, TN 38242
+  latitude: 36.281152
+  longitude: -88.307989
+  note: Supercenter store 177 — the Walmart in Paris, Henry County. Prices via
+    the Walmart connector for ZIP 38242, fulfilled by delivery from the Paris
+    store. 9-item total $53.72 (normalized $54.23)
+  prices:
+    milk-1gal-whole:
+      product: Great Value Whole Vitamin D Milk, Gallon
+      price: 4.36
+      url: https://www.walmart.com/ip/10450114
+    tropicana-oj-52oz:
+      product: Tropicana Pure Premium 100% Orange Juice Original, No Pulp, No Sugar Added, 46 fl oz
+      price: 3.88
+      was: 4.34
+      normalized_price: 4.39
+      normalized_note: 46 fl oz at $3.88 → $0.0843/fl oz × 52 fl oz = $4.39
+      note: No 52 oz stocked for pickup/delivery
+      url: https://www.walmart.com/ip/5512318310
+    wonder-bread-white-loaf:
+      product: Wonder Bread Classic White Sandwich Bread, Sliced White Bread, 20 oz Loaf, Shelf-Stable
+      price: 2.47
+      url: https://www.walmart.com/ip/37858875
+    kraft-mac-cheese-7.25oz:
+      product: Kraft Mac and Cheese, 1 Box, for Easy Dinner or Dinner Sides, Original Flavor, No Artificial Flavors, Preservatives or Dyes, 7.25 oz
+      price: 1.24
+      url: https://www.walmart.com/ip/10295756
+    stouffers-turkey-dinner:
+      product: Stouffers Roast Turkey, Single Serve Frozen Meal, Frozen Turkey Dinner, 9.625 oz (frozen)
+      price: 3.47
+      url: https://www.walmart.com/ip/10804761
+    tide-liquid:
+      product: Tide Laundry Detergent Liquid with 6X Boosted Cleaning Power, Original Scent, 100 fl oz, 80 Loads
+      price: 15.94
+      url: https://www.walmart.com/ip/5926769723
+    quilted-northern-toilet-paper:
+      product: Quilted Northern Ultra Soft & Strong 2-Ply Toilet Paper, 12 Mega Rolls, 255 Sheets Per Roll
+      price: 13.68
+      url: https://www.walmart.com/ip/19253819216
+    snuggle-dryer-sheets:
+      product: Snuggle Blue Sparkle Cuddle Up Fresh Dryer Sheets, 120 Count
+      price: 4.96
+      url: https://www.walmart.com/ip/13908607
+    plastic-wrap-roll:
+      product: Glad Cling'N Seal Food Wrap, 200 sq ft Roll
+      price: 3.72
+      note: National-brand fallback — Saran Cling Plus returned only
+        shipping-only marketplace listings (single roll $6.68), nothing for
+        pickup or delivery, so the Glad fallback was used per BASKET_SPEC.md
+      url: https://www.walmart.com/ip/12442826
+    toy-soldiers:
+      product: Hot Wheels 1:64 Scale Basic Toy Car or Truck (1 Car, Styles and Colors May Vary, Item May not be Pictured)
+      price: 1.28
+      include_in_index: false
+      note: Substitute — Green Army Men listings were shipping-only
+        marketplace items, none available for pickup or delivery; the
+        Hot Wheels basic car is the cheapest low-cost plastic toy for a kid
+      url: https://www.walmart.com/ip/34253677
+  total_9_items: 53.72
+  total_10_items: 55.00
+  total_9_items_normalized: 54.23
+  total_10_items_normalized: 55.51
+  store_type: national_chain
+  source: Walmart (connector, ZIP 38242)
+  source_url: https://www.walmart.com
+- name: Kroger
+  address: 1059 Mineral Wells Ave, Paris, TN 38242
+  latitude: 36.287622
+  longitude: -88.308368
+  note: Kroger (Paris) — in Henry County. Prices are kroger.com site-default
+    prices, NOT confirmed as pinned to this store — no store is named on the
+    product pages and no store could be selected in a text fetch — so this
+    total is flagged as not directly comparable to store-pinned totals, per
+    the Safeway and Fry's precedent. All prices were read fresh from
+    kroger.com product pages on 2026-12-05. 9-item total $54.71 (normalized
+    $55.33). The toy is unpriced (see its note).
+  prices:
+    milk-1gal-whole:
+      product: Kroger Vitamin D Whole Milk, Gallon, 1 gal
+      price: 3.19
+      url: https://www.kroger.com/p/kroger-vitamin-d-whole-milk-gallon/0001111040101
+    tropicana-oj-52oz:
+      product: Tropicana Pure Premium Original No Pulp No Sugar Added 100% Orange Juice, 46 fl oz
+      price: 4.79
+      normalized_price: 5.41
+      normalized_note: 46 fl oz at $4.79 → $0.1041/fl oz × 52 fl oz = $5.41
+      note: No 52 oz stocked; the 46 oz is the closest stocked size
+      url: https://www.kroger.com/p/tropicana-pure-premium-original-no-pulp-no-sugar-added-100-orange-juice/0004850020571
+    wonder-bread-white-loaf:
+      product: Wonder Classic White Bread, 20 oz
+      price: 2.79
+      url: https://www.kroger.com/p/wonder-classic-white-bread/0007225001137
+    kraft-mac-cheese-7.25oz:
+      product: Kraft Original Mac & Cheese, 7.25 oz
+      price: 1.29
+      url: https://www.kroger.com/p/kraft-original-mac-cheese/0002100065883
+    stouffers-turkey-dinner:
+      product: Stouffer's Roast Turkey Frozen Meal, 9.625 oz
+      price: 3.69
+      url: https://www.kroger.com/p/stouffer-s-roast-turkey-frozen-meal/0001380010172
+    tide-liquid:
+      product: Tide Original Scent Liquid Laundry Detergent, 100 fl oz
+      price: 15.99
+      url: https://www.kroger.com/p/tide-original-scent-liquid-laundry-detergent/0003077212104
+    quilted-northern-toilet-paper:
+      product: Quilted Northern Ultra Soft & Strong Toilet Paper, 12 Mega Rolls, 255 sheets per roll
+      price: 13.99
+      note: 255 sheets per roll × 12 rolls = 3,060 sheets, the reference size,
+        so no normalization is needed
+      url: https://www.kroger.com/p/quilted-northern-ultra-soft-strong-toilet-paper-12-mega-rolls/0004200094676
+    snuggle-dryer-sheets:
+      product: Snuggle Dryer Sheets Blue Sparkle Cuddle Up Fresh Scent, 120 ct
+      price: 5.39
+      url: https://www.kroger.com/p/snuggle-dryer-sheets-blue-sparkle-cuddle-up-fresh-scent/0007261345115
+    plastic-wrap-roll:
+      product: Glad Cling N Seal Plastic Food Wrap, 200 sq ft
+      price: 3.59
+      note: National-brand fallback — no Saran wrap product surfaced on
+        kroger.com, so the Glad fallback was used per BASKET_SPEC.md
+      url: https://www.kroger.com/p/glad-cling-n-seal-plastic-food-wrap/0001258700020
+    toy-soldiers:
+      product: Toy soldiers (Green Army Men) — no Kroger toy price found
+      price: null
+      include_in_index: false
+      note: Unpriced — the Hot Wheels Basic Car product page on kroger.com
+        shows no price in a text fetch, so no low-cost plastic toy for a kid
+        could be priced at this store
+      url: https://www.kroger.com/p/mattel-hot-wheels-basic-car-assorted/0088796179242
+  total_9_items: 54.71
+  total_10_items: null
+  total_9_items_normalized: 55.33
+  total_10_items_normalized: null
+  store_type: national_chain
+  source: Kroger website
+  source_url: https://www.kroger.com/
+totals:
+  cheapest_9_items: Walmart Paris — $53.72 (vs Kroger Paris — $54.71)
+  cheapest_9_items_normalized: Walmart Paris — $54.23 (vs Kroger Paris — $55.33)
+  with_toy_substitute: Walmart — $55.00 (vs Kroger — toy unpriced)
+  with_toy_substitute_normalized: Walmart — $55.51 (vs Kroger — toy unpriced)

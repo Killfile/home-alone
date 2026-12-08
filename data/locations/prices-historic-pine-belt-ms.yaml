@@ -1,0 +1,40 @@
+# Kevin's List - Historic pricings of the Home Alone basket
+# Split from prices-historic.yaml on 2026-12-05: one file per store.
+# These are OTHER people's pricings, collected for the time axis. They are NOT
+# like-for-like with Kevin's List price checks: baskets vary by store, brand,
+# size and coupon, tax is sometimes included and sometimes not.
+# The toy is flagged include_in_index: false wherever it appears, per the
+# basket spec - kept for authenticity, excluded from national comparisons.
+# Unnamed Pine Belt, MS grocery store (WDAM 7 in-store test).
+
+date_compiled: 2026-12-05
+basket: home-alone-1990
+currency: USD
+store: Unnamed Pine Belt, MS grocery store
+entries:
+- date: '2025-12-24'
+  who: WDAM 7, Pine Belt, Mississippi
+  source: WDAM 7
+  source_url: https://gray-wtok-prod.cdn.arcpublishing.com/2025/12/24/how-much-would-kevin-mccallisters-grocery-haul-cost-2025/?outputType=apps
+  store: Unnamed Pine Belt grocery store
+  address: Pine Belt, MS
+  latitude: null
+  longitude: null
+  total: 45.62
+  total_note: Excluding soldiers; $50.62 after a $1 coupon and $6 Amazon soldiers
+  items:
+    kraft-mac-cheese-7.25oz:
+      product: Kraft Macaroni & Cheese Dinner
+      price: 2.19
+      note: Cheapest item
+    tide-liquid:
+      product: Tide
+      price: 10.99
+      note: Most expensive item
+    toy-soldiers:
+      product: Toy soldiers (Amazon)
+      price: 6.0
+      include_in_index: false
+  note: In-store test, published 2025-12-24. No other per-item prices in the text; the video may contain
+    more. A 155% increase vs $19.83.
+  verification: live

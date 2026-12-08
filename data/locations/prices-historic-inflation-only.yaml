@@ -1,0 +1,33 @@
+# Kevin's List - Inflation-only modelled values for the Home Alone basket
+# Split from prices-historic.yaml on 2026-12-05.
+# These are inflation adjustments of the $19.83 film total, NOT store
+# pricings. Kept separate so they never mix with real visits.
+
+date_compiled: 2026-12-05
+basket: home-alone-1990
+currency: USD
+inflation_only:
+- year: 2022
+  value: 45.03
+  source: US Inflation Calculator, via WCIA
+- year: 2023
+  value: 46.59
+  source: BLS buying power, via PolitiFact
+  also_reported:
+  - value: 47.13
+    source: The Dispatch, Nov 2023
+  - value: 45.6
+    source: Cheapism
+  - value: 46.68
+    source: Inflation calculator cited by UNILAD/LadBible
+  - value: 47.79
+    source: Commenter-cited calculator, via The Blast
+- year: 2025
+  value: 48.0
+  source: BLS, $19.86 Dec 1990 to Nov 2025, via Knox News
+  also_reported:
+  - value: 49.18
+    source: Mashed CPI factor ($1 in 1990 = $2.48 in 2025)
+- year: 2025
+  value: 43.25
+  source: Blockworks newsletter, Jan 2026 — extrapolated from the 2023 Clarke estimate, not a pricing

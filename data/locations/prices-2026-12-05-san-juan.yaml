@@ -1,0 +1,178 @@
+# Kevin's List - Home Alone grocery basket price check
+# Date: 2026-12-05 (Saturday)
+# Region: San Juan-Bayamón-Caguas, PR
+# Source: each store's own website / official channel, with that store selected.
+#   Nothing bought.
+# Basket: the 10 items from Kevin McCallister's grocery run in Home Alone (1990).
+#   In-film total was $19.83 after a $1 coupon.
+# Notes: sizes and brands vary by store; substitutions are flagged per item.
+#   Prices are the sale / "Your Price" shown on the site that day, before tax.
+#   A price counts only if the item is available for pickup / in-store at that
+#   store. Shipping-only or marketplace listings are not store prices: the
+#   item is recorded as unpriced with a note (Walmart San Juan: Wonder Bread,
+#   Tide liquid and Quilted Northern were all delivery-unavailable at the
+#   store, so they stand unpriced rather than using shipping-only listings).
+#   Digital coupons were NOT applied.
+#   Walmart was priced via the Walmart connector for ZIP 00907, which serves
+#   the San Juan Supercenter (store 5803); the connector reports
+#   delivery availability from that store, and every priced item below was
+#   confirmed IN_STOCK with DELIVERY AVAILABLE from the store. Items the
+#   connector reports as DELIVERY NOT_AVAILABLE at the store are unpriced,
+#   even where a shipping listing exists at the same price.
+#   Econo Altamira could not be priced: its online shop (Econo To Go) is a
+#   mobile app / JavaScript shopper with no readable product pages or prices
+#   in a text fetch, and Supermercados Pueblo's Pueblo Virtual shop is the
+#   same kind of JavaScript shell. A retry with a live browser selecting the
+#   Altamira store may succeed.
+# Toy: kept in the file for authenticity, but EXCLUDED from national
+#   comparisons - the substitute toy varies by store and is not nationally
+#   comparable. Filter it out with include_in_index: false (see
+#   excluded_from_index below and the per-store toy entries). The
+#   total_9_items_normalized figure is the comparable index total (see
+#   METHODOLOGY.md section 5 — prices normalized to reference sizes by unit price).
+# Store types: national_chain (same everywhere, easy to pull), regional_chain,
+#   local (independent / single-area shops, harder to pull), online.
+#
+date: 2026-12-05
+region: San Juan-Bayamón-Caguas, PR
+currency: USD
+basket: home-alone-1990
+items:
+- milk-1gal-whole
+- tropicana-oj-52oz
+- wonder-bread-white-loaf
+- kraft-mac-cheese-7.25oz
+- stouffers-turkey-dinner
+- tide-liquid
+- quilted-northern-toilet-paper
+- snuggle-dryer-sheets
+- plastic-wrap-roll
+- toy-soldiers
+excluded_from_index:
+- id: toy-soldiers
+  reason: Substitute toy varies by store; not nationally comparable. Kept in the file
+    for authenticity.
+stores:
+- name: Walmart
+  address: 701 Avenida Roberto H. Todd, San Juan, PR 00907
+  latitude: 18.44776
+  longitude: -66.07566
+  note: Walmart Supercenter (San Juan, store 5803) — the only Walmart in San
+    Juan proper. Prices via the Walmart connector for ZIP 00907, fulfilled by
+    delivery from this store; every priced item was confirmed IN_STOCK with
+    DELIVERY AVAILABLE. No 9-item total — white bread, Tide liquid and Quilted
+    Northern are all unpriced (see their notes) — the 6 priced index items sum
+    to $24.79 at shelf prices. Milk here is Tres Monjitas, the Puerto Rican
+    dairy brand; its stocked "gallon" is 120 fl oz, normalized to 128 fl oz.
+  prices:
+    milk-1gal-whole:
+      product: Tres Monjitas Regular Fresh Cow Milk-Leche Fresca 120 fl oz, rBST Free Refrigerated
+      price: 7.34
+      normalized_price: 7.83
+      normalized_note: 120 fl oz at $7.34 → $0.0612/fl oz × 128 fl oz = $7.83
+      note: The stocked gallon is 120 fl oz, not 128 fl oz (Walmart lists it
+        as a 120 oz gallon)
+      url: https://www.walmart.com/ip/141609264
+    tropicana-oj-52oz:
+      product: Tropicana Pure Premium 100% Orange Juice Original, No Pulp, No Sugar Added, 46 fl oz
+      price: 4.32
+      normalized_price: 4.88
+      normalized_note: 46 fl oz at $4.32 → $0.0939/fl oz × 52 fl oz = $4.88
+      note: No 52 oz stocked; the 46 oz is the closest stocked Tropicana
+      url: https://www.walmart.com/ip/5512318310
+    wonder-bread-white-loaf:
+      product: Wonder Bread Classic White Sandwich Bread, Sliced White Bread, 20 oz Loaf, Shelf-Stable
+      price: null
+      note: Unpriced — Walmart's own Wonder Bread listing is OUT_OF_STOCK at
+        this store with delivery NOT_AVAILABLE, and every other Wonder Bread
+        or Sara Lee listing is a shipping-only marketplace seller. The only
+        white loaves available for delivery are the store brand (Great Value)
+        and local Puerto Rican brands (Pan Pepín, Holsum), which the basket
+        spec and validator do not accept as the national name brand
+      url: https://www.walmart.com/ip/37858875
+    kraft-mac-cheese-7.25oz:
+      product: Kraft Mac and Cheese, 1 Box, for Easy Dinner or Dinner Sides, Original Flavor, No Artificial Flavors, Preservatives or Dyes, 7.25 oz
+      price: 1.72
+      url: https://www.walmart.com/ip/10295756
+    stouffers-turkey-dinner:
+      product: Smart Ones Slow Roasted Turkey Breast Frozen Meal, 9 oz Box
+      price: 4.97
+      normalized_price: 5.32
+      normalized_note: 9 oz at $4.97 → $0.5522/oz × 9.625 oz = $5.32
+      note: National-brand fallback — Stouffer's Roast Turkey single-serve
+        (9.625 oz) is OUT_OF_STOCK at this store with delivery NOT_AVAILABLE,
+        and no other Stouffer's turkey dinner is available for delivery;
+        Stouffer's other frozen meals (lasagna, pizza) are stocked for
+        delivery, so only the turkey dinner is missing
+      url: https://www.walmart.com/ip/10794853
+    tide-liquid:
+      product: Tide Laundry Detergent Liquid with 6X Boosted Cleaning Power, Original Scent, 100 fl oz, 80 Loads
+      price: null
+      note: Unpriced — no Tide liquid size is available for delivery from
+        this store (the 100 oz is OUT_OF_STOCK, and every other size reports
+        DELIVERY NOT_AVAILABLE); the listings that exist are shipping-only,
+        which are not store prices. The same holds at the Bayamón store
+        (ZIP 00961), checked as a cross-check
+      url: https://www.walmart.com/ip/5926769723
+    quilted-northern-toilet-paper:
+      product: Quilted Northern Ultra Soft & Strong 2-Ply Toilet Paper, 12 Mega Rolls, 255 Sheets Per Roll
+      price: null
+      note: Unpriced — the 12 Mega Rolls listing is OUT_OF_STOCK at this
+        store with delivery NOT_AVAILABLE (the Ultra Plush 12 Mega Rolls is
+        likewise delivery-unavailable); the listings that exist are
+        shipping-only, which are not store prices. No sheet count could be
+        recorded for a store price because there is no store price
+      url: https://www.walmart.com/ip/19253819216
+    snuggle-dryer-sheets:
+      product: Snuggle Lavender Breeze Dryer Sheets, 80 Count
+      price: 3.97
+      normalized_price: 5.96
+      normalized_note: 80 ct at $3.97 → $0.0496/sheet × 120 sheets = $5.96
+      note: No 120 ct stocked for delivery (the 120 ct listing is a
+        marketplace seller); the 80 ct is the closest delivery-available size
+        (the 40 ct Blue Sparkle is also available for delivery at $2.48)
+      url: https://www.walmart.com/ip/17414157319
+    plastic-wrap-roll:
+      product: Saran Cling Plus Clear Plastic Food Wrap, 200 Sq Ft Roll
+      price: 2.47
+      url: https://www.walmart.com/ip/38471460
+    toy-soldiers:
+      product: Hot Wheels 1:64 Scale Basic Toy Car or Truck (1 Car, Styles and Colors May Vary, Item May not be Pictured)
+      price: 1.43
+      include_in_index: false
+      note: Substitute — Green Army Men listings are all shipping-only
+        marketplace items, none available for delivery; the Hot Wheels basic
+        car is the cheapest low-cost plastic toy for a kid
+      url: https://www.walmart.com/ip/34253677
+  total_9_items: null
+  total_10_items: null
+  total_9_items_normalized: null
+  total_10_items_normalized: null
+  store_type: national_chain
+  source: Walmart (connector, ZIP 00907)
+  source_url: https://www.walmart.com
+- name: Supermercados Econo
+  address: 1900 Marginal Expreso Rafael Martínez Nadal, San Juan, PR 00920
+  latitude: 18.39357
+  longitude: -66.10449
+  note: Econo Altamira — the Econo store in San Juan with online ordering
+    (Econo To Go). Not priced — its online shop is a mobile app / JavaScript
+    shopper (superecono.com/shopper) whose pages render no products, prices
+    or store selection in a text fetch, and there is no readable web price
+    list. A retry with a live browser selecting the Altamira store may
+    succeed. Supermercados Pueblo's Pueblo Virtual shop
+    (virtual.puebloweb.com) was checked as the alternative regional store and
+    is the same kind of JavaScript shell with no prices readable.
+  prices: {}
+  total_9_items: null
+  total_10_items: null
+  total_9_items_normalized: null
+  total_10_items_normalized: null
+  store_type: regional_chain
+  source: Supermercados Econo website (Econo To Go) - not priced (online shop is an app/JS shell; see note)
+  source_url: https://www.superecono.com/
+totals:
+  cheapest_9_items: No store has a 9-item total — Walmart San Juan has bread, Tide and Quilted Northern unpriced; Econo Altamira not priced
+  cheapest_9_items_normalized: No store has a normalized 9-item total — Walmart San Juan has bread, Tide and Quilted Northern unpriced; Econo Altamira not priced
+  with_toy_substitute: No store has a 10-item total
+  with_toy_substitute_normalized: No store has a normalized 10-item total

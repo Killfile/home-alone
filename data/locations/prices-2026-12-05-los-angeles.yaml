@@ -1,0 +1,186 @@
+# Kevin's List - Home Alone grocery basket price check
+# Date: 2026-12-05 (Saturday)
+# Region: Los Angeles-Long Beach-Anaheim, CA
+# Source: each store's own website, with that store selected. Nothing bought.
+# Basket: the 10 items from Kevin McCallister's grocery run in Home Alone (1990).
+#   In-film total was $19.83 after a $1 coupon.
+# Notes: sizes and brands vary by store; substitutions are flagged per item.
+#   Prices are the sale / "Your Price" shown on the site that day, before tax.
+#   A price counts only if the item is available for pickup / in-store at that
+#   store. Shipping-only or marketplace listings are not store prices: the
+#   item is recorded as unpriced with a note. Walmart Long Beach Saran Wrap
+#   ($8.41 shipping-only) was not used; Glad Cling'N Seal 200 sq ft is the
+#   national-brand fallback for the wrap slot at both stores, per
+#   BASKET_SPEC.md.
+#   Digital coupons were NOT applied (Ralphs showed unclipped $3 Tide and $2
+#   Quilted Northern coupons, excluded).
+# Toy: kept in the file for authenticity, but EXCLUDED from national
+#   comparisons - the substitute toy varies by store and is not nationally
+#   comparable. Filter it out with include_in_index: false (see
+#   excluded_from_index below and the per-store toy entries). The
+#   total_9_items figure is the comparable index total.
+# Store types: national_chain (same everywhere, easy to pull), regional_chain,
+#   local (independent / single-area shops, harder to pull), online.
+#
+date: 2026-12-05
+region: Los Angeles-Long Beach-Anaheim, CA
+currency: USD
+basket: home-alone-1990
+items:
+- milk-1gal-whole
+- tropicana-oj-52oz
+- wonder-bread-white-loaf
+- kraft-mac-cheese-7.25oz
+- stouffers-turkey-dinner
+- tide-liquid
+- quilted-northern-toilet-paper
+- snuggle-dryer-sheets
+- plastic-wrap-roll
+- toy-soldiers
+excluded_from_index:
+- id: toy-soldiers
+  reason: Substitute toy varies by store; not nationally comparable. Kept in the file
+    for authenticity.
+stores:
+- name: Walmart
+  address: 7250 Carson Blvd, Long Beach, CA 90808
+  latitude: 33.8291
+  longitude: -118.0911
+  note: Supercenter (Long Beach Carson Blvd); Pickup at this store. 9-item
+    total $50.72 (normalized $56.03)
+  prices:
+    milk-1gal-whole:
+      product: Great Value Whole Vitamin D Milk, 1 gallon
+      price: 3.68
+      url: https://www.walmart.com/search?q=whole+milk+1+gallon&facet=fulfillment_method%3APickup
+    tropicana-oj-52oz:
+      product: Tropicana Pure Premium 100% Orange Juice, Original, No Pulp, 46 fl oz
+      price: 3.88
+      was: 4.34
+      normalized_price: 4.39
+      normalized_note: 46 fl oz at $3.88 → $0.0843/fl oz × 52 fl oz = $4.39
+      note: Rollback. 52 oz not stocked for pickup; 46 oz used
+      url: https://www.walmart.com/search?q=Tropicana+orange+juice+52+oz&facet=fulfillment_method%3APickup
+    wonder-bread-white-loaf:
+      product: Wonder Bread Classic White Sandwich Bread, 20 oz loaf
+      price: 2.92
+      url: https://www.walmart.com/search?q=Wonder+Bread+white+bread+loaf&facet=fulfillment_method%3APickup
+    kraft-mac-cheese-7.25oz:
+      product: Kraft Macaroni & Cheese, Original, 7.25 oz single box
+      price: 1.24
+      url: https://www.walmart.com/search?q=Kraft+Macaroni+Cheese+7.25+oz&facet=fulfillment_method%3APickup
+    stouffers-turkey-dinner:
+      product: Stouffer's Roast Turkey frozen dinner, 9.625 oz
+      price: 3.47
+      url: https://www.walmart.com/search?q=Stouffer%27s+frozen+turkey+dinner&facet=fulfillment_method%3APickup
+    tide-liquid:
+      product: Tide with Ultra Oxi Boost, 73 fl oz, 52 loads
+      price: 12.97
+      normalized_price: 17.77
+      normalized_note: 73 fl oz at $12.97 → $0.1777/fl oz × 100 fl oz = $17.77
+      note: No size was specified in the basket; this is the size/variant recorded
+      url: https://www.walmart.com/search?q=Tide+liquid+laundry+detergent&facet=fulfillment_method%3APickup
+    quilted-northern-toilet-paper:
+      product: Quilted Northern Ultra Soft & Strong, 2-ply, 12 Mega Rolls, 255 sheets/roll
+      price: 13.68
+      url: https://www.walmart.com/search?q=Quilted+Northern+toilet+paper+12+mega+rolls&facet=fulfillment_method%3APickup
+    snuggle-dryer-sheets:
+      product: Snuggle dryer sheets, 120 count
+      price: 4.96
+      url: https://www.walmart.com/search?q=Snuggle+dryer+sheets&facet=fulfillment_method%3APickup
+    plastic-wrap-roll:
+      product: Glad Cling'N Seal Food Wrap, 200 sq ft Roll
+      price: 3.92
+      note: National-brand fallback — Saran Cling Plus 200 sq ft $8.41
+        shipping-only, not available for pickup; Glad is the accepted
+        fallback per BASKET_SPEC.md
+      url: https://www.walmart.com/ip/Glad-Cling-N-Seal-Plastic-Food-Wrap-200-sq-ft-Roll/12442826
+    toy-soldiers:
+      product: Green Army Men Toy Soldiers, 36-pack
+      price: 10.99
+      include_in_index: false
+      note: Shipping-only, no pickup results at this store
+      url: https://www.walmart.com/search?q=green+army+men+toy+soldiers&facet=fulfillment_method%3APickup
+  total_9_items: 50.72
+  total_10_items: 61.71
+  total_9_items_normalized: 56.03
+  total_10_items_normalized: 67.02
+  store_type: national_chain
+  source: Walmart website
+  source_url: https://www.walmart.com
+- name: Ralphs
+  address: 1930 N Lakewood Blvd, Long Beach, CA 90815
+  latitude: 33.7921
+  longitude: -118.1414
+  note: Ralphs Traffic Circle; pickup unavailable in this area, so prices are
+    in-store prices with Traffic Circle selected. 9-item total $66.67
+    (normalized $67.32)
+  prices:
+    milk-1gal-whole:
+      product: Ralphs Vitamin D Whole Milk, 1 gal
+      price: 4.79
+      was: 4.99
+      url: https://www.ralphs.com/search?query=whole%20milk%20gallon&searchType=default_search
+    tropicana-oj-52oz:
+      product: Tropicana Pure Premium Original, No Pulp, 46 fl oz
+      price: 4.99
+      normalized_price: 5.64
+      normalized_note: 46 fl oz at $4.99 → $0.1085/fl oz × 52 fl oz = $5.64
+      note: 52 oz not stocked; 46 oz used
+      url: https://www.ralphs.com/search?query=Tropicana%20orange%20juice%2052%20oz&searchType=default_search
+    wonder-bread-white-loaf:
+      product: Wonder Classic White Bread, 20 oz
+      price: 3.99
+      url: https://www.ralphs.com/search?query=Wonder%20Bread%20white%20bread&searchType=default_search
+    kraft-mac-cheese-7.25oz:
+      product: Kraft Macaroni & Cheese, Original, 7.25 oz
+      price: 1.25
+      was: 1.5
+      url: https://www.ralphs.com/search?query=Kraft%20Macaroni%20Cheese%207.25%20oz&searchType=default_search
+    stouffers-turkey-dinner:
+      product: Stouffer's Roast Turkey frozen meal, 9.625 oz
+      price: 3.89
+      url: https://www.ralphs.com/search?query=Stouffer%27s%20turkey%20dinner%20frozen&searchType=default_search
+    tide-liquid:
+      product: Tide Original Scent, 100 fl oz
+      price: 17.99
+      note: Different size/variant from Walmart's 73 fl oz Ultra Oxi Boost, so
+        Tide is not like-for-like between stores
+      url: https://www.ralphs.com/search?query=Tide%20liquid%20laundry%20detergent&searchType=default_search
+    quilted-northern-toilet-paper:
+      product: Quilted Northern Ultra Soft & Strong, 12 Mega Rolls
+      price: 16.99
+      note: Sheet count not recorded, so this price is not normalized (see
+        METHODOLOGY.md section 5)
+      url: https://www.ralphs.com/search?query=Quilted%20Northern%20toilet%20paper%2012%20mega%20rolls&searchType=default_search
+    snuggle-dryer-sheets:
+      product: Snuggle Blue Sparkle, 120 ct
+      price: 6.99
+      note: Same 120 ct size as Walmart
+      url: https://www.ralphs.com/search?query=Snuggle%20dryer%20sheets&searchType=default_search
+    plastic-wrap-roll:
+      product: Glad Cling N Seal Plastic Food Wrap, 200 sf
+      price: 5.79
+      was: 5.99
+      note: National-brand fallback — Saran not stocked at this Ralphs
+        (searches returned only Glad/Kroger/Reynolds wrap); Glad is the
+        accepted fallback per BASKET_SPEC.md
+      url: https://www.ralphs.com/p/glad-cling-n-seal-plastic-food-wrap/0001258700020
+    toy-soldiers:
+      product: Fisher-Price Toy Story Bullseye, 1 ct
+      price: 5.99
+      include_in_index: false
+      note: Substitute — Green Army Men not stocked
+      url: https://www.ralphs.com/search?query=green%20army%20men%20toy%20soldiers&searchType=default_search
+  total_9_items: 66.67
+  total_10_items: 72.66
+  total_9_items_normalized: 67.32
+  total_10_items_normalized: 73.31
+  store_type: regional_chain
+  source: Ralphs website
+  source_url: https://www.ralphs.com
+totals:
+  cheapest_9_items: Walmart Long Beach — $50.72 (vs Ralphs Traffic Circle — $66.67)
+  cheapest_9_items_normalized: Walmart Long Beach — $56.03 (vs Ralphs Traffic Circle — $67.32)
+  with_toy_substitute: Walmart — $61.71 (vs Ralphs — $72.66)
+  with_toy_substitute_normalized: Walmart — $67.02 (vs Ralphs — $73.31)

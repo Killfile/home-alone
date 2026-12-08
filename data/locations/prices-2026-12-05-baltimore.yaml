@@ -1,0 +1,202 @@
+# Kevin's List - Home Alone grocery basket price check
+# Date: 2026-12-05 (Saturday)
+# Region: Baltimore-Columbia-Towson, MD
+# Source: each store's own website / official channel, with that store selected.
+#   Nothing bought.
+# Basket: the 10 items from Kevin McCallister's grocery run in Home Alone (1990).
+#   In-film total was $19.83 after a $1 coupon.
+# Notes: sizes and brands vary by store; substitutions are flagged per item.
+#   Prices are the sale / "Your Price" shown on the site that day, before tax.
+#   A price counts only if the item is available for pickup / in-store at that
+#   store. Shipping-only or marketplace listings are not store prices: the
+#   item is recorded as unpriced with a note (Walmart Saran Wrap was
+#   shipping-only, not used; Glad is the national-brand fallback).
+#   Digital coupons were NOT applied (Giant showed a $3 Tide coupon, excluded).
+#   Walmart prices were read via the Walmart connector for ZIP 21237, which
+#   serves the Petrie Way Supercenter (store 3489); the connector reports
+#   delivery-from-store fulfillment for that ZIP. Giant prices were read from
+#   giantfood.com product pages via text fetch on 2026-12-05; the site does
+#   not expose a store selection in a text fetch, so the prices could not be
+#   pinned to the 41st St store specifically — they are the chain's regional
+#   prices, and several match the Washington DC Giant check the same day
+#   (milk $3.99, Tide $19.89, Kraft $1.69, Stouffer's $4.29, Quilted $17.29,
+#   Snuggle $5.29) exactly.
+# Toy: kept in the file for authenticity, but EXCLUDED from national
+#   comparisons - the substitute toy varies by store and is not nationally
+#   comparable. Filter it out with include_in_index: false (see
+#   excluded_from_index below and the per-store toy entries). The
+#   total_9_items_normalized figure is the comparable index total (see
+#   METHODOLOGY.md section 5 — prices normalized to reference sizes by unit price).
+# Store types: national_chain (same everywhere, easy to pull), regional_chain,
+#   local (independent / single-area shops, harder to pull), online.
+#
+date: 2026-12-05
+region: Baltimore-Columbia-Towson, MD
+currency: USD
+basket: home-alone-1990
+items:
+- milk-1gal-whole
+- tropicana-oj-52oz
+- wonder-bread-white-loaf
+- kraft-mac-cheese-7.25oz
+- stouffers-turkey-dinner
+- tide-liquid
+- quilted-northern-toilet-paper
+- snuggle-dryer-sheets
+- plastic-wrap-roll
+- toy-soldiers
+excluded_from_index:
+- id: toy-soldiers
+  reason: Substitute toy varies by store; not nationally comparable. Kept in the file
+    for authenticity.
+stores:
+- name: Walmart
+  address: 6420 Petrie Way, Baltimore, MD 21237
+  latitude: 39.33735
+  longitude: -76.48794
+  note: Supercenter (Petrie Way, Rosedale, store 3489). Prices via the Walmart
+    connector for ZIP 21237, fulfilled by delivery from this store. 9-item
+    total $52.02 (normalized $52.53)
+  prices:
+    milk-1gal-whole:
+      product: Great Value Whole Vitamin D Milk, Gallon, 128 fl oz
+      price: 2.66
+      url: https://www.walmart.com/ip/10450114
+    tropicana-oj-52oz:
+      product: Tropicana Pure Premium 100% Orange Juice Original, No Pulp, No Sugar Added, 46 fl oz
+      price: 3.88
+      was: 4.34
+      normalized_price: 4.39
+      normalized_note: 46 fl oz at $3.88 → $0.0843/fl oz × 52 fl oz = $4.39
+      note: No 52 oz stocked for pickup/delivery
+      url: https://www.walmart.com/ip/5512318310
+    wonder-bread-white-loaf:
+      product: Wonder Bread Classic White Sandwich Bread, Sliced White Bread, 20 oz Loaf, Shelf-Stable
+      price: 2.47
+      url: https://www.walmart.com/ip/37858875
+    kraft-mac-cheese-7.25oz:
+      product: Kraft Mac and Cheese, 1 Box, for Easy Dinner or Dinner Sides, Original Flavor, No Artificial Flavors, Preservatives or Dyes, 7.25 oz
+      price: 1.24
+      url: https://www.walmart.com/ip/10295756
+    stouffers-turkey-dinner:
+      product: Stouffer's Roast Turkey, Single Serve Frozen Meal, Frozen Turkey Dinner, 9.625 oz (frozen)
+      price: 3.47
+      url: https://www.walmart.com/ip/10804761
+    tide-liquid:
+      product: Tide Laundry Detergent Liquid with 6X Boosted Cleaning Power, Original Scent, 100 fl oz, 80 Loads
+      price: 15.94
+      url: https://www.walmart.com/ip/5926769723
+    quilted-northern-toilet-paper:
+      product: Quilted Northern Ultra Soft & Strong 2-Ply Toilet Paper, 12 Mega Rolls, 255 Sheets Per Roll
+      price: 13.68
+      note: 255 sheets per roll × 12 rolls = 3,060 sheets, the reference size,
+        so no normalization is needed
+      url: https://www.walmart.com/ip/19253819216
+    snuggle-dryer-sheets:
+      product: Snuggle Blue Sparkle Cuddle Up Fresh Dryer Sheets, 120 Count
+      price: 4.96
+      url: https://www.walmart.com/ip/13908607
+    plastic-wrap-roll:
+      product: Glad Cling'N Seal Food Wrap, 200 sq ft Roll
+      price: 3.72
+      note: National-brand fallback — Saran Cling Plus returned only
+        shipping-only marketplace listings (single roll $6.68), nothing for
+        pickup or delivery, so the Glad fallback was used per BASKET_SPEC.md
+      url: https://www.walmart.com/ip/12442826
+    toy-soldiers:
+      product: Hot Wheels 1:64 Scale Basic Toy Car or Truck (1 Car, Styles and Colors May Vary)
+      price: 1.28
+      include_in_index: false
+      note: Substitute — Green Army Men listings were shipping-only
+        marketplace items, none available for pickup or delivery; the
+        Hot Wheels basic car is the cheapest low-cost plastic toy for a kid
+      url: https://www.walmart.com/ip/34253677
+  total_9_items: 52.02
+  total_10_items: 53.30
+  total_9_items_normalized: 52.53
+  total_10_items_normalized: 53.81
+  store_type: national_chain
+  source: Walmart (connector, ZIP 21237)
+  source_url: https://www.walmart.com/store/3489
+- name: Giant Food
+  address: 1020 W 41st St, Baltimore, MD 21211
+  latitude: 39.33862
+  longitude: -76.63521
+  note: Giant Food (41st St, Hampden, store 2306). Prices read from
+    giantfood.com product pages via text fetch on 2026-12-05; the site does
+    not expose a store selection in a text fetch, so prices could not be
+    pinned to the 41st St store specifically (see header). 9-item total
+    $66.81 (normalized $70.39)
+  prices:
+    milk-1gal-whole:
+      product: Giant Vitamin D Whole Milk, 1 gallon, 128 fl oz
+      price: 3.99
+      url: https://giantfood.com/product/giant-vitamin-d-whole-milk-1-gallon/58049
+    tropicana-oj-52oz:
+      product: Tropicana Pure Premium No Pulp 100% Orange Juice, 46 oz bottle
+      price: 5.49
+      normalized_price: 6.21
+      normalized_note: 46 fl oz at $5.49 → $0.1193/fl oz × 52 fl oz = $6.21
+      note: No 52 oz stocked; the 46 oz is the closest stocked size
+      url: https://giantfood.com/product/tropicana-pure-premium-no-pulp-100-orange-juice-46-oz-btl/366047
+    wonder-bread-white-loaf:
+      product: Wonder Classic White Bread, Sliced, 20 oz pkg
+      price: 3.99
+      url: https://giantfood.com/product/wonder-classic-white-bread-sliced-20-oz-pkg/35923
+    kraft-mac-cheese-7.25oz:
+      product: Kraft Original Flavor Mac & Cheese Dinner, 7.25 oz box
+      price: 1.69
+      url: https://giantfood.com/product/kraft-original-flavor-mac-cheese-dinner-7.25-oz-box/1858
+    stouffers-turkey-dinner:
+      product: Stouffer's Roast Turkey 18g Protein Frozen Meal, 9.62 oz box
+      price: 4.29
+      url: https://giantfood.com/product/stouffers-roast-turkey-18g-protein-frozen-meal-9.62-oz-box/18145
+    tide-liquid:
+      product: Tide Original Scent Liquid Laundry Detergent, 100 oz bottle
+      price: 19.89
+      note: A "Save $3.00" digital coupon was shown on the listing and was NOT
+        applied
+      url: https://giantfood.com/product/tide-original-scent-liquid-laundry-detergent-100-oz-btl/361750
+    quilted-northern-toilet-paper:
+      product: Quilted Northern Ultra Soft & Strong 2-Ply Mega Roll Toilet Paper, 12 ct, 323 sq ft
+      price: 17.29
+      normalized_price: 17.50
+      normalized_note: Listing states no sheets-per-roll; details say "12 mega =
+        48 regular" and a regular roll has 63 sheets, so 12 × 4 × 63 = 3,024
+        sheets — $17.29 / 3,024 sheets = $0.005717/sheet × 3,060 sheets = $17.50
+      note: Sheet count derived from the listing details (12 mega = 48 regular
+        rolls at 63 sheets each = 3,024 sheets), not printed on the listing
+      url: https://giantfood.com/product/quilted-northern-ultra-soft-strong-2-ply-mega-roll-toilet-paper-12-ct-323-sq-ft/409624
+    snuggle-dryer-sheets:
+      product: Snuggle Blue Sparkle Fabric Softener Dryer Sheets with Fresh Release, 80 ct box
+      price: 5.29
+      normalized_price: 7.94
+      normalized_note: 80 sheets at $5.29 → $0.0661/sheet × 120 sheets = $7.94
+      note: 120 sheets not stocked at Giant; 80 ct is the closest stocked size
+      url: https://giantfood.com/product/snuggle-blue-sparkle-fabric-softener-dryer-sheets-with-fresh-release-80-ct-box/59940
+    plastic-wrap-roll:
+      product: Glad Cling'N Seal Clear Food Wrap, 200 sq ft
+      price: 4.89
+      note: National-brand fallback — Giant's plastic-wrap aisle lists no
+        Saran product at all (Glad, Giant store brand and Stretch-Tite
+        only), so the Glad fallback was used per BASKET_SPEC.md
+      url: https://giantfood.com/product/glad-clingn-seal-clear-food-wrap-200-sq-ft/554
+    toy-soldiers:
+      product: Hot Wheels Car, 1 ct pkg
+      price: 1.99
+      include_in_index: false
+      note: Substitute — Giant returned no results at all for "green army men",
+        so no army men are stocked
+      url: https://giantfood.com/product/hot-wheels-car-1-ct-pkg/295038
+  total_9_items: 66.81
+  total_10_items: 68.80
+  total_9_items_normalized: 70.39
+  total_10_items_normalized: 72.38
+  store_type: regional_chain
+  source: Giant Food website
+  source_url: https://giantfood.com/
+totals:
+  cheapest_9_items: Walmart Petrie Way — $52.02 (vs Giant Food — $66.81)
+  cheapest_9_items_normalized: Walmart Petrie Way — $52.53 (vs Giant Food — $70.39)
+  with_toy_substitute: Walmart — $53.30 (vs Giant — $68.80)
+  with_toy_substitute_normalized: Walmart — $53.81 (vs Giant — $72.38)

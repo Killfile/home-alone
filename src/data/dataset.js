@@ -15,7 +15,8 @@
 // ============================================================================
 
 import { loadRawData } from "./loader.js";
-import { buildDataset } from "./mapping.js";
+import { getCatalog } from "./catalog.js";
+import { buildDataset, normalizeCatalog } from "./mapping.js";
 import { validateRaw } from "./validate.js";
 import { config } from "../config.js";
 
@@ -24,9 +25,12 @@ let cache = null;
 /**
  * Build (and cache) the normalized dataset.
  *
+ * The catalog is static (the 10-item basket is fixed by the spec, not read from
+ * disk), so it is normalized once here and handed to the seam. The raw files
+ * carry no catalog of their own.
+ *
  * @param {object} [opts]
  * @param {boolean} [opts.validate] — override config.validate
- * @param {boolean} [opts.strict]   — override; default true
  * @returns {Promise<object>} the normalized dataset
  */
 export async function getDataset(opts = {}) {
@@ -44,7 +48,8 @@ export async function getDataset(opts = {}) {
     }
   }
 
-  cache = buildDataset(raw.catalog, raw.locations, { strict: opts.strict ?? true });
+  const catalog = normalizeCatalog(getCatalog());
+  cache = buildDataset(raw, catalog);
   return cache;
 }
 

@@ -1,0 +1,79 @@
+# Kevin's List - Historic pricings of the Home Alone basket
+# Split from prices-historic.yaml on 2026-12-05: one file per store.
+# These are OTHER people's pricings, collected for the time axis. They are NOT
+# like-for-like with Kevin's List price checks: baskets vary by store, brand,
+# size and coupon, tax is sometimes included and sometimes not.
+# The toy is flagged include_in_index: false wherever it appears, per the
+# basket spec - kept for authenticity, excluded from national comparisons.
+# Albertsons, chain-level (Arizona in 2023; no location stated in 2025).
+
+date_compiled: 2026-12-05
+basket: home-alone-1990
+currency: USD
+store: Albertsons
+entries:
+- date: '2023-12-11'
+  who: Chuck Warren, Breaking Battlegrounds (Substack)
+  source: Breaking Battlegrounds Substack
+  source_url: https://breakingbattlegrounds.substack.com/p/is-the-kevin-mccallister-grocery
+  store: Albertsons
+  address: Arizona
+  latitude: null
+  longitude: null
+  store_type: national_chain
+  total: 54.19
+  total_note: After discounts; $59.71 before tax; $63.85 incl. soldiers after discounts; $69.37 incl.
+    soldiers without discounts
+  items:
+    toy-soldiers:
+      product: Plastic army figurines (Walmart)
+      price: 9.66
+      include_in_index: false
+      note: Cheapest found online; not bought at Albertsons
+  note: Author's in-person trip. No per-item prices given.
+  verification: live
+- date: '2025-12-20'
+  who: Sean Andrew (@seandreww), TikTok/Instagram
+  source: Instagram reel
+  source_url: https://www.instagram.com/reel/DSfmByjD17J/
+  store: Albertsons
+  address: null
+  latitude: null
+  longitude: null
+  total: 61.44
+  total_note: After discounts
+  items:
+    milk-1gal-whole:
+      product: Milk
+      price: 2.99
+    tropicana-oj-52oz:
+      product: Orange juice
+      price: 4.99
+    wonder-bread-white-loaf:
+      product: Bread
+      price: 2.99
+    kraft-mac-cheese-7.25oz:
+      product: Mac & cheese
+      price: 5.99
+    stouffers-turkey-dinner:
+      product: Stouffer's turkey dinner
+      price: 5.99
+    tide-liquid:
+      product: Tide
+      price: 12.99
+    quilted-northern-toilet-paper:
+      product: Toilet paper
+      price: 11.99
+    snuggle-dryer-sheets:
+      product: Bounce sheets
+      price: 6.99
+    plastic-wrap-roll:
+      product: Glad wrap
+      price: 3.49
+    toy-soldiers:
+      product: Toy set
+      price: null
+      include_in_index: false
+      note: Toy price not broken out; no toy in the $61.44 per Cheapism's reading
+  verification: index
+  store_type: national_chain

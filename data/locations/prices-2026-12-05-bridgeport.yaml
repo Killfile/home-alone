@@ -1,0 +1,243 @@
+# Kevin's List - Home Alone grocery basket price check
+# Date: 2026-12-05 (Saturday)
+# Region: Bridgeport-Stamford-Danbury, CT
+# Source: each store's own website / official channel, with that store selected.
+#   Nothing bought.
+# Basket: the 10 items from Kevin McCallister's grocery run in Home Alone (1990).
+#   In-film total was $19.83 after a $1 coupon.
+# Notes: sizes and brands vary by store; substitutions are flagged per item.
+#   Prices are the sale / "Your Price" shown on the site that day, before tax.
+#   A price counts only if the item is available for pickup / in-store at that
+#   store. Shipping-only or marketplace listings are not store prices: the
+#   item is recorded as unpriced with a note (Walmart Saran Wrap was
+#   shipping-only, not used; Glad is the national-brand fallback).
+#   Digital coupons were NOT applied.
+#   Walmart was priced via the Walmart connector for ZIP 06484, fulfilled
+#   by delivery from the Shelton store. The connector for Bridgeport ZIP
+#   06610 serves the Stratford store (150 Barnum Ave Cutoff), where
+#   Tropicana 46 oz orange juice was out of stock (no in-store or delivery
+#   option; confirmed for Bridgeport ZIPs 06605, 06606 and 06610, and
+#   Stratford ZIP 06614) and Stouffer's Roast Turkey was out of stock too,
+#   and no other national-brand single-bottle orange juice was available
+#   there (only the store-brand juice and shipping-only marketplace
+#   bundles). The Boston Ave Bridgeport store did not come up as a serving
+#   store for any Bridgeport ZIP. Shelton is the nearest Supercenter in
+#   the metro where the basket could be completed; Stouffer's was out of
+#   stock there as well (and at Milford), so the Hormel Compleats turkey
+#   dinner substitute was used. Milk at Shelton ($2.93) is well below the
+#   Stratford price ($4.32) — a store-level price difference, confirmed
+#   by the connector's product details for each ZIP.
+#   Stop & Shop prices were read from stopandshop.com product pages. They
+#   could NOT be confirmed as pinned to the Main St store specifically:
+#   the fetched pages show division-level pricing and no store selection was
+#   possible in the text fetch, so the prices are recorded anyway with this
+#   caveat, following the Safeway/Fry's precedent (same as Hartford, and
+#   every price matches the Hartford check exactly). Stop & Shop
+#   substitutions: Stouffer's Roast Turkey was not stocked (Banquet Turkey
+#   10 oz used as the national-brand turkey-dinner substitute); Quilted
+#   Northern 12 Mega Rolls was not stocked (9 Mega Rolls used); Snuggle
+#   120 ct was not stocked (80 ct used); the Tide 100 oz product page
+#   exists but its price was not shown in the fetched page, so the closest
+#   stocked size with a visible price (125 oz Original) was used and
+#   normalized; Saran Wrap was not stocked (Glad fallback).
+# Toy: kept in the file for authenticity, but EXCLUDED from national
+#   comparisons - the substitute toy varies by store and is not nationally
+#   comparable. Filter it out with include_in_index: false (see
+#   excluded_from_index below and the per-store toy entries). The
+#   total_9_items_normalized figure is the comparable index total (see
+#   METHODOLOGY.md section 5 — prices normalized to reference sizes by unit price).
+# Store types: national_chain (same everywhere, easy to pull), regional_chain,
+#   local (independent / single-area shops, harder to pull), online.
+#
+date: 2026-12-05
+region: Bridgeport-Stamford-Danbury, CT
+currency: USD
+basket: home-alone-1990
+items:
+- milk-1gal-whole
+- tropicana-oj-52oz
+- wonder-bread-white-loaf
+- kraft-mac-cheese-7.25oz
+- stouffers-turkey-dinner
+- tide-liquid
+- quilted-northern-toilet-paper
+- snuggle-dryer-sheets
+- plastic-wrap-roll
+- toy-soldiers
+excluded_from_index:
+- id: toy-soldiers
+  reason: Substitute toy varies by store; not nationally comparable. Kept in the file
+    for authenticity.
+stores:
+- name: Walmart
+  address: 465 Bridgeport Ave, Shelton, CT 06484
+  latitude: 41.29133
+  longitude: -73.11294
+  note: Supercenter (Shelton) — the nearest Walmart Supercenter in the metro
+    where the basket could be completed. Prices via the Walmart connector
+    for ZIP 06484, fulfilled by delivery from this store; every item was
+    confirmed in stock for delivery from the Shelton store. The connector
+    for Bridgeport ZIP 06610 serves the Stratford store, where Tropicana
+    orange juice and Stouffer's were both out of stock. 9-item total $51.40
+    (normalized $51.81)
+  prices:
+    milk-1gal-whole:
+      product: Great Value Whole Vitamin D Milk, Gallon, 128 fl oz
+      price: 2.93
+      url: https://www.walmart.com/ip/10450114
+    tropicana-oj-52oz:
+      product: Tropicana Pure Premium 100% Orange Juice Original, No Pulp, No Sugar Added, 46 fl oz
+      price: 3.88
+      was: 4.34
+      normalized_price: 4.39
+      normalized_note: 46 fl oz at $3.88 → $0.0843/fl oz × 52 fl oz = $4.39
+      note: No 52 oz stocked for pickup/delivery
+      url: https://www.walmart.com/ip/5512318310
+    wonder-bread-white-loaf:
+      product: Wonder Bread Classic White Sandwich Bread, Sliced White Bread, 20 oz Loaf, Shelf-Stable
+      price: 2.47
+      url: https://www.walmart.com/ip/37858875
+    kraft-mac-cheese-7.25oz:
+      product: Kraft Mac and Cheese, 1 Box, for Easy Dinner or Dinner Sides, Original Flavor, No Artificial Flavors, Preservatives or Dyes, 7.25 oz
+      price: 1.24
+      url: https://www.walmart.com/ip/10295756
+    stouffers-turkey-dinner:
+      product: HORMEL COMPLEATS Turkey & Dressing, Shelf Stable, 10 oz Plastic Tray
+      price: 2.58
+      normalized_price: 2.48
+      normalized_note: 10 oz at $2.58 → $0.2580/oz × 9.625 oz = $2.48
+      note: Substitute — Stouffer's Roast Turkey was out of stock at the
+        store (confirmed for Bridgeport ZIPs 06605, 06606 and 06610,
+        Stratford ZIP 06614, Shelton ZIP 06484 and Milford ZIP 06460), and
+        no other frozen turkey dinner was available; the Hormel Compleats
+        turkey & dressing tray is the closest national-brand turkey dinner,
+        10 oz, normalized to the 9.625 oz reference. It is shelf-stable,
+        not frozen
+      url: https://www.walmart.com/ip/10290986
+    tide-liquid:
+      product: Tide Laundry Detergent Liquid with 6X Boosted Cleaning Power, Original Scent, 100 fl oz, 80 Loads
+      price: 15.94
+      url: https://www.walmart.com/ip/5926769723
+    quilted-northern-toilet-paper:
+      product: Quilted Northern Ultra Soft & Strong 2-Ply Toilet Paper, 12 Mega Rolls, 255 Sheets Per Roll
+      price: 13.68
+      url: https://www.walmart.com/ip/19253819216
+    snuggle-dryer-sheets:
+      product: Snuggle Blue Sparkle Cuddle Up Fresh Dryer Sheets, 120 Count
+      price: 4.96
+      url: https://www.walmart.com/ip/13908607
+    plastic-wrap-roll:
+      product: Glad Cling'N Seal Food Wrap, 200 sq ft Roll
+      price: 3.72
+      note: National-brand fallback — Saran Cling Plus returned only
+        shipping-only marketplace listings, nothing for pickup or
+        delivery, so the Glad fallback was used per BASKET_SPEC.md
+      url: https://www.walmart.com/ip/12442826
+    toy-soldiers:
+      product: Hot Wheels 1:64 Scale Basic Toy Car or Truck (1 Car, Styles and Colors May Vary)
+      price: 1.28
+      include_in_index: false
+      note: Substitute — Green Army Men listings were shipping-only
+        marketplace items, none available for pickup or delivery; the
+        Hot Wheels basic car is the cheapest low-cost plastic toy for a kid
+      url: https://www.walmart.com/ip/34253677
+  total_9_items: 51.4
+  total_10_items: 52.68
+  total_9_items_normalized: 51.81
+  total_10_items_normalized: 53.09
+  store_type: national_chain
+  source: Walmart (connector, ZIP 06484)
+  source_url: https://www.walmart.com
+- name: Stop & Shop
+  address: 4531 Main St, Bridgeport, CT 06606
+  latitude: 41.22092
+  longitude: -73.21907
+  note: Stop & Shop (Main St, North End, Bridgeport). Prices read from
+    stopandshop.com product pages; they could NOT be confirmed as pinned to
+    this store specifically (the fetched pages show division-level pricing
+    and no store selection was possible), so they are recorded with this
+    caveat, following the Safeway/Fry's precedent. Every price matches the
+    Hartford check exactly. 9-item total $65.41 (normalized $68.79)
+  prices:
+    milk-1gal-whole:
+      product: Garelick Farms Vitamin D Whole Milk, 1 gallon
+      price: 5.69
+      note: National-brand milk — Stop & Shop's own-brand milk was not used
+      url: https://stopandshop.com/groceries/product/garelick-farms-vitamin-d-whole-milk-1-gallon/36078
+    tropicana-oj-52oz:
+      product: Tropicana Pure Premium No Pulp 100% Orange Juice, 46 fl oz
+      price: 4.49
+      normalized_price: 5.08
+      normalized_note: 46 fl oz at $4.49 → $0.0976/fl oz × 52 fl oz = $5.08
+      note: No 52 oz Tropicana stocked; the 46 oz is the closest stocked size
+      url: https://stopandshop.com/groceries/product/tropicana-pure-premium-no-pulp-100-orange-juice-46-oz-btl/366047
+    wonder-bread-white-loaf:
+      product: Wonder Classic White Bread Sliced, 20 oz
+      price: 3.79
+      url: https://stopandshop.com/groceries/product/wonder-classic-white-bread-sliced-20-oz-pkg/35923
+    kraft-mac-cheese-7.25oz:
+      product: Kraft Original Flavor Mac & Cheese Dinner, 7.25 oz box
+      price: 1.39
+      url: https://stopandshop.com/groceries/product/kraft-original-flavor-mac-cheese-dinner-7-25-oz-box/1858
+    stouffers-turkey-dinner:
+      product: Banquet Turkey Frozen Meal, 10 oz box
+      price: 2.29
+      normalized_price: 2.2
+      normalized_note: 10 oz at $2.29 → $0.2290/oz × 9.625 oz = $2.20
+      note: Substitute — Stouffer's Roast Turkey was not stocked at the
+        store; Banquet Turkey (turkey with gravy and dressing, mashed
+        potatoes and peas) is the closest national-brand turkey dinner,
+        10 oz, normalized to the 9.625 oz reference
+      url: https://stopandshop.com/groceries/product/banquet-turkey-frozen-meal-10-oz-box/2999
+    tide-liquid:
+      product: Tide Original Scent Liquid Laundry Detergent, 125 oz btl
+      price: 22.99
+      normalized_price: 18.39
+      normalized_note: 125 fl oz at $22.99 → $0.1839/fl oz × 100 fl oz = $18.39
+      note: The Tide 100 oz product page exists but its price was not shown
+        in the fetched page, so the closest stocked size with a visible
+        price — the 125 oz Original, same variant — was used and normalized
+        to the 100 oz reference
+      url: https://stopandshop.com/groceries/product/tide-original-scent-liquid-laundry-detergent-125-oz-btl/361749
+    quilted-northern-toilet-paper:
+      product: Quilted Northern Ultra Soft & Strong Mega Rolls 2-Ply Toilet Paper, 9 ct, 255 sheets per roll
+      price: 14.49
+      normalized_price: 19.32
+      normalized_note: 9 Mega Rolls × 255 sheets = 2,295 sheets at $14.49 → $0.006314/sheet × 3,060 sheets = $19.32
+      note: No 12 Mega Rolls stocked; the 9 Mega Rolls is the closest
+        stocked size, 255 sheets per roll
+      url: https://stopandshop.com/groceries/product/quilted-northern-ultra-soft-strong-mega-rolls-2-ply-toilet-paper-9-ct-242-2-sq-ft/402444
+    snuggle-dryer-sheets:
+      product: Snuggle Blue Sparkle Fabric Softener Dryer Sheets with Fresh Release, 80 ct box
+      price: 5.29
+      normalized_price: 7.94
+      normalized_note: 80 ct at $5.29 → $0.0661/sheet × 120 sheets = $7.94
+      note: No 120 ct stocked; the 80 ct is the closest stocked size
+      url: https://stopandshop.com/groceries/product/snuggle-blue-sparkle-fabric-softener-dryer-sheets-with-fresh-release-80-ct-box/59940
+    plastic-wrap-roll:
+      product: Glad Cling'n Seal Clear Food Wrap, 200 sq ft
+      price: 4.99
+      note: National-brand fallback — no Saran product was listed in the
+        store's plastic-wrap aisle (only Glad, the store brand and
+        Stretch-Tite), so the Glad fallback was used per BASKET_SPEC.md
+      url: https://stopandshop.com/groceries/product/glad-clingn-seal-clear-food-wrap-200-sq-ft/554
+    toy-soldiers:
+      product: Hot Wheels Car, 1 ct pkg
+      price: 1.79
+      include_in_index: false
+      note: Substitute — no toy soldiers / Green Army Men were listed in the
+        store's Toys & Games aisle; the Hot Wheels single car is the
+        cheapest low-cost plastic toy for a kid
+      url: https://stopandshop.com/groceries/product/hot-wheels-car-1-ct-pkg/295038
+  total_9_items: 65.41
+  total_10_items: 67.2
+  total_9_items_normalized: 68.79
+  total_10_items_normalized: 70.58
+  store_type: regional_chain
+  source: Stop & Shop website
+  source_url: https://www.stopandshop.com/
+totals:
+  cheapest_9_items: Walmart Shelton — $51.40 (vs Stop & Shop Main St — $65.41)
+  cheapest_9_items_normalized: Walmart Shelton — $51.81 (vs Stop & Shop Main St — $68.79)
+  with_toy_substitute: Walmart — $52.68 (vs Stop & Shop — $67.20)
+  with_toy_substitute_normalized: Walmart — $53.09 (vs Stop & Shop — $70.58)

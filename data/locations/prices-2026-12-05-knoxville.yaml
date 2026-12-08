@@ -1,0 +1,223 @@
+# Kevin's List - Home Alone grocery basket price check
+# Date: 2026-12-05 (Saturday)
+# Region: Knoxville, TN
+# Source: each store's own website / official channel, with that store selected.
+#   Nothing bought.
+# Basket: the 10 items from Kevin McCallister's grocery run in Home Alone (1990).
+#   In-film total was $19.83 after a $1 coupon.
+# Notes: sizes and brands vary by store; substitutions are flagged per item.
+#   Prices are the sale / "Your Price" shown on the site that day, before tax.
+#   A price counts only if the item is available for pickup / in-store at that
+#   store. Shipping-only or marketplace listings are not store prices: the
+#   item is recorded as unpriced with a note (Walmart Saran Wrap was
+#   shipping-only, not used; Glad is the national-brand fallback).
+#   Digital coupons were NOT applied.
+#   Food City (5941 Kingston Pike) was attempted as the regional store, but
+#   its shop (foodcity.com) shows "Select a store to see pricing" for every
+#   product and no price without a store selected, which needs a live browser;
+#   it is recorded below with prices: {} and null totals. Kroger (4918
+#   Kingston Pike, Knox Plaza) was priced instead as the substitute, from
+#   kroger.com product pages by text fetch — see the Kroger caveat below.
+#   Kroger caveat: Kroger prices were read from kroger.com product pages by
+#   text fetch. The fetched pages name no store, so the prices could not be
+#   confirmed as pinned to the Kingston Pike store — they are kroger.com
+#   prices as fetched today, recorded here with that caveat (see the Kroger
+#   store note), following the Indianapolis Kroger precedent. The Kroger toy
+#   substitute is unpriced: the Hot Wheels XL product page returned no price
+#   in its offer data.
+#   Walmart was priced via the Walmart connector for ZIP 37919, fulfilled
+#   by delivery from the store serving that ZIP; the Kingston Pike
+#   Supercenter is the nearest Walmart to that ZIP.
+# Toy: kept in the file for authenticity, but EXCLUDED from national
+#   comparisons - the substitute toy varies by store and is not nationally
+#   comparable. Filter it out with include_in_index: false (see
+#   excluded_from_index below and the per-store toy entries). The
+#   total_9_items_normalized figure is the comparable index total (see
+#   METHODOLOGY.md section 5 — prices normalized to reference sizes by unit price).
+# Store types: national_chain (same everywhere, easy to pull), regional_chain,
+#   local (independent / single-area shops, harder to pull), online.
+#
+date: 2026-12-05
+region: Knoxville, TN
+currency: USD
+basket: home-alone-1990
+items:
+- milk-1gal-whole
+- tropicana-oj-52oz
+- wonder-bread-white-loaf
+- kraft-mac-cheese-7.25oz
+- stouffers-turkey-dinner
+- tide-liquid
+- quilted-northern-toilet-paper
+- snuggle-dryer-sheets
+- plastic-wrap-roll
+- toy-soldiers
+excluded_from_index:
+- id: toy-soldiers
+  reason: Substitute toy varies by store; not nationally comparable. Kept in the file
+    for authenticity.
+stores:
+- name: Walmart
+  address: 7420 Kingston Pike, Knoxville, TN 37919
+  latitude: 35.92944
+  longitude: -84.03289
+  note: Supercenter (Kingston Pike) — the nearest Walmart Supercenter to ZIP
+    37919. Prices via the Walmart connector for ZIP 37919, fulfilled by
+    delivery from the store serving that ZIP. 9-item total $52.14
+    (normalized $52.65)
+  prices:
+    milk-1gal-whole:
+      product: Great Value Whole Vitamin D Milk, Gallon, 128 fl oz
+      price: 3.02
+      url: https://www.walmart.com/ip/10450114
+    tropicana-oj-52oz:
+      product: Tropicana Pure Premium 100% Orange Juice Original, No Pulp, No Sugar Added, 46 fl oz
+      price: 3.88
+      was: 4.34
+      normalized_price: 4.39
+      normalized_note: 46 fl oz at $3.88 → $0.0843/fl oz × 52 fl oz = $4.39
+      note: No 52 oz stocked for pickup/delivery
+      url: https://www.walmart.com/ip/5512318310
+    wonder-bread-white-loaf:
+      product: Wonder Bread Classic White Sandwich Bread, Sliced White Bread, 20 oz Loaf, Shelf-Stable
+      price: 2.47
+      url: https://www.walmart.com/ip/37858875
+    kraft-mac-cheese-7.25oz:
+      product: Kraft Mac and Cheese, 1 Box, for Easy Dinner or Dinner Sides, Original Flavor, No Artificial Flavors, Preservatives or Dyes, 7.25 oz
+      price: 1.00
+      was: 1.24
+      url: https://www.walmart.com/ip/10295756
+    stouffers-turkey-dinner:
+      product: Stouffer's Roast Turkey, Single Serve Frozen Meal, Frozen Turkey Dinner, 9.625 oz (frozen)
+      price: 3.47
+      url: https://www.walmart.com/ip/10804761
+    tide-liquid:
+      product: Tide Laundry Detergent Liquid with 6X Boosted Cleaning Power, Original Scent, 100 fl oz, 80 Loads
+      price: 15.94
+      url: https://www.walmart.com/ip/5926769723
+    quilted-northern-toilet-paper:
+      product: Quilted Northern Ultra Soft & Strong 2-Ply Toilet Paper, 12 Mega Rolls, 255 Sheets Per Roll
+      price: 13.68
+      note: 255 sheets per roll × 12 rolls = 3,060 sheets, the reference size,
+        so no normalization is needed
+      url: https://www.walmart.com/ip/19253819216
+    snuggle-dryer-sheets:
+      product: Snuggle Blue Sparkle Cuddle Up Fresh Dryer Sheets, 120 Count
+      price: 4.96
+      url: https://www.walmart.com/ip/13908607
+    plastic-wrap-roll:
+      product: Glad Cling'N Seal Food Wrap, 200 sq ft Roll
+      price: 3.72
+      note: National-brand fallback — Saran Cling Plus returned only
+        shipping-only marketplace listings (single roll $6.68), nothing for pickup or
+        delivery, so the Glad fallback was used per BASKET_SPEC.md
+      url: https://www.walmart.com/ip/12442826
+    toy-soldiers:
+      product: Hot Wheels 1:64 Scale Basic Toy Car or Truck (1 Car, Styles and Colors May Vary)
+      price: 1.28
+      include_in_index: false
+      note: Substitute — Green Army Men listings were shipping-only
+        marketplace items, none available for pickup or delivery; the
+        Hot Wheels basic car is the cheapest low-cost plastic toy for a kid
+      url: https://www.walmart.com/ip/34253677
+  total_9_items: 52.14
+  total_10_items: 53.42
+  total_9_items_normalized: 52.65
+  total_10_items_normalized: 53.93
+  store_type: national_chain
+  source: Walmart (connector, ZIP 37919)
+  source_url: https://www.walmart.com
+- name: Kroger
+  address: 4918 Kingston Pike, Knoxville, TN 37919
+  latitude: 35.94006
+  longitude: -83.98455
+  note: Kroger (Knox Plaza). CAVEAT — prices NOT confirmed store-pinned;
+    they were read from kroger.com product pages by text fetch, and the
+    fetched pages name no store, so they could not be confirmed as the
+    Kingston Pike store's prices; they are kroger.com prices as fetched
+    today. Do not present them as confirmed Kingston Pike shelf prices
+    without a live-browser check selecting this store. 9-item total $55.57
+    (normalized $56.19) on that basis. Toy substitute unpriced (see below).
+  prices:
+    milk-1gal-whole:
+      product: Kroger Vitamin D Whole Milk Gallon, 1 gal
+      price: 2.49
+      url: https://www.kroger.com/p/kroger-vitamin-d-whole-milk-gallon/0001111040101
+    tropicana-oj-52oz:
+      product: Tropicana Pure Premium Original No Pulp No Sugar Added 100% Orange Juice, 46 fl oz
+      price: 4.79
+      normalized_price: 5.41
+      normalized_note: 46 fl oz at $4.79 → $0.1041/fl oz × 52 fl oz = $5.41
+      note: No 52 oz stocked; the 46 oz is the closest stocked Tropicana
+      url: https://www.kroger.com/p/tropicana-pure-premium-original-no-pulp-no-sugar-added-100-orange-juice/0004850020571
+    wonder-bread-white-loaf:
+      product: Wonder Classic White Bread, 20 oz
+      price: 2.79
+      url: https://www.kroger.com/p/wonder-classic-white-bread/0007225001137
+    kraft-mac-cheese-7.25oz:
+      product: Kraft Original Mac & Cheese, 7.25 oz
+      price: 1.25
+      url: https://www.kroger.com/p/kraft-original-mac-cheese/0002100065883
+    stouffers-turkey-dinner:
+      product: Stouffer's Roast Turkey Frozen Meal, 9.625 oz
+      price: 3.49
+      url: https://www.kroger.com/p/stouffer-s-roast-turkey-frozen-meal/0001380010172
+    tide-liquid:
+      product: Tide Original Scent Liquid Laundry Detergent, 100 fl oz
+      price: 15.99
+      url: https://www.kroger.com/p/tide-original-scent-liquid-laundry-detergent/0003077212104
+    quilted-northern-toilet-paper:
+      product: Quilted Northern Ultra Soft & Strong Toilet Paper, 12 Mega Rolls, 255 Sheets Per Roll
+      price: 14.99
+      note: 255 sheets per roll × 12 rolls = 3,060 sheets, the reference size,
+        so no normalization is needed
+      url: https://www.kroger.com/p/quilted-northern-ultra-soft-strong-toilet-paper-12-mega-rolls/0004200094676
+    snuggle-dryer-sheets:
+      product: Snuggle Dryer Sheets Blue Sparkle Cuddle Up Fresh Scent, 120 ct
+      price: 5.49
+      url: https://www.kroger.com/p/snuggle-dryer-sheets-blue-sparkle-cuddle-up-fresh-scent/0007261345115
+    plastic-wrap-roll:
+      product: Glad Cling N Seal Plastic Food Wrap, 200 sf
+      price: 4.29
+      note: National-brand fallback — no Saran product page exists on
+        kroger.com (a site search returns no Saran wrap), so Saran is not
+        stocked; the Glad fallback was used per BASKET_SPEC.md
+      url: https://www.kroger.com/p/glad-cling-n-seal-plastic-food-wrap/0001258700020
+    toy-soldiers:
+      price: null
+      include_in_index: false
+      note: Unpriced — the Hot Wheels XL Car Assortment product page returned
+        no price in its offer data, so no toy-substitute price could be
+        confirmed at this store
+      url: https://www.kroger.com/p/hot-wheels-xl-car-assortment/0019473535182
+  total_9_items: 55.57
+  total_10_items: null
+  total_9_items_normalized: 56.19
+  total_10_items_normalized: null
+  store_type: national_chain
+  source: Kroger website
+  source_url: https://www.kroger.com/
+- name: Food City
+  address: 5941 Kingston Pike, Knoxville, TN 37919
+  latitude: 35.93404
+  longitude: -84.00082
+  note: NOT PRICED — Food City (Kingston Pike). This run had no live
+    browser, so the Kingston Pike store could not be selected on
+    foodcity.com; the shop shows "Select a store to see pricing" for every
+    product and no price without a store selected, on the milk search page
+    fetch and in search-indexed copies, and Instacart is not connected.
+    No Kingston Pike-store price could be verified, so nothing was
+    recorded. A retry with a live browser selecting this store may succeed.
+  prices: {}
+  total_9_items: null
+  total_10_items: null
+  total_9_items_normalized: null
+  total_10_items_normalized: null
+  store_type: regional_chain
+  source: Food City website - not priced (Kingston Pike store could not be selected; see note)
+  source_url: https://www.foodcity.com/
+totals:
+  cheapest_9_items: Walmart Kingston Pike — $52.14 (vs Kroger Kingston Pike — $55.57)
+  cheapest_9_items_normalized: Walmart Kingston Pike — $52.65 (vs Kroger Kingston Pike — $56.19)
+  with_toy_substitute: Walmart — $53.42 (vs Kroger — unpriced toy, no 10-item total)
+  with_toy_substitute_normalized: Walmart — $53.93 (vs Kroger — unpriced toy, no 10-item total)

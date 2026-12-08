@@ -1,0 +1,27 @@
+# Kevin's List - Historic pricings of the Home Alone basket
+# Split from prices-historic.yaml on 2026-12-05: one file per store.
+# These are OTHER people's pricings, collected for the time axis. They are NOT
+# like-for-like with Kevin's List price checks: baskets vary by store, brand,
+# size and coupon, tax is sometimes included and sometimes not.
+# The toy is flagged include_in_index: false wherever it appears, per the
+# basket spec - kept for authenticity, excluded from national comparisons.
+# Cheapism roundup, Dec 2025 - not a new store pricing.
+
+date_compiled: 2026-12-05
+basket: home-alone-1990
+currency: USD
+store: Cheapism roundup (no store)
+entries:
+- date: '2025-12-25'
+  who: Cheapism (roundup, not a new store check)
+  source: Cheapism
+  source_url: https://www.cheapism.com/home-alone-groceries-2025-vs-1990/
+  store: null
+  address: null
+  latitude: null
+  longitude: null
+  total: 70.0
+  total_note: Approximate; cites Albertsons $61.44 (no toy) and Nasdaq/GOBankingRates about $70
+  items: null
+  note: Roundup, not a new pricing.
+  verification: live

@@ -1,0 +1,210 @@
+# Kevin's List - Home Alone grocery basket price check
+# Date: 2026-12-05 (Saturday)
+# Region: Boston-Cambridge-Newton, MA-NH
+# Source: each store's own website, with that store selected. Nothing bought.
+# Basket: the 10 items from Kevin McCallister's grocery run in Home Alone (1990).
+#   In-film total was $19.83 after a $1 coupon.
+# Notes: sizes and brands vary by store; substitutions are flagged per item.
+#   Prices are the sale / "Your Price" shown on the site that day, before tax.
+#   A price counts only if the item is available for pickup / in-store at that
+#   store. Shipping-only or marketplace listings are not store prices: the
+#   item is recorded as unpriced with a note (Walmart Saran Wrap was
+#   shipping-only, not used; Glad is the national-brand fallback).
+#   Digital coupons were NOT applied (Stop & Shop showed a $3 Tide coupon,
+#   excluded).
+#   Stop & Shop showed a one-off "Security Block in Place" (Datadome) page
+#   after a direct search URL containing an apostrophe; no bot check was
+#   defeated — the site's own search box was used instead, and a DataDome
+#   "Verifying your device" interstitial cleared on its own.
+# Toy: kept in the file for authenticity, but EXCLUDED from national
+#   comparisons - the substitute toy varies by store and is not nationally
+#   comparable. Filter it out with include_in_index: false (see
+#   excluded_from_index below and the per-store toy entries). The
+#   total_9_items_normalized figure is the comparable index total (see
+#   METHODOLOGY.md section 5 — prices normalized to reference sizes by unit price).
+# Store types: national_chain (same everywhere, easy to pull), regional_chain,
+#   local (independent / single-area shops, harder to pull), online.
+#
+date: 2026-12-05
+region: Boston-Cambridge-Newton, MA-NH
+currency: USD
+basket: home-alone-1990
+items:
+- milk-1gal-whole
+- tropicana-oj-52oz
+- wonder-bread-white-loaf
+- kraft-mac-cheese-7.25oz
+- stouffers-turkey-dinner
+- tide-liquid
+- quilted-northern-toilet-paper
+- snuggle-dryer-sheets
+- plastic-wrap-roll
+- toy-soldiers
+excluded_from_index:
+- id: toy-soldiers
+  reason: Substitute toy varies by store; not nationally comparable. Kept in the file
+    for authenticity.
+stores:
+- name: Walmart
+  address: 301 Falls Blvd, Quincy, MA 02169
+  latitude: 42.2361724
+  longitude: -70.9863311
+  note: Supercenter (Quincy Store). 9-item total $53.08 (normalized $53.59)
+  prices:
+    milk-1gal-whole:
+      product: Great Value Whole Vitamin D Milk, Gallon, 128 fl oz
+      price: 3.72
+      url: https://www.walmart.com/ip/Great-Value-Whole-Vitamin-D-Milk-Gallon-Plastic-Jug-128-Fl-Oz/10450114
+    tropicana-oj-52oz:
+      product: Tropicana Pure Premium 100% Orange Juice Original, No Pulp, No Sugar Added, 46 fl oz
+      price: 3.88
+      was: 4.34
+      normalized_price: 4.39
+      normalized_note: 46 fl oz at $3.88 → $0.0843/fl oz × 52 fl oz = $4.39
+      note: No 52 oz stocked for pickup; Rollback price. (The task report
+        computed $4.38 from a truncated unit price; the file uses the
+        full-precision unit price, consistent with all other files)
+      url: https://www.walmart.com/ip/Tropicana-Pure-Premium-100-Orange-Juice-Original-No-Pulp-nbsp-No-Sugar-Added-46-Fl-oz-Bottle/5512318310
+    wonder-bread-white-loaf:
+      product: Wonder, White Sandwich Bread, 20 oz Loaf, Sliced White Bread
+      price: 2.47
+      url: https://www.walmart.com/ip/Wonder-Bread-Classic-White-Sandwich-Bread-Sliced-White-Bread-20-oz-Loaf-Shelf-Stable/37858875
+    kraft-mac-cheese-7.25oz:
+      product: Kraft, Mac and Cheese, 7.25 oz, Original Flavor, Single pack
+      price: 1.24
+      note: The default single-box listing on the search was an 11 oz box at
+        $1.48; the 7.25 oz Single was selected from the pack options
+      url: https://www.walmart.com/ip/Kraft-Mac-and-Cheese-1-Box-for-Easy-Dinner-or-Dinner-Sides-Original-Flavor-No-Artificial-Flavors-Preservatives-or-Dyes-7-25-oz/10295756
+    stouffers-turkey-dinner:
+      product: Stouffer's Roast Turkey, Single Serve Frozen Meal, Frozen Turkey Dinner, 9.625 oz
+      price: 3.47
+      url: https://www.walmart.com/ip/Stouffer-s-Roast-Turkey-Single-Serve-Frozen-Meal-Frozen-Turkey-Dinner-9-625-oz-frozen/10804761
+    tide-liquid:
+      product: Tide, Laundry Detergent Liquid, 100 fl oz, Original Scent, 80 loads
+      price: 15.94
+      note: Page URL slug says 105 fl oz, but the page title and selected size
+        are 100 fl oz
+      url: https://www.walmart.com/ip/Tide-Laundry-Detergent-Liquid-Original-Scent-105-fl-oz-80-Loads-HE-Compatible/5926769723
+    quilted-northern-toilet-paper:
+      product: Quilted Northern, Ultra Soft & Strong Toilet Paper, 12 Mega Rolls, 255 sheets/roll
+      price: 13.68
+      url: https://www.walmart.com/ip/Quilted-Northern-Ultra-Soft-Strong-2-Ply-Toilet-Paper-12-Mega-Rolls-255-Sheets-Per-Roll/19253819216
+    snuggle-dryer-sheets:
+      product: Snuggle Blue Sparkle Cuddle Up Fresh Dryer Sheets, 120 Count
+      price: 4.96
+      url: https://www.walmart.com/ip/Snuggle-Blue-Sparkle-Cuddle-Up-Fresh-Dryer-Sheets-120-Count/13908607
+    plastic-wrap-roll:
+      product: Glad Cling'N Seal Plastic Food Wrap, 200 sq ft
+      price: 3.72
+      note: National-brand fallback — a "Saran Cling Plus" search returned "No
+        pickup results found"; Saran appeared only under "Available for
+        shipping" (a single-roll shipping listing was shown at $16.72), so
+        the Glad fallback was used per BASKET_SPEC.md
+      url: https://www.walmart.com/ip/Glad-Cling-N-Seal-Plastic-Food-Wrap-200-sq-ft-Roll/12442826
+    toy-soldiers:
+      product: Adventure Force Covert Ops Roleplay Set, 4 Pieces, Green (toy rifle, ages 5-15)
+      price: 12.97
+      include_in_index: false
+      note: Substitute — no Green Army Men for Quincy pickup; the Best Brands
+        Toy Soldier Figurines, 10 Count ($5.44) found in search were out of
+        stock at Quincy Store for pickup ("Available for pickup nearby"), so
+        they do not count as a Quincy price
+      url: https://www.walmart.com/ip/Adventure-Force-Covert-Ops-Roleplay-Set-4-Pieces/19355965073
+  total_9_items: 53.08
+  total_10_items: 66.05
+  total_9_items_normalized: 53.59
+  total_10_items_normalized: 66.56
+  store_type: national_chain
+  source: Walmart website
+  source_url: https://www.walmart.com
+- name: Stop & Shop
+  address: 305 Guest St, Allston, MA 02134
+  latitude: 42.3561724
+  longitude: -71.1404574
+  note: Stop & Shop (Allston). The brief's example address, 425 Washington St,
+    Brighton, MA 02135, does not appear in Stop & Shop's pickup store list
+    for ZIP 02135; the nearest equivalent offering pickup (1.2 miles away)
+    was used instead. Google Maps labels the same address "305 Guest St,
+    Boston, MA 02134". 9-item total $53.62 (normalized $63.71)
+  prices:
+    milk-1gal-whole:
+      product: Stop & Shop Vitamin D Whole Milk, 1 gallon
+      price: 4.29
+      url: https://stopandshop.com/product/stop-shop-vitamin-d-whole-milk-1-gallon/58049
+    tropicana-oj-52oz:
+      product: Tropicana Pure Premium No Pulp 100% Orange Juice, 46 oz
+      price: 3.50
+      was: 4.99
+      normalized_price: 3.96
+      normalized_note: 46 fl oz at $3.50 → $0.0761/fl oz × 52 fl oz = $3.96
+      note: No 52 oz stocked; sizes found were 46, 89, 11, 128 oz
+      url: https://stopandshop.com/product/tropicana-pure-premium-no-pulp-100-orange-juice-46-oz-btl/366047
+    wonder-bread-white-loaf:
+      product: Wonder Classic White Bread Sliced, 20 oz
+      price: 3.99
+      url: https://stopandshop.com/product/wonder-classic-white-bread-sliced-20-oz-pkg/35923
+    kraft-mac-cheese-7.25oz:
+      product: Kraft Original Flavor Mac & Cheese Dinner, 7.25 oz box
+      price: 1.39
+      url: https://stopandshop.com/product/kraft-original-flavor-mac-cheese-dinner-7.25-oz-box/1858
+    stouffers-turkey-dinner:
+      product: Stouffer's Roast Turkey 18g Protein Frozen Meal, 9.62 oz box
+      price: 3.99
+      url: https://stopandshop.com/product/stouffers-roast-turkey-18g-protein-frozen-meal-9.62-oz-box/18145
+    tide-liquid:
+      product: Tide Turbo Clean Original Scent Liquid Laundry Detergent, 84 oz
+      price: 12.99
+      was: 15.49
+      normalized_price: 15.46
+      normalized_note: 84 fl oz at $12.99 → $0.1546/fl oz × 100 fl oz = $15.46
+      note: No 100 oz stocked (a "Tide 100 oz" search returned no exact-size
+        results; other liquid sizes listed were 73, 84, 92, 105, 107, 117,
+        125, 132 oz). A "Save $3.00" coupon shown on the page was NOT
+        applied. Variant differs from the reference Original (Turbo Clean) —
+        normalization adjusts size only, not formulation
+      url: https://stopandshop.com/product/tide-turbo-clean-original-scent-liquid-laundry-detergent-84-oz-btl/361752
+    quilted-northern-toilet-paper:
+      product: Quilted Northern Ultra Soft & Strong Mega Rolls 2-Ply Toilet Paper, 9 ct, 242.2 sq ft
+      price: 13.99
+      normalized_price: 18.65
+      normalized_note: Product details state 255 2-ply sheets per roll and "9
+        mega = 36 reg", so 9 × 255 = 2,295 sheets — $13.99 / 2,295 sheets =
+        $0.006096/sheet × 3,060 sheets = $18.65
+      note: No 12 Mega Rolls stocked; sizes found were 6, 9, 18 ct. The 9 ct
+        is the closest to 12
+      url: https://stopandshop.com/product/quilted-northern-ultra-soft-strong-mega-rolls-2-ply-toilet-paper-9-ct-242.2-sq-ft/402444
+    snuggle-dryer-sheets:
+      product: Snuggle Blue Sparkle Fabric Softener Dryer Sheets with Fresh Release, 80 ct box
+      price: 4.99
+      normalized_price: 7.49
+      normalized_note: 80 ct at $4.99 → $0.0624/sheet × 120 sheets = $7.49
+      note: No 120 ct stocked; counts found were 70, 80, 200. The 80 ct is
+        the closest stocked size
+      url: https://stopandshop.com/product/snuggle-blue-sparkle-fabric-softener-dryer-sheets-with-fresh-release-80-ct-box/59940
+    plastic-wrap-roll:
+      product: Glad Cling'N Seal Clear Food Wrap, 200 sq ft
+      price: 4.49
+      note: National-brand fallback — a "Saran" search returned 15 results with
+        no Saran product at all (only store-brand wrap, Glad and
+        Stretch-Tite), so the Glad fallback was used per BASKET_SPEC.md
+      url: https://stopandshop.com/product/glad-clingn-seal-clear-food-wrap-200-sq-ft/554
+    toy-soldiers:
+      product: Hot Wheels Pull-Back Speeders GMC Hummer EV Toy, 1 ct box
+      price: 7.99
+      include_in_index: false
+      note: Substitute — "Green Army Men" and "toy soldiers" searches returned
+        no results, and an "army men" search returned only Arm & Hammer
+        shampoo
+      url: https://stopandshop.com/product/hot-wheels-pull-back-speeders-gmc-hummer-ev-toy-1-ct-box/392918
+  total_9_items: 53.62
+  total_10_items: 61.61
+  total_9_items_normalized: 63.71
+  total_10_items_normalized: 71.70
+  store_type: regional_chain
+  source: Stop & Shop website
+  source_url: https://stopandshop.com/
+totals:
+  cheapest_9_items: Walmart Quincy — $53.08 (vs Stop & Shop Allston — $53.62)
+  cheapest_9_items_normalized: Walmart Quincy — $53.59 (vs Stop & Shop Allston — $63.71)
+  with_toy_substitute: Walmart — $66.05 (vs Stop & Shop — $61.61)
+  with_toy_substitute_normalized: Walmart — $66.56 (vs Stop & Shop — $71.70)

@@ -1,0 +1,208 @@
+# Kevin's List - Home Alone grocery basket price check
+# Date: 2026-12-05 (Saturday)
+# Region: Colorado Springs, CO
+# Source: each store's own website / official channel, with that store selected.
+#   Nothing bought.
+# Basket: the 10 items from Kevin McCallister's grocery run in Home Alone (1990).
+#   In-film total was $19.83 after a $1 coupon.
+# Notes: sizes and brands vary by store; substitutions are flagged per item.
+#   Prices are the sale / "Your Price" shown on the site that day, before tax.
+#   A price counts only if the item is available for pickup / in-store at that
+#   store. Shipping-only or marketplace listings are not store prices: the
+#   item is recorded as unpriced with a note (Walmart Saran Wrap was
+#   shipping-only, not used; Glad is the national-brand fallback).
+#   Digital coupons were NOT applied.
+#   King Soopers was the first regional store attempted, but its site
+#   returned no prices by text fetch: the search page errored ("We're
+#   sorry, but there was a problem displaying these items") — the same
+#   failure as in Denver. Per the project rules it was not worked around;
+#   Safeway was priced instead.
+#   Safeway prices were read from safeway.com product pages by text fetch;
+#   the fetch shows the listed price and InStock status but does not show
+#   which store is selected, so the Safeway prices below could not be
+#   confirmed as pinned to the 1620 S Nevada Ave store — see the Safeway
+#   store note. They are recorded with that caveat, not presented as
+#   confirmed store-pinned prices.
+#   Walmart was priced via the Walmart connector for ZIP 80918, which
+#   serves the N Academy Blvd Supercenter.
+# Toy: kept in the file for authenticity, but EXCLUDED from national
+#   comparisons - the substitute toy varies by store and is not nationally
+#   comparable. Filter it out with include_in_index: false (see
+#   excluded_from_index below and the per-store toy entries). The
+#   total_9_items_normalized figure is the comparable index total (see
+#   METHODOLOGY.md section 5 — prices normalized to reference sizes by unit price).
+# Store types: national_chain (same everywhere, easy to pull), regional_chain,
+#   local (independent / single-area shops, harder to pull), online.
+#
+date: 2026-12-05
+region: Colorado Springs, CO
+currency: USD
+basket: home-alone-1990
+items:
+- milk-1gal-whole
+- tropicana-oj-52oz
+- wonder-bread-white-loaf
+- kraft-mac-cheese-7.25oz
+- stouffers-turkey-dinner
+- tide-liquid
+- quilted-northern-toilet-paper
+- snuggle-dryer-sheets
+- plastic-wrap-roll
+- toy-soldiers
+excluded_from_index:
+- id: toy-soldiers
+  reason: Substitute toy varies by store; not nationally comparable. Kept in the file
+    for authenticity.
+stores:
+- name: Walmart
+  address: 4405 N Academy Blvd, Colorado Springs, CO 80918
+  latitude: 38.89621
+  longitude: -104.75998
+  note: Supercenter (N Academy Blvd) — prices via the Walmart connector for
+    ZIP 80918, fulfilled by delivery from the store serving that ZIP;
+    delivery items are in stock at that store. Shipping-only and
+    marketplace listings were not used as store prices. 9-item total
+    $52.69 (normalized $53.20)
+  prices:
+    milk-1gal-whole:
+      product: Great Value Whole Vitamin D Milk, Gallon, 128 fl oz
+      price: 3.73
+      url: https://www.walmart.com/ip/10450114
+    tropicana-oj-52oz:
+      product: Tropicana Pure Premium 100% Orange Juice Original, No Pulp, No Sugar Added, 46 fl oz
+      price: 3.88
+      was: 4.34
+      normalized_price: 4.39
+      normalized_note: 46 fl oz at $3.88 → $0.0843/fl oz × 52 fl oz = $4.39
+      note: No 52 oz stocked for pickup/delivery
+      url: https://www.walmart.com/ip/5512318310
+    wonder-bread-white-loaf:
+      product: Wonder Bread Classic White Sandwich Bread, Sliced White Bread, 20 oz Loaf, Shelf-Stable
+      price: 2.47
+      url: https://www.walmart.com/ip/37858875
+    kraft-mac-cheese-7.25oz:
+      product: Kraft Mac and Cheese, 1 Box, for Easy Dinner or Dinner Sides, Original Flavor, No Artificial Flavors, Preservatives or Dyes, 7.25 oz
+      price: 1.24
+      url: https://www.walmart.com/ip/10295756
+    stouffers-turkey-dinner:
+      product: Stouffer's Roast Turkey, Single Serve Frozen Meal, Frozen Turkey Dinner, 9.625 oz (frozen)
+      price: 3.47
+      url: https://www.walmart.com/ip/10804761
+    tide-liquid:
+      product: Tide Laundry Detergent Liquid with 6X Boosted Cleaning Power, Original Scent, 100 fl oz, 80 Loads
+      price: 15.94
+      url: https://www.walmart.com/ip/5926769723
+    quilted-northern-toilet-paper:
+      product: Quilted Northern Ultra Soft & Strong 2-Ply Toilet Paper, 12 Mega Rolls, 255 Sheets Per Roll
+      price: 13.68
+      url: https://www.walmart.com/ip/19253819216
+    snuggle-dryer-sheets:
+      product: Snuggle Blue Sparkle Cuddle Up Fresh Dryer Sheets, 120 Count
+      price: 4.96
+      url: https://www.walmart.com/ip/13908607
+    plastic-wrap-roll:
+      product: Glad Cling'N Seal Food Wrap, 200 sq ft Roll
+      price: 3.32
+      note: National-brand fallback — Saran Cling Plus returned only
+        shipping-only marketplace listings (single roll $6.68, sold by
+        third-party sellers), nothing for pickup or delivery, so the Glad
+        fallback was used per BASKET_SPEC.md
+      url: https://www.walmart.com/ip/12442826
+    toy-soldiers:
+      product: Hot Wheels 1:64 Scale Basic Toy Car or Truck (1 Car, Styles and Colors May Vary)
+      price: 1.28
+      include_in_index: false
+      note: Substitute — Green Army Men listings were shipping-only
+        marketplace items, none available for pickup or delivery; the
+        Hot Wheels basic car is the cheapest low-cost plastic toy for a kid
+      url: https://www.walmart.com/ip/34253677
+  total_9_items: 52.69
+  total_10_items: 53.97
+  total_9_items_normalized: 53.2
+  total_10_items_normalized: 54.48
+  store_type: national_chain
+  source: Walmart (connector, ZIP 80918)
+  source_url: https://www.walmart.com
+- name: Safeway
+  address: 1620 S Nevada Ave, Colorado Springs, CO 80905
+  latitude: 38.81049
+  longitude: -104.82313
+  note: Safeway (S Nevada Ave, Ivywild). Prices read from safeway.com product
+    pages by text fetch on 2026-12-05; the fetch shows each item's listed
+    price and InStock status but does not show which store is selected, so
+    these prices could NOT be confirmed as pinned to this store — they are
+    safeway.com prices as fetched, recorded with this caveat, not presented
+    as confirmed store-pinned prices. The toy could not be priced, since
+    Safeway search results do not render in a text fetch, so no toy price
+    could be confirmed; the 10-item totals are therefore null. 9-item total
+    $58.92 (normalized $63.53)
+  prices:
+    milk-1gal-whole:
+      product: Lucerne Milk Whole 1 Gallon - 128 Fl. Oz.
+      price: 4.99
+      url: https://www.safeway.com/shop/pd/lucerne-milk-whole-1-gallon-128-fl-oz/136010121
+    tropicana-oj-52oz:
+      product: Tropicana Pure Premium 100% Orange Juice Original No Pulp with Calcium and Vitamin D, 46 fl oz
+      price: 4.99
+      normalized_price: 5.64
+      normalized_note: 46 fl oz at $4.99 → $0.1085/fl oz × 52 fl oz = $5.64
+      note: No 52 oz stocked; the 46 oz with Calcium and Vitamin D is the
+        closest stocked Tropicana
+      url: https://www.safeway.com/shop/pd/tropicana-pure-premium-100-percent-orange-juice-original-no-pulp-with-calcium-and-vitamin-d-46-fl-oz/971032948
+    wonder-bread-white-loaf:
+      product: Wonder Bread Classic White Sandwich Bread Sliced White Bread Loaf - 20 Oz
+      price: 4.99
+      url: https://www.safeway.com/shop/pd/wonder-bread-classic-white-sandwich-bread-sliced-white-bread-loaf-20-oz/960094483
+    kraft-mac-cheese-7.25oz:
+      product: Kraft Original Mac & Cheese Macaroni and Cheese Dinner - 7.25 Oz
+      price: 1.5
+      url: https://www.safeway.com/shop/pd/kraft-original-mac-and-cheese-macaroni-and-cheese-dinner-7-25-oz/126250016
+    stouffers-turkey-dinner:
+      product: Stouffer's Roast Turkey Frozen Meal - 9.625 Oz
+      price: 2.99
+      url: https://www.safeway.com/shop/pd/stouffers-roast-turkey-frozen-meal-9-625-oz/148010381
+    tide-liquid:
+      product: Tide Liquid Detergent Original, 80 fl oz
+      price: 12.99
+      normalized_price: 16.24
+      normalized_note: 80 fl oz at $12.99 → $0.1624/fl oz × 100 fl oz = $16.24
+      note: No 100 oz stocked; the 80 oz is the closest stocked size
+      url: https://www.safeway.com/shop/pd/tide-liquid-detergent-original-80-fl-oz/970745597
+    quilted-northern-toilet-paper:
+      product: Quilted Northern Ultra Soft & Strong Bath Tissue, 12 Mega Rolls, 255 sheets per roll
+      price: 16.99
+      note: 255 sheets per roll × 12 rolls = 3,060 sheets, the reference size,
+        so no normalization is needed
+      url: https://www.safeway.com/shop/pd/quilted-northern-ultra-soft-and-strong-bath-tissue-12-mega-rolls-12-rl/971388714
+    snuggle-dryer-sheets:
+      product: Snuggle Dryer Sheets 5 In 1 Super Fresh Original - 105 Count
+      price: 4.99
+      normalized_price: 5.7
+      normalized_note: 105 ct at $4.99 → $0.0475/sheet × 120 sheets = $5.70
+      note: No 120 ct stocked; the 105 ct is the closest stocked size
+      url: https://www.safeway.com/shop/pd/snuggle-dryer-sheets-5-in-1-super-fresh-original-105-ct/970746301
+    plastic-wrap-roll:
+      product: Glad Cling 'N Seal Plastic Food Wrap, 200 sq ft Roll
+      price: 4.49
+      note: National-brand fallback — no Saran product found on safeway.com
+        (a web search for a Safeway Saran listing returned only Glad wrap
+        listings), so the Glad fallback was used per BASKET_SPEC.md
+      url: https://www.safeway.com/shop/pd/glad-cling-n-seal-plastic-food-wrap-200-square-foot-roll/130050215
+    toy-soldiers:
+      price: null
+      include_in_index: false
+      note: Unpriced — Safeway search results do not render in a text fetch,
+        so no toy-soldiers substitute price could be confirmed at this store
+      url: https://www.safeway.com/shop/search-results.html?q=toy%20soldiers&tab=products
+  total_9_items: 58.92
+  total_10_items: null
+  total_9_items_normalized: 63.53
+  total_10_items_normalized: null
+  store_type: regional_chain
+  source: Safeway website
+  source_url: https://www.safeway.com/
+totals:
+  cheapest_9_items: Walmart N Academy Blvd — $52.69 (vs Safeway S Nevada Ave — $58.92)
+  cheapest_9_items_normalized: Walmart N Academy Blvd — $53.20 (vs Safeway S Nevada Ave — $63.53)
+  with_toy_substitute: Walmart — $53.97 (vs Safeway — unpriced toy, no 10-item total)
+  with_toy_substitute_normalized: Walmart — $54.48 (vs Safeway — unpriced toy, no 10-item total)

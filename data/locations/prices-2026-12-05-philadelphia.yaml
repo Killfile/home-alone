@@ -1,0 +1,136 @@
+# Kevin's List - Home Alone grocery basket price check
+# Date: 2026-12-05 (Saturday)
+# Region: Philadelphia-Camden-Wilmington, PA-NJ-DE-MD
+# Source: each store's own website, with that store selected. Nothing bought.
+# Basket: the 10 items from Kevin McCallister's grocery run in Home Alone (1990).
+#   In-film total was $19.83 after a $1 coupon.
+# Notes: sizes and brands vary by store; substitutions are flagged per item.
+#   Prices are the sale / "Your Price" shown on the site that day, before tax.
+#   A price counts only if the item is available for pickup / in-store at that
+#   store. Shipping-only or marketplace listings are not store prices: the
+#   item is recorded as unpriced with a note (Walmart Saran Wrap, $8.41
+#   shipping-only, was not used; Glad is the national-brand fallback).
+#   Acme could not be priced at all: its product search never returned
+#   results (endless "Page is getting loaded" spinner, no CAPTCHA), so per
+#   the project rules it was left unpriced rather than worked around.
+# Toy: kept in the file for authenticity, but EXCLUDED from national
+#   comparisons - the substitute toy varies by store and is not nationally
+#   comparable. Filter it out with include_in_index: false (see
+#   excluded_from_index below and the per-store toy entries). The
+#   total_9_items_normalized figure is the comparable index total (see
+#   METHODOLOGY.md section 5 — prices normalized to reference sizes by unit price).
+# Store types: national_chain (same everywhere, easy to pull), regional_chain,
+#   local (independent / single-area shops, harder to pull), online.
+#
+date: 2026-12-05
+region: Philadelphia-Camden-Wilmington, PA-NJ-DE-MD
+currency: USD
+basket: home-alone-1990
+items:
+- milk-1gal-whole
+- tropicana-oj-52oz
+- wonder-bread-white-loaf
+- kraft-mac-cheese-7.25oz
+- stouffers-turkey-dinner
+- tide-liquid
+- quilted-northern-toilet-paper
+- snuggle-dryer-sheets
+- plastic-wrap-roll
+- toy-soldiers
+excluded_from_index:
+- id: toy-soldiers
+  reason: Toy is kept for authenticity but excluded from national comparisons;
+    the substitute toy varies by store and is not nationally comparable
+stores:
+- name: Walmart
+  address: 1675 S Christopher Columbus Blvd, Philadelphia, PA 19148
+  latitude: 39.9266663
+  longitude: -75.1416043
+  note: Supercenter, S Christopher Columbus Blvd; Pickup at this store.
+    9-item total $54.66 (normalized $55.17)
+  prices:
+    milk-1gal-whole:
+      product: Great Value Whole Vitamin D Milk, Gallon, 128 fl oz
+      price: 5.30
+      url: https://www.walmart.com/ip/Great-Value-Whole-Vitamin-D-Milk-Gallon-Plastic-Jug-128-Fl-Oz/10450114
+    tropicana-oj-52oz:
+      product: Tropicana Pure Premium 100% Orange Juice, Original, No Pulp, 46 fl oz
+      price: 3.88
+      was: 4.34
+      normalized_price: 4.39
+      normalized_note: 46 fl oz at $3.88 → $0.0843/fl oz × 52 fl oz = $4.39
+      note: 52 fl oz not stocked for pickup
+      url: https://www.walmart.com/ip/Tropicana-Pure-Premium-100-Orange-Juice-Original-No-Pulp-nbsp-No-Sugar-Added-46-Fl-oz-Bottle/5512318310
+    wonder-bread-white-loaf:
+      product: Wonder Bread Classic White Sandwich Bread, 20 oz loaf
+      price: 2.47
+      url: https://www.walmart.com/ip/Wonder-Bread-Classic-White-Sandwich-Bread-Sliced-White-Bread-20-oz-Loaf-Shelf-Stable/37858875
+    kraft-mac-cheese-7.25oz:
+      product: Kraft Macaroni & Cheese Dinner, 7.25 oz, Original, Single
+      price: 1.24
+      note: Page URL slug retains "5-pack" from the variant group; the Single
+        variant was selected and verified on the product page
+      url: https://www.walmart.com/ip/5-pack-Kraft-Mac-and-Cheese-1-Box-for-Easy-Dinner-or-Dinner-Sides-Original-Flavor-No-Artificial-Flavors-Preservatives-or-Dyes-7-25-oz/10295756
+    stouffers-turkey-dinner:
+      product: Stouffer's Roast Turkey Single Serve Frozen Meal, 9.625 oz
+      price: 3.47
+      url: https://www.walmart.com/ip/Stouffer-s-Roast-Turkey-Single-Serve-Frozen-Meal-Frozen-Turkey-Dinner-9-625-oz-frozen/10804761
+    tide-liquid:
+      product: Tide Laundry Detergent Liquid, Original Scent, 100 fl oz, 80 Loads
+      price: 15.94
+      note: Page URL slug says 105 fl oz, but the page title and the selected
+        size on the page are 100 fl oz
+      url: https://www.walmart.com/ip/Tide-Laundry-Detergent-Liquid-Original-Scent-105-fl-oz-80-Loads-HE-Compatible/5926769723
+    quilted-northern-toilet-paper:
+      product: Quilted Northern Ultra Soft & Strong 2-Ply Toilet Paper, 12 Mega Rolls, 255 sheets/roll
+      price: 13.68
+      url: https://www.walmart.com/ip/Quilted-Northern-Ultra-Soft-Strong-2-Ply-Toilet-Paper-12-Mega-Rolls-255-Sheets-Per-Roll/19253819216
+    snuggle-dryer-sheets:
+      product: Snuggle Blue Sparkle Cuddle Up Fresh Dryer Sheets, 120 Count
+      price: 4.96
+      url: https://www.walmart.com/ip/Snuggle-Blue-Sparkle-Cuddle-Up-Fresh-Dryer-Sheets-120-Count/13908607
+    plastic-wrap-roll:
+      product: Glad Cling'N Seal Plastic Food Wrap, 200 sq ft roll
+      price: 3.72
+      note: National-brand fallback — Saran Cling Plus 200 sq ft $8.41
+        shipping-only, not available for pickup ("No pickup results found");
+        Glad is the accepted fallback per BASKET_SPEC.md
+      url: https://www.walmart.com/ip/Glad-Cling-N-Seal-Plastic-Food-Wrap-200-sq-ft-Roll/12442826
+    toy-soldiers:
+      product: Best Brands Toy Soldier Figurines, 10 Count
+      price: 5.44
+      include_in_index: false
+      note: Substitute — Green Army Men returned "No pickup results found" for
+        pickup; this 10-count plastic toy-soldier set was the pickup-available
+        equivalent
+      url: https://www.walmart.com/ip/Best-Brands-Soldier-Figurines-10-count/19116372687
+  total_9_items: 54.66
+  total_10_items: 60.10
+  total_9_items_normalized: 55.17
+  total_10_items_normalized: 60.61
+  store_type: national_chain
+  source: Walmart website
+  source_url: https://www.walmart.com
+- name: Acme Markets
+  address: 1400 E Passyunk Ave, Philadelphia, PA 19147
+  latitude: 39.9320465
+  longitude: -75.162608
+  note: NOT PRICED — Acme's product search never returned results (endless
+    "Page is getting loaded" spinner, no CAPTCHA), in both Instore and Pickup
+    modes, after a reload and waits of 8, 10 and 15 seconds. The intended
+    store (701 S Broad St) did not appear in Acme's store finder, so the
+    nearest listed store, 1400 E Passyunk Ave ("Grocery 10th & Reed"), was
+    selected for Pickup instead. A retry on another day may succeed.
+  prices: {}
+  total_9_items: null
+  total_10_items: null
+  total_9_items_normalized: null
+  total_10_items_normalized: null
+  store_type: regional_chain
+  source: Acme Markets website - search failed, not priced
+  source_url: https://local.acmemarkets.com/pa/philadelphia/1400-e-passyunk-ave.html
+totals:
+  cheapest_9_items: Walmart — $54.66 (Acme not priced)
+  cheapest_9_items_normalized: Walmart — $55.17 (Acme not priced)
+  with_toy_substitute: Walmart — $60.10
+  with_toy_substitute_normalized: Walmart — $60.61

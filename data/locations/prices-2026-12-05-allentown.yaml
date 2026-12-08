@@ -1,0 +1,210 @@
+# Kevin's List - Home Alone grocery basket price check
+# Date: 2026-12-05 (Saturday)
+# Region: Allentown-Bethlehem-Easton, PA-NJ
+# Source: each store's own website / official channel, with that store selected.
+#   Nothing bought.
+# Basket: the 10 items from Kevin McCallister's grocery run in Home Alone (1990).
+#   In-film total was $19.83 after a $1 coupon.
+# Notes: sizes and brands vary by store; substitutions are flagged per item.
+#   Prices are the sale / "Your Price" shown on the site that day, before tax.
+#   A price counts only if the item is available for pickup / in-store at that
+#   store. Shipping-only or marketplace listings are not store prices: the
+#   item is recorded as unpriced with a note (Walmart Saran Wrap was
+#   shipping-only, not used; Glad is the national-brand fallback).
+#   Digital coupons were NOT applied.
+#   Walmart was priced via the Walmart connector for ZIP 18106, fulfilled
+#   by delivery from the Millcreek Rd Supercenter. Giant Food Stores (PA)
+#   was priced from giantfoodstores.com product pages read today; the
+#   site's pages expose no per-store price selection, so Giant's prices
+#   are the chain's online prices as shown for the Allentown store, with
+#   store-level pinning not confirmable (same caveat as the Giant Food DC
+#   check, 2026-12-05). Saran Wrap IS stocked at Giant ($2.99), so the
+#   preferred brand was priced there rather than the Glad fallback.
+# Toy: kept in the file for authenticity, but EXCLUDED from national
+#   comparisons - the substitute toy varies by store and is not nationally
+#   comparable. Filter it out with include_in_index: false (see
+#   excluded_from_index below and the per-store toy entries). The
+#   total_9_items_normalized figure is the comparable index total (see
+#   METHODOLOGY.md section 5 — prices normalized to reference sizes by unit price).
+#   Giant's toy substitute could not be priced: the Toys & Games aisle
+#   lists a Hot Wheels Car, 1 ct pkg, but its product page could not be
+#   read (network error on fetch) and the aisle page carries no prices,
+#   so no price is asserted and Giant's 10-item totals are null. The
+#   9-item total is unaffected.
+# Store types: national_chain (same everywhere, easy to pull), regional_chain,
+#   local (independent / single-area shops, harder to pull), online.
+#
+date: 2026-12-05
+region: Allentown-Bethlehem-Easton, PA-NJ
+currency: USD
+basket: home-alone-1990
+items:
+- milk-1gal-whole
+- tropicana-oj-52oz
+- wonder-bread-white-loaf
+- kraft-mac-cheese-7.25oz
+- stouffers-turkey-dinner
+- tide-liquid
+- quilted-northern-toilet-paper
+- snuggle-dryer-sheets
+- plastic-wrap-roll
+- toy-soldiers
+excluded_from_index:
+- id: toy-soldiers
+  reason: Substitute toy varies by store; not nationally comparable. Kept in the file
+    for authenticity.
+stores:
+- name: Walmart
+  address: 1091 Millcreek Rd, Allentown, PA 18106
+  latitude: 40.55385
+  longitude: -75.5788
+  note: Supercenter (Millcreek Rd). Prices via the Walmart connector for ZIP
+    18106, fulfilled by delivery from this store. 9-item total $54.08
+    (normalized $54.59)
+  prices:
+    milk-1gal-whole:
+      product: Great Value Whole Vitamin D Milk, Gallon, 128 fl oz
+      price: 4.72
+      url: https://www.walmart.com/ip/10450114
+    tropicana-oj-52oz:
+      product: Tropicana Pure Premium 100% Orange Juice Original, No Pulp, No Sugar Added, 46 fl oz
+      price: 3.88
+      was: 4.34
+      normalized_price: 4.39
+      normalized_note: 46 fl oz at $3.88 → $0.0843/fl oz × 52 fl oz = $4.39
+      note: No 52 oz stocked for pickup/delivery
+      url: https://www.walmart.com/ip/5512318310
+    wonder-bread-white-loaf:
+      product: Wonder Bread Classic White Sandwich Bread, Sliced White Bread, 20 oz Loaf, Shelf-Stable
+      price: 2.47
+      url: https://www.walmart.com/ip/37858875
+    kraft-mac-cheese-7.25oz:
+      product: Kraft Mac and Cheese, 1 Box, for Easy Dinner or Dinner Sides, Original Flavor, No Artificial Flavors, Preservatives or Dyes, 7.25 oz
+      price: 1.24
+      url: https://www.walmart.com/ip/10295756
+    stouffers-turkey-dinner:
+      product: Stouffers Roast Turkey, Single Serve Frozen Meal, Frozen Turkey Dinner, 9.625 oz (frozen)
+      price: 3.47
+      url: https://www.walmart.com/ip/10804761
+    tide-liquid:
+      product: Tide Laundry Detergent Liquid with 6X Boosted Cleaning Power, Original Scent, 100 fl oz, 80 Loads
+      price: 15.94
+      url: https://www.walmart.com/ip/5926769723
+    quilted-northern-toilet-paper:
+      product: Quilted Northern Ultra Soft & Strong 2-Ply Toilet Paper, 12 Mega Rolls, 255 Sheets Per Roll
+      price: 13.68
+      note: 255 sheets per roll × 12 rolls = 3,060 sheets, the reference size,
+        so no normalization is needed
+      url: https://www.walmart.com/ip/19253819216
+    snuggle-dryer-sheets:
+      product: Snuggle Blue Sparkle Cuddle Up Fresh Dryer Sheets, 120 Count
+      price: 4.96
+      url: https://www.walmart.com/ip/13908607
+    plastic-wrap-roll:
+      product: Glad Cling'N Seal Food Wrap, 200 sq ft Roll
+      price: 3.72
+      note: National-brand fallback — Saran Cling Plus returned only
+        shipping-only marketplace listings (single roll $6.68), nothing for pickup or
+        delivery, so the Glad fallback was used per BASKET_SPEC.md
+      url: https://www.walmart.com/ip/12442826
+    toy-soldiers:
+      product: Hot Wheels 1:64 Scale Basic Toy Car or Truck (1 Car, Styles and Colors May Vary)
+      price: 1.28
+      include_in_index: false
+      note: Substitute — Green Army Men listings were shipping-only
+        marketplace items, none available for pickup or delivery; the
+        Hot Wheels basic car is the cheapest low-cost plastic toy for a kid
+      url: https://www.walmart.com/ip/34253677
+  total_9_items: 54.08
+  total_10_items: 55.36
+  total_9_items_normalized: 54.59
+  total_10_items_normalized: 55.87
+  store_type: national_chain
+  source: Walmart (connector, ZIP 18106)
+  source_url: https://www.walmart.com
+- name: Giant Food Stores
+  address: 3300 Lehigh Street, Allentown, PA 18103
+  latitude: 40.55392
+  longitude: -75.49103
+  note: GIANT Food Stores (Lehigh St, South Mall; opened Nov 2025, replacing
+    the 3015 W Emmaus Ave store). Prices read from giantfoodstores.com
+    product pages today. Caveat — the site's pages expose no per-store price
+    selection, so these are the chain's online prices as shown for the
+    Allentown store — store-level pinning could not be confirmed (same
+    caveat as the Giant Food DC check). 9-item total $67.24 (normalized
+    $63.49). The toy substitute could not be priced (see its note), so the
+    10-item totals are null.
+  prices:
+    milk-1gal-whole:
+      product: Our Brand Vitamin D Whole Milk, 1 gallon
+      price: 5.21
+      url: https://giantfoodstores.com/groceries/product/our-brand-vitamin-d-whole-milk-1-gallon/192437
+    tropicana-oj-52oz:
+      product: Tropicana Pure Premium No Pulp 100% Orange Juice, 46 oz btl
+      price: 4.99
+      normalized_price: 5.64
+      normalized_note: 46 fl oz at $4.99 → $0.1085/fl oz × 52 fl oz = $5.64
+      note: No 52 oz stocked; the 46 oz is the closest stocked Tropicana
+      url: https://giantfoodstores.com/groceries/product/tropicana-pure-premium-no-pulp-100-orange-juice-46-oz-btl/366047
+    wonder-bread-white-loaf:
+      product: Wonder Classic White Bread Sliced, 20 oz pkg
+      price: 3.99
+      url: https://giantfoodstores.com/groceries/product/wonder-classic-white-bread-sliced-20-oz-pkg/35923
+    kraft-mac-cheese-7.25oz:
+      product: Kraft Original Flavor Mac & Cheese Dinner, 7.25 oz box
+      price: 1.29
+      url: https://giantfoodstores.com/groceries/product/kraft-original-flavor-mac-cheese-dinner-7-25-oz-box/1858
+    stouffers-turkey-dinner:
+      product: Stouffer's Roast Turkey 18g Protein Frozen Meal, 9.62 oz box
+      price: 3.5
+      note: 9.62 oz box; the reference size is 9.625 oz and the difference is
+        immaterial, so no normalization is applied
+      url: https://giantfoodstores.com/groceries/product/stouffers-roast-turkey-18g-protein-frozen-meal-9-62-oz-box/18145
+    tide-liquid:
+      product: Tide Original Scent Liquid Laundry Detergent, 100 oz btl
+      price: 18.79
+      url: https://giantfoodstores.com/groceries/product/tide-original-scent-liquid-laundry-detergent-100-oz-btl/361750
+    quilted-northern-toilet-paper:
+      product: Quilted Northern Ultra Plush Mega Roll 3-Ply Toilet Paper Unscented, 12 Mega Rolls, 255 Sheets Per Roll
+      price: 15.49
+      note: 255 sheets per roll × 12 rolls = 3,060 sheets, the reference size,
+        so no normalization is needed (the listing gives 323 sq ft, consistent
+        with 3,060 sheets at 3.8 × 4 in per sheet). Ultra Plush variant — the
+        12-ct Ultra Soft & Strong was not listed in the store's online
+        catalogue (6 ct and 9 ct only), so the 12-ct Ultra Plush is the
+        closest 12-mega Quilted Northern stocked
+      url: https://giantfoodstores.com/groceries/product/quilted-northern-ultra-plush-mega-roll-3-ply-toilet-paper-unscented-12ct-323-sq-ft/222403
+    snuggle-dryer-sheets:
+      product: Snuggle Blue Sparkle Dryer Sheets, 200 ct box
+      price: 10.99
+      normalized_price: 6.59
+      normalized_note: 200 ct at $10.99 → $0.0550/sheet × 120 sheets = $6.59
+      note: No 120 ct stocked; the 200 ct is the closest stocked size
+      url: https://giantfoodstores.com/groceries/product/snuggle-blue-sparkle-dryer-sheets-200-ct-box/286307
+    plastic-wrap-roll:
+      product: Saran Wrap Cling Plus Clear Plastic Wrap, 200 sq ft
+      price: 2.99
+      url: https://giantfoodstores.com/groceries/product/saran-wrap-cling-plus-clear-plastic-wrap-200-sq-ft/2353
+    toy-soldiers:
+      product: Hot Wheels Car, 1 ct pkg
+      price: null
+      include_in_index: false
+      note: Substitute — no Green Army Men are stocked at Giant. The Toys &
+        Games aisle lists a Hot Wheels Car, 1 ct pkg, but its product page
+        could not be read (network error on fetch) and the aisle page
+        carries no prices, so no price is asserted. The toy is excluded
+        from the index, so the 9-item total is unaffected; the 10-item
+        totals are null.
+      url: https://giantfoodstores.com/groceries/browse-aisles/2030-toys-games
+  total_9_items: 67.24
+  total_10_items: null
+  total_9_items_normalized: 63.49
+  total_10_items_normalized: null
+  store_type: regional_chain
+  source: GIANT Food Stores website
+  source_url: https://www.giantfoodstores.com/
+totals:
+  cheapest_9_items: Walmart Millcreek Rd — $54.08 (vs Giant Lehigh St — $67.24)
+  cheapest_9_items_normalized: Walmart Millcreek Rd — $54.59 (vs Giant Lehigh St — $63.49)
+  with_toy_substitute: Walmart — $55.36 (vs Giant — toy unpriced)
+  with_toy_substitute_normalized: Walmart — $55.87 (vs Giant — toy unpriced)

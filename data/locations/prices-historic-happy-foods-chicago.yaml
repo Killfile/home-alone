@@ -1,0 +1,30 @@
+# Kevin's List - Historic pricings of the Home Alone basket
+# Split from prices-historic.yaml on 2026-12-05: one file per store.
+# These are OTHER people's pricings, collected for the time axis. They are NOT
+# like-for-like with Kevin's List price checks: baskets vary by store, brand,
+# size and coupon, tax is sometimes included and sometimes not.
+# The toy is flagged include_in_index: false wherever it appears, per the
+# basket spec - kept for authenticity, excluded from national comparisons.
+# Happy Foods, Chicago, IL - origin of the viral $72.28 figure.
+
+date_compiled: 2026-12-05
+basket: home-alone-1990
+currency: USD
+store: Happy Foods, Chicago, IL
+entries:
+- date: '2022-11-18'
+  who: Nick Smith, NewsNation
+  source: NewsNation
+  source_url: http://www.foodcollapse.com/2023-12-10-grocery-items-home-alone-film-price-higher.html
+  store: Happy Foods
+  address: Chicago, IL
+  latitude: null
+  longitude: null
+  total: 72.28
+  total_note: After tax
+  items: null
+  note: True origin of the viral $72.28 figure. No item breakdown found; original NewsNation page/video
+    no longer retrievable via search. Later mislabelled as the 2023 price. Original NewsNation page no
+    longer retrievable; link is a secondary summary (Foodcollapse).
+  verification: index
+  store_type: local

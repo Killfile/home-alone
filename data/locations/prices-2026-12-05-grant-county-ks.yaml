@@ -1,0 +1,171 @@
+# Kevin's List - Home Alone grocery basket price check
+# Date: 2026-12-05 (Saturday)
+# Region: Grant County, KS (county seat Ulysses)
+# Source: each store's own website / official channel, with that store selected.
+#   Nothing bought.
+# Basket: the 10 items from Kevin McCallister's grocery run in Home Alone (1990).
+#   In-film total was $19.83 after a $1 coupon.
+# Notes: sizes and brands vary by store; substitutions are flagged per item.
+#   Prices are the sale / "Your Price" shown on the site that day, before tax.
+#   A price counts only if the item is available for pickup / in-store at that
+#   store. Shipping-only or marketplace listings are not store prices: the
+#   item is recorded as unpriced with a note (Walmart Saran Wrap was
+#   shipping-only, not used; Glad is the national-brand fallback).
+#   Digital coupons were NOT applied.
+#   There is no Walmart and no Dillons in Grant County. The nearest Walmart
+#   Supercenter is in Garden City (Finney County), about 55 miles from
+#   Ulysses, priced below as a clearly flagged OUT-OF-COUNTY reference.
+#   The main in-county grocer, Lowe's Market in Ulysses, could not be priced:
+#   its site carries no online shop or per-item prices reachable by text
+#   fetch, and delivery runs through an Instacart storefront while the
+#   Instacart connector is not connected. Dollar General in Ulysses was
+#   checked as the substitute and also left unpriced (see its note).
+# Toy: kept in the file for authenticity, but EXCLUDED from national
+#   comparisons - the substitute toy varies by store and is not nationally
+#   comparable. Filter it out with include_in_index: false (see
+#   excluded_from_index below and the per-store toy entries). The
+#   total_9_items_normalized figure is the comparable index total (see
+#   METHODOLOGY.md section 5 — prices normalized to reference sizes by unit price).
+# Store types: national_chain (same everywhere, easy to pull), regional_chain,
+#   local (independent / single-area shops, harder to pull), online.
+#
+date: 2026-12-05
+region: Grant County, KS
+currency: USD
+basket: home-alone-1990
+items:
+- milk-1gal-whole
+- tropicana-oj-52oz
+- wonder-bread-white-loaf
+- kraft-mac-cheese-7.25oz
+- stouffers-turkey-dinner
+- tide-liquid
+- quilted-northern-toilet-paper
+- snuggle-dryer-sheets
+- plastic-wrap-roll
+- toy-soldiers
+excluded_from_index:
+- id: toy-soldiers
+  reason: Substitute toy varies by store; not nationally comparable. Kept in the file
+    for authenticity.
+stores:
+- name: Walmart
+  address: 3101 E Kansas Ave, Garden City, KS 67846
+  latitude: 37.986176
+  longitude: -100.836392
+  note: OUT-OF-COUNTY REFERENCE — Supercenter in Garden City (Finney County),
+    store 652, the nearest Walmart Supercenter to Grant County; there is no
+    Walmart in Grant County. About 55 miles from Ulysses. Prices via the
+    Walmart connector for ZIP 67846; both Garden City stores serve that ZIP
+    and the Supercenter is the full-format store pinned here. Wonder Bread was
+    out of stock at this store, so the Sara Lee national-brand fallback was
+    used for bread. 9-item total $53.78 (normalized $54.29)
+  prices:
+    milk-1gal-whole:
+      product: Great Value Whole Vitamin D Milk, Gallon, 128 fl oz
+      price: 4.07
+      url: https://www.walmart.com/ip/10450114
+    tropicana-oj-52oz:
+      product: Tropicana Pure Premium 100% Orange Juice Original, No Pulp, No Sugar Added, 46 fl oz
+      price: 3.88
+      was: 4.34
+      normalized_price: 4.39
+      normalized_note: 46 fl oz at $3.88 → $0.0843/fl oz × 52 fl oz = $4.39
+      note: No 52 oz stocked for pickup/delivery
+      url: https://www.walmart.com/ip/5512318310
+    wonder-bread-white-loaf:
+      product: Sara Lee Classic Bread, 20 oz
+      price: 2.82
+      note: National-brand fallback — Wonder Bread Classic White 20 oz is
+        out of stock at this store (connector product details show $2.47 but
+        out of stock, with delivery not available) and every other Wonder
+        listing is a shipping-only marketplace seller
+      url: https://www.walmart.com/ip/10533915
+    kraft-mac-cheese-7.25oz:
+      product: Kraft Mac and Cheese, 1 Box, for Easy Dinner or Dinner Sides, Original Flavor, No Artificial Flavors, Preservatives or Dyes, 7.25 oz
+      price: 1.24
+      url: https://www.walmart.com/ip/10295756
+    stouffers-turkey-dinner:
+      product: Stouffers Roast Turkey, Single Serve Frozen Meal, Frozen Turkey Dinner, 9.625 oz (frozen)
+      price: 3.47
+      url: https://www.walmart.com/ip/10804761
+    tide-liquid:
+      product: Tide Laundry Detergent Liquid with 6X Boosted Cleaning Power, Original Scent, 100 fl oz, 80 Loads
+      price: 15.94
+      url: https://www.walmart.com/ip/5926769723
+    quilted-northern-toilet-paper:
+      product: Quilted Northern Ultra Soft & Strong 2-Ply Toilet Paper, 12 Mega Rolls, 255 Sheets Per Roll
+      price: 13.68
+      note: 255 sheets per roll × 12 rolls = 3,060 sheets, the reference size,
+        so no normalization is needed
+      url: https://www.walmart.com/ip/19253819216
+    snuggle-dryer-sheets:
+      product: Snuggle Blue Sparkle Cuddle Up Fresh Dryer Sheets, 120 Count
+      price: 4.96
+      url: https://www.walmart.com/ip/13908607
+    plastic-wrap-roll:
+      product: Glad Cling'N Seal Food Wrap, 200 sq ft Roll
+      price: 3.72
+      note: National-brand fallback — Saran Cling Plus returned only
+        shipping-only marketplace listings (single roll $6.68), nothing for pickup or
+        delivery, so the Glad fallback was used per BASKET_SPEC.md
+      url: https://www.walmart.com/ip/12442826
+    toy-soldiers:
+      product: Hot Wheels 1:64 Scale Basic Toy Car or Truck (1 Car, Styles and Colors May Vary)
+      price: 1.28
+      include_in_index: false
+      note: Substitute — Green Army Men listings were shipping-only
+        marketplace items, none available for pickup or delivery; the
+        Hot Wheels basic car is the cheapest low-cost plastic toy for a kid
+      url: https://www.walmart.com/ip/34253677
+  total_9_items: 53.78
+  total_10_items: 55.06
+  total_9_items_normalized: 54.29
+  total_10_items_normalized: 55.57
+  store_type: national_chain
+  source: Walmart (connector, ZIP 67846)
+  source_url: https://www.walmart.com
+- name: Lowe's Market
+  address: 213 W Oklahoma Ave, Ulysses, KS 67880
+  latitude: 37.576052
+  longitude: -101.359764
+  note: NOT PRICED — the main in-county grocer. Its site lowesmarket.com is a
+    marketing site with no online shop or per-item prices reachable by text
+    fetch (the store-locator page returns no extractable content), and
+    delivery runs through an Instacart storefront while the Instacart
+    connector is not connected. There is no Dillons in Ulysses; the nearest
+    Dillons is in Liberal (Seward County). A retry with a live browser or a
+    connected Instacart account may succeed.
+  prices: {}
+  total_9_items: null
+  total_10_items: null
+  total_9_items_normalized: null
+  total_10_items_normalized: null
+  store_type: regional_chain
+  source: Lowe's Market website - no prices reachable, not priced
+  source_url: https://www.lowesmarket.com/
+- name: Dollar General
+  address: 921 W Oklahoma Ave, Ulysses, KS 67880
+  latitude: 37.576079
+  longitude: -101.36886
+  note: NOT PRICED — checked as the substitute for Lowe's Market. Prices on
+    dollargeneral.com are site-default, not pinned to the Ulysses store, and
+    the assortment cannot complete the basket, with no Tropicana orange juice
+    product listed, no Stouffers Roast Turkey stocked (only six other
+    single-serve varieties at $3.75), and there is no national-brand gallon
+    whole milk (store-brand Clover Valley gallon; the Lehigh Valley half
+    gallon is listed OutOfStock). A partial basket built on heavy
+    substitutions would not be comparable, so it was left unpriced.
+  prices: {}
+  total_9_items: null
+  total_10_items: null
+  total_9_items_normalized: null
+  total_10_items_normalized: null
+  store_type: national_chain
+  source: Dollar General website - assortment gaps, not priced
+  source_url: https://www.dollargeneral.com/store-directory/ks/ulysses/1377
+totals:
+  cheapest_9_items: Walmart Garden City — $53.78 (Lowe's Market and Dollar General not priced)
+  cheapest_9_items_normalized: Walmart Garden City — $54.29 (Lowe's Market and Dollar General not priced)
+  with_toy_substitute: Walmart — $55.06
+  with_toy_substitute_normalized: Walmart — $55.57

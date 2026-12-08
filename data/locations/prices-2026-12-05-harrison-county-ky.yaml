@@ -1,0 +1,145 @@
+# Kevin's List - Home Alone grocery basket price check
+# Date: 2026-12-05 (Saturday)
+# Region: Harrison County, KY (county seat Cynthiana)
+# Source: each store's own website / official channel, with that store selected.
+#   Nothing bought.
+# Basket: the 10 items from Kevin McCallister's grocery run in Home Alone (1990).
+#   In-film total was $19.83 after a $1 coupon.
+# Notes: sizes and brands vary by store; substitutions are flagged per item.
+#   Prices are the sale / "Your Price" shown on the site that day, before tax.
+#   A price counts only if the item is available for pickup / in-store at that
+#   store. Shipping-only or marketplace listings are not store prices: the
+#   item is recorded as unpriced with a note (Walmart Saran Wrap was
+#   shipping-only, not used; Glad is the national-brand fallback).
+#   Digital coupons were NOT applied.
+#   There is no Kroger in Cynthiana or anywhere in Harrison County, KY
+#   (Kroger's Kentucky store list shows 112 stores in 56 cities and none in
+#   Cynthiana; the nearest Kroger is in Georgetown, Scott County), so the
+#   second store is Save A Lot, the other full grocery store in Cynthiana.
+#   Save A Lot could not be priced: its own site carries no per-item online
+#   pricing and routes delivery through DoorDash, Uber Eats and Instacart;
+#   the DoorDash storefront text shows product names but no prices, and the
+#   Instacart connector is not connected. Save A Lot is recorded below as
+#   unpriced with its address and coordinates, and the failure is logged in
+#   rollout-failures.md.
+# Toy: kept in the file for authenticity, but EXCLUDED from national
+#   comparisons - the substitute toy varies by store and is not nationally
+#   comparable. Filter it out with include_in_index: false (see
+#   excluded_from_index below and the per-store toy entries). The
+#   total_9_items_normalized figure is the comparable index total (see
+#   METHODOLOGY.md section 5 — prices normalized to reference sizes by unit price).
+# Store types: national_chain (same everywhere, easy to pull), regional_chain,
+#   local (independent / single-area shops, harder to pull), online.
+#
+date: 2026-12-05
+region: Harrison County, KY
+currency: USD
+basket: home-alone-1990
+items:
+- milk-1gal-whole
+- tropicana-oj-52oz
+- wonder-bread-white-loaf
+- kraft-mac-cheese-7.25oz
+- stouffers-turkey-dinner
+- tide-liquid
+- quilted-northern-toilet-paper
+- snuggle-dryer-sheets
+- plastic-wrap-roll
+- toy-soldiers
+excluded_from_index:
+- id: toy-soldiers
+  reason: Substitute toy varies by store; not nationally comparable. Kept in the file
+    for authenticity.
+stores:
+- name: Walmart
+  address: 805 US Highway 27 S, Cynthiana, KY 41031
+  latitude: 38.378117
+  longitude: -84.306481
+  note: Supercenter store 591. Prices via the Walmart connector for ZIP 41031,
+    fulfilled by delivery from the Cynthiana store. 9-item total $52.98
+    (normalized $53.49)
+  prices:
+    milk-1gal-whole:
+      product: Great Value Whole Vitamin D Milk, Gallon, 128 fl oz
+      price: 3.62
+      url: https://www.walmart.com/ip/10450114
+    tropicana-oj-52oz:
+      product: Tropicana Pure Premium 100% Orange Juice Original, No Pulp, No Sugar Added, 46 fl oz
+      price: 3.88
+      was: 4.34
+      normalized_price: 4.39
+      normalized_note: 46 fl oz at $3.88 → $0.0843/fl oz × 52 fl oz = $4.39
+      note: No 52 oz stocked for pickup or delivery
+      url: https://www.walmart.com/ip/5512318310
+    wonder-bread-white-loaf:
+      product: Wonder Bread Classic White Sandwich Bread, Sliced White Bread, 20 oz Loaf, Shelf-Stable
+      price: 2.47
+      url: https://www.walmart.com/ip/37858875
+    kraft-mac-cheese-7.25oz:
+      product: Kraft Mac and Cheese, 1 Box, for Easy Dinner or Dinner Sides, Original Flavor, No Artificial Flavors, Preservatives or Dyes, 7.25 oz
+      price: 1.24
+      url: https://www.walmart.com/ip/10295756
+    stouffers-turkey-dinner:
+      product: Stouffer's Roast Turkey, Single Serve Frozen Meal, Frozen Turkey Dinner, 9.625 oz (frozen)
+      price: 3.47
+      url: https://www.walmart.com/ip/10804761
+    tide-liquid:
+      product: Tide Laundry Detergent Liquid with 6X Boosted Cleaning Power, Original Scent, 100 fl oz, 80 Loads
+      price: 15.94
+      url: https://www.walmart.com/ip/5926769723
+    quilted-northern-toilet-paper:
+      product: Quilted Northern Ultra Soft & Strong 2-Ply Toilet Paper, 12 Mega Rolls, 255 Sheets Per Roll
+      price: 13.68
+      url: https://www.walmart.com/ip/19253819216
+    snuggle-dryer-sheets:
+      product: Snuggle Blue Sparkle Cuddle Up Fresh Dryer Sheets, 120 Count
+      price: 4.96
+      url: https://www.walmart.com/ip/13908607
+    plastic-wrap-roll:
+      product: Glad Cling'N Seal Food Wrap, 200 sq ft Roll
+      price: 3.72
+      note: National-brand fallback — Saran Cling Plus returned only
+        shipping-only marketplace listings, nothing for pickup or delivery,
+        so the Glad fallback was used per BASKET_SPEC.md
+      url: https://www.walmart.com/ip/12442826
+    toy-soldiers:
+      product: Hot Wheels 1:64 Scale Basic Toy Car or Truck (1 Car, Styles and Colors May Vary)
+      price: 1.28
+      include_in_index: false
+      note: Substitute — Green Army Men listings were shipping-only
+        marketplace items, and the Walmart-sold US Toy 36-piece army men set
+        at $6.33 was shipping-only too, none available for pickup or
+        delivery; the Hot Wheels basic car is available for delivery from
+        the store today and is the cheapest low-cost plastic toy for a kid
+      url: https://www.walmart.com/ip/34253677
+  total_9_items: 52.98
+  total_10_items: 54.26
+  total_9_items_normalized: 53.49
+  total_10_items_normalized: 54.77
+  store_type: national_chain
+  source: Walmart (connector, ZIP 41031)
+  source_url: https://www.walmart.com
+- name: Save A Lot
+  address: 304 S Church St, Cynthiana, KY 41031
+  latitude: 38.38687
+  longitude: -84.293874
+  note: Save A Lot store 24084, the other full grocery store in Cynthiana.
+    Unpriced — its own site carries no per-item online pricing and routes
+    delivery through DoorDash, Uber Eats and Instacart. The DoorDash
+    storefront text shows product names but no prices, and the Instacart
+    connector is not connected, so no prices could be confirmed for this
+    store today. No Kroger exists in Cynthiana or Harrison County, so
+    Save A Lot was the substitute second store. See rollout-failures.md
+  prices: null
+  total_9_items: null
+  total_10_items: null
+  total_9_items_normalized: null
+  total_10_items_normalized: null
+  store_type: national_chain
+  source: Save A Lot website (savealot.com store page) and DoorDash storefront
+  source_url: https://savealot.com/stores/24084/
+totals:
+  cheapest_9_items: Walmart Cynthiana — $52.98 (Save A Lot unpriced)
+  cheapest_9_items_normalized: Walmart Cynthiana — $53.49 (Save A Lot unpriced)
+  with_toy_substitute: Walmart — $54.26 (Save A Lot unpriced)
+  with_toy_substitute_normalized: Walmart — $54.77 (Save A Lot unpriced)

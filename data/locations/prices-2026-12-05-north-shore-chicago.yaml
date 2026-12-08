@@ -1,0 +1,247 @@
+# Kevin's List - Home Alone grocery basket price check
+# Date: 2026-12-05 (Saturday)
+# Region: North Shore of Chicago, IL
+# Source: each store's own website, with that store selected. Nothing bought.
+# Basket: the 10 items from Kevin McCallister's grocery run in Home Alone (1990).
+#   In-film total was $19.83 after a $1 coupon.
+# Notes: sizes and brands vary by store; substitutions are flagged per item.
+#   Prices are the sale / "Your Price" shown on the site that day, before tax.
+# Target (Evanston/Northbrook) could NOT be priced: Target.com blocked the
+#   browser with a PerimeterX human-verification check that could not be cleared.
+# Toy: kept in the file for authenticity, but EXCLUDED from national
+#   comparisons - the substitute toy varies by store and is not nationally
+#   comparable. Filter it out with include_in_index: false (see
+#   excluded_from_index below and the per-store toy entries). The
+#   total_9_items_normalized figure is the comparable index total (see
+#   METHODOLOGY.md section 5 — prices normalized to reference sizes by unit price).
+# Store types: national_chain (same everywhere, easy to pull), regional_chain,
+#   local (independent / single-area shops, harder to pull), online.
+#
+date: 2026-12-05
+region: North Shore of Chicago, IL
+currency: USD
+basket: home-alone-1990
+items:
+- milk-1gal-whole
+- tropicana-oj-52oz
+- wonder-bread-white-loaf
+- kraft-mac-cheese-7.25oz
+- stouffers-turkey-dinner
+- tide-liquid
+- quilted-northern-toilet-paper
+- snuggle-dryer-sheets
+- plastic-wrap-roll
+- toy-soldiers
+excluded_from_index:
+- id: toy-soldiers
+  reason: Substitute toy varies by store; not nationally comparable. Kept in the file
+    for authenticity.
+stores:
+- name: Jewel-Osco
+  address: 1517 Sheridan Rd, Wilmette, IL 60091
+  latitude: 42.0866
+  longitude: -87.70108
+  note: Nearest Jewel to Winnetka ZIP 60093
+  prices:
+    milk-1gal-whole:
+      product: Jewel Whole Milk, 128 fl oz
+      price: 2.99
+      was: 3.49
+    tropicana-oj-52oz:
+      product: Tropicana Pure Premium Original, 46 fl oz
+      price: 4.99
+      was: 5.99
+      normalized_price: 5.64
+      normalized_note: 46 fl oz at $4.99 → $0.1085/fl oz × 52 fl oz = $5.64
+      note: No 52 oz Tropicana listed; 46 oz used
+    wonder-bread-white-loaf:
+      product: Sara Lee Classic White Bread, 20 oz
+      price: 3.99
+      was: 5.29
+      note: Substitute — no Wonder white loaf in search results (only Wonder honey
+        buns)
+    kraft-mac-cheese-7.25oz:
+      product: Kraft Macaroni & Cheese, 7.25 oz, Original
+      price: 0.77
+      was: 1.99
+    stouffers-turkey-dinner:
+      product: Stouffer's Roast Turkey Dinner, 16 oz
+      price: 6.99
+      normalized_price: 4.2
+      normalized_note: 16 oz at $6.99 → $0.4369/oz × 9.625 oz = $4.20
+    tide-liquid:
+      product: Tide Liquid Original, 80 fl oz
+      price: 13.99
+      was: 15.99
+      normalized_price: 17.49
+      normalized_note: 80 fl oz at $13.99 → $0.1749/fl oz × 100 fl oz = $17.49
+      note: 80 oz size; other stores priced 100 oz
+    quilted-northern-toilet-paper:
+      product: Quilted Northern Ultra Plush, 12 Mega Rolls
+      price: 13.99
+      was: 17.99
+      note: Sheet count not recorded, so this price is not normalized (see
+        METHODOLOGY.md section 5)
+    snuggle-dryer-sheets:
+      product: Snuggle Dryer Sheets 5 in 1 Super Fresh Original, 105 ct
+      price: 5.99
+      normalized_price: 6.85
+      normalized_note: 105 sheets at $5.99 → $0.0570/sheet × 120 sheets = $6.85
+    plastic-wrap-roll:
+      product: Glad Cling 'N Seal, 200 sq ft
+      price: 4.49
+      note: Glad Wrap fallback — Saran Wrap not stocked at this store; "Wrappit!"
+        is fictional
+    toy-soldiers:
+      product: null
+      price: null
+      include_in_index: false
+      note: Unavailable — no toy soldiers, army men, or plastic dinosaur toy found
+  total_9_items: 58.19
+  total_10_items: null
+  total_9_items_normalized: 60.41
+  total_10_items_normalized: null
+  store_type: regional_chain
+  source: Jewel-Osco website
+  source_url: https://www.jewelosco.com
+- name: Mariano's
+  address: 784 Skokie Blvd, Northbrook, IL 60062
+  latitude: 42.13976
+  longitude: -87.79419
+  prices:
+    milk-1gal-whole:
+      product: Roundy's Select Vitamin D Whole Milk, 1 gal
+      price: 2.99
+    tropicana-oj-52oz:
+      product: Tropicana Pure Premium, 46 fl oz
+      price: 4.79
+      normalized_price: 5.41
+      normalized_note: 46 fl oz at $4.79 → $0.1041/fl oz × 52 fl oz = $5.41
+      note: No 52 oz Tropicana listed; 46 oz used
+    wonder-bread-white-loaf:
+      product: Sara Lee Classic Bread, 20 oz
+      price: 2.99
+      was: 4.99
+      note: Substitute — no Wonder white loaf in search results
+    kraft-mac-cheese-7.25oz:
+      product: Kraft Macaroni & Cheese, 7.25 oz, Original
+      price: 1.25
+      was: 1.79
+    stouffers-turkey-dinner:
+      product: Stouffer's Roast Turkey Frozen Meal, 9.625 oz
+      price: 3.99
+      note: Smaller size; no 16 oz "Dinner" size in results
+    tide-liquid:
+      product: Tide Original Scent Liquid, 100 fl oz
+      price: 16.99
+    quilted-northern-toilet-paper:
+      product: Quilted Northern Ultra Plush Mega Roll, 12 rolls
+      price: 15.99
+      note: Sheet count not recorded, so this price is not normalized (see
+        METHODOLOGY.md section 5)
+    snuggle-dryer-sheets:
+      product: Snuggle SuperFresh Dryer Sheets, 105 ct
+      price: 6.99
+      normalized_price: 7.99
+      normalized_note: 105 sheets at $6.99 → $0.0666/sheet × 120 sheets = $7.99
+    plastic-wrap-roll:
+      product: Glad Cling N Seal, 200 sq ft
+      price: 4.29
+      was: 4.49
+      note: Glad Wrap fallback — Saran Wrap not stocked at this store; "Wrappit!"
+        is fictional
+    toy-soldiers:
+      product: Fisher-Price Toy Story Bullseye, 1 ct
+      price: 5.99
+      include_in_index: false
+      note: Substitute — low-cost plastic toy figure; no army men or dinosaur set
+        found
+  total_9_items: 60.27
+  total_10_items: 66.26
+  total_9_items_normalized: 61.89
+  total_10_items_normalized: 67.88
+  store_type: regional_chain
+  source: Mariano's website
+  source_url: https://www.marianos.com
+- name: Walmart
+  address: 8500 W Golf Rd, Niles, IL 60714
+  latitude: 42.05656
+  longitude: -87.83551
+  note: Supercenter; prices labelled "Price when purchased online", items shown available
+    for pickup in ~1 hour
+  prices:
+    milk-1gal-whole:
+      product: Great Value Whole Vitamin D Milk, 1 gal
+      price: 2.82
+    tropicana-oj-52oz:
+      product: Tropicana Pure Premium, 46 fl oz
+      price: 3.88
+      was: 4.34
+      normalized_price: 4.39
+      normalized_note: 46 fl oz at $3.88 → $0.0843/fl oz × 52 fl oz = $4.39
+      note: Rollback. 52 oz Original No Pulp listed at $3.28 but out of stock at Niles,
+        so in-stock 46 oz used
+    wonder-bread-white-loaf:
+      product: Sara Lee Classic Bread, 20 oz
+      price: 2.82
+      note: Substitute — Wonder white loaf not available for pickup at Niles
+        (only a $17.45 marketplace shipping listing); Sara Lee is the permitted
+        national-brand fallback
+    kraft-mac-cheese-7.25oz:
+      product: Kraft Macaroni & Cheese, 7.25 oz, Original
+      price: 1.24
+      note: Single box, pickup in 1 hour; $1.89 shipping-only listing not used
+    stouffers-turkey-dinner:
+      product: Stouffer's Roast Turkey Dinner, 16 oz
+      price: 4.97
+      normalized_price: 2.99
+      normalized_note: 16 oz at $4.97 → $0.3106/oz × 9.625 oz = $2.99
+    tide-liquid:
+      product: Tide Liquid Original, 100 fl oz, 80 loads
+      price: 15.94
+    quilted-northern-toilet-paper:
+      product: Quilted Northern Ultra Plush, 12 Mega Rolls
+      price: 12.99
+      note: Sheet count not recorded, so this price is not normalized (see
+        METHODOLOGY.md section 5)
+    snuggle-dryer-sheets:
+      product: Snuggle Blue Sparkle, 120 ct
+      price: 4.96
+      note: 120 ct; no single 105 ct box available for pickup
+    plastic-wrap-roll:
+      product: Glad Cling'N Seal, 200 sq ft
+      price: 3.92
+      note: Glad Wrap fallback — Saran Wrap not stocked for pickup at Niles;
+        Saran Cling Plus 200 sq ft was $8.41 shipping-only, not used
+    toy-soldiers:
+      product: Best Brands Toy Soldier Figurines, 10 Count
+      price: 5.44
+      include_in_index: false
+      note: Actual toy soldiers (not Green Army Men specifically), low stock, pickup
+        in 1 hour
+  total_9_items: 53.54
+  total_10_items: 58.98
+  total_9_items_normalized: 52.07
+  total_10_items_normalized: 57.51
+  store_type: national_chain
+  source: Walmart website
+  source_url: https://www.walmart.com
+- name: Target
+  address: Evanston/Northbrook, IL
+  latitude: null
+  longitude: null
+  note: NOT PRICED — Target.com blocked the browser with a PerimeterX human-verification
+    check that could not be cleared
+  prices: {}
+  total_9_items: null
+  total_10_items: null
+  total_9_items_normalized: null
+  total_10_items_normalized: null
+  store_type: national_chain
+  source: Target.com - blocked, not priced
+  source_url: https://www.target.com
+totals:
+  cheapest_9_items: Walmart Niles — $53.54 (vs Jewel $58.19, Mariano's $60.27)
+  cheapest_10_items: Walmart Niles — $58.98 (vs Mariano's $66.26; Jewel had no toy)
+  cheapest_9_items_normalized: Walmart Niles — $52.07 (vs Jewel $60.41, Mariano's $61.89)
+  cheapest_10_items_normalized: Walmart Niles — $57.51 (vs Mariano's $67.88; Jewel had no toy)

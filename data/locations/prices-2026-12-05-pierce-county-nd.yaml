@@ -1,0 +1,149 @@
+# Pierce County, ND — Home Alone basket, priced 2026-12-05
+# There is no Walmart in Pierce County. The nearest Walmart is the
+# Supercenter in Bottineau, Bottineau County, about 37 miles straight-line
+# northwest of the county seat, Rugby. It is priced here as a clearly flagged
+# OUT-OF-COUNTY reference, not as a Pierce County store.
+# The only full-service grocer in Pierce County is Leevers Foods in Rugby,
+# which has no online shop or per-item prices, so it is recorded unpriced.
+# Family Dollar in Rugby was checked as the substitute second store and also
+# left unpriced: familydollar.com publishes no store-pinned prices for the
+# Rugby store and the product page fetched in full shows only placeholder
+# metadata with no readable price.
+date: 2026-12-05
+region: Pierce County, ND
+currency: USD
+basket: home-alone-1990
+items:
+- milk-1gal-whole
+- tropicana-oj-52oz
+- wonder-bread-white-loaf
+- kraft-mac-cheese-7.25oz
+- stouffers-turkey-dinner
+- tide-liquid
+- quilted-northern-toilet-paper
+- snuggle-dryer-sheets
+- plastic-wrap-roll
+- toy-soldiers
+excluded_from_index:
+- id: toy-soldiers
+  reason: Substitute toy varies by store; not nationally comparable. Kept in the file
+    for authenticity.
+stores:
+- name: Walmart Supercenter
+  address: 912 11th St E, Bottineau, ND 58318
+  latitude: 48.82066
+  longitude: -100.43494
+  note: OUT OF COUNTY — there is no Walmart in Pierce County. This is the
+    nearest Walmart, Supercenter store 4569 in Bottineau, Bottineau County,
+    about 37 miles straight-line northwest of Rugby, the county seat. Prices
+    were read through the Walmart connector for ZIP 58368, Rugby, and are
+    Walmart-sold, in stock, and available for delivery. The next nearest
+    Walmarts are Devils Lake, about 55 miles straight-line east, and Minot,
+    about 60 miles straight-line west. 9-item total $52.92 (normalized $53.43)
+  prices:
+    milk-1gal-whole:
+      product: Great Value Whole Vitamin D Milk, Gallon, 128 fl oz
+      price: 3.62
+      url: https://www.walmart.com/ip/10450114
+    tropicana-oj-52oz:
+      product: Tropicana Pure Premium 100% Orange Juice Original, No Pulp, No Sugar Added, 46 fl oz
+      price: 3.88
+      was: 4.34
+      normalized_price: 4.39
+      normalized_note: 46 fl oz at $3.88 → $0.0843/fl oz × 52 fl oz = $4.39
+      note: No 52 oz stocked for pickup or delivery
+      url: https://www.walmart.com/ip/5512318310
+    wonder-bread-white-loaf:
+      product: Wonder Bread Classic White Sandwich Bread, Sliced White Bread, 20 oz Loaf, Shelf-Stable
+      price: 2.47
+      url: https://www.walmart.com/ip/37858875
+    kraft-mac-cheese-7.25oz:
+      product: Kraft Mac and Cheese, 1 Box, for Easy Dinner or Dinner Sides, Original Flavor, No Artificial Flavors, Preservatives or Dyes, 7.25 oz
+      price: 0.98
+      was: 1.24
+      url: https://www.walmart.com/ip/10295756
+    stouffers-turkey-dinner:
+      product: Stouffer's Roast Turkey, Single Serve Frozen Meal, Frozen Turkey Dinner, 9.625 oz (frozen)
+      price: 3.47
+      url: https://www.walmart.com/ip/10804761
+    tide-liquid:
+      product: Tide Laundry Detergent Liquid with 6X Boosted Cleaning Power, Original Scent, 100 fl oz, 80 Loads
+      price: 15.94
+      url: https://www.walmart.com/ip/5926769723
+    quilted-northern-toilet-paper:
+      product: Quilted Northern Ultra Soft & Strong 2-Ply Toilet Paper, 12 Mega Rolls, 255 Sheets Per Roll
+      price: 13.68
+      note: 255 sheets per roll × 12 rolls = 3,060 sheets, the reference size,
+        so no normalization is needed
+      url: https://www.walmart.com/ip/19253819216
+    snuggle-dryer-sheets:
+      product: Snuggle Blue Sparkle Cuddle Up Fresh Dryer Sheets, 120 Count
+      price: 4.96
+      url: https://www.walmart.com/ip/13908607
+    plastic-wrap-roll:
+      product: Glad Cling'N Seal Food Wrap, 200 sq ft Roll
+      price: 3.92
+      note: National-brand fallback — Saran Cling Plus returned only
+        shipping-only listings (single roll $6.68), nothing for pickup or
+        delivery, so the Glad fallback was used per BASKET_SPEC.md
+      url: https://www.walmart.com/ip/12442826
+    toy-soldiers:
+      product: Hot Wheels 1:64 Scale Basic Toy Car or Truck (1 Car, Styles and Colors May Vary)
+      price: 1.28
+      include_in_index: false
+      note: Substitute — Green Army Men listings were shipping-only
+        marketplace items, none available for pickup or delivery; the
+        Hot Wheels basic car is the cheapest low-cost plastic toy for a kid
+      url: https://www.walmart.com/ip/34253677
+  total_9_items: 52.92
+  total_10_items: 54.20
+  total_9_items_normalized: 53.43
+  total_10_items_normalized: 54.71
+  store_type: national_chain
+  source: Walmart (connector, ZIP 58368)
+  source_url: https://www.walmart.com
+- name: Leevers Foods
+  address: 215 2nd Ave SE, Rugby, ND 58368
+  latitude: 48.36821
+  longitude: -99.99429
+  note: NOT PRICED — the only full-service grocer in Pierce County, in the
+    county seat of Rugby. Its website leeversfoods.com is a brochure site
+    with a weekly ad and shopping list but no online shop and no per-item
+    prices; the weekly-ad page returned a 403 access denial in a text fetch,
+    and the shop subdomain carries unrelated sports content rather than a
+    grocery storefront. No per-item prices are reachable online, so no basket
+    item could be priced. A retry would need a live browser or an in-store
+    visit.
+  prices: {}
+  total_9_items: null
+  total_10_items: null
+  total_9_items_normalized: null
+  total_10_items_normalized: null
+  store_type: local
+  source: Leevers Foods website - no prices reachable, not priced
+  source_url: https://www.leeversfoods.com/
+- name: Family Dollar
+  address: 203 Highway 2 SW, Rugby, ND 58368
+  latitude: 48.355292
+  longitude: -99.996688
+  note: NOT PRICED — checked as the substitute for Leevers Foods. The Rugby
+    store sells groceries, refrigerated foods, laundry care and toys, but
+    familydollar.com publishes no store-pinned prices for the Rugby store;
+    the one product page fetched in full, Tide Simply 60 oz, shows only
+    placeholder metadata with a price of 0.01 USD and out-of-stock
+    availability, and no basket item could be confirmed in stock at the
+    Rugby store at a readable price. A partial basket built on site-default
+    prices would not be comparable, so it was left unpriced.
+  prices: {}
+  total_9_items: null
+  total_10_items: null
+  total_9_items_normalized: null
+  total_10_items_normalized: null
+  store_type: national_chain
+  source: Family Dollar website - no store-pinned prices reachable, not priced
+  source_url: https://www.familydollar.com/
+totals:
+  cheapest_9_items: Walmart Bottineau — $52.92 (out-of-county reference; no in-county store priced)
+  cheapest_9_items_normalized: Walmart Bottineau — $53.43 (out-of-county reference; no in-county store priced)
+  with_toy_substitute: Walmart Bottineau — $54.20
+  with_toy_substitute_normalized: Walmart Bottineau — $54.71

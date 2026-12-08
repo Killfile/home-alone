@@ -1,0 +1,29 @@
+# Kevin's List - Historic pricings of the Home Alone basket
+# Split from prices-historic.yaml on 2026-12-05: one file per store.
+# These are OTHER people's pricings, collected for the time axis. They are NOT
+# like-for-like with Kevin's List price checks: baskets vary by store, brand,
+# size and coupon, tax is sometimes included and sometimes not.
+# The toy is flagged include_in_index: false wherever it appears, per the
+# basket spec - kept for authenticity, excluded from national comparisons.
+# Jewel, near Winnetka, IL.
+
+date_compiled: 2026-12-05
+basket: home-alone-1990
+currency: USD
+store: Jewel, near Winnetka, IL
+entries:
+- date: 2024-12
+  who: Mistress Melt, TikTok (2nd trip)
+  source: TikTok video
+  source_url: https://wegotthiscovered.com/social-media/and-we-still-get-paid-like-its-1990-this-breakdown-of-kevin-mccallisters-shopping-list-in-2024-dollars-might-just-ruin-your-christmas/
+  store: Jewel, near Winnetka, IL
+  address: null
+  latitude: null
+  longitude: null
+  total: 62.54
+  total_note: Grand Food Center had little stock, so she went to Jewel instead
+  items: null
+  note: Same list as the first 2024 trip, Winnetka-area prices. Original TikTok URL not found; link is
+    secondary coverage (We Got This Covered, 25 Dec 2024).
+  verification: index
+  store_type: regional_chain

@@ -1,0 +1,34 @@
+# Kevin's List - Historic pricings of the Home Alone basket
+# Split from prices-historic.yaml on 2026-12-05: one file per store.
+# These are OTHER people's pricings, collected for the time axis. They are NOT
+# like-for-like with Kevin's List price checks: baskets vary by store, brand,
+# size and coupon, tax is sometimes included and sometimes not.
+# The toy is flagged include_in_index: false wherever it appears, per the
+# basket spec - kept for authenticity, excluded from national comparisons.
+# Smith's, Utah (specific store not named).
+
+date_compiled: 2026-12-05
+basket: home-alone-1990
+currency: USD
+store: Smith's, Utah
+entries:
+- date: '2023-12-11'
+  who: Chuck Warren, Breaking Battlegrounds (Substack)
+  source: Breaking Battlegrounds Substack
+  source_url: https://breakingbattlegrounds.substack.com/p/is-the-kevin-mccallister-grocery
+  store: Smith's
+  address: Utah
+  latitude: null
+  longitude: null
+  store_type: regional_chain
+  total: 53.43
+  total_note: $63.09 including $9.66 Walmart soldiers
+  items:
+    toy-soldiers:
+      product: Plastic army figurines (Walmart)
+      price: 9.66
+      include_in_index: false
+      note: Cheapest found online; not bought at Smith's
+  note: Friend's in-person trip. Written to test a GOP meme claiming $72.28 in Chicago. No per-item prices
+    given.
+  verification: live

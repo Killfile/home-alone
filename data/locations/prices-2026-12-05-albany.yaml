@@ -1,0 +1,242 @@
+# Kevin's List - Home Alone grocery basket price check
+# Date: 2026-12-05 (Saturday)
+# Region: Albany-Schenectady-Troy, NY
+# Source: each store's own website / official channel, with that store selected.
+#   Nothing bought.
+# Basket: the 10 items from Kevin McCallister's grocery run in Home Alone (1990).
+#   In-film total was $19.83 after a $1 coupon.
+# Notes: sizes and brands vary by store; substitutions are flagged per item.
+#   Prices are the sale / "Your Price" shown on the site that day, before tax.
+#   A price counts only if the item is available for pickup / in-store at that
+#   store. Shipping-only or marketplace listings are not store prices: the
+#   item is recorded as unpriced with a note (Walmart Saran Wrap was
+#   shipping-only / marketplace-only, not used; Glad is the national-brand
+#   fallback).
+#   Digital coupons were NOT applied.
+#   Price Chopper (1706 Western Ave, Albany) could not be priced: its online
+#   store (shop.pricechopper.com) is an Instacart Storefront whose pages are
+#   JavaScript-rendered, so a text fetch returns no products, prices, or
+#   store selection, and no Price Chopper product pages surfaced in the search
+#   index; the Instacart connector is not connected, so no live Instacart
+#   search was possible. Per the no-bot-defeat rule it was left unpriced
+#   rather than worked around. Hannaford (900 Central Ave, Albany) was priced
+#   instead as the regional store.
+#   Hannaford prices are hannaford.com site-default prices, NOT confirmed as
+#   pinned to the 900 Central Ave store: no store is named on the product
+#   pages (the manufacturer address shown is Scarborough, ME) and no store
+#   could be selected in a text fetch. Per the Safeway/Fry's precedent the
+#   store is priced anyway with this caveat, and its total is flagged as not
+#   directly comparable to store-pinned totals. All Hannaford prices below
+#   were read fresh from hannaford.com product pages on 2026-12-05 (each page
+#   crawled the same day); the older /product/ copies of the same pages
+#   (crawled 2026-10-05) show stale prices and were not used.
+# Toy: kept in the file for authenticity, but EXCLUDED from national
+#   comparisons - the substitute toy varies by store and is not nationally
+#   comparable. Filter it out with include_in_index: false (see
+#   excluded_from_index below and the per-store toy entries). The
+#   total_9_items_normalized figure is the comparable index total (see
+#   METHODOLOGY.md section 5 — prices normalized to reference sizes by unit price).
+# Store types: national_chain (same everywhere, easy to pull), regional_chain,
+#   local (independent / single-area shops, harder to pull), online.
+#
+date: 2026-12-05
+region: Albany-Schenectady-Troy, NY
+currency: USD
+basket: home-alone-1990
+items:
+- milk-1gal-whole
+- tropicana-oj-52oz
+- wonder-bread-white-loaf
+- kraft-mac-cheese-7.25oz
+- stouffers-turkey-dinner
+- tide-liquid
+- quilted-northern-toilet-paper
+- snuggle-dryer-sheets
+- plastic-wrap-roll
+- toy-soldiers
+excluded_from_index:
+- id: toy-soldiers
+  reason: Substitute toy varies by store; not nationally comparable. Kept in the file
+    for authenticity.
+stores:
+- name: Walmart
+  address: 141 Washington Ave Ext, Albany, NY 12205
+  latitude: 42.69478
+  longitude: -73.84699
+  note: Supercenter (Washington Ave Ext, Albany). Prices via the Walmart connector
+    for ZIP 12205, fulfilled by delivery from this store. 9-item total $52.30
+    (normalized $52.81)
+  prices:
+    milk-1gal-whole:
+      product: Great Value Whole Vitamin D Milk, Gallon, 128 fl oz
+      price: 2.94
+      was: 3.56
+      url: https://www.walmart.com/ip/10450114
+    tropicana-oj-52oz:
+      product: Tropicana Pure Premium 100% Orange Juice Original, No Pulp, No Sugar Added, 46 fl oz
+      price: 3.88
+      was: 4.34
+      normalized_price: 4.39
+      normalized_note: 46 fl oz at $3.88 → $0.0843/fl oz × 52 fl oz = $4.39
+      note: No 52 oz stocked for pickup/delivery
+      url: https://www.walmart.com/ip/5512318310
+    wonder-bread-white-loaf:
+      product: Wonder Bread Classic White Sandwich Bread, Sliced White Bread, 20 oz Loaf, Shelf-Stable
+      price: 2.47
+      url: https://www.walmart.com/ip/37858875
+    kraft-mac-cheese-7.25oz:
+      product: Kraft Mac and Cheese, 1 Box, for Easy Dinner or Dinner Sides, Original Flavor, No Artificial Flavors, Preservatives or Dyes, 7.25 oz
+      price: 1.24
+      url: https://www.walmart.com/ip/10295756
+    stouffers-turkey-dinner:
+      product: Stouffer's Roast Turkey, Single Serve Frozen Meal, Frozen Turkey Dinner, 9.625 oz (frozen)
+      price: 3.47
+      url: https://www.walmart.com/ip/10804761
+    tide-liquid:
+      product: Tide Laundry Detergent Liquid with 6X Boosted Cleaning Power, Original Scent, 100 fl oz, 80 Loads
+      price: 15.94
+      url: https://www.walmart.com/ip/5926769723
+    quilted-northern-toilet-paper:
+      product: Quilted Northern Ultra Soft & Strong 2-Ply Toilet Paper, 12 Mega Rolls, 255 Sheets Per Roll
+      price: 13.68
+      note: 255 sheets per roll × 12 rolls = 3,060 sheets, the reference size,
+        so no normalization is needed
+      url: https://www.walmart.com/ip/19253819216
+    snuggle-dryer-sheets:
+      product: Snuggle Blue Sparkle Cuddle Up Fresh Dryer Sheets, 120 Count
+      price: 4.96
+      url: https://www.walmart.com/ip/13908607
+    plastic-wrap-roll:
+      product: Glad Cling'N Seal Food Wrap, 200 sq ft Roll
+      price: 3.72
+      note: National-brand fallback — Saran Cling Plus returned only
+        shipping-only marketplace listings (single roll $6.68), nothing for pickup or
+        delivery, so the Glad fallback was used per BASKET_SPEC.md
+      url: https://www.walmart.com/ip/12442826
+    toy-soldiers:
+      product: Hot Wheels 1:64 Scale Basic Toy Car or Truck (1 Car, Styles and Colors May Vary)
+      price: 1.28
+      include_in_index: false
+      note: Substitute — Green Army Men listings were shipping-only
+        marketplace items, none available for pickup or delivery; the
+        Hot Wheels basic car is the cheapest low-cost plastic toy for a kid
+      url: https://www.walmart.com/ip/34253677
+  total_9_items: 52.30
+  total_10_items: 53.58
+  total_9_items_normalized: 52.81
+  total_10_items_normalized: 54.09
+  store_type: national_chain
+  source: Walmart (connector, ZIP 12205)
+  source_url: https://www.walmart.com
+- name: Hannaford
+  address: 900 Central Ave, Albany, NY 12206
+  latitude: 42.67985
+  longitude: -73.79076
+  note: Hannaford (Central Ave, Albany). Prices are hannaford.com site-default
+    prices, NOT confirmed as pinned to this store — no store is named on the
+    product pages and no store could be selected in a text fetch — so this
+    total is flagged as not directly comparable to store-pinned totals, per
+    the Safeway/Fry's precedent. All prices were read fresh from
+    hannaford.com product pages on 2026-12-05. 9-item total $55.04
+    (normalized $61.90). The toy is unpriced (see its note).
+  prices:
+    milk-1gal-whole:
+      product: Hannaford Vitamin C & D Whole Milk, 1 Gallon
+      price: 4.85
+      note: Hannaford house-brand milk, as with Lucerne at Safeway and Great
+        Value at Walmart; the national-brand Hood gallon was $5.60
+      url: https://hannaford.com/groceries/product/hannaford-vitamin-c-d-whole-milk-1-gallon/292472
+    tropicana-oj-52oz:
+      product: Tropicana Pure Premium No Pulp 100% Orange Juice, 46 fl oz btl
+      price: 4.39
+      normalized_price: 4.96
+      normalized_note: 46 fl oz at $4.39 → $0.0954/fl oz × 52 fl oz = $4.96
+      note: No 52 oz Tropicana stocked; the 46 oz is the closest stocked size
+      url: https://hannaford.com/groceries/product/tropicana-pure-premium-no-pulp-100-orange-juice-46-oz-btl/366047
+    wonder-bread-white-loaf:
+      product: Wonder Classic White Bread Sliced, 20 oz pkg
+      price: 3.29
+      url: https://hannaford.com/groceries/product/wonder-classic-white-bread-sliced-20-oz-pkg/35923
+    kraft-mac-cheese-7.25oz:
+      product: Kraft Original Flavor Mac & Cheese Dinner, 7.25 oz box
+      price: 1.25
+      url: https://hannaford.com/groceries/product/kraft-original-flavor-mac-cheese-dinner-7-25-oz-box/1858
+    stouffers-turkey-dinner:
+      product: Stouffer's Roast Turkey 18g Protein Frozen Meal, 9.62 oz box
+      price: 3.50
+      note: Fresh product page shows $3.50; a search-index copy crawled two
+        days earlier had shown a $2.50 sale, not confirmed on the fresh page
+      url: https://hannaford.com/groceries/product/stouffers-roast-turkey-18g-protein-frozen-meal-9-62-oz-box/18145
+    tide-liquid:
+      product: Tide Original Scent Liquid Laundry Detergent, 80 oz btl
+      price: 14.49
+      normalized_price: 18.11
+      normalized_note: 80 fl oz at $14.49 → $0.1811/fl oz × 100 fl oz = $18.11
+      note: No 100 oz Tide Original stocked; the 80 oz is the closest stocked
+        size of the Original variant (125 oz is further from 100 oz). The
+        page shows a "Save $3.00" coupon; it was NOT applied
+      url: https://hannaford.com/groceries/product/tide-original-scent-liquid-laundry-detergent-80-oz-btl/361751
+    quilted-northern-toilet-paper:
+      product: Quilted Northern Ultra Soft & Strong 2-Ply Mega Roll Toilet Paper, 12 ct
+      price: 13.99
+      normalized_price: 14.16
+      normalized_note: 3,024 sheets at $13.99 → $0.004626/sheet × 3,060 sheets = $14.16
+      note: Sheet count derived from the listing details (12 mega = 48 regular
+        rolls, regular roll = 63 sheets, so 48 × 63 = 3,024 sheets); the
+        reference size is 3,060 sheets
+      url: https://hannaford.com/groceries/product/quilted-northern-ultra-soft-strong-2-ply-mega-roll-toilet-paper-12-ct-323-sq-ft/409624
+    snuggle-dryer-sheets:
+      product: Snuggle Blue Sparkle Fabric Softener Dryer Sheets with Fresh Release, 80 ct box
+      price: 4.99
+      normalized_price: 7.49
+      normalized_note: 80 ct at $4.99 → $0.0624/sheet × 120 sheets = $7.49
+      note: No 120 ct Snuggle stocked; the 80 ct is the closest stocked size
+      url: https://hannaford.com/groceries/product/snuggle-blue-sparkle-fabric-softener-dryer-sheets-with-fresh-release-80-ct-box/59940
+    plastic-wrap-roll:
+      product: Glad Cling'n Seal Clear Food Wrap, 200 sq ft
+      price: 4.29
+      note: National-brand fallback — no Saran product is listed in
+        Hannaford's food-storage aisle, so the Glad fallback was used per
+        BASKET_SPEC.md
+      url: https://hannaford.com/groceries/product/glad-clingn-seal-clear-food-wrap-200-sq-ft/554
+    toy-soldiers:
+      product: Toy soldiers (Green Army Men) — no Hannaford toy product found
+      price: null
+      include_in_index: false
+      note: Unpriced — no toy soldiers, Hot Wheels, or other low-cost plastic
+        toy for a kid could be found on hannaford.com; the seasonal aisle
+        carries only plush and decor items, and no toy product page surfaced
+        in search; a live browser or an in-store check may find one
+      url: https://hannaford.com/groceries/browse-aisles/7144-christmas-decorations
+  total_9_items: 55.04
+  total_10_items: null
+  total_9_items_normalized: 61.90
+  total_10_items_normalized: null
+  store_type: regional_chain
+  source: Hannaford website (site-default prices, not pinned to the Central Ave store — see note)
+  source_url: https://www.hannaford.com/
+- name: Price Chopper
+  address: 1706 Western Ave, Albany, NY 12203
+  latitude: 42.68708
+  longitude: -73.8601
+  note: NOT PRICED — Price Chopper's online store (shop.pricechopper.com) is
+    an Instacart Storefront whose pages are JavaScript-rendered; a text fetch
+    returns no products, prices, or store selection, and no Price Chopper
+    product pages surfaced in the search index. The Instacart connector is
+    not connected, so no live Instacart search was possible. Per the
+    no-bot-defeat rule the store was left unpriced rather than worked around.
+    Hannaford was priced instead as the regional store. A retry with a live
+    browser may succeed.
+  prices: {}
+  total_9_items: null
+  total_10_items: null
+  total_9_items_normalized: null
+  total_10_items_normalized: null
+  store_type: regional_chain
+  source: Price Chopper website (shop.pricechopper.com) - search failed, not priced
+  source_url: https://shop.pricechopper.com/
+totals:
+  cheapest_9_items: Walmart — $52.30 (vs Hannaford — $55.04, site-default prices; Price Chopper not priced)
+  cheapest_9_items_normalized: Walmart — $52.81 (vs Hannaford — $61.90, site-default prices; Price Chopper not priced)
+  with_toy_substitute: Walmart — $53.58 (Hannaford toy unpriced)
+  with_toy_substitute_normalized: Walmart — $54.09 (Hannaford toy unpriced)

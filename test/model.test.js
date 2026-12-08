@@ -6,6 +6,14 @@
 // selection over the time axis, filtering, and the summary statistics.
 //
 // Run: `npm test`  (node --test test/)
+//
+// The new data standard folds two kinds of location into one array:
+//   kind: "price-check" — a store we shopped (the comparable index)
+//   kind: "historic"    — an as-reported historical figure (time-series only)
+// The aggregations that feed the ranking / summary / per-item stats default to
+// price-check snapshots only (a caller's explicit query.kind wins); the time
+// series, by contrast, spans every kind. Unpriced stores carry a null total
+// and are skipped by every aggregation.
 // ============================================================================
 
 import { test } from "node:test";
@@ -25,17 +33,60 @@ import {
 // ---------------------------------------------------------------------------
 // Fixtures — a normalized dataset (post-seam shape).
 //
-// The mapping seam flattens the raw `location:` key, so a normalized location is
-// a flat object: { id, name, state, country, lat, lng, store, snapshots }.
-// Currency lives on each snapshot, not on the location.
+// A normalized location is a flat object:
+//   { id, name, kind, state, region, country, lat, lng, store, snapshots }.
+// Currency lives on each snapshot, not on the location. A snapshot's per-item
+// map is `prices`, keyed by catalog id.
 // ---------------------------------------------------------------------------
 
-// Two locations, each with two dated snapshots, so the time axis is exercised.
+// A price-check snapshot. `prices` is keyed by catalog id; each entry carries a
+// raw `price` and, optionally, a `normalizedPrice` (the comparable figure).
+function pcSnap(date, store, prices, total, extra = {}) {
+  return {
+    date,
+    ts: Date.parse(date),
+    store,
+    currency: "USD",
+    source: "s",
+    notes: "",
+    prices,
+    total,
+    itemCount: total == null ? 0 : 10,
+    complete: total != null,
+    kind: "price-check",
+    ...extra,
+  };
+}
+
+// A historic snapshot: an as-reported total (no raw-vs-normalized split).
+function hSnap(date, store, prices, total, extra = {}) {
+  return {
+    date,
+    ts: Date.parse(date),
+    store,
+    currency: "USD",
+    source: "archive",
+    notes: "",
+    prices,
+    total,
+    totalRaw: null,
+    itemCount: prices ? Object.keys(prices).length : 0,
+    complete: true,
+    kind: "historic",
+    ...extra,
+  };
+}
+
+// Two price-check locations, each with dated snapshots, so the time axis is
+// exercised. Both tagged kind:"price-check" so the default-injecting
+// aggregations see them.
 function makeDataset() {
-  const mk = (id, name, state, store, lat, lng, snaps) => ({
+  const mk = (id, name, kind, state, region, store, lat, lng, snaps) => ({
     id,
     name,
+    kind,
     state,
+    region,
     country: "US",
     lat,
     lng,
@@ -43,56 +94,25 @@ function makeDataset() {
     snapshots: snaps,
   });
 
-  const winnetka = mk("60094", "Winnetka", "IL", "Grand Food Center", 42.093, -87.77, [
-    {
-      date: "2026-01-15",
-      ts: Date.parse("2026-01-15"),
-      store: "Grand Food Center",
-      currency: "USD",
-      source: "s1",
-      notes: "",
-      prices: { milk: { price: 2.49, unit: "half-gallon" }, "army-men": { price: 5.99, unit: "bag" } },
-      total: 46.88,
-      itemCount: 10,
-      complete: true,
-    },
-    {
-      date: "2026-11-20",
-      ts: Date.parse("2026-11-20"),
-      store: "Grand Food Center",
-      currency: "USD",
-      source: "s2",
-      notes: "",
-      prices: { milk: { price: 2.79, unit: "half-gallon" }, "army-men": { price: 6.49, unit: "bag" } },
-      total: 50.7,
-      itemCount: 10,
-      complete: true,
-    },
+  const winnetka = mk("60094", "Winnetka", "price-check", "IL", "Winnetka, IL", "Grand Food Center", 42.093, -87.77, [
+    pcSnap("2026-01-15", "Grand Food Center", { "milk-1gal-whole": { price: 2.49, unit: "fl oz" } }, 46.88),
+    pcSnap("2026-11-20", "Grand Food Center", { "milk-1gal-whole": { price: 2.79, unit: "fl oz" } }, 50.7),
   ]);
 
-  const westHartford = mk("06035", "West Hartford", "CT", "Kroger", 41.76, -72.69, [
-    {
-      date: "2026-11-01",
-      ts: Date.parse("2026-11-01"),
-      store: "Kroger",
-      currency: "USD",
-      source: "s1",
-      notes: "",
-      prices: { milk: { price: 2.69, unit: "half-gallon" }, "army-men": { price: 6.29, unit: "bag" } },
-      total: 49.2,
-      itemCount: 10,
-      complete: true,
-    },
+  const westHartford = mk("06035", "West Hartford", "price-check", "CT", "West Hartford, CT", "Kroger", 41.76, -72.69, [
+    pcSnap("2026-11-01", "Kroger", { "milk-1gal-whole": { price: 2.69, unit: "fl oz" } }, 49.2),
   ]);
 
   return {
     catalog: {
       version: 1,
-      itemCount: 2,
+      itemCount: 3,
       // `items` is an array of normalized catalog items (the seam produces this).
+      // toy-soldiers is excluded from the index via includeInIndex:false.
       items: [
-        { id: "milk", name: "Whole milk", unit: "half-gallon", quantity: 1 },
-        { id: "army-men", name: "Plastic army men", unit: "bag", quantity: 1 },
+        { id: "milk-1gal-whole", name: "Milk, 1 gal whole", unit: "fl oz", quantity: 1, includeInIndex: true },
+        { id: "tropicana-oj-52oz", name: "Tropicana orange juice", unit: "fl oz", quantity: 1, includeInIndex: true },
+        { id: "toy-soldiers", name: "Toy Soldiers", unit: "each", quantity: 1, includeInIndex: false },
       ],
     },
     locations: [westHartford, winnetka],
@@ -160,6 +180,15 @@ test("filterLocations: filters by store", () => {
   assert.equal(rows[0].location.id, "06035");
 });
 
+test("filterLocations: filters by kind", () => {
+  // filterLocations honors an explicit kind; it does NOT default to price-check.
+  const ds = makeMixedDataset();
+  assert.equal(filterLocations(ds, { kind: "price-check" }).length, 1);
+  assert.equal(filterLocations(ds, { kind: "historic" }).length, 1);
+  // No kind predicate -> every kind is returned.
+  assert.equal(filterLocations(ds, {}).length, 2);
+});
+
 test("filterLocations: honors the asOf cutoff (drops locations with no snapshot yet)", () => {
   const ds = makeDataset();
   // As of Jan 1, 2025 nothing has a snapshot yet.
@@ -209,16 +238,95 @@ test("summary: empty set yields null stats (not zeros)", () => {
   assert.equal(s.minLabel, null);
 });
 
+test("summary: skips unpriced stores (null totals)", () => {
+  // A price-check location with a null total must not enter the statistics.
+  const ds = makeDataset();
+  ds.locations.push(nullTotalLocation());
+  const s = summary(ds, { asOf: Date.parse("2026-12-01") });
+  // Still just the two priced locations.
+  assert.equal(s.count, 2);
+  assert.ok(Math.abs(s.highest - 50.7) < 1e-9);
+  assert.ok(Math.abs(s.lowest - 49.2) < 1e-9);
+});
+
+test("summary: excludes historic by default; an explicit kind wins", () => {
+  const ds = makeMixedDataset();
+  // Default: price-check only.
+  const pc = summary(ds, { asOf: Date.parse("2026-12-01") });
+  assert.equal(pc.count, 1);
+  assert.equal(pc.maxLabel, "Winnetka, IL (2026-11-20)");
+  // Explicit kind: historic only.
+  const hist = summary(ds, { asOf: Date.parse("2026-12-01"), kind: "historic" });
+  assert.equal(hist.count, 1);
+  assert.equal(hist.maxLabel, "Aldi, AZ (1985-03)");
+});
+
+test("summary: label falls back to region when state is null", () => {
+  // A location whose state couldn't be derived (a bare "Arizona" region) still
+  // gets a sensible label from its free-text region.
+  const ds = makeDataset();
+  ds.locations.push(regionOnlyLocation());
+  const s = summary(ds, { asOf: Date.parse("2026-12-01") });
+  // Albertsons (55.0) is the new highest; its label uses the region.
+  assert.equal(s.maxLabel, "Albertsons, Arizona (2026-09-01)");
+});
+
+// ---------------------------------------------------------------------------
+// Per-item statistics
+// ---------------------------------------------------------------------------
+
 test("perItemStats: min/max/average per catalog item", () => {
   const ds = makeDataset();
   const stats = perItemStats(ds, { asOf: Date.parse("2026-12-01") });
-  const milk = stats.find((s) => s.id === "milk");
+  const milk = stats.find((s) => s.id === "milk-1gal-whole");
   // Milk prices across the two latest snapshots: 2.79 (Winnetka Nov) and
   // 2.69 (West Hartford).
   assert.ok(Math.abs(milk.min - 2.69) < 1e-9);
   assert.ok(Math.abs(milk.max - 2.79) < 1e-9);
   assert.ok(Math.abs(milk.average - (2.79 + 2.69) / 2) < 1e-9);
   assert.equal(milk.count, 2);
+});
+
+test("perItemStats: drops items excluded from the index (includeInIndex:false)", () => {
+  const ds = makeDataset();
+  // Winnetka's Nov snapshot carries a toy-soldiers price, but toy-soldiers is
+  // not a grocery item and must not appear in the per-item stats.
+  ds.locations.find((l) => l.id === "60094").snapshots[1].prices["toy-soldiers"] = {
+    price: 9.99,
+    unit: "each",
+    includeInIndex: false,
+  };
+  const stats = perItemStats(ds, { asOf: Date.parse("2026-12-01") });
+  const ids = stats.map((s) => s.id);
+  assert.ok(ids.includes("milk-1gal-whole"));
+  assert.ok(!ids.includes("toy-soldiers"));
+});
+
+test("perItemStats: prefers normalizedPrice, falling back to price", () => {
+  const ds = makeDataset();
+  // Winnetka's latest snapshot carries a normalized price; West Hartford's does
+  // not, so it falls back to the raw price.
+  ds.locations.find((l) => l.id === "60094").snapshots[1].prices["milk-1gal-whole"] = {
+    price: 2.79,
+    normalizedPrice: 2.5,
+    unit: "fl oz",
+  };
+  const stats = perItemStats(ds, { asOf: Date.parse("2026-12-01") });
+  const milk = stats.find((s) => s.id === "milk-1gal-whole");
+  // 2.5 (normalized, Winnetka) and 2.69 (raw, West Hartford).
+  assert.ok(Math.abs(milk.min - 2.5) < 1e-9);
+  assert.ok(Math.abs(milk.max - 2.69) < 1e-9);
+  assert.equal(milk.count, 2);
+});
+
+test("perItemStats: an item with no prices reports count 0 and null stats", () => {
+  const ds = makeDataset();
+  const stats = perItemStats(ds, { asOf: Date.parse("2026-12-01") });
+  const oj = stats.find((s) => s.id === "tropicana-oj-52oz");
+  assert.equal(oj.count, 0);
+  assert.equal(oj.min, null);
+  assert.equal(oj.max, null);
+  assert.equal(oj.average, null);
 });
 
 // ---------------------------------------------------------------------------
@@ -250,6 +358,25 @@ test("timeSeries: can be restricted to a single location", () => {
   );
 });
 
+test("timeSeries: skips unpriced stores (null totals)", () => {
+  const ds = makeDataset();
+  // A null-total snapshot on its own date must not create a series point.
+  ds.locations.push(nullTotalLocation());
+  const series = timeSeries(ds, {});
+  assert.equal(series.length, 3);
+  assert.ok(!series.some((p) => p.date === "2026-06-01"));
+});
+
+test("timeSeries: spans every kind (price-check + historic)", () => {
+  // Unlike the ranking/summary aggregations, the time series does NOT default
+  // to price-check: historic figures are part of the timeline.
+  const ds = makeMixedDataset();
+  const series = timeSeries(ds, {});
+  const dates = series.map((p) => p.date).sort();
+  assert.ok(dates.includes("1985-03")); // historic
+  assert.ok(dates.includes("2026-11-20")); // price-check
+});
+
 // ---------------------------------------------------------------------------
 // Ranking
 // ---------------------------------------------------------------------------
@@ -267,3 +394,92 @@ test("rankLocations: ascending order when requested", () => {
   assert.equal(rows[0].location.id, "06035");
   assert.equal(rows[1].location.id, "60094");
 });
+
+test("rankLocations: skips unpriced stores (null totals)", () => {
+  const ds = makeDataset();
+  ds.locations.push(nullTotalLocation());
+  const rows = rankLocations(ds, { asOf: Date.parse("2026-12-01") });
+  // The null-total location is dropped; only the two priced ones remain.
+  assert.equal(rows.length, 2);
+  assert.ok(rows.every((r) => r.total != null));
+});
+
+// ---------------------------------------------------------------------------
+// Extra fixtures for the kind / null-total / region behaviors
+// ---------------------------------------------------------------------------
+
+// A price-check location with a null total (an unpriced store).
+function nullTotalLocation() {
+  return {
+    id: "harps",
+    name: "Harps Food Stores",
+    kind: "price-check",
+    state: "OK",
+    region: "Adair County, OK",
+    country: "US",
+    lat: null,
+    lng: null,
+    store: "Harps Food Stores",
+    snapshots: [pcSnap("2026-06-01", "Harps Food Stores", {}, null)],
+  };
+}
+
+// A price-check location whose state couldn't be derived (bare "Arizona"), so
+// its label must fall back to the free-text region.
+function regionOnlyLocation() {
+  return {
+    id: "tucson",
+    name: "Albertsons",
+    kind: "price-check",
+    state: null,
+    region: "Arizona",
+    country: "US",
+    lat: null,
+    lng: null,
+    store: "Albertsons",
+    snapshots: [pcSnap("2026-09-01", "Albertsons", { "milk-1gal-whole": { price: 3.0, unit: "fl oz" } }, 55.0)],
+  };
+}
+
+// A dataset mixing a price-check location and a historic one, for the kind
+// default-injection behavior.
+function makeMixedDataset() {
+  const winnetka = {
+    id: "60094",
+    name: "Winnetka",
+    kind: "price-check",
+    state: "IL",
+    region: "Winnetka, IL",
+    country: "US",
+    lat: 42.093,
+    lng: -87.77,
+    store: "Grand Food Center",
+    snapshots: [pcSnap("2026-11-20", "Grand Food Center", { "milk-1gal-whole": { price: 2.79, unit: "fl oz" } }, 50.7)],
+  };
+
+  const aldi = {
+    id: "aldi-1985",
+    name: "Aldi",
+    kind: "historic",
+    state: "AZ",
+    region: "456 Oak Ave, Phoenix, AZ 85001",
+    country: "US",
+    lat: null,
+    lng: null,
+    store: "Aldi",
+    snapshots: [hSnap("1985-03", "Aldi", { "milk-1gal-whole": { price: 1.1, unit: "fl oz" } }, 12.4)],
+  };
+
+  return {
+    catalog: {
+      version: 1,
+      itemCount: 2,
+      items: [
+        { id: "milk-1gal-whole", name: "Milk, 1 gal whole", unit: "fl oz", quantity: 1, includeInIndex: true },
+        { id: "tropicana-oj-52oz", name: "Tropicana orange juice", unit: "fl oz", quantity: 1, includeInIndex: true },
+      ],
+    },
+    locations: [winnetka, aldi],
+    meta: { locationCount: 2, snapshotCount: 2 },
+  };
+}

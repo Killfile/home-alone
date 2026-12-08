@@ -1,0 +1,59 @@
+# Kevin's List - Historic pricings of the Home Alone basket
+# Split from prices-historic.yaml on 2026-12-05: one file per store.
+# These are OTHER people's pricings, collected for the time axis. They are NOT
+# like-for-like with Kevin's List price checks: baskets vary by store, brand,
+# size and coupon, tax is sometimes included and sometimes not.
+# The toy is flagged include_in_index: false wherever it appears, per the
+# basket spec - kept for authenticity, excluded from national comparisons.
+# Cheapism, Dec 2023 - composite of Walmart and Kroger online prices;
+# not attributable to a single store, so it gets its own file.
+
+date_compiled: 2026-12-05
+basket: home-alone-1990
+currency: USD
+store: Walmart / Kroger (online, composite)
+entries:
+- date: '2023-12-04'
+  who: Cheapism
+  source: Cheapism
+  source_url: https://www.cheapism.com/home-alone-grocery-cost/
+  store: Walmart / Kroger (online)
+  address: null
+  latitude: null
+  longitude: null
+  total: 49.73
+  total_note: null
+  items:
+    milk-1gal-whole:
+      product: Milk
+      price: 1.62
+    tropicana-oj-52oz:
+      product: Orange juice
+      price: 3.98
+    wonder-bread-white-loaf:
+      product: Wonder Bread
+      price: 3.49
+    kraft-mac-cheese-7.25oz:
+      product: Frozen mac & cheese
+      price: 3.17
+    stouffers-turkey-dinner:
+      product: TV dinner
+      price: 3.48
+    tide-liquid:
+      product: Tide
+      price: 12.97
+    quilted-northern-toilet-paper:
+      product: Toilet paper
+      price: 6.98
+    snuggle-dryer-sheets:
+      product: Snuggle sheets
+      price: 4.92
+    plastic-wrap-roll:
+      product: Plastic wrap
+      price: 3.68
+    toy-soldiers:
+      product: Toy soldiers
+      price: 5.44
+      include_in_index: false
+  verification: live
+  store_type: online

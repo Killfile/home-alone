@@ -1,0 +1,227 @@
+# Kevin's List - Home Alone grocery basket price check
+# Date: 2026-12-05 (Saturday)
+# Region: Hawaii County, HI (county seat Hilo)
+# Source: each store's own website / official channel, with that store selected.
+#   Nothing bought.
+# Basket: the 10 items from Kevin McCallister's grocery run in Home Alone (1990).
+#   In-film total was $19.83 after a $1 coupon.
+# Notes: sizes and brands vary by store; substitutions are flagged per item.
+#   Prices are the sale / "Your Price" shown on the site that day, before tax.
+#   A price counts only if the item is available for pickup / in-store at that
+#   store. Shipping-only or marketplace listings are not store prices: the
+#   item is recorded as unpriced with a note (Walmart Saran Wrap was
+#   shipping-only, not used; Glad is the national-brand fallback).
+#   Digital coupons were NOT applied.
+#   Walmart Hilo: bread could not be priced at all — the store's own Wonder
+#   loaf is out of stock and every other Wonder, Sara Lee and Butternut loaf
+#   is a shipping-only marketplace listing — so Walmart has no 9-item total
+#   here. Stouffer's Roast Turkey is also out of stock at Hilo, so the
+#   national-brand Marie Callender's turkey dinner was substituted and
+#   normalized. Safeway Hilo: all 9 grocery items priced, but from
+#   safeway.com site-default prices, NOT confirmed as pinned to the Hilo
+#   store, and every one matches the San Francisco defaults exactly, so the
+#   Safeway total is flagged as not directly comparable to store-pinned
+#   totals.
+# Toy: kept in the file for authenticity, but EXCLUDED from national
+#   comparisons - the substitute toy varies by store and is not nationally
+#   comparable. Filter it out with include_in_index: false (see
+#   excluded_from_index below and the per-store toy entries). The
+#   total_9_items_normalized figure is the comparable index total (see
+#   METHODOLOGY.md section 5 — prices normalized to reference sizes by unit price).
+# Store types: national_chain (same everywhere, easy to pull), regional_chain,
+#   local (independent / single-area shops, harder to pull), online.
+#
+date: 2026-12-05
+region: Hawaii County, HI
+currency: USD
+basket: home-alone-1990
+items:
+- milk-1gal-whole
+- tropicana-oj-52oz
+- wonder-bread-white-loaf
+- kraft-mac-cheese-7.25oz
+- stouffers-turkey-dinner
+- tide-liquid
+- quilted-northern-toilet-paper
+- snuggle-dryer-sheets
+- plastic-wrap-roll
+- toy-soldiers
+excluded_from_index:
+- id: toy-soldiers
+  reason: Substitute toy varies by store; not nationally comparable. Kept in the file
+    for authenticity.
+stores:
+- name: Walmart
+  address: 325 E Makaala St, Hilo, HI 96720
+  latitude: 19.70013
+  longitude: -155.06207
+  note: Walmart Supercenter (Hilo). Prices via the Walmart connector for
+    ZIP 96720, fulfilled by delivery from the Hilo store. Hawaii pricing
+    runs visibly higher than the mainland — milk $6.28 and Tide 100 oz $17.53
+    match the Honolulu and Maui levels. Bread could not be priced (see its
+    note), so this store has no 9-item total; the 8 priced index items sum
+    to $60.60 at shelf prices ($60.27 normalized). Stouffer's Roast Turkey
+    is out of stock at Hilo, so a Marie Callender's turkey dinner was
+    substituted (see its note).
+  prices:
+    milk-1gal-whole:
+      product: Great Value Whole Vitamin D Milk, Gallon, 128 fl oz
+      price: 6.28
+      url: https://www.walmart.com/ip/10450114
+    tropicana-oj-52oz:
+      product: Tropicana Pure Premium 100% Orange Juice Original, No Pulp, No Sugar Added, 46 fl oz
+      price: 4.66
+      normalized_price: 5.27
+      normalized_note: 46 fl oz at $4.66 → $0.1013/fl oz × 52 fl oz = $5.27
+      note: No 52 oz stocked for pickup/delivery
+      url: https://www.walmart.com/ip/5512318310
+    wonder-bread-white-loaf:
+      product: Wonder Bread Classic White Sandwich Bread, Sliced White Bread, 20 oz Loaf — no national-brand loaf available for pickup or delivery
+      price: null
+      note: Unpriced — the store's own Wonder loaf (20 oz, $2.47) is out of
+        stock for pickup and delivery at ZIP 96720, and every other Wonder,
+        Sara Lee and Butternut loaf listed is a shipping-only marketplace
+        listing, not a store price. The only white loaf available for
+        delivery is Love's King White Bread, 22.5 oz, at $6.97, a Hawaii
+        regional brand, which the validator does not recognise as a national
+        name brand, so it was not used. A live in-store check may find a
+        national-brand loaf on the shelf.
+      url: https://www.walmart.com/ip/37858875
+    kraft-mac-cheese-7.25oz:
+      product: Kraft Mac and Cheese, 1 Box, for Easy Dinner or Dinner Sides, Original Flavor, No Artificial Flavors, Preservatives or Dyes, 7.25 oz
+      price: 1.44
+      url: https://www.walmart.com/ip/10295756
+    stouffers-turkey-dinner:
+      product: Marie Callender's Roasted Turkey Breast & Stuffing, Frozen Meal, 11.85 oz
+      price: 5.00
+      normalized_price: 4.06
+      normalized_note: 11.85 oz at $5.00 → $0.4219/oz × 9.625 oz = $4.06
+      note: Substitute — Stouffer's Roast Turkey 9.625 oz is OUT_OF_STOCK at
+        this store with delivery NOT_AVAILABLE, and no other Stouffer's
+        turkey variant is stocked; the Marie Callender's turkey dinner is
+        the closest national-brand turkey dinner available for delivery,
+        normalized down to the 9.625 oz reference size
+      url: https://www.walmart.com/ip/857503098
+    tide-liquid:
+      product: Tide Laundry Detergent Liquid with 6X Boosted Cleaning Power, Original Scent, 100 fl oz, 80 Loads
+      price: 17.53
+      url: https://www.walmart.com/ip/5926769723
+    quilted-northern-toilet-paper:
+      product: Quilted Northern Ultra Soft & Strong 2-Ply Toilet Paper, 12 Mega Rolls, 255 Sheets Per Roll
+      price: 15.73
+      note: 255 sheets per roll × 12 rolls = 3,060 sheets, the reference size,
+        so no normalization is needed
+      url: https://www.walmart.com/ip/19253819216
+    snuggle-dryer-sheets:
+      product: Snuggle Blue Sparkle Cuddle Up Fresh Dryer Sheets, 120 Count
+      price: 5.68
+      url: https://www.walmart.com/ip/13908607
+    plastic-wrap-roll:
+      product: Glad Cling'N Seal Food Wrap, 200 sq ft Roll
+      price: 4.28
+      note: National-brand fallback — Saran Cling Plus returned only
+        shipping-only listings (single roll $6.68), nothing for pickup or
+        delivery, so the Glad fallback was used per BASKET_SPEC.md
+      url: https://www.walmart.com/ip/12442826
+    toy-soldiers:
+      product: Hot Wheels 1:64 Scale Basic Toy Car or Truck (1 Car, Styles and Colors May Vary)
+      price: 1.28
+      include_in_index: false
+      note: Substitute — Green Army Men listings were shipping-only
+        marketplace items, none available for pickup or delivery; the
+        Hot Wheels basic car is the cheapest low-cost plastic toy for a kid
+      url: https://www.walmart.com/ip/34253677
+  total_9_items: null
+  total_10_items: null
+  total_9_items_normalized: null
+  total_10_items_normalized: null
+  store_type: national_chain
+  source: Walmart (connector, ZIP 96720)
+  source_url: https://www.walmart.com
+- name: Safeway
+  address: 111 E Puainako St, Hilo, HI 96720
+  latitude: 19.69727
+  longitude: -155.06348
+  note: Safeway (Hilo). Prices read fresh from safeway.com product pages
+    on 2026-12-05. These are safeway.com site-default prices, NOT confirmed
+    as pinned to this store — no store is named on the product pages and no
+    store could be selected in a text fetch — so this total is flagged as not
+    directly comparable to store-pinned totals, per the Safeway and Fry's
+    precedent. Every item priced the same as the San Francisco defaults,
+    which is consistent with site-default pricing rather than Hawaii store
+    pricing. 9-item total $58.92 (normalized $63.53). The toy is unpriced
+    (see its note).
+  prices:
+    milk-1gal-whole:
+      product: Lucerne Milk Whole 1 Gallon - 128 Fl. Oz.
+      price: 4.99
+      url: https://www.safeway.com/shop/pd/lucerne-milk-whole-1-gallon-128-fl-oz/136010121
+    tropicana-oj-52oz:
+      product: Tropicana Pure Premium 100% Orange Juice Original No Pulp with Calcium and Vitamin D, 46 fl oz
+      price: 4.99
+      normalized_price: 5.64
+      normalized_note: 46 fl oz at $4.99 → $0.1085/fl oz × 52 fl oz = $5.64
+      note: No 52 oz stocked; the 46 oz with Calcium and Vitamin D is the
+        closest stocked Tropicana
+      url: https://www.safeway.com/shop/pd/tropicana-pure-premium-100-percent-orange-juice-original-no-pulp-with-calcium-and-vitamin-d-46-fl-oz/971032948
+    wonder-bread-white-loaf:
+      product: Wonder Bread Classic White Sandwich Bread Sliced White Bread Loaf - 20 Oz
+      price: 4.99
+      url: https://www.safeway.com/shop/pd/wonder-bread-classic-white-sandwich-bread-sliced-white-bread-loaf-20-oz/960094483
+    kraft-mac-cheese-7.25oz:
+      product: Kraft Original Mac & Cheese Macaroni and Cheese Dinner - 7.25 Oz
+      price: 1.50
+      url: https://www.safeway.com/shop/pd/kraft-original-mac-and-cheese-macaroni-and-cheese-dinner-7-25-oz/126250016
+    stouffers-turkey-dinner:
+      product: Stouffer's Roast Turkey Frozen Meal - 9.625 Oz
+      price: 2.99
+      url: https://www.safeway.com/shop/pd/stouffers-roast-turkey-frozen-meal-9-625-oz/148010381
+    tide-liquid:
+      product: Tide Liquid Detergent Original, 80 fl oz
+      price: 12.99
+      normalized_price: 16.24
+      normalized_note: 80 fl oz at $12.99 → $0.1624/fl oz × 100 fl oz = $16.24
+      note: No 100 oz stocked; the 80 oz is the closest stocked size
+      url: https://www.safeway.com/shop/pd/tide-liquid-detergent-original-80-fl-oz/970745597
+    quilted-northern-toilet-paper:
+      product: Quilted Northern Ultra Soft & Strong Bath Tissue, 12 Mega Rolls, 255 sheets per roll
+      price: 16.99
+      note: 255 sheets per roll × 12 rolls = 3,060 sheets, the reference size,
+        so no normalization is needed
+      url: https://www.safeway.com/shop/pd/quilted-northern-ultra-soft-and-strong-bath-tissue-12-mega-rolls-12-rl/971388714
+    snuggle-dryer-sheets:
+      product: Snuggle Dryer Sheets 5 In 1 Super Fresh Original - 105 Count
+      price: 4.99
+      normalized_price: 5.70
+      normalized_note: 105 ct at $4.99 → $0.0475/sheet × 120 sheets = $5.70
+      note: No 120 ct stocked; the 105 ct is the closest stocked size
+      url: https://www.safeway.com/shop/pd/snuggle-dryer-sheets-5-in-1-super-fresh-original-105-ct/970746301
+    plastic-wrap-roll:
+      product: Glad Cling 'N Seal Plastic Food Wrap, 200 sq ft Roll
+      price: 4.49
+      note: National-brand fallback — no Saran Cling Plus product page could
+        be located on safeway.com, so the Glad fallback was used per
+        BASKET_SPEC.md
+      url: https://www.safeway.com/shop/pd/glad-cling-n-seal-plastic-food-wrap-200-square-foot-roll/130050215
+    toy-soldiers:
+      product: Toy soldiers (Green Army Men) — no Safeway toy product found
+      price: null
+      include_in_index: false
+      note: Unpriced — Safeway's search-results page does not render product
+        prices in a text fetch, and no direct product page for a low-cost
+        plastic toy could be located on safeway.com, so no toy price could be
+        confirmed today. The toy is excluded from the index, so this does not
+        affect the 9-item total. A live browser check may find one.
+      url: https://www.safeway.com/shop/search-results.html?q=toy%20soldiers&tab=products
+  total_9_items: 58.92
+  total_10_items: null
+  total_9_items_normalized: 63.53
+  total_10_items_normalized: null
+  store_type: regional_chain
+  source: Safeway website (site-default prices, not pinned to the Hilo store — see note)
+  source_url: https://www.safeway.com/
+totals:
+  cheapest_9_items: Safeway Hilo — $58.92 (Walmart Hilo has no 9-item total, bread unpriced; Safeway total is site-default prices, not store-pinned)
+  cheapest_9_items_normalized: Safeway Hilo — $63.53 (Walmart Hilo has no 9-item total, bread unpriced; Safeway total is site-default prices, not store-pinned)
+  with_toy_substitute: No 10-item total (Walmart bread unpriced; Safeway toy unpriced)
+  with_toy_substitute_normalized: No 10-item total (Walmart bread unpriced; Safeway toy unpriced)

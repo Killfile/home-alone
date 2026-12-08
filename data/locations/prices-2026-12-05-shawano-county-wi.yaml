@@ -1,0 +1,163 @@
+# Kevin's List - Home Alone grocery basket price check
+# Date: 2026-12-05 (Saturday)
+# Region: Shawano County, WI
+# Source: each store's own website / official channel, with that store selected.
+#   Nothing bought.
+# Basket: the 10 items from Kevin McCallister's grocery run in Home Alone (1990).
+#   In-film total was $19.83 after a $1 coupon.
+# Notes: sizes and brands vary by store; substitutions are flagged per item.
+#   Prices are the sale / "Your Price" shown on the site that day, before tax.
+#   A price counts only if the item is available for pickup / in-store at that
+#   store. Shipping-only or marketplace listings are not store prices: the
+#   item is recorded as unpriced with a note (Walmart Saran Wrap was
+#   marketplace-only, not used; Glad is the national-brand fallback).
+#   Digital coupons were NOT applied.
+#   Walmart was priced via the Walmart connector for ZIP 54166; Walmart's
+#   own assistant confirmed the store serving that ZIP is the Shawano
+#   Supercenter, 1244 E Green Bay St (store 2271), which offers delivery
+#   from the store, so the connector prices are that store's prices.
+#   Pick 'n Save could NOT be priced: this run had no live browser, so the
+#   Shawano store (1211 E Green Bay St) could not be selected on
+#   picknsave.com. Text fetches of picknsave.com product pages render no
+#   price at all (the Kroger-platform pages show only the SEO shell, no
+#   Product Offer), on the first fetch and on a retry, and the Instacart
+#   connector (which also serves Pick 'n Save) is not connected. The other
+#   Shawano grocers could not fill the slot either: Piggly Wiggly (Butch's
+#   Family Foods, 1919 N Shawano St) shops online only through Instacart,
+#   Charlie's County Market (521 S Main St) has no online pricing at all,
+#   and ALDI (1253 E Green Bay St) stocks almost entirely store brands,
+#   which cannot satisfy the basket's name-brand rules. Recording another
+#   store's prices as Shawano's would be misattribution, so Pick 'n Save is
+#   recorded as not priced, per the Milwaukee precedent. A retry with a live
+#   browser selecting the Shawano store may succeed.
+# Toy: kept in the file for authenticity, but EXCLUDED from national
+#   comparisons - the substitute toy varies by store and is not nationally
+#   comparable. Filter it out with include_in_index: false (see
+#   excluded_from_index below and the per-store toy entries). The
+#   total_9_items_normalized figure is the comparable index total (see
+#   METHODOLOGY.md section 5 — prices normalized to reference sizes by unit price).
+# Store types: national_chain (same everywhere, easy to pull), regional_chain,
+#   local (independent / single-area shops, harder to pull), online.
+#
+date: 2026-12-05
+region: Shawano County, WI
+currency: USD
+basket: home-alone-1990
+items:
+- milk-1gal-whole
+- tropicana-oj-52oz
+- wonder-bread-white-loaf
+- kraft-mac-cheese-7.25oz
+- stouffers-turkey-dinner
+- tide-liquid
+- quilted-northern-toilet-paper
+- snuggle-dryer-sheets
+- plastic-wrap-roll
+- toy-soldiers
+excluded_from_index:
+- id: toy-soldiers
+  reason: Substitute toy varies by store; not nationally comparable. Kept in the file
+    for authenticity.
+stores:
+- name: Walmart
+  address: 1244 E Green Bay St, Shawano, WI 54166
+  latitude: 44.779434
+  longitude: -88.580389
+  note: Supercenter 2271 (Shawano) — the store serving ZIP 54166;
+    Walmart's assistant confirmed it offers delivery from the store.
+    9-item total $53.18 (normalized $53.69)
+  prices:
+    milk-1gal-whole:
+      product: Great Value Whole Vitamin D Milk, Gallon, 128 fl oz
+      price: 3.47
+      url: https://www.walmart.com/ip/10450114
+    tropicana-oj-52oz:
+      product: Tropicana Pure Premium 100% Orange Juice Original, No Pulp, No Sugar Added, 46 fl oz
+      price: 3.88
+      normalized_price: 4.39
+      normalized_note: 46 fl oz at $3.88 → $0.0843/fl oz × 52 fl oz = $4.39
+      note: No 52 oz stocked for pickup/delivery
+      url: https://www.walmart.com/ip/5512318310
+    wonder-bread-white-loaf:
+      product: Sara Lee Classic Bread, 20 oz
+      price: 2.82
+      note: National-brand fallback — Wonder Bread Classic White 20 oz was
+        out of stock at this store, so Sara Lee Classic was used per
+        BASKET_SPEC.md
+      url: https://www.walmart.com/ip/10533915
+    kraft-mac-cheese-7.25oz:
+      product: Kraft Mac and Cheese, 1 Box, for Easy Dinner or Dinner Sides, Original Flavor, No Artificial Flavors, Preservatives or Dyes, 7.25 oz
+      price: 1.24
+      url: https://www.walmart.com/ip/10295756
+    stouffers-turkey-dinner:
+      product: Stouffer's Roast Turkey, Single Serve Frozen Meal, Frozen Turkey Dinner, 9.625 oz (frozen)
+      price: 3.47
+      url: https://www.walmart.com/ip/10804761
+    tide-liquid:
+      product: Tide Laundry Detergent Liquid with 6X Boosted Cleaning Power, Original Scent, 100 fl oz, 80 Loads
+      price: 15.94
+      url: https://www.walmart.com/ip/5926769723
+    quilted-northern-toilet-paper:
+      product: Quilted Northern Ultra Soft & Strong 2-Ply Toilet Paper, 12 Mega Rolls, 255 Sheets Per Roll
+      price: 13.68
+      note: 255 sheets per roll × 12 rolls = 3,060 sheets, the reference size,
+        so no normalization is needed
+      url: https://www.walmart.com/ip/19253819216
+    snuggle-dryer-sheets:
+      product: Snuggle Blue Sparkle Cuddle Up Fresh Dryer Sheets, 120 Count
+      price: 4.96
+      url: https://www.walmart.com/ip/13908607
+    plastic-wrap-roll:
+      product: Glad Cling'N Seal Food Wrap, 200 sq ft Roll
+      price: 3.72
+      note: National-brand fallback — Saran Cling Plus returned only
+        marketplace sellers (single roll $6.68), nothing sold by Walmart
+        for pickup or delivery, so the Glad fallback was used per
+        BASKET_SPEC.md
+      url: https://www.walmart.com/ip/12442826
+    toy-soldiers:
+      product: Hot Wheels 1:64 Scale Basic Toy Car or Truck (1 Car, Styles and Colors May Vary)
+      price: 1.28
+      include_in_index: false
+      note: Substitute — Green Army Men listings were shipping-only
+        marketplace items, none available for pickup or delivery; the
+        Hot Wheels basic car is the cheapest low-cost plastic toy for a kid
+      url: https://www.walmart.com/ip/34253677
+  total_9_items: 53.18
+  total_10_items: 54.46
+  total_9_items_normalized: 53.69
+  total_10_items_normalized: 54.97
+  store_type: national_chain
+  source: Walmart (connector, ZIP 54166)
+  source_url: https://www.walmart.com
+- name: Pick 'n Save
+  address: 1211 E Green Bay St, Shawano, WI 54166
+  latitude: 44.7832
+  longitude: -88.58497
+  note: NOT PRICED — Pick 'n Save (Shawano Plaza, E Green Bay St).
+    This run had no live browser, so the Shawano store could not be
+    selected on picknsave.com; text fetches of picknsave.com product pages
+    render no price at all (the Kroger-platform pages show only the SEO
+    shell, no Product Offer), on the first fetch and on a retry, and the
+    Instacart connector (which also serves Pick 'n Save) is not connected.
+    The other Shawano grocers could not fill the slot either — Piggly
+    Wiggly (Butch's Family Foods, 1919 N Shawano St) shops online only
+    through Instacart, Charlie's County Market (521 S Main St) has no
+    online pricing at all, and ALDI (1253 E Green Bay St) stocks almost
+    entirely store brands, which cannot satisfy the basket's name-brand
+    rules. No Shawano-store price could be verified, so nothing was
+    recorded rather than attributing another store's prices to Shawano. A
+    retry with a live browser selecting the Shawano store may succeed.
+  prices: {}
+  total_9_items: null
+  total_10_items: null
+  total_9_items_normalized: null
+  total_10_items_normalized: null
+  store_type: regional_chain
+  source: Pick 'n Save website - not priced (Shawano store could not be selected; see note)
+  source_url: https://www.picknsave.com/
+totals:
+  cheapest_9_items: Walmart Shawano — $53.18 (Pick 'n Save not priced)
+  cheapest_9_items_normalized: Walmart Shawano — $53.69 (Pick 'n Save not priced)
+  with_toy_substitute: Walmart — $54.46
+  with_toy_substitute_normalized: Walmart — $54.97

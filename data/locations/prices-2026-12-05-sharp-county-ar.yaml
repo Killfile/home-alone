@@ -1,0 +1,169 @@
+# Kevin's List - Home Alone grocery basket price check
+# Date: 2026-12-05 (Saturday)
+# Region: Sharp County, AR (county seat Ash Flat)
+# Source: each store's own website / official channel, with that store selected.
+#   Nothing bought.
+# Basket: the 10 items from Kevin McCallister's grocery run in Home Alone (1990).
+#   In-film total was $19.83 after a $1 coupon.
+# Notes: sizes and brands vary by store; substitutions are flagged per item.
+#   Prices are the sale / "Your Price" shown on the site that day, before tax.
+#   A price counts only if the item is available for pickup / in-store at that
+#   store. Shipping-only or marketplace listings are not store prices: the
+#   item is recorded as unpriced with a note (Walmart Saran Wrap was
+#   shipping-only, not used; Glad is the national-brand fallback).
+#   Digital coupons were NOT applied.
+#   Walmart was priced via the Walmart connector for ZIP 72513, fulfilled
+#   by delivery from the Ash Flat Supercenter (store 160).
+#   Harps Food Stores (2379 Highway 62 412, Highland, store 376) was
+#   attempted as the regional store, but its online shop is an Instacart
+#   storefront (shop.harpsfood.com) that requires a ZIP code and a store
+#   selection in its JavaScript app before showing any products or prices;
+#   a text fetch of its search page renders only the app shell with no
+#   products, and no Harps product pages for the basket items surfaced in
+#   the search index after repeated targeted searches. Instacart is not
+#   connected and no live browser was available on this run, so no Harps
+#   price could be pinned to the Highland store. Per the project rules it
+#   was not worked around; it is recorded below with prices: {} and null
+#   totals. The same failure hit Harps in Madison County, AR the same day.
+#   No other full-service grocer in Sharp County has online prices: the
+#   former Town and Country store in Highland is now the Harps itself, and
+#   Kozey's Country Market (175 US-63, Hardy) is a small Amish-style market
+#   with no online shop or product prices. A retry with a live browser
+#   selecting the Highland Harps store in its Instacart storefront may
+#   succeed.
+# Toy: kept in the file for authenticity, but EXCLUDED from national
+#   comparisons - the substitute toy varies by store and is not nationally
+#   comparable. Filter it out with include_in_index: false (see
+#   excluded_from_index below and the per-store toy entries). The
+#   total_9_items_normalized figure is the comparable index total (see
+#   METHODOLOGY.md section 5 — prices normalized to reference sizes by unit price).
+# Store types: national_chain (same everywhere, easy to pull), regional_chain,
+#   local (independent / single-area shops, harder to pull), online.
+#
+date: 2026-12-05
+region: Sharp County, AR
+currency: USD
+basket: home-alone-1990
+items:
+- milk-1gal-whole
+- tropicana-oj-52oz
+- wonder-bread-white-loaf
+- kraft-mac-cheese-7.25oz
+- stouffers-turkey-dinner
+- tide-liquid
+- quilted-northern-toilet-paper
+- snuggle-dryer-sheets
+- plastic-wrap-roll
+- toy-soldiers
+excluded_from_index:
+- id: toy-soldiers
+  reason: Substitute toy varies by store; not nationally comparable. Kept in the file
+    for authenticity.
+stores:
+- name: Walmart
+  address: 219 Highway 412, Ash Flat, AR 72513
+  latitude: 36.241389
+  longitude: -91.59599
+  note: Supercenter (Ash Flat, store 160). Prices via the Walmart connector
+    for ZIP 72513, fulfilled by delivery from this store. 9-item total $53.04
+    (normalized $53.42)
+  prices:
+    milk-1gal-whole:
+      product: Great Value Whole Vitamin D Milk, Gallon, 128 fl oz
+      price: 4.37
+      url: https://www.walmart.com/ip/10450114
+    tropicana-oj-52oz:
+      product: Tropicana Pure Premium 100% Orange Juice Original, No Pulp, No Sugar Added, 46 fl oz
+      price: 3.88
+      normalized_price: 4.39
+      normalized_note: 46 fl oz at $3.88 → $0.0843/fl oz × 52 fl oz = $4.39
+      note: No 52 oz stocked for pickup/delivery
+      url: https://www.walmart.com/ip/5512318310
+    wonder-bread-white-loaf:
+      product: Wonder Bread Classic White Sandwich Bread, Sliced White Bread, 20 oz Loaf, Shelf-Stable
+      price: 2.47
+      url: https://www.walmart.com/ip/37858875
+    kraft-mac-cheese-7.25oz:
+      product: Kraft Mac and Cheese, 1 Box, for Easy Dinner or Dinner Sides, Original Flavor, No Artificial Flavors, Preservatives or Dyes, 7.25 oz
+      price: 1.24
+      url: https://www.walmart.com/ip/10295756
+    stouffers-turkey-dinner:
+      product: Stouffer's Classic Meatloaf, Single Serve, Microwave Dinner, Meatloaf Frozen Dinner, 10 oz (Frozen)
+      price: 3.47
+      normalized_price: 3.34
+      normalized_note: 10 oz at $3.47 → $0.3470/oz × 9.625 oz = $3.34
+      note: Substitute — the Stouffer's Roast Turkey 9.625 oz single serve was
+        out of stock with delivery not available at this store, and the 16 oz
+        family-size turkey is not available on Walmart.com for this ZIP, so
+        the closest stocked Stouffer's single-serve meal was priced and
+        normalized to the 9.625 oz reference size
+      url: https://www.walmart.com/ip/10804758
+    tide-liquid:
+      product: Tide Laundry Detergent Liquid with 6X Boosted Cleaning Power, Original Scent, 100 fl oz, 80 Loads
+      price: 15.94
+      url: https://www.walmart.com/ip/5926769723
+    quilted-northern-toilet-paper:
+      product: Quilted Northern Ultra Plush 3-Ply Toilet Paper, 12 Mega Rolls, 255 Sheets per Roll
+      price: 12.99
+      note: 255 sheets per roll × 12 rolls = 3,060 sheets, the reference size,
+        so no normalization is needed. The Ultra Soft and Strong 12 Mega
+        Rolls listing was shipping-only at this store, so the Ultra Plush
+        variant was priced instead
+      url: https://www.walmart.com/ip/2644607231
+    snuggle-dryer-sheets:
+      product: Snuggle Blue Sparkle Cuddle Up Fresh Dryer Sheets, 120 Count
+      price: 4.96
+      url: https://www.walmart.com/ip/13908607
+    plastic-wrap-roll:
+      product: Glad Cling'N Seal Food Wrap, 200 sq ft Roll
+      price: 3.72
+      note: National-brand fallback — Saran Cling Plus returned only
+        shipping-only marketplace listings (single roll $6.68), nothing for
+        pickup or delivery, so the Glad fallback was used per BASKET_SPEC.md
+      url: https://www.walmart.com/ip/12442826
+    toy-soldiers:
+      product: Hot Wheels 1:64 Scale Basic Toy Car or Truck (1 Car, Styles and Colors May Vary)
+      price: 1.28
+      include_in_index: false
+      note: Substitute — Green Army Men listings were shipping-only
+        marketplace items, none available for pickup or delivery; the
+        Hot Wheels basic car is the cheapest low-cost plastic toy for a kid
+      url: https://www.walmart.com/ip/34253677
+  total_9_items: 53.04
+  total_10_items: 54.32
+  total_9_items_normalized: 53.42
+  total_10_items_normalized: 54.7
+  store_type: national_chain
+  source: Walmart (connector, ZIP 72513)
+  source_url: https://www.walmart.com
+- name: Harps Food Stores
+  address: 2379 Highway 62 412, Highland, AR 72542
+  latitude: 36.26909
+  longitude: -91.51298
+  note: NOT PRICED — Harps Food Store 376. Its online shop is an Instacart
+    storefront (shop.harpsfood.com) that requires a ZIP code and a store
+    selection in its JavaScript app before showing any products or prices;
+    a text fetch of its search page renders only the app shell with no
+    products, and no Harps product pages for the basket items surfaced in
+    the search index after repeated targeted searches. Instacart is not
+    connected and no live browser was available on this run, so no Harps
+    price could be pinned to the Highland store. Per the project rules it
+    was not worked around. No other full-service grocer in Sharp County has
+    online prices. The former Town and Country store in Highland is now the
+    Harps itself, and Kozey's Country Market (175 US-63, Hardy) is a small
+    Amish-style market with no online shop or product prices. A retry with
+    a live browser selecting the Highland store in the Harps Instacart
+    storefront may succeed.
+  prices: {}
+  total_9_items: null
+  total_10_items: null
+  total_9_items_normalized: null
+  total_10_items_normalized: null
+  store_type: regional_chain
+  source: Harps Food Stores website (Instacart storefront) - store could not be selected, not priced
+  source_url: https://shop.harpsfood.com/
+totals:
+  cheapest_9_items: Walmart Ash Flat — $53.04 (Harps not priced)
+  cheapest_9_items_normalized: Walmart Ash Flat — $53.42 (Harps not priced)
+  with_toy_substitute: Walmart — $54.32 (Harps not priced)
+  with_toy_substitute_normalized: Walmart — $54.70 (Harps not priced)

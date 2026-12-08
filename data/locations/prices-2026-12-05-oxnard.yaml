@@ -1,0 +1,204 @@
+# Kevin's List - Home Alone grocery basket price check
+# Date: 2026-12-05 (Saturday)
+# Region: Oxnard-Thousand Oaks-Ventura, CA
+# Source: each store's own website / official channel, with that store selected.
+#   Nothing bought.
+# Basket: the 10 items from Kevin McCallister's grocery run in Home Alone (1990).
+#   In-film total was $19.83 after a $1 coupon.
+# Notes: sizes and brands vary by store; substitutions are flagged per item.
+#   Prices are the sale / "Your Price" shown on the site that day, before tax.
+#   A price counts only if the item is available for pickup / in-store at that
+#   store. Shipping-only or marketplace listings are not store prices: the
+#   item is recorded as unpriced with a note (Walmart Saran Wrap was
+#   shipping-only, not used; Glad is the national-brand fallback).
+#   Digital coupons were NOT applied.
+#   Walmart was priced via the Walmart connector for ZIP 93030. Sparky
+#   confirms the closest store to 93030 is the Oxnard N Rose Ave
+#   Supercenter (#2032), 2001 N Rose Ave, Oxnard, CA 93036; every item's
+#   fulfillment label reads "Delivery from store, today to Oxnard, 93030".
+#   Vons prices were read from vons.com product pages by text fetch; the
+#   fetched copy shows the site's default price with no store selected (the
+#   same method as the Fresno, San Francisco, Seattle, Denver and Sacramento
+#   checks, where the fetched prices matched the chain-wide prices), so they
+#   could not be confirmed as pinned to the Ventura Rd store — see the Vons
+#   store note. The Vons toy substitute could not be priced: Vons search
+#   results do not render in a text fetch, so no toy price could be
+#   confirmed at that store (same as the Fresno Vons and Sacramento Safeway
+#   checks); Vons has no 10-item total. The toy is excluded from the index
+#   in any case.
+# Toy: kept in the file for authenticity, but EXCLUDED from national
+#   comparisons - the substitute toy varies by store and is not nationally
+#   comparable. Filter it out with include_in_index: false (see
+#   excluded_from_index below and the per-store toy entries). The
+#   total_9_items_normalized figure is the comparable index total (see
+#   METHODOLOGY.md section 5 — prices normalized to reference sizes by unit price).
+# Store types: national_chain (same everywhere, easy to pull), regional_chain,
+#   local (independent / single-area shops, harder to pull), online.
+#
+date: 2026-12-05
+region: Oxnard-Thousand Oaks-Ventura, CA
+currency: USD
+basket: home-alone-1990
+items:
+- milk-1gal-whole
+- tropicana-oj-52oz
+- wonder-bread-white-loaf
+- kraft-mac-cheese-7.25oz
+- stouffers-turkey-dinner
+- tide-liquid
+- quilted-northern-toilet-paper
+- snuggle-dryer-sheets
+- plastic-wrap-roll
+- toy-soldiers
+excluded_from_index:
+- id: toy-soldiers
+  reason: Substitute toy varies by store; not nationally comparable. Kept in the file
+    for authenticity.
+stores:
+- name: Walmart
+  address: 2001 N Rose Ave, Oxnard, CA 93036
+  latitude: 34.2201
+  longitude: -119.16087
+  note: Supercenter (Oxnard N Rose Ave, store 2032) — the closest store to
+    ZIP 93030, confirmed by Sparky; every item's fulfillment label reads
+    "Delivery from store, today to Oxnard, 93030". Prices via the Walmart
+    connector for ZIP 93030. 9-item total $52.98 (normalized $53.49)
+  prices:
+    milk-1gal-whole:
+      product: Great Value Whole Vitamin D Milk, Gallon, 128 fl oz
+      price: 3.68
+      url: https://www.walmart.com/ip/10450114
+    tropicana-oj-52oz:
+      product: Tropicana Pure Premium 100% Orange Juice Original, No Pulp, No Sugar Added, 46 fl oz
+      price: 3.88
+      normalized_price: 4.39
+      normalized_note: 46 fl oz at $3.88 → $0.0843/fl oz × 52 fl oz = $4.39
+      note: No 52 oz stocked for pickup/delivery
+      url: https://www.walmart.com/ip/5512318310
+    wonder-bread-white-loaf:
+      product: Wonder Bread Classic White Sandwich Bread, Sliced White Bread, 20 oz Loaf, Shelf-Stable
+      price: 2.47
+      url: https://www.walmart.com/ip/37858875
+    kraft-mac-cheese-7.25oz:
+      product: Kraft Mac and Cheese, 1 Box, for Easy Dinner or Dinner Sides, Original Flavor, No Artificial Flavors, Preservatives or Dyes, 7.25 oz
+      price: 0.98
+      was: 1.24
+      url: https://www.walmart.com/ip/10295756
+    stouffers-turkey-dinner:
+      product: Stouffer's Roast Turkey, Single Serve Frozen Meal, Frozen Turkey Dinner, 9.625 oz (frozen)
+      price: 3.47
+      url: https://www.walmart.com/ip/10804761
+    tide-liquid:
+      product: Tide Laundry Detergent Liquid with 6X Boosted Cleaning Power, Original Scent, 100 fl oz, 80 Loads
+      price: 15.94
+      url: https://www.walmart.com/ip/5926769723
+    quilted-northern-toilet-paper:
+      product: Quilted Northern Ultra Soft & Strong 2-Ply Toilet Paper, 12 Mega Rolls, 255 Sheets Per Roll
+      price: 13.68
+      note: 255 sheets per roll × 12 rolls = 3,060 sheets, the reference size,
+        so no normalization is needed
+      url: https://www.walmart.com/ip/19253819216
+    snuggle-dryer-sheets:
+      product: Snuggle Blue Sparkle Cuddle Up Fresh Dryer Sheets, 120 Count
+      price: 4.96
+      url: https://www.walmart.com/ip/13908607
+    plastic-wrap-roll:
+      product: Glad Cling'N Seal Food Wrap, 200 sq ft Roll
+      price: 3.92
+      note: National-brand fallback — Saran Cling Plus returned only
+        shipping-only listings (single roll $6.68), nothing for pickup or
+        delivery, so the Glad fallback was used per BASKET_SPEC.md
+      url: https://www.walmart.com/ip/12442826
+    toy-soldiers:
+      product: Hot Wheels 1:64 Scale Basic Toy Car or Truck (1 Car, Styles and Colors May Vary)
+      price: 1.28
+      include_in_index: false
+      note: Substitute — Green Army Men listings were shipping-only
+        marketplace items, none available for pickup or delivery; the
+        Hot Wheels basic car is the cheapest low-cost plastic toy for a kid
+      url: https://www.walmart.com/ip/34253677
+  total_9_items: 52.98
+  total_10_items: 54.26
+  total_9_items_normalized: 53.49
+  total_10_items_normalized: 54.77
+  store_type: national_chain
+  source: Walmart (connector, ZIP 93030)
+  source_url: https://www.walmart.com
+- name: Vons
+  address: 450 S Ventura Rd, Oxnard, CA 93030
+  latitude: 34.19843
+  longitude: -119.19332
+  note: Vons (Ventura Rd, store 1913). Prices read from vons.com product
+    pages by text fetch; the fetched copy shows the site's default price
+    with no store selected, so they could not be confirmed as pinned to
+    the Ventura Rd store. 9-item total $60.42 (normalized $65.10)
+  prices:
+    milk-1gal-whole:
+      product: Lucerne Milk Whole 1 Gallon - 128 Fl. Oz.
+      price: 5.49
+      url: https://www.vons.com/shop/pd/lucerne-milk-whole-1-gallon-128-fl-oz/136010121
+    tropicana-oj-52oz:
+      product: Tropicana Pure Premium 100% Orange Juice Original No Pulp with Calcium and Vitamin D, 46 fl oz
+      price: 5.49
+      normalized_price: 6.21
+      normalized_note: 46 fl oz at $5.49 → $0.1193/fl oz × 52 fl oz = $6.21
+      note: No 52 oz stocked; the 46 oz with Calcium and Vitamin D is the
+        closest stocked Tropicana
+      url: https://www.vons.com/shop/pd/tropicana-pure-premium-100-percent-orange-juice-original-no-pulp-with-calcium-and-vitamin-d-46-fl-oz/971032948
+    wonder-bread-white-loaf:
+      product: Wonder Bread Classic White Sandwich Bread Sliced White Bread Loaf - 20 Oz
+      price: 4.99
+      url: https://www.vons.com/shop/pd/wonder-bread-classic-white-sandwich-bread-sliced-white-bread-loaf-20-oz/960094483
+    kraft-mac-cheese-7.25oz:
+      product: Kraft Original Mac & Cheese Macaroni and Cheese Dinner - 7.25 Oz
+      price: 1.50
+      url: https://www.vons.com/shop/pd/kraft-original-mac-and-cheese-macaroni-and-cheese-dinner-7-25-oz/126250016
+    stouffers-turkey-dinner:
+      product: Stouffer's Roast Turkey Frozen Meal - 9.625 Oz
+      price: 3.99
+      url: https://www.vons.com/shop/pd/stouffers-roast-turkey-frozen-meal-9-625-oz/148010381
+    tide-liquid:
+      product: Tide Liquid Detergent Original, 80 fl oz
+      price: 12.99
+      normalized_price: 16.24
+      normalized_note: 80 fl oz at $12.99 → $0.1624/fl oz × 100 fl oz = $16.24
+      note: No 100 oz stocked; the 80 oz is the closest stocked size
+      url: https://www.vons.com/shop/pd/tide-liquid-detergent-original-80-fl-oz/970745597
+    quilted-northern-toilet-paper:
+      product: Quilted Northern Ultra Soft & Strong Bath Tissue, 12 Mega Rolls, 255 sheets per roll
+      price: 15.99
+      note: 255 sheets per roll × 12 rolls = 3,060 sheets, the reference size,
+        so no normalization is needed
+      url: https://www.vons.com/shop/pd/quilted-northern-ultra-soft-and-strong-bath-tissue-12-mega-rolls-12-rl/971388714
+    snuggle-dryer-sheets:
+      product: Snuggle Dryer Sheets 5 In 1 Super Fresh Original - 105 Count
+      price: 4.99
+      normalized_price: 5.70
+      normalized_note: 105 ct at $4.99 → $0.0475/sheet × 120 sheets = $5.70
+      note: No 120 ct stocked; the 105 ct is the closest stocked size
+      url: https://www.vons.com/shop/pd/snuggle-dryer-sheets-5-in-1-super-fresh-original-105-ct/970746301
+    plastic-wrap-roll:
+      product: Glad Cling 'N Seal Plastic Food Wrap, 200 sq ft Roll
+      price: 4.99
+      note: National-brand fallback — no Saran product is listed on vons.com
+        (a site search returns no Saran product page), so the Glad fallback
+        was used per BASKET_SPEC.md
+      url: https://www.vons.com/shop/pd/glad-cling-n-seal-plastic-food-wrap-200-square-foot-roll/130050215
+    toy-soldiers:
+      price: null
+      include_in_index: false
+      note: Unpriced — Vons search results do not render in a text fetch,
+        so no toy-soldiers substitute price could be confirmed at this store
+      url: https://www.vons.com/shop/search-results.html?q=toy%20soldiers&tab=products
+  total_9_items: 60.42
+  total_10_items: null
+  total_9_items_normalized: 65.10
+  total_10_items_normalized: null
+  store_type: regional_chain
+  source: Vons website
+  source_url: https://www.vons.com/
+totals:
+  cheapest_9_items: Walmart N Rose Ave — $52.98 (vs Vons Ventura Rd — $60.42)
+  cheapest_9_items_normalized: Walmart N Rose Ave — $53.49 (vs Vons Ventura Rd — $65.10)
+  with_toy_substitute: Walmart — $54.26 (vs Vons — no 10-item total)
+  with_toy_substitute_normalized: Walmart — $54.77 (vs Vons — no 10-item total)

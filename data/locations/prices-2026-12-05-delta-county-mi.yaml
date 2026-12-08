@@ -1,0 +1,164 @@
+# Kevin's List - Home Alone grocery basket price check
+# Date: 2026-12-05 (Saturday)
+# Region: Delta County, MI (county seat Escanaba)
+# Source: each store's own website / official channel, with that store selected.
+#   Nothing bought.
+# Basket: the 10 items from Kevin McCallister's grocery run in Home Alone (1990).
+#   In-film total was $19.83 after a $1 coupon.
+# Notes: sizes and brands vary by store; substitutions are flagged per item.
+#   Prices are the sale / "Your Price" shown on the site that day, before tax.
+#   A price counts only if the item is available for pickup / in-store at that
+#   store. Shipping-only or marketplace listings are not store prices: the
+#   item is recorded as unpriced with a note (Walmart Saran Wrap was
+#   shipping-only, not used; Glad is the national-brand fallback).
+#   Digital coupons were NOT applied.
+#   Walmart was priced via the Walmart connector for ZIP 49829 (Escanaba),
+#   fulfilled by delivery from the Escanaba Supercenter, store 2522.
+#   Meijer could NOT be priced: this run had no live browser, so the
+#   Escanaba store (505 N 26th St, store 294) could not be selected on
+#   meijer.com. The meijer.com search page returned no extractable
+#   content in a text fetch, and the product page that did render showed
+#   a price for the wrong store ("At Alpine", Grand Rapids area) - Meijer
+#   Whole Milk, Gallon at $3.63 - so no Escanaba-store price could be
+#   verified, and the Instacart connector (which also serves Meijer) is
+#   not connected. Elmer's County Market (412 N Lincoln Rd, Escanaba),
+#   the local independent grocer, was checked as the substitute: its
+#   website carries only weekly specials and its ordering runs through
+#   its app, with no per-item prices readable in a text fetch. Tadych's
+#   Econo Foods has no store in Delta County - its nearest stores are
+#   Marquette (1401 O'Dovero Dr) and Iron Mountain (1600 S Stephenson
+#   Ave), both out of county. Recording another store's prices as
+#   Escanaba's would be misattribution, so Meijer is recorded as not
+#   priced, per the Detroit/Grand Rapids precedent. A retry with a live
+#   browser selecting store 294 may succeed.
+# Toy: kept in the file for authenticity, but EXCLUDED from national
+#   comparisons - the substitute toy varies by store and is not nationally
+#   comparable. Filter it out with include_in_index: false (see
+#   excluded_from_index below and the per-store toy entries). The
+#   total_9_items_normalized figure is the comparable index total (see
+#   METHODOLOGY.md section 5 — prices normalized to reference sizes by unit price).
+# Store types: national_chain (same everywhere, easy to pull), regional_chain,
+#   local (independent / single-area shops, harder to pull), online.
+#
+date: 2026-12-05
+region: Delta County, MI
+currency: USD
+basket: home-alone-1990
+items:
+- milk-1gal-whole
+- tropicana-oj-52oz
+- wonder-bread-white-loaf
+- kraft-mac-cheese-7.25oz
+- stouffers-turkey-dinner
+- tide-liquid
+- quilted-northern-toilet-paper
+- snuggle-dryer-sheets
+- plastic-wrap-roll
+- toy-soldiers
+excluded_from_index:
+- id: toy-soldiers
+  reason: Substitute toy varies by store; not nationally comparable. Kept in the file
+    for authenticity.
+stores:
+- name: Walmart
+  address: 601 N Lincoln Rd, Escanaba, MI 49829
+  latitude: 45.752646
+  longitude: -87.082286
+  note: Supercenter (Escanaba, store 2522) — the only Walmart in Delta
+    County. Prices via the Walmart connector for ZIP 49829, fulfilled by
+    delivery from the Escanaba store. 9-item total $52.94 (normalized $53.45)
+  prices:
+    milk-1gal-whole:
+      product: Great Value Whole Vitamin D Milk, Gallon, 128 fl oz
+      price: 3.23
+      url: https://www.walmart.com/ip/10450114
+    tropicana-oj-52oz:
+      product: Tropicana Pure Premium 100% Orange Juice Original, No Pulp, No Sugar Added, 46 fl oz
+      price: 3.88
+      normalized_price: 4.39
+      normalized_note: 46 fl oz at $3.88 → $0.0843/fl oz × 52 fl oz = $4.39
+      note: No 52 oz stocked for pickup/delivery
+      url: https://www.walmart.com/ip/5512318310
+    wonder-bread-white-loaf:
+      product: Sara Lee Classic Bread, 20 oz
+      price: 2.82
+      note: National-brand fallback — Wonder Bread returned only
+        shipping-only marketplace listings at this store, nothing sold by
+        Walmart for pickup or delivery, so Sara Lee Classic White was
+        used per BASKET_SPEC.md
+      url: https://www.walmart.com/ip/10533915
+    kraft-mac-cheese-7.25oz:
+      product: Kraft Mac and Cheese, 1 Box, for Easy Dinner or Dinner Sides, Original Flavor, No Artificial Flavors, Preservatives or Dyes, 7.25 oz
+      price: 1.24
+      url: https://www.walmart.com/ip/10295756
+    stouffers-turkey-dinner:
+      product: Stouffer's Roast Turkey, Single Serve Frozen Meal, Frozen Turkey Dinner, 9.625 oz (frozen)
+      price: 3.47
+      url: https://www.walmart.com/ip/10804761
+    tide-liquid:
+      product: Tide Laundry Detergent Liquid with 6X Boosted Cleaning Power, Original Scent, 100 fl oz, 80 Loads
+      price: 15.94
+      url: https://www.walmart.com/ip/5926769723
+    quilted-northern-toilet-paper:
+      product: Quilted Northern Ultra Soft & Strong 2-Ply Toilet Paper, 12 Mega Rolls, 255 Sheets Per Roll
+      price: 13.68
+      note: 255 sheets per roll × 12 rolls = 3,060 sheets, the reference size,
+        so no normalization is needed
+      url: https://www.walmart.com/ip/19253819216
+    snuggle-dryer-sheets:
+      product: Snuggle Blue Sparkle Cuddle Up Fresh Dryer Sheets, 120 Count
+      price: 4.96
+      url: https://www.walmart.com/ip/13908607
+    plastic-wrap-roll:
+      product: Glad Cling'N Seal Food Wrap, 200 sq ft Roll
+      price: 3.72
+      note: National-brand fallback — Saran Cling Plus 200 sq ft returned
+        only shipping-only marketplace listings, nothing for pickup or
+        delivery, so the Glad fallback was used per BASKET_SPEC.md
+      url: https://www.walmart.com/ip/12442826
+    toy-soldiers:
+      product: Hot Wheels 1:64 Scale Basic Toy Car or Truck (1 Car, Styles and Colors May Vary)
+      price: 1.28
+      include_in_index: false
+      note: Substitute — Green Army Men listings were shipping-only
+        marketplace items, none available for pickup or delivery; the
+        Hot Wheels basic car is the cheapest low-cost plastic toy for a kid
+      url: https://www.walmart.com/ip/34253677
+  total_9_items: 52.94
+  total_10_items: 54.22
+  total_9_items_normalized: 53.45
+  total_10_items_normalized: 54.73
+  store_type: national_chain
+  source: Walmart (connector, ZIP 49829)
+  source_url: https://www.walmart.com
+- name: Meijer
+  address: 505 N 26th St, Escanaba, MI 49829
+  latitude: 45.751344
+  longitude: -87.086677
+  note: NOT PRICED — Meijer store 294 (Escanaba). This run had no live
+    browser, so the Escanaba store could not be selected on meijer.com.
+    The meijer.com search page returned no extractable content in a text
+    fetch, and the product page that did render showed a price for the
+    wrong store (Alpine, Grand Rapids area), so no Escanaba-store price
+    could be verified. Elmer's County Market (412 N Lincoln Rd, Escanaba)
+    was checked as the substitute local store, but its website carries only
+    weekly specials and its ordering runs through its app, with no
+    per-item prices readable in a text fetch. Tadych's Econo Foods has no
+    store in Delta County (nearest are Marquette and Iron Mountain, both
+    out of county). The Instacart connector (which also serves Meijer) is
+    not connected. Nothing was recorded rather than attributing another
+    store's prices to Escanaba. A retry with a live browser selecting
+    store 294 may succeed.
+  prices: {}
+  total_9_items: null
+  total_10_items: null
+  total_9_items_normalized: null
+  total_10_items_normalized: null
+  store_type: regional_chain
+  source: Meijer website - not priced (Escanaba store could not be selected; see note)
+  source_url: https://www.meijer.com/shopping/store-locator/294.html
+totals:
+  cheapest_9_items: Walmart Escanaba — $52.94 (Meijer not priced)
+  cheapest_9_items_normalized: Walmart Escanaba — $53.45 (Meijer not priced)
+  with_toy_substitute: Walmart — $54.22
+  with_toy_substitute_normalized: Walmart — $54.73

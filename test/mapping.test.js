@@ -1,255 +1,457 @@
-// ============================================================================
-// test/mapping.test.js — tests for THE MAPPING SEAM.
+// mapping.test.js — the mapping seam, end to end.
 //
-// The mapping seam (src/data/mapping.js) is the single boundary between the raw
-// YAML shape and the normalized domain model. These tests pin its contract:
-// defaults, total computation, unknown-item rejection, and ordering. If the YAML
-// shape changes, these tests are what break first — and the domain/UI stay stable.
+// The seam turns raw YAML files (the new file-centric data standard,
+// data/prices.schema.json) into the normalized dataset that the domain layer
+// consumes. It dispatches on each file's shape:
+//   stores[]        -> price-check location(s)
+//   entries[]       -> historic location(s)
+//   inflation_only[]-> the inflation series
 //
-// Run: `npm test`  (node --test test/)
-// ============================================================================
+// These tests pin the seam's contract: classification, the normalized shapes,
+// the raw-vs-normalized total split, null-total handling, partial-date parsing,
+// duplicate-location merging, and the per-item includeInIndex flag.
+//
+// The raw shape is FLAT: a price-check store carries its fields directly
+// (name, address, latitude, longitude, store_type, total_9_items,
+// total_9_items_normalized, prices, source, source_url); a historic entry
+// likewise (date, who, store, address, items, total, verification). The
+// normalized snapshot's per-item map is `prices`; location coordinates are
+// `lat`/`lng`.
 
 import { test } from "node:test";
 import assert from "node:assert/strict";
-
 import {
-  mapCatalog,
-  mapLocation,
+  classify,
+  normalizeCatalog,
   buildDataset,
-  toEpochMs,
 } from "../src/data/mapping.js";
 
 // ---------------------------------------------------------------------------
-// Fixtures — raw objects shaped exactly like the parsed YAML.
+// Helpers
 // ---------------------------------------------------------------------------
 
-const RAW_CATALOG = {
-  version: 1,
-  basket: [
-    { id: "milk", name: "Whole milk", category: "dairy", unit: "half-gallon", quantity: 1 },
-    { id: "orange-juice", name: "Orange juice", category: "beverages", unit: "carton", quantity: 1 },
-    { id: "bread", name: "White bread", category: "bakery", unit: "loaf", quantity: 1 },
-    { id: "macaroni-cheese", name: "Microwavable mac & cheese", category: "frozen", unit: "box", quantity: 1 },
-    { id: "tv-dinner", name: "Microwavable TV dinner", category: "frozen", unit: "box", quantity: 1 },
-    { id: "laundry-detergent", name: "Laundry detergent", category: "household", unit: "bottle", quantity: 1 },
-    { id: "toilet-paper", name: "Toilet paper", category: "household", unit: "pack", quantity: 1 },
-    { id: "dryer-sheets", name: "Dryer sheets", category: "household", unit: "pack", quantity: 1 },
-    { id: "plastic-wrap", name: "Plastic wrap", category: "household", unit: "roll", quantity: 1 },
-    { id: "army-men", name: "Plastic army men", category: "toys", unit: "bag", quantity: 1 },
-  ],
-};
-
-// A complete snapshot of all 10 items at known prices.
-function completePrices() {
-  return [
-    { item: "milk", price: 2.49, unit: "half-gallon" },
-    { item: "orange-juice", price: 3.99, unit: "carton" },
-    { item: "bread", price: 1.98, unit: "loaf" },
-    { item: "macaroni-cheese", price: 2.49, unit: "box" },
-    { item: "tv-dinner", price: 5.99, unit: "box" },
-    { item: "laundry-detergent", price: 11.49, unit: "bottle" },
-    { item: "toilet-paper", price: 6.98, unit: "pack" },
-    { item: "dryer-sheets", price: 2.49, unit: "pack" },
-    { item: "plastic-wrap", price: 2.99, unit: "roll" },
-    { item: "army-men", price: 5.99, unit: "bag" },
-  ];
+// A normalized catalog. normalizeCatalog is a thin pass-through that adds `byId`
+// and `itemCount`; the seam's per-item lookup uses byId for unit / includeInIndex.
+function normCatalog(items) {
+  return normalizeCatalog({ version: 1, items });
 }
 
-// The known total of the complete basket above: 46.88.
-const EXPECTED_TOTAL =
-  2.49 + 3.99 + 1.98 + 2.49 + 5.99 + 11.49 + 6.98 + 2.49 + 2.99 + 5.99; // 46.88
+// The canonical 10-item basket, but trimmed to the ids the tests exercise.
+// `toy-soldiers` carries includeInIndex:false (it is not a real grocery item).
+function catalog() {
+  return normCatalog([
+    { id: "milk-1gal-whole", name: "Milk, 1 gal whole", unit: "fl oz", quantity: 1, includeInIndex: true },
+    { id: "tropicana-oj-52oz", name: "Tropicana orange juice", unit: "fl oz", quantity: 1, includeInIndex: true },
+    { id: "wonder-bread-white-loaf", name: "White bread, name brand", unit: "oz", quantity: 1, includeInIndex: true },
+    { id: "kraft-mac-cheese-7.25oz", name: "Kraft Macaroni & Cheese", unit: "oz", quantity: 1, includeInIndex: true },
+    { id: "stouffers-turkey-dinner", name: "Stouffer's Turkey Dinner", unit: "oz", quantity: 1, includeInIndex: true },
+    { id: "tide-liquid", name: "Tide Liquid Detergent", unit: "fl oz", quantity: 1, includeInIndex: true },
+    { id: "quilted-northern-toilet-paper", name: "Quilted Northern TP", unit: "sq ft", quantity: 1, includeInIndex: true },
+    { id: "snuggle-dryer-sheets", name: "Snuggle Dryer Sheets", unit: "sheets", quantity: 1, includeInIndex: true },
+    { id: "plastic-wrap-roll", name: "Plastic Wrap", unit: "sq ft", quantity: 1, includeInIndex: true },
+    { id: "toy-soldiers", name: "Toy Soldiers", unit: "each", quantity: 1, includeInIndex: false },
+  ]);
+}
 
-function rawLocation(overrides = {}) {
+// A raw price-check file (the new standard): one file per (date, region),
+// carrying its own currency + basket and a flat list of stores.
+function priceCheckFile(overrides = {}) {
   return {
-    version: 1,
-    location: {
-      id: "60094",
-      name: "Winnetka",
-      state: "IL",
-      country: "US",
-      lat: 42.093,
-      lng: -87.77,
-      store: "Grand Food Center",
-      ...overrides,
-    },
-    snapshots: [
+    currency: "USD",
+    basket: "home-alone-1990",
+    date: "2026-12-05",
+    region: "Adair County, OK",
+    items: ["milk-1gal-whole", "tropicana-oj-52oz", "wonder-bread-white-loaf", "kraft-mac-cheese-7.25oz",
+            "stouffers-turkey-dinner", "tide-liquid", "quilted-northern-toilet-paper",
+            "snuggle-dryer-sheets", "plastic-wrap-roll", "toy-soldiers"],
+    stores: [
       {
-        date: "2026-01-15",
-        store: "Grand Food Center",
-        currency: "USD",
-        source: "observed",
-        prices: completePrices(),
+        name: "Walmart",
+        store_type: "national_chain",
+        address: "123 Main St, Stilwell, OK 74058",
+        latitude: 37.13,
+        longitude: -95.11,
+        source: "walmart.com",
+        source_url: "https://www.walmart.com",
+        note: "Walmart Supercenter 81 (Stilwell)",
+        prices: {
+          "milk-1gal-whole": { price: 4.5, product: "Walmart Milk 1gal", source: "walmart.com", url: "https://walmart.com/x" },
+          "tropicana-oj-52oz": { price: 3.25, normalized_price: 3.1, product: "Tropicana OJ", source: "walmart.com" },
+          "toy-soldiers": { price: 9.99, include_in_index: false, note: "not a grocery item" },
+        },
+        total_9_items: 30.5,
+        total_9_items_normalized: 28.75,
       },
     ],
+    ...overrides,
   };
 }
 
-// ---------------------------------------------------------------------------
-// mapCatalog
-// ---------------------------------------------------------------------------
-
-test("mapCatalog: keys items by id and carries through quantity/unit", () => {
-  const catalog = mapCatalog(RAW_CATALOG);
-  assert.equal(catalog.version, 1);
-  assert.equal(catalog.itemCount, 10);
-  // `items` is an array of normalized items; `byId` is a Map for lookup.
-  assert.equal(catalog.items.length, 10);
-  assert.equal(catalog.byId.get("milk").unit, "half-gallon");
-  assert.equal(catalog.byId.get("milk").quantity, 1);
-  assert.equal(catalog.byId.get("army-men").name, "Plastic army men");
-  // Every catalog item is reachable by its id.
-  for (const item of RAW_CATALOG.basket) {
-    assert.ok(catalog.byId.has(item.id), `missing catalog item ${item.id}`);
-  }
-});
-
-// ---------------------------------------------------------------------------
-// mapLocation — defaults, total, completeness
-// ---------------------------------------------------------------------------
-
-test("mapLocation: resolves defaults (currency USD, country US, store from location)", () => {
-  const catalog = mapCatalog(RAW_CATALOG);
-  // Omit currency on the snapshot; it should default to USD.
-  const raw = rawLocation();
-  delete raw.snapshots[0].currency;
-  const { location, snapshots, warnings } = mapLocation(raw, catalog, { strict: true });
-
-  // The location is FLAT and carries no currency — currency lives on the snapshot.
-  assert.equal(location.country, "US");
-  assert.equal(location.store, "Grand Food Center");
-  assert.equal(location.currency, undefined);
-  // Snapshot inherits the location's store when it omits its own, and defaults
-  // its currency to USD.
-  assert.equal(snapshots[0].store, "Grand Food Center");
-  assert.equal(snapshots[0].currency, "USD");
-  assert.equal(warnings.length, 0);
-});
-
-test("mapLocation: total = Σ price * quantity over catalog items", () => {
-  const catalog = mapCatalog(RAW_CATALOG);
-  const { snapshots } = mapLocation(rawLocation(), catalog, { strict: true });
-  assert.ok(Math.abs(snapshots[0].total - EXPECTED_TOTAL) < 1e-9, "total mismatch");
-  assert.equal(snapshots[0].itemCount, 10);
-  assert.equal(snapshots[0].complete, true);
-});
-
-test("mapLocation: prices are keyed by catalog item id in the normalized model", () => {
-  const catalog = mapCatalog(RAW_CATALOG);
-  const { snapshots } = mapLocation(rawLocation(), catalog, { strict: true });
-  const prices = snapshots[0].prices;
-  assert.equal(typeof prices, "object");
-  assert.equal(prices.milk.price, 2.49);
-  assert.equal(prices.milk.unit, "half-gallon");
-  // Not keyed by name or by array position — only by id.
-  assert.equal(prices["Whole milk"], undefined);
-});
-
-test("mapLocation: unknown item id is rejected in strict mode", () => {
-  const catalog = mapCatalog(RAW_CATALOG);
-  const raw = rawLocation();
-  raw.snapshots[0].prices.push({ item: "not-a-real-item", price: 9.99, unit: "box" });
-  assert.throws(
-    () => mapLocation(raw, catalog, { strict: true }),
-    /unknown/i,
-    "strict mode should throw on an unknown item id",
-  );
-});
-
-test("mapLocation: unknown item id is a warning (not fatal) when not strict", () => {
-  const catalog = mapCatalog(RAW_CATALOG);
-  const raw = rawLocation();
-  raw.snapshots[0].prices.push({ item: "not-a-real-item", price: 9.99, unit: "box" });
-  const { warnings } = mapLocation(raw, catalog, { strict: false });
-  assert.ok(warnings.some((w) => /unknown/i.test(w)), "expected an unknown-item warning");
-});
-
-test("mapLocation: a missing catalog item marks the snapshot incomplete", () => {
-  const catalog = mapCatalog(RAW_CATALOG);
-  const raw = rawLocation();
-  // Drop the last item so the snapshot is missing army-men.
-  raw.snapshots[0].prices = completePrices().slice(0, 9);
-  const { snapshots, warnings } = mapLocation(raw, catalog, { strict: true });
-  assert.equal(snapshots[0].complete, false);
-  assert.equal(snapshots[0].itemCount, 9);
-  // A missing item is not an error — only completeness/itemCount reflect it.
-  assert.equal(warnings.length, 0);
-});
-
-test("mapLocation: tolerates a top-level location: key or a bare location object", () => {
-  const catalog = mapCatalog(RAW_CATALOG);
-  // Shape A: nested under `location:` (the YAML shape).
-  const a = mapLocation(rawLocation(), catalog, { strict: true });
-  assert.equal(a.location.id, "60094");
-  // Shape B: the location fields at the top level (tolerant fallback).
-  const bare = {
-    id: "06035",
-    name: "West Hartford",
-    state: "CT",
-    country: "US",
-    lat: 41.76,
-    lng: -72.69,
-    store: "Kroger",
-    snapshots: [
+// A raw historic file: one entry per store / per topic, each its own location.
+// The entry is flat: `store` is a string name (or null), `address` is a string
+// (or null), `items` is the per-item price map.
+function historicFile(overrides = {}) {
+  return {
+    currency: "USD",
+    basket: "home-alone-1990",
+    date_compiled: "2024-06-01",
+    entries: [
       {
-        date: "2026-11-01",
-        store: "Kroger",
-        currency: "USD",
-        source: "kroger",
-        prices: completePrices(),
+        date: "1985-03",
+        who: "Aldi (1985 price list)",
+        store: null,
+        address: "456 Oak Ave, Phoenix, AZ 85001",
+        source: "aldi archive",
+        items: {
+          "milk-1gal-whole": { price: 1.1, product: "Aldi Milk", source: "aldi archive" },
+          "tropicana-oj-52oz": { price: 0.95, normalized_price: 1.0, product: "Tropicana OJ" },
+        },
+        total: 12.4,
+        verification: "receipt scan",
+      },
+    ],
+    ...overrides,
+  };
+}
+
+// A raw inflation-only file: a modelled time series, not store prices.
+function inflationFile(overrides = {}) {
+  return {
+    currency: "USD",
+    basket: "home-alone-1990",
+    inflation_only: [
+      { year: 1985, value: 12.4, source: "BLS model", also_reported: [12.1, 12.7] },
+      { year: 1990, value: 19.83, source: "in-film total" },
+    ],
+    ...overrides,
+  };
+}
+
+// Wrap a single raw file the way loader.js hands it to buildDataset.
+function oneFile(name, raw) {
+  return { files: [{ file: name, raw }] };
+}
+
+// ---------------------------------------------------------------------------
+// normalizeCatalog — the thin pass-through
+// ---------------------------------------------------------------------------
+
+test("normalizeCatalog adds byId + itemCount and does not mutate items", () => {
+  const raw = {
+    version: 1,
+    items: [
+      { id: "milk-1gal-whole", name: "Milk", unit: "fl oz", quantity: 1, includeInIndex: true },
+      { id: "toy-soldiers", name: "Toy Soldiers", unit: "each", quantity: 1, includeInIndex: false },
+    ],
+  };
+  const c = normalizeCatalog(raw);
+  assert.equal(c.itemCount, 2);
+  assert.ok(c.byId.get("milk-1gal-whole"));
+  assert.equal(c.byId.get("toy-soldiers").includeInIndex, false);
+  // The original items array is not mutated.
+  assert.equal(raw.items[0].byId, undefined);
+});
+
+// ---------------------------------------------------------------------------
+// classify — the file-shape dispatch (mirrors validate.py's first-match order)
+// ---------------------------------------------------------------------------
+
+test("classify dispatches stores > entries > inflation_only", () => {
+  assert.equal(classify(priceCheckFile()), "price-check");
+  assert.equal(classify(historicFile()), "historic");
+  assert.equal(classify(inflationFile()), "inflation");
+  // First-match: a file with both stores and entries is a price-check.
+  assert.equal(classify({ stores: [], entries: [] }), "price-check");
+  assert.equal(classify({ entries: [], inflation_only: [] }), "historic");
+});
+
+// ---------------------------------------------------------------------------
+// buildDataset — price-check
+// ---------------------------------------------------------------------------
+
+test("buildDataset maps a price-check store into a location + snapshot", () => {
+  const ds = buildDataset(oneFile("prices-2026-12-05-adair-county-ok.yaml", priceCheckFile()), catalog());
+
+  assert.equal(ds.locations.length, 1);
+  const loc = ds.locations[0];
+  assert.equal(loc.kind, "price-check");
+  assert.equal(loc.name, "Walmart");
+  assert.equal(loc.storeType, "national_chain");
+  assert.equal(loc.region, "Adair County, OK");
+  assert.equal(loc.state, "OK"); // deriveState from the region
+  assert.equal(loc.lat, 37.13);
+  assert.equal(loc.lng, -95.11);
+
+  const snap = loc.snapshots[0];
+  assert.equal(snap.date, "2026-12-05");
+  assert.equal(snap.ts, Date.UTC(2026, 11, 5));
+  // Raw-vs-normalized total split (METHODOLOGY §5): total = normalized, totalRaw = raw.
+  assert.equal(snap.total, 28.75);
+  assert.equal(snap.totalRaw, 30.5);
+  assert.equal(snap.kind, "price-check");
+
+  // Per-item entry shape (the snapshot's per-item map is `prices`).
+  const milk = snap.prices["milk-1gal-whole"];
+  assert.equal(milk.price, 4.5);
+  assert.equal(milk.unit, "fl oz"); // from the catalog
+  assert.equal(milk.includeInIndex, true);
+  assert.equal(milk.source, "walmart.com");
+
+  const oj = snap.prices["tropicana-oj-52oz"];
+  assert.equal(oj.price, 3.25);
+  assert.equal(oj.normalizedPrice, 3.1); // normalized_price carried through
+
+  // toy-soldiers keeps includeInIndex:false from the entry; its note is `note`.
+  const toys = snap.prices["toy-soldiers"];
+  assert.equal(toys.includeInIndex, false);
+  assert.equal(toys.notes, "not a grocery item");
+});
+
+test("buildDataset records region/state on the location (price-check)", () => {
+  const ds = buildDataset(oneFile("f.yaml", priceCheckFile({ region: "Maricopa County, AZ" })), catalog());
+  const loc = ds.locations[0];
+  assert.equal(loc.region, "Maricopa County, AZ");
+  assert.equal(loc.state, "AZ");
+});
+
+// ---------------------------------------------------------------------------
+// buildDataset — null-total handling
+// ---------------------------------------------------------------------------
+
+test("an unpriced store (empty prices, no totals) yields a null-total snapshot", () => {
+  const raw = priceCheckFile({
+    stores: [
+      {
+        name: "Harps Food Stores",
+        store_type: "local",
+        address: "419 N 2nd St, Stilwell, OK 74078",
+        latitude: null,
+        longitude: null,
+        prices: {},
+      },
+    ],
+  });
+  const ds = buildDataset(oneFile("f.yaml", raw), catalog());
+  const snap = ds.locations[0].snapshots[0];
+  assert.equal(snap.total, null);
+  assert.equal(snap.totalRaw, null);
+  assert.deepEqual(snap.prices, {});
+  assert.equal(ds.locations[0].lat, null);
+});
+
+// ---------------------------------------------------------------------------
+// buildDataset — historic
+// ---------------------------------------------------------------------------
+
+test("buildDataset maps a historic entry into a location + snapshot", () => {
+  const ds = buildDataset(oneFile("prices-historic-aldi.yaml", historicFile()), catalog());
+
+  assert.equal(ds.locations.length, 1);
+  const loc = ds.locations[0];
+  assert.equal(loc.kind, "historic");
+  assert.equal(loc.name, "Aldi (1985 price list)"); // falls back to `who` when entry has no store
+  assert.equal(loc.region, "456 Oak Ave, Phoenix, AZ 85001"); // entry address
+  assert.equal(loc.state, "AZ"); // deriveState from the entry address
+
+  const snap = loc.snapshots[0];
+  assert.equal(snap.date, "1985-03");
+  assert.equal(snap.ts, Date.UTC(1985, 2, 1)); // partial date -> day 1 of the month
+  assert.equal(snap.total, 12.4); // as-reported total (METHODOLOGY §7)
+  assert.equal(snap.totalRaw, null); // historic has no raw-vs-normalized split
+  assert.equal(snap.who, "Aldi (1985 price list)");
+  assert.equal(snap.verification, "receipt scan");
+  assert.equal(snap.kind, "historic");
+  assert.equal(snap.prices["milk-1gal-whole"].price, 1.1);
+});
+
+test("a historic entry with its own store uses that store's name + address", () => {
+  const raw = historicFile({
+    entries: [
+      {
+        date: "2024-01-15",
+        store: "Walmart.com",
+        store_type: "national_chain",
+        address: "online, Pullman, WA 99163",
+        latitude: 46.7,
+        longitude: -117.2,
+        items: { "milk-1gal-whole": { price: 3.8, product: "Walmart Milk" } },
+        total: 22.1,
+      },
+    ],
+  });
+  const ds = buildDataset(oneFile("prices-historic-walmart.yaml", raw), catalog());
+  const loc = ds.locations[0];
+  assert.equal(loc.name, "Walmart.com");
+  assert.equal(loc.region, "online, Pullman, WA 99163");
+  assert.equal(loc.state, "WA");
+  assert.equal(loc.lat, 46.7);
+  assert.equal(loc.lng, -117.2);
+});
+
+// ---------------------------------------------------------------------------
+// buildDataset — inflation
+// ---------------------------------------------------------------------------
+
+test("buildDataset maps an inflation-only file into the inflation series", () => {
+  const ds = buildDataset(oneFile("prices-historic-inflation-only.yaml", inflationFile()), catalog());
+  assert.equal(ds.locations.length, 0); // inflation is not a location
+  assert.equal(ds.inflation.length, 2);
+  assert.deepEqual(ds.inflation[0], { year: 1985, value: 12.4, source: "BLS model", alsoReported: [12.1, 12.7] });
+  assert.deepEqual(ds.inflation[1], { year: 1990, value: 19.83, source: "in-film total", alsoReported: null });
+  assert.equal(ds.meta.inflationCount, 2);
+});
+
+// ---------------------------------------------------------------------------
+// buildDataset — duplicate location merging
+// ---------------------------------------------------------------------------
+
+test("two files that name the same store merge into one location with two snapshots", () => {
+  // Same store (name + address + type) across two dates -> one location, two snapshots.
+  const raw = {
+    files: [
+      {
+        file: "a.yaml",
+        raw: priceCheckFile({
+          date: "2024-01-01",
+          region: "Bridgeport, CT",
+          stores: [{
+            name: "Walmart",
+            store_type: "national_chain",
+            address: "100 Bridgeport Ave, Bridgeport, CT 06604",
+            latitude: 41.18,
+            longitude: -73.19,
+            prices: { "milk-1gal-whole": { price: 3.5 } },
+            total_9_items: 25,
+            total_9_items_normalized: 24,
+          }],
+        }),
+      },
+      {
+        file: "b.yaml",
+        raw: priceCheckFile({
+          date: "2025-06-01",
+          region: "Fairfield County, CT",
+          stores: [{
+            name: "Walmart",
+            store_type: "national_chain",
+            address: "100 Bridgeport Ave, Bridgeport, CT 06604",
+            latitude: 41.18,
+            longitude: -73.19,
+            prices: { "milk-1gal-whole": { price: 3.9 } },
+            total_9_items: 27,
+            total_9_items_normalized: 26,
+          }],
+        }),
       },
     ],
   };
-  const b = mapLocation(bare, catalog, { strict: true });
-  assert.equal(b.location.id, "06035");
+  const ds = buildDataset(raw, catalog());
+  assert.equal(ds.locations.length, 1);
+  const loc = ds.locations[0];
+  assert.equal(loc.snapshots.length, 2);
+  // Snapshots are ascending by ts.
+  assert.equal(loc.snapshots[0].date, "2024-01-01");
+  assert.equal(loc.snapshots[1].date, "2025-06-01");
+  assert.equal(ds.meta.snapshotCount, 2);
 });
 
 // ---------------------------------------------------------------------------
-// buildDataset — ordering
+// buildDataset — per-item tolerance
 // ---------------------------------------------------------------------------
 
-test("buildDataset: sorts locations by id and snapshots by ts ascending", () => {
-  // buildDataset takes (rawCatalog, rawLocations, opts) where rawLocations is an
-  // array of { file, raw } — the shape loader.js produces.
-  const rawLocations = [
-    {
-      file: "60094.example.yaml",
-      raw: rawLocation({ id: "60094", name: "Winnetka", state: "IL", store: "Grand Food Center" }),
-    },
-    {
-      file: "06035.example.yaml",
-      raw: rawLocation({ id: "06035", name: "West Hartford", state: "CT", store: "Kroger" }),
-    },
-  ];
-  // Give the 60094 location two snapshots in reverse chronological order.
-  rawLocations[0].raw.snapshots = [
-    { date: "2026-11-20", store: "Grand Food Center", currency: "USD", source: "s2", prices: completePrices() },
-    { date: "2026-01-15", store: "Grand Food Center", currency: "USD", source: "s1", prices: completePrices() },
-  ];
+test("an unknown item id is recorded with a null unit (no catalog match)", () => {
+  const raw = priceCheckFile({
+    stores: [{
+      name: "Walmart",
+      store_type: "national_chain",
+      address: "x",
+      latitude: null,
+      longitude: null,
+      prices: { "not-a-real-item": { price: 1.0 } },
+      total_9_items: 1.0,
+      total_9_items_normalized: 1.0,
+    }],
+  });
+  const ds = buildDataset(oneFile("f.yaml", raw), catalog());
+  const item = ds.locations[0].snapshots[0].prices["not-a-real-item"];
+  // The seam records what it sees; an unknown id has no catalog unit.
+  assert.equal(item.price, 1.0);
+  assert.equal(item.unit, null);
+  assert.equal(item.includeInIndex, true); // falls back to the default
+});
 
-  const dataset = buildDataset(RAW_CATALOG, rawLocations, { strict: true });
-
-  // Locations sorted ascending by id: "06035" < "60094". Output locations are flat.
-  assert.deepEqual(dataset.locations.map((l) => l.id), ["06035", "60094"]);
-  // Snapshots for 60094 sorted ascending by ts: Jan before Nov.
-  const winnetka = dataset.locations.find((l) => l.id === "60094");
-  assert.deepEqual(
-    winnetka.snapshots.map((s) => s.date),
-    ["2026-01-15", "2026-11-20"],
-  );
+test("a null price entry is skipped and warned", () => {
+  const raw = priceCheckFile({
+    stores: [{
+      name: "Walmart",
+      store_type: "national_chain",
+      address: "x",
+      latitude: null,
+      longitude: null,
+      prices: { "milk-1gal-whole": null },
+      total_9_items: 0,
+      total_9_items_normalized: 0,
+    }],
+  });
+  const ds = buildDataset(oneFile("f.yaml", raw), catalog());
+  assert.equal(ds.locations[0].snapshots[0].prices["milk-1gal-whole"], undefined);
+  assert.ok(ds.meta.warnings.some((w) => /null price/i.test(w)));
 });
 
 // ---------------------------------------------------------------------------
-// toEpochMs — handles both Date and string
+// buildDataset — meta
 // ---------------------------------------------------------------------------
 
-test("toEpochMs: accepts an ISO string and a Date object", () => {
-  const asString = toEpochMs("2026-01-15");
-  const asDate = toEpochMs(new Date("2026-01-15"));
-  assert.equal(asString, asDate);
-  assert.ok(asString > 0);
+test("buildDataset reports meta counts for a mixed corpus", () => {
+  const raw = {
+    files: [
+      { file: "pc.yaml", raw: priceCheckFile() },
+      { file: "hist.yaml", raw: historicFile() },
+      { file: "inf.yaml", raw: inflationFile() },
+    ],
+  };
+  const ds = buildDataset(raw, catalog());
+  assert.equal(ds.locations.length, 2); // 1 price-check + 1 historic
+  assert.equal(ds.inflation.length, 2);
+  assert.equal(ds.meta.inflationCount, 2);
+  assert.equal(ds.meta.locationCount, 2);
+  assert.equal(ds.meta.files, 3);
+  assert.ok(ds.meta.loadedAt);
 });
 
-test("toEpochMs: returns null for an unparseable date", () => {
-  assert.equal(toEpochMs("not-a-date"), null);
-  assert.equal(toEpochMs(undefined), null);
+// ---------------------------------------------------------------------------
+// buildDataset — partial-date parsing (tested via the snapshot ts/date)
+// ---------------------------------------------------------------------------
+
+test("partial dates parse to the start of their period (UTC)", () => {
+  const raw = {
+    files: [
+      {
+        file: "year.yaml",
+        raw: historicFile({
+          entries: [{ date: "1985", who: "A", store: null, address: "1 A St, Austin, TX 78701", items: {}, total: 10 }],
+        }),
+      },
+      {
+        file: "month.yaml",
+        raw: historicFile({
+          entries: [{ date: "1985-03", who: "B", store: null, address: "2 B St, Austin, TX 78701", items: {}, total: 11 }],
+        }),
+      },
+      {
+        file: "day.yaml",
+        raw: historicFile({
+          entries: [{ date: "1985-03-15", who: "C", store: null, address: "3 C St, Austin, TX 78701", items: {}, total: 12 }],
+        }),
+      },
+    ],
+  };
+  const ds = buildDataset(raw, catalog());
+  const byName = Object.fromEntries(ds.locations.map((l) => [l.name, l.snapshots[0]]));
+  assert.equal(byName.A.date, "1985");
+  assert.equal(byName.A.ts, Date.UTC(1985, 0, 1));
+  assert.equal(byName.B.date, "1985-03");
+  assert.equal(byName.B.ts, Date.UTC(1985, 2, 1));
+  assert.equal(byName.C.date, "1985-03-15");
+  assert.equal(byName.C.ts, Date.UTC(1985, 2, 15));
 });

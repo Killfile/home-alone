@@ -1,0 +1,158 @@
+# Kevin's List - Home Alone grocery basket price check
+# Date: 2026-12-05 (Saturday)
+# Region: Chambers County, AL (first of the 100 median-population counties;
+#   Alabama median county population 34,253; county seat LaFayette, AL)
+# Source: each store's own website / official channel, with that store selected.
+#   Nothing bought.
+# Basket: the 10 items from Kevin McCallister's grocery run in Home Alone (1990).
+#   In-film total was $19.83 after a $1 coupon.
+# Notes: sizes and brands vary by store; substitutions are flagged per item.
+#   Prices are the sale / "Your Price" shown on the site that day, before tax.
+#   A price counts only if the item is available for pickup / in-store at that
+#   store. Shipping-only or marketplace listings are not store prices: the
+#   item is recorded as unpriced with a note (Walmart Saran Wrap was
+#   shipping-only, not used; Glad is the national-brand fallback).
+#   Digital coupons were NOT applied.
+#   Walmart was priced via the Walmart connector for ZIP 36854 (Valley),
+#   fulfilled by delivery from the store serving that ZIP; the Valley
+#   Supercenter (store 733) is the Walmart in that ZIP. Quilted Northern
+#   12 Mega Rolls was shipping-only at this store (delivery not available),
+#   so the national-brand fallback Charmin Ultra Soft 12 Mega Rolls was
+#   used and normalized per sheet.
+#   Piggly Wiggly in LaFayette could not be priced at all: Teague's Piggly
+#   Wiggly has no online price catalog of its own, it is not one of the
+#   thirteen JTM Corporation stores on pigglywiggly.net, and its online
+#   shopping route is Instacart, which is not connected. The Piggly Wiggly
+#   in Lanett (620 Cherry Dr) closed in January 2025, so LaFayette is the
+#   only Piggly Wiggly left in the county.
+#   Dollar General in LaFayette (17409 US-431) was tried as the substitute
+#   second store, but its own site cannot build the basket: no Tropicana
+#   or Simply orange juice in a 46/52 oz bottle, no Stouffer's roast turkey
+#   dinner (only six other Stouffer's single-serve varieties), no Quilted
+#   Northern toilet paper, and Tide Liquid Original 100 oz is listed as
+#   discontinued there. Both failures are recorded in rollout-failures.md.
+# Toy: kept in the file for authenticity, but EXCLUDED from national
+#   comparisons - the substitute toy varies by store and is not nationally
+#   comparable. Filter it out with include_in_index: false (see
+#   excluded_from_index below and the per-store toy entries). The
+#   total_9_items_normalized figure is the comparable index total (see
+#   METHODOLOGY.md section 5 — prices normalized to reference sizes by unit price).
+# Store types: national_chain (same everywhere, easy to pull), regional_chain,
+#   local (independent / single-area shops, harder to pull), online.
+#
+date: 2026-12-05
+region: Chambers County, AL
+currency: USD
+basket: home-alone-1990
+items:
+- milk-1gal-whole
+- tropicana-oj-52oz
+- wonder-bread-white-loaf
+- kraft-mac-cheese-7.25oz
+- stouffers-turkey-dinner
+- tide-liquid
+- quilted-northern-toilet-paper
+- snuggle-dryer-sheets
+- plastic-wrap-roll
+- toy-soldiers
+excluded_from_index:
+- id: toy-soldiers
+  reason: Substitute toy varies by store; not nationally comparable. Kept in the file
+    for authenticity.
+stores:
+- name: Walmart
+  address: 3501 20th Ave, Valley, AL 36854
+  latitude: 32.835312
+  longitude: -85.17884
+  note: Supercenter, store 733 — the Walmart in ZIP 36854. Prices via the
+    Walmart connector for ZIP 36854, fulfilled by delivery from the store
+    serving that ZIP. 9-item total $54.59 (normalized $58.48)
+  prices:
+    milk-1gal-whole:
+      product: Great Value Whole Vitamin D Milk, Gallon, 128 fl oz
+      price: 3.94
+      url: https://www.walmart.com/ip/10450114
+    tropicana-oj-52oz:
+      product: Tropicana Pure Premium 100% Orange Juice Original, No Pulp, No Sugar Added, 46 fl oz
+      price: 3.88
+      normalized_price: 4.39
+      normalized_note: 46 fl oz at $3.88 → $0.0843/fl oz × 52 fl oz = $4.39
+      note: No 52 oz stocked for pickup/delivery
+      url: https://www.walmart.com/ip/5512318310
+    wonder-bread-white-loaf:
+      product: Wonder Bread Classic White Sandwich Bread, Sliced White Bread, 20 oz Loaf, Shelf-Stable
+      price: 2.47
+      url: https://www.walmart.com/ip/37858875
+    kraft-mac-cheese-7.25oz:
+      product: Kraft Mac and Cheese, 1 Box, for Easy Dinner or Dinner Sides, Original Flavor, No Artificial Flavors, Preservatives or Dyes, 7.25 oz
+      price: 1.24
+      url: https://www.walmart.com/ip/10295756
+    stouffers-turkey-dinner:
+      product: Stouffer's Roast Turkey, Single Serve Frozen Meal, Frozen Turkey Dinner, 9.625 oz (frozen)
+      price: 3.47
+      url: https://www.walmart.com/ip/10804761
+    tide-liquid:
+      product: Tide Laundry Detergent Liquid with 6X Boosted Cleaning Power, Original Scent, 100 fl oz, 80 Loads
+      price: 15.94
+      url: https://www.walmart.com/ip/5926769723
+    quilted-northern-toilet-paper:
+      product: Charmin Ultra Soft Toilet Paper, 12 Mega Rolls, 2-Ply Bath Tissue
+      price: 14.97
+      normalized_price: 18.35
+      normalized_note: 12 Mega Rolls at $14.97, 208 sheets per roll (2,496 sheets) → $0.0060/sheet × 3,060 sheets = $18.35
+      note: National-brand fallback — Quilted Northern 12 Mega Rolls was
+        shipping-only at this store (delivery not available), so Charmin
+        Ultra Soft was used per BASKET_SPEC.md
+      url: https://www.walmart.com/ip/17077816413
+    snuggle-dryer-sheets:
+      product: Snuggle Blue Sparkle Cuddle Up Fresh Dryer Sheets, 120 Count
+      price: 4.96
+      url: https://www.walmart.com/ip/13908607
+    plastic-wrap-roll:
+      product: Glad Cling'N Seal Food Wrap, 200 sq ft Roll
+      price: 3.72
+      note: National-brand fallback — Saran Cling Plus returned only
+        shipping-only marketplace listings, nothing for pickup or
+        delivery, so the Glad fallback was used per BASKET_SPEC.md
+      url: https://www.walmart.com/ip/12442826
+    toy-soldiers:
+      product: Hot Wheels 1:64 Scale Basic Toy Car or Truck (1 Car, Styles and Colors May Vary)
+      price: 1.28
+      include_in_index: false
+      note: Substitute — Green Army Men listings were shipping-only
+        marketplace items, none available for pickup or delivery; the
+        Hot Wheels basic car is the cheapest low-cost plastic toy for a kid
+      url: https://www.walmart.com/ip/34253677
+  total_9_items: 54.59
+  total_10_items: 55.87
+  total_9_items_normalized: 58.48
+  total_10_items_normalized: 59.76
+  store_type: national_chain
+  source: Walmart (connector, ZIP 36854)
+  source_url: https://www.walmart.com
+- name: Piggly Wiggly
+  address: 337 9th Ave SW, LaFayette, AL 36862
+  latitude: 32.883216
+  longitude: -85.40726
+  note: NOT PRICED — Teague's Piggly Wiggly, the county-seat grocer. It has
+    no online price catalog of its own. It is not one of the thirteen JTM
+    Corporation stores on pigglywiggly.net (Columbus, Phenix City, Opelika,
+    Eufaula, LaGrange, Thomaston only), and its only web presence is the
+    corporate listing and the weekly ad circular, which covers ad items
+    only, not the basket. Its online shopping route is Instacart, and the
+    Instacart connector is not connected. No LaFayette-store price could be
+    verified, so nothing was recorded. A retry with a connected Instacart
+    account or a live browser may succeed.
+  prices: {}
+  total_9_items: null
+  total_10_items: null
+  total_9_items_normalized: null
+  total_10_items_normalized: null
+  store_type: regional_chain
+  source: Piggly Wiggly (pigglywiggly.com listing; JTM site) - not priced (no online prices; see note)
+  source_url: https://www.pigglywiggly.com/
+totals:
+  cheapest_9_items: Walmart — $54.59 (Piggly Wiggly not priced)
+  cheapest_9_items_normalized: Walmart — $58.48 (Piggly Wiggly not priced)
+  with_toy_substitute: Walmart — $55.87
+  with_toy_substitute_normalized: Walmart — $59.76

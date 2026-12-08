@@ -1,0 +1,209 @@
+# Kevin's List - Home Alone grocery basket price check
+# Date: 2026-12-05 (Saturday)
+# Region: Cecil County, MD
+# Source: each store's own website / official channel, with that store selected.
+#   Nothing bought.
+# Basket: the 10 items from Kevin McCallister's grocery run in Home Alone (1990).
+#   In-film total was $19.83 after a $1 coupon.
+# Notes: sizes and brands vary by store; substitutions are flagged per item.
+#   Prices are the sale / "Your Price" shown on the site that day, before tax.
+#   A price counts only if the item is available for pickup / in-store at that
+#   store. Shipping-only or marketplace listings are not store prices: the
+#   item is recorded as unpriced with a note (Walmart Saran Wrap was
+#   shipping-only, not used; Glad is the national-brand fallback).
+#   Digital coupons were NOT applied.
+#   Walmart was priced via the Walmart connector for ZIP 21921, fulfilled
+#   by delivery from the Elkton Supercenter (store 1860).
+#   Food Lion prices were read from foodlion.com product pages by text
+#   fetch; the fetched copy shows the listed price and InStock status but
+#   does not show which store is selected, so the Food Lion prices below
+#   could not be confirmed as pinned to the 1001 E Pulaski Hwy store — see
+#   the Food Lion store note. They are recorded with that caveat, not
+#   presented as confirmed store-pinned prices.
+# Toy: kept in the file for authenticity, but EXCLUDED from national
+#   comparisons - the substitute toy varies by store and is not nationally
+#   comparable. Filter it out with include_in_index: false (see
+#   excluded_from_index below and the per-store toy entries). The
+#   total_9_items_normalized figure is the comparable index total (see
+#   METHODOLOGY.md section 5 — prices normalized to reference sizes by unit price).
+# Store types: national_chain (same everywhere, easy to pull), regional_chain,
+#   local (independent / single-area shops, harder to pull), online.
+#
+date: 2026-12-05
+region: Cecil County, MD
+currency: USD
+basket: home-alone-1990
+items:
+- milk-1gal-whole
+- tropicana-oj-52oz
+- wonder-bread-white-loaf
+- kraft-mac-cheese-7.25oz
+- stouffers-turkey-dinner
+- tide-liquid
+- quilted-northern-toilet-paper
+- snuggle-dryer-sheets
+- plastic-wrap-roll
+- toy-soldiers
+excluded_from_index:
+- id: toy-soldiers
+  reason: Substitute toy varies by store; not nationally comparable. Kept in the file
+    for authenticity.
+stores:
+- name: Walmart
+  address: 1000 E Pulaski Hwy, Elkton, MD 21921
+  latitude: 39.603478
+  longitude: -75.792748
+  note: Supercenter (Elkton, store 1860). Prices via the Walmart connector
+    for ZIP 21921, fulfilled by delivery from this store. 9-item total
+    $52.63 (normalized $53.14)
+  prices:
+    milk-1gal-whole:
+      product: Great Value Whole Vitamin D Milk, Gallon, 128 fl oz
+      price: 3.27
+      url: https://www.walmart.com/ip/10450114
+    tropicana-oj-52oz:
+      product: Tropicana Pure Premium 100% Orange Juice Original, No Pulp, No Sugar Added, 46 fl oz
+      price: 3.88
+      was: 4.34
+      normalized_price: 4.39
+      normalized_note: 46 fl oz at $3.88 → $0.0843/fl oz × 52 fl oz = $4.39
+      note: No 52 oz stocked for pickup/delivery
+      url: https://www.walmart.com/ip/5512318310
+    wonder-bread-white-loaf:
+      product: Wonder Bread Classic White Sandwich Bread, Sliced White Bread, 20 oz Loaf, Shelf-Stable
+      price: 2.47
+      url: https://www.walmart.com/ip/37858875
+    kraft-mac-cheese-7.25oz:
+      product: Kraft Mac and Cheese, 1 Box, for Easy Dinner or Dinner Sides, Original Flavor, No Artificial Flavors, Preservatives or Dyes, 7.25 oz
+      price: 1.24
+      url: https://www.walmart.com/ip/10295756
+    stouffers-turkey-dinner:
+      product: Stouffer's Roast Turkey, Single Serve Frozen Meal, Frozen Turkey Dinner, 9.625 oz (frozen)
+      price: 3.47
+      url: https://www.walmart.com/ip/10804761
+    tide-liquid:
+      product: Tide Laundry Detergent Liquid with 6X Boosted Cleaning Power, Original Scent, 100 fl oz, 80 Loads
+      price: 15.94
+      url: https://www.walmart.com/ip/5926769723
+    quilted-northern-toilet-paper:
+      product: Quilted Northern Ultra Soft & Strong 2-Ply Toilet Paper, 12 Mega Rolls, 255 Sheets Per Roll
+      price: 13.68
+      note: 255 sheets per roll × 12 rolls = 3,060 sheets, the reference size,
+        so no normalization is needed
+      url: https://www.walmart.com/ip/19253819216
+    snuggle-dryer-sheets:
+      product: Snuggle Blue Sparkle Cuddle Up Fresh Dryer Sheets, 120 Count
+      price: 4.96
+      url: https://www.walmart.com/ip/13908607
+    plastic-wrap-roll:
+      product: Glad Cling'N Seal Food Wrap, 200 sq ft Roll
+      price: 3.72
+      note: National-brand fallback — Saran Cling Plus returned only
+        shipping-only marketplace listings, nothing for pickup or delivery,
+        so the Glad fallback was used per BASKET_SPEC.md
+      url: https://www.walmart.com/ip/12442826
+    toy-soldiers:
+      product: Hot Wheels 1:64 Scale Basic Toy Car or Truck (1 Car, Styles and Colors May Vary)
+      price: 1.28
+      include_in_index: false
+      note: Substitute — Green Army Men listings were shipping-only
+        marketplace items, none available for pickup or delivery; the
+        Hot Wheels basic car is the cheapest low-cost plastic toy for a kid
+      url: https://www.walmart.com/ip/34253677
+  total_9_items: 52.63
+  total_10_items: 53.91
+  total_9_items_normalized: 53.14
+  total_10_items_normalized: 54.42
+  store_type: national_chain
+  source: Walmart (connector, ZIP 21921)
+  source_url: https://www.walmart.com
+- name: Food Lion
+  address: 1001 E Pulaski Hwy, Elkton, MD 21921
+  latitude: 39.603718
+  longitude: -75.798231
+  note: Food Lion (Elkton Crossing, store 01558). Prices read from
+    foodlion.com product pages by text fetch; the fetched copy shows the
+    listed price and InStock status but does not show which store is
+    selected, so these prices could not be confirmed as pinned to the
+    1001 E Pulaski Hwy store — recorded with that caveat, not presented as
+    confirmed store-pinned prices. Milk and Kraft prices are from fresh
+    Dec 5 fetches; an earlier Dec 3 crawl showed milk at $4.09 and Kraft
+    on sale at $1.29, so the Kraft sale appears to have ended. 9-item
+    total $56.41 (normalized $59.20)
+  prices:
+    milk-1gal-whole:
+      product: Food Lion Vitamin D Whole Milk, 1 gallon
+      price: 4.29
+      url: https://foodlion.com/product/food-lion-vitamin-d-whole-milk-1-gallon/296420
+    tropicana-oj-52oz:
+      product: Tropicana Pure Premium No Pulp 100% Orange Juice, 46 oz btl
+      price: 3.49
+      was: 4.79
+      normalized_price: 3.95
+      normalized_note: 46 fl oz at $3.49 → $0.0759/fl oz × 52 fl oz = $3.95
+      note: No 52 oz stocked
+      url: https://foodlion.com/product/tropicana-pure-premium-no-pulp-100-orange-juice-46-oz-btl/366047
+    wonder-bread-white-loaf:
+      product: Wonder Classic White Bread Sliced, 20 oz pkg
+      price: 2.99
+      url: https://foodlion.com/groceries/product/wonder-classic-white-bread-sliced-20-oz-pkg/35923
+    kraft-mac-cheese-7.25oz:
+      product: Kraft Original Flavor Mac & Cheese Dinner, 7.25 oz box
+      price: 1.59
+      note: A Dec 3 crawl of this page showed the box on sale at $1.29
+        (was $1.59); the fresh Dec 5 fetch shows $1.59, so the sale has
+        ended
+      url: https://foodlion.com/product/kraft-mac-cheese-dinner-original-7.25-oz-box/1858
+    stouffers-turkey-dinner:
+      product: Stouffer's Roast Turkey 18g Protein Frozen Meal, 9.62 oz box
+      price: 3.49
+      note: 9.62 oz box — the reference size is 9.625 oz, so the normalized
+        price is the same $3.49
+      url: https://foodlion.com/groceries/product/stouffers-roast-turkey-18g-protein-frozen-meal-9-62-oz-box/18145
+    tide-liquid:
+      product: Tide Original Scent Liquid Laundry Detergent, 100 oz btl
+      price: 16.99
+      was: 19.99
+      url: https://foodlion.com/product/tide-original-scent-liquid-laundry-detergent-100-oz-btl/361750
+    quilted-northern-toilet-paper:
+      product: Quilted Northern Ultra Plush Mega Roll 3-Ply Toilet Paper Unscented, 12 Mega Rolls
+      price: 14.99
+      normalized_price: 15.17
+      normalized_note: 3,024 sheets at $14.99 → $0.0050/sheet × 3,060 sheets = $15.17
+      note: Sheet count derived from the listing details — 12 mega rolls
+        equals 48 regular rolls, and a regular roll has 63 sheets, so
+        48 × 63 = 3,024 sheets, slightly under the 3,060-sheet reference
+      url: https://foodlion.com/groceries/product/quilted-northern-ultra-plush-mega-roll-3-ply-toilet-paper-unscented-12ct-323-sq-ft/222403
+    snuggle-dryer-sheets:
+      product: Snuggle Blue Sparkle Fabric Softener Dryer Sheets with Fresh Release, 80 ct box
+      price: 4.29
+      normalized_price: 6.44
+      normalized_note: 80 ct at $4.29 → $0.0536/sheet × 120 sheets = $6.44
+      note: No 120 ct stocked; the 80 ct is the closest stocked size
+      url: https://foodlion.com/groceries/product/snuggle-blue-sparkle-fabric-softener-dryer-sheets-with-fresh-release-80-ct-box/59940
+    plastic-wrap-roll:
+      product: Glad Cling'n Seal Clear Food Wrap, 200 sq ft
+      price: 4.29
+      note: National-brand fallback — no Saran Wrap product was found on
+        foodlion.com, so the Glad fallback was used per BASKET_SPEC.md
+      url: https://foodlion.com/groceries/product/glad-clingn-seal-clear-food-wrap-200-sq-ft/554
+    toy-soldiers:
+      product: Banzai Aqua Dive Sea Pals Ages 5+, 3 ct pkg
+      price: 3.99
+      include_in_index: false
+      note: Substitute — no toy soldiers or Hot Wheels in Food Lion's online
+        Toys & Games aisle; the Banzai dive toys are the cheapest low-cost
+        plastic toy for a kid in that aisle
+      url: https://foodlion.com/groceries/product/banzai-aqua-dive-sea-pals-ages-5-3-ct-pkg/324564
+  total_9_items: 56.41
+  total_10_items: 60.40
+  total_9_items_normalized: 59.20
+  total_10_items_normalized: 63.19
+  store_type: regional_chain
+  source: Food Lion website
+  source_url: https://foodlion.com/
+totals:
+  cheapest_9_items: Walmart Elkton — $52.63 (vs Food Lion Elkton — $56.41)
+  cheapest_9_items_normalized: Walmart Elkton — $53.14 (vs Food Lion Elkton — $59.20)
+  with_toy_substitute: Walmart — $53.91 (vs Food Lion — $60.40)
+  with_toy_substitute_normalized: Walmart — $54.42 (vs Food Lion — $63.19)

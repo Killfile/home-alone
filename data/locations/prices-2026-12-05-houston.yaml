@@ -1,0 +1,181 @@
+# Kevin's List - Home Alone grocery basket price check
+# Date: 2026-12-05 (Saturday)
+# Region: Houston-The Woodlands-Sugar Land, TX
+# Source: each store's own website, with that store selected. Nothing bought.
+# Basket: the 10 items from Kevin McCallister's grocery run in Home Alone (1990).
+#   In-film total was $19.83 after a $1 coupon.
+# Notes: sizes and brands vary by store; substitutions are flagged per item.
+#   Prices are the sale / "Your Price" shown on the site that day, before tax.
+# Saran Wrap could NOT be priced at either store (Walmart: shipping-only,
+#   H-E-B: not stocked), so Glad Cling'N Seal 200 sq ft is used as the
+#   national-brand fallback for the wrap slot at both stores, per
+#   BASKET_SPEC.md. All 9 index items are now priced.
+# Toy: kept in the file for authenticity, but EXCLUDED from national
+#   comparisons - the substitute toy varies by store and is not nationally
+#   comparable. Filter it out with include_in_index: false (see
+#   excluded_from_index below and the per-store toy entries).
+# Store types: national_chain (same everywhere, easy to pull), regional_chain,
+#   local (independent / single-area shops, harder to pull), online.
+#
+date: 2026-12-05
+region: Houston-The Woodlands-Sugar Land, TX
+currency: USD
+basket: home-alone-1990
+items:
+- milk-1gal-whole
+- tropicana-oj-52oz
+- wonder-bread-white-loaf
+- kraft-mac-cheese-7.25oz
+- stouffers-turkey-dinner
+- tide-liquid
+- quilted-northern-toilet-paper
+- snuggle-dryer-sheets
+- plastic-wrap-roll
+- toy-soldiers
+excluded_from_index:
+- id: toy-soldiers
+  reason: Substitute toy varies by store; not nationally comparable. Kept in the file
+    for authenticity.
+stores:
+- name: Walmart
+  address: 2700 S Kirkwood Rd, Houston, TX 77077
+  latitude: 29.732948
+  longitude: -95.5915974
+  note: Supercenter; store selected as "Houston Kirkwood Rd Supercenter" for
+    Pickup. 9-item total $53.13 (normalized $53.59)
+  prices:
+    milk-1gal-whole:
+      product: Great Value Whole Vitamin D Milk, Gallon
+      price: 2.82
+      url: https://www.walmart.com/ip/Great-Value-Whole-Vitamin-D-Milk-Gallon-Plastic-Jug-128-Fl-Oz/10450114
+    tropicana-oj-52oz:
+      product: Tropicana Pure Premium 100% Orange Juice, Original, No Pulp, 46 fl oz
+      price: 3.88
+      was: 4.34
+      normalized_price: 4.39
+      normalized_note: 46 fl oz at $3.88 → $0.0843/fl oz × 52 fl oz = $4.39
+      note: Rollback. No 52 oz Tropicana in pickup results; 46 oz used
+      url: https://www.walmart.com/ip/Tropicana-Pure-Premium-100-Orange-Juice-Original-No-Pulp-nbsp-No-Sugar-Added-46-Fl-oz-Bottle/5512318310
+    wonder-bread-white-loaf:
+      product: Wonder Bread Classic White Sandwich Bread, 20 oz loaf
+      price: 2.47
+      url: https://www.walmart.com/ip/Wonder-Bread-Classic-White-Sandwich-Bread-Sliced-White-Bread-20-oz-Loaf-Shelf-Stable/37858875
+    kraft-mac-cheese-7.25oz:
+      product: Kraft Mac and Cheese, Thick 'n Creamy, 7.25 oz
+      price: 1.18
+      note: Single Original-flavor 7.25 oz box not stocked for pickup; Thick 'n
+        Creamy used
+      url: https://www.walmart.com/ip/Kraft-Mac-and-Cheese-1-Box-for-Easy-Dinner-or-Dinner-Sides-Thick-n-Creamy-No-Artificial-Flavors-Preservatives-or-Dyes-7-25-oz/10295742
+    stouffers-turkey-dinner:
+      product: Stouffer's Roast Turkey, Single Serve Frozen Meal, 9.625 oz
+      price: 3.47
+      url: https://www.walmart.com/search?q=Stouffer%27s+turkey+dinner+frozen&facet=fulfillment_method%3APickup
+    tide-liquid:
+      product: Tide Liquid Laundry Detergent, Original, 125 fl oz, 100 loads
+      price: 19.94
+      normalized_price: 15.95
+      normalized_note: 125 fl oz at $19.94 → $0.1595/fl oz × 100 fl oz = $15.95
+      url: https://www.walmart.com/search?q=Tide+liquid+laundry+detergent&facet=fulfillment_method%3APickup
+    quilted-northern-toilet-paper:
+      product: Quilted Northern Ultra Soft & Strong, 2-Ply, 12 Mega Rolls, 255 sheets/roll
+      price: 13.68
+      url: https://www.walmart.com/search?q=Quilted+Northern+toilet+paper+12+mega+rolls&facet=fulfillment_method%3APickup
+    snuggle-dryer-sheets:
+      product: Snuggle Fabric Softener Dryer Sheets, Blue Sparkle, 40 ct
+      price: 1.97
+      normalized_price: 5.91
+      normalized_note: 40 sheets at $1.97 → $0.0493/sheet × 120 sheets = $5.91
+      url: https://www.walmart.com/search?q=Snuggle+dryer+sheets&facet=fulfillment_method%3APickup
+    plastic-wrap-roll:
+      product: Glad Cling'N Seal Food Wrap, 200 sq ft Roll
+      price: 3.72
+      note: National-brand fallback — Saran Cling Plus 200 sq ft was $8.41
+        shipping-only, not available for pickup; Glad is the accepted
+        fallback per BASKET_SPEC.md
+      url: https://www.walmart.com/ip/Glad-Cling-N-Seal-Plastic-Food-Wrap-200-sq-ft-Roll/12442826
+    toy-soldiers:
+      product: Adventure Force Mini Military Vehicles with Lights and Sounds, 3 Pack
+      price: 12.98
+      include_in_index: false
+      note: Substitute — Green Army Men not stocked for pickup
+      url: https://www.walmart.com/search?q=green+army+men+toy+soldiers&facet=fulfillment_method%3APickup
+  total_9_items: 53.13
+  total_10_items: 66.11
+  total_9_items_normalized: 53.59
+  total_10_items_normalized: 66.57
+  store_type: national_chain
+  source: Walmart website
+  source_url: https://www.walmart.com
+- name: H-E-B
+  address: 9710 Katy Freeway, Houston, TX 77055-6209
+  latitude: 29.787678
+  longitude: -95.53242
+  note: Bunker Hill H-E-B, Village Plaza at Bunker Hill. 9-item total $55.78
+    (normalized $54.19)
+  prices:
+    milk-1gal-whole:
+      product: H-E-B Whole Milk, 1 gal
+      price: 3.72
+      url: https://www.heb.com/search?q=whole+milk+1+gallon
+    tropicana-oj-52oz:
+      product: Tropicana No Pulp Pure Premium Orange 100% Juice, 46 oz
+      price: 3.88
+      normalized_price: 4.39
+      normalized_note: 46 fl oz at $3.88 → $0.0843/fl oz × 52 fl oz = $4.39
+      note: No 52 oz Tropicana stocked; 46 oz used
+      url: https://www.heb.com/search?q=Tropicana+orange+juice+52+oz
+    wonder-bread-white-loaf:
+      product: Wonder Classic White Sliced Bread, 20 oz
+      price: 2.47
+      url: https://www.heb.com/search?q=Wonder+Bread+white+bread
+    kraft-mac-cheese-7.25oz:
+      product: Kraft Original Flavor Macaroni and Cheese Dinner, 7.25 oz
+      price: 1.18
+      url: https://www.heb.com/search?q=Kraft+Macaroni+%26+Cheese+7.25+oz
+    stouffers-turkey-dinner:
+      product: Stouffer's Roast Turkey Single Serve Frozen Meal, 9.625 oz
+      price: 3.47
+      url: https://www.heb.com/search?q=Stouffer%27s+turkey+dinner+frozen
+    tide-liquid:
+      product: Tide Laundry Detergent Liquid, 100 Loads, Original Scent, 125 oz
+      price: 19.94
+      normalized_price: 15.95
+      normalized_note: 125 fl oz at $19.94 → $0.1595/fl oz × 100 fl oz = $15.95
+      url: https://www.heb.com/search?q=Tide+liquid+laundry+detergent
+    quilted-northern-toilet-paper:
+      product: Quilted Northern Ultra Soft & Strong Toilet Paper, 12 Mega Rolls
+      price: 13.68
+      note: Sheet count not recorded, so this price is not normalized (see
+        METHODOLOGY.md section 5)
+      url: https://www.heb.com/search?q=Quilted+Northern+toilet+paper+12+mega+rolls
+    snuggle-dryer-sheets:
+      product: Snuggle Fabric Softener Dryer Sheets, Blue Sparkle, 80 ct
+      price: 3.77
+      normalized_price: 5.66
+      normalized_note: 80 sheets at $3.77 → $0.0471/sheet × 120 sheets = $5.66
+      note: No 40 ct Snuggle at H-E-B; 80 ct is the smallest size stocked
+      url: https://www.heb.com/search?q=Snuggle+dryer+sheets
+    plastic-wrap-roll:
+      product: Glad Cling'N Seal Food Plastic Wrap, 1 ct, 200 sq ft
+      price: 3.67
+      note: National-brand fallback — Saran not stocked at this store; Glad is
+        the accepted fallback per BASKET_SPEC.md
+      url: https://www.heb.com/product-detail/glad-cling-n-seal-food-plastic-wrap-1-ct/27521
+    toy-soldiers:
+      product: Soldier Force Chinook Helicopter Playset, 100 pc
+      price: 12.00
+      include_in_index: false
+      note: Substitute — Green Army Men not stocked
+      url: https://www.heb.com/search?q=green+army+men+toy+soldiers
+  total_9_items: 55.78
+  total_10_items: 67.78
+  total_9_items_normalized: 54.19
+  total_10_items_normalized: 66.19
+  store_type: regional_chain
+  source: H-E-B website
+  source_url: https://www.heb.com
+totals:
+  cheapest_9_items: Walmart Kirkwood Rd — $53.13 (vs H-E-B Bunker Hill — $55.78)
+  cheapest_9_items_normalized: Walmart Kirkwood Rd — $53.59 (vs H-E-B Bunker Hill — $54.19)
+  with_toy_substitute: Walmart — $66.11 (vs H-E-B — $67.78)
+  with_toy_substitute_normalized: Walmart — $66.57 (vs H-E-B — $66.19)

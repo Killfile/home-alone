@@ -1,0 +1,166 @@
+# Kevin's List - Home Alone grocery basket price check
+# Date: 2026-12-05 (Saturday)
+# Region: Cleveland, OH
+# Source: each store's own website / official channel, with that store selected.
+#   Nothing bought.
+# Basket: the 10 items from Kevin McCallister's grocery run in Home Alone (1990).
+#   In-film total was $19.83 after a $1 coupon.
+# Notes: sizes and brands vary by store; substitutions are flagged per item.
+#   Prices are the sale / "Your Price" shown on the site that day, before tax.
+#   A price counts only if the item is available for pickup / in-store at that
+#   store. Shipping-only or marketplace listings are not store prices: the
+#   item is recorded as unpriced with a note (Walmart Saran Wrap was
+#   shipping-only, not used; Glad is the national-brand fallback. Green Army
+#   Men were shipping-only marketplace listings too, so the Hot Wheels basic
+#   car is the toy substitute, as in San Francisco and Pittsburgh).
+#   Digital coupons were NOT applied.
+#   Walmart was priced via the Walmart connector for ZIP 44109; Walmart's
+#   own assistant confirmed the store serving that ZIP is the Steelyard
+#   Supercenter, 3400 Steelyard Dr (store 4285), which offers curbside and
+#   in-store pickup, so the connector prices are that store's prices. All
+#   ten items showed DELIVERY from the store today and IN_STOCK.
+#   Giant Eagle could NOT be priced: gianteagle.com is a JavaScript app
+#   whose product pages return only the app shell ("no results found") for
+#   the W 117th St store (store 230) in a text fetch, on the first fetch and
+#   on a retry (milk, Stouffer's turkey), and two further product-page
+#   fetches (Kraft Mac & Cheese, Wonder Bread) returned no extractable
+#   content at all. Search-engine cached copies show prices, but for other
+#   Giant Eagle stores (Barberton, Tallmadge, Canfield, Franklin, Stow),
+#   not the W 117th St store, so they cannot be used as W 117th St prices
+#   (the one cached copy that did render for store 230 was an unrelated
+#   snack mix, not a basket item). Heinen's (900 Euclid Ave, downtown
+#   Cleveland) was checked as the alternative local store: its shop
+#   (shop.heinens.com) prices vary by store id and the downtown store's
+#   id is not identifiable from its public pages, so no Heinen's price
+#   could be pinned to the downtown store either. Instacart is not
+#   connected. Retry with a live browser selecting the W 117th St store.
+# Toy: kept in the file for authenticity, but EXCLUDED from national
+#   comparisons - the substitute toy varies by store and is not nationally
+#   comparable. Filter it out with include_in_index: false (see
+#   excluded_from_index below and the per-store toy entries). The
+#   total_9_items_normalized figure is the comparable index total (see
+#   METHODOLOGY.md section 5 — prices normalized to reference sizes by unit price).
+# Store types: national_chain (same everywhere, easy to pull), regional_chain,
+#   local (independent / single-area shops, harder to pull), online.
+#
+date: 2026-12-05
+region: Cleveland, OH
+currency: USD
+basket: home-alone-1990
+items:
+- milk-1gal-whole
+- tropicana-oj-52oz
+- wonder-bread-white-loaf
+- kraft-mac-cheese-7.25oz
+- stouffers-turkey-dinner
+- tide-liquid
+- quilted-northern-toilet-paper
+- snuggle-dryer-sheets
+- plastic-wrap-roll
+- toy-soldiers
+excluded_from_index:
+- id: toy-soldiers
+  reason: Substitute toy varies by store; not nationally comparable. Kept in the file
+    for authenticity.
+stores:
+- name: Walmart
+  address: 3400 Steelyard Dr, Cleveland, OH 44109
+  latitude: 41.46153
+  longitude: -81.692874
+  note: Supercenter (Steelyard — the nearest Walmart to downtown Cleveland;
+    Walmart's own assistant confirms it serves ZIP 44109 and offers
+    curbside and in-store pickup, 6 AM-10 PM daily). Prices via the Walmart
+    connector for ZIP 44109. 9-item total $52.73 (normalized $53.24)
+  prices:
+    milk-1gal-whole:
+      product: Great Value Whole Vitamin D Milk, Gallon, 128 fl oz
+      price: 3.37
+      url: https://www.walmart.com/ip/10450114
+    tropicana-oj-52oz:
+      product: Tropicana Pure Premium 100% Orange Juice Original, No Pulp, No Sugar Added, 46 fl oz
+      price: 3.88
+      normalized_price: 4.39
+      normalized_note: 46 fl oz at $3.88 → $0.0843/fl oz × 52 fl oz = $4.39
+      note: No 52 oz stocked for pickup/delivery
+      url: https://www.walmart.com/ip/5512318310
+    wonder-bread-white-loaf:
+      product: Wonder Bread Classic White Sandwich Bread, Sliced White Bread, 20 oz Loaf, Shelf-Stable
+      price: 2.47
+      url: https://www.walmart.com/ip/37858875
+    kraft-mac-cheese-7.25oz:
+      product: Kraft Mac and Cheese, 1 Box, for Easy Dinner or Dinner Sides, Original Flavor, No Artificial Flavors, Preservatives or Dyes, 7.25 oz
+      price: 1.24
+      url: https://www.walmart.com/ip/10295756
+    stouffers-turkey-dinner:
+      product: Stouffer's Roast Turkey, Single Serve Frozen Meal, Frozen Turkey Dinner, 9.625 oz (frozen)
+      price: 3.47
+      url: https://www.walmart.com/ip/10804761
+    tide-liquid:
+      product: Tide Laundry Detergent Liquid with 6X Boosted Cleaning Power, Original Scent, 100 fl oz, 80 Loads
+      price: 15.94
+      url: https://www.walmart.com/ip/5926769723
+    quilted-northern-toilet-paper:
+      product: Quilted Northern Ultra Soft & Strong 2-Ply Toilet Paper, 12 Mega Rolls, 255 Sheets Per Roll
+      price: 13.68
+      note: 255 sheets per roll × 12 rolls = 3,060 sheets, the reference size,
+        so no normalization is needed
+      url: https://www.walmart.com/ip/19253819216
+    snuggle-dryer-sheets:
+      product: Snuggle Blue Sparkle Cuddle Up Fresh Dryer Sheets, 120 Count
+      price: 4.96
+      url: https://www.walmart.com/ip/13908607
+    plastic-wrap-roll:
+      product: Glad Cling'N Seal Food Wrap, 200 sq ft Roll
+      price: 3.72
+      note: National-brand fallback — Saran Cling Plus returned only
+        shipping-only listings (single roll $6.68), nothing for pickup or
+        delivery, so the Glad fallback was used per BASKET_SPEC.md
+      url: https://www.walmart.com/ip/12442826
+    toy-soldiers:
+      product: Hot Wheels 1:64 Scale Basic Toy Car or Truck (1 Car, Styles and Colors May Vary)
+      price: 1.24
+      include_in_index: false
+      note: Substitute — Green Army Men listings were shipping-only
+        marketplace items, none available for pickup or delivery; the
+        Hot Wheels basic car is the cheapest low-cost plastic toy for a kid
+      url: https://www.walmart.com/ip/34253677
+  total_9_items: 52.73
+  total_10_items: 53.97
+  total_9_items_normalized: 53.24
+  total_10_items_normalized: 54.48
+  store_type: national_chain
+  source: Walmart (connector, ZIP 44109)
+  source_url: https://www.walmart.com
+- name: Giant Eagle
+  address: 3050 W 117th St, Cleveland, OH 44111
+  latitude: 41.468885
+  longitude: -81.771502
+  note: NOT PRICED — 117Th & I90 Giant Eagle (store 230). gianteagle.com is
+    a JavaScript app whose product pages return only the app shell ("no
+    results found") for this store in a text fetch, on the first fetch and
+    on a retry (milk, Stouffer's turkey), and two further product-page
+    fetches (Kraft Mac & Cheese, Wonder Bread) returned no extractable
+    content at all. Search-engine cached copies show prices, but for other
+    Giant Eagle stores (Barberton, Tallmadge, Canfield, Franklin, Stow),
+    not the W 117th St store, so they cannot be used as W 117th St prices.
+    The one cached copy that did render for store 230 was an unrelated
+    snack mix (Market District Sweet & Spicy Snack Mix, $6.49), not a
+    basket item. Heinen's (900 Euclid Ave, downtown Cleveland) was checked
+    as the alternative local store — its shop at shop.heinens.com prices
+    vary by store id and the downtown store's id is not identifiable from
+    its public pages, so no Heinen's price could be pinned to the downtown
+    store either. Instacart is not connected. Retry with a live browser
+    selecting the W 117th St store.
+  prices: {}
+  total_9_items: null
+  total_10_items: null
+  total_9_items_normalized: null
+  total_10_items_normalized: null
+  store_type: regional_chain
+  source: Giant Eagle website - product pages not readable, not priced
+  source_url: https://www.gianteagle.com/stores/230
+totals:
+  cheapest_9_items: Walmart Steelyard — $52.73 (Giant Eagle not priced)
+  cheapest_9_items_normalized: Walmart Steelyard — $53.24 (Giant Eagle not priced)
+  with_toy_substitute: Walmart — $53.97
+  with_toy_substitute_normalized: Walmart — $54.48

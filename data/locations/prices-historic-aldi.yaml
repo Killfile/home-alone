@@ -1,0 +1,96 @@
+# Kevin's List - Historic pricings of the Home Alone basket
+# Split from prices-historic.yaml on 2026-12-05: one file per store.
+# These are OTHER people's pricings, collected for the time axis. They are NOT
+# like-for-like with Kevin's List price checks: baskets vary by store, brand,
+# size and coupon, tax is sometimes included and sometimes not.
+# The toy is flagged include_in_index: false wherever it appears, per the
+# basket spec - kept for authenticity, excluded from national comparisons.
+# Aldi, chain-level (no specific store named in any entry).
+
+date_compiled: 2026-12-05
+basket: home-alone-1990
+currency: USD
+store: Aldi
+entries:
+- date: 2023-12
+  who: Allrecipes (via The Takeout)
+  source: The Takeout
+  source_url: https://www.thetakeout.com/2055627/how-much-kevin-home-alone-grocery-run-cost-2025/
+  store: Aldi
+  address: null
+  latitude: null
+  longitude: null
+  store_type: national_chain
+  total: 33.94
+  total_note: null
+  items: null
+  note: Secondhand only - the Allrecipes original was not independently opened. Only $0.70 above Aldi
+    Reviewer's $33.24, so it may be the same underlying Aldi pricing reported differently; do not treat
+    as fully independent.
+  verification: secondhand
+- date: '2023-12-21'
+  who: Joshua, Aldi Reviewer
+  source: Aldi Reviewer
+  source_url: https://www.aldireviewer.com/how-much-would-kevins-grocery-trip-from-home-alone-cost-at-aldi/
+  store: Aldi
+  address: Midwest
+  latitude: null
+  longitude: null
+  store_type: national_chain
+  total: 30.96
+  total_note: Stated subtotal; $33.24 with tax
+  items:
+    milk-1gal-whole:
+      product: Milk
+      price: 2.02
+    tropicana-oj-52oz:
+      product: Tropicana OJ, 52 oz
+      price: 3.29
+    wonder-bread-white-loaf:
+      product: Whole Grain White bread
+      price: 1.99
+    kraft-mac-cheese-7.25oz:
+      product: Park Street Deli refrigerated mac & cheese
+      price: 4.99
+      note: No frozen mac
+    stouffers-turkey-dinner:
+      product: Fremont Fish Market Fish and Chips
+      price: 4.99
+      note: TV-dinner substitute
+    tide-liquid:
+      product: Tandil detergent
+      price: 7.49
+      note: 50c off that day
+    quilted-northern-toilet-paper:
+      product: Willow Essential 1000 toilet paper, 4-pack
+      price: 2.99
+    snuggle-dryer-sheets:
+      product: Tandil dryer sheets
+      price: 2.29
+    plastic-wrap-roll:
+      product: Boulder wrap
+      price: 1.95
+    toy-soldiers:
+      product: Pack of plastic bugs (Dollar General)
+      price: 1.0
+      include_in_index: false
+      note: Toy substitute
+  note: In-person, all private label. Arithmetic flag - listed Aldi items sum to $32.00 ($33.00 incl.
+    the $1 toy), $2.04 above the stated subtotals, so one listed price or the subtotal is misstated in
+    the source.
+  verification: live
+- date: '2025'
+  who: Allrecipes / The Takeout
+  source: The Takeout
+  source_url: https://www.thetakeout.com/2055627/how-much-kevin-home-alone-grocery-run-cost-2025/
+  store: Aldi
+  address: null
+  latitude: null
+  longitude: null
+  store_type: national_chain
+  total: 39.0
+  total_note: null
+  items: null
+  note: '''Two years later, the same list costs $39'' - no per-item list, and it is unclear who re-priced
+    it (Allrecipes re-price or Takeout estimate). Treat as unattributed.'
+  verification: secondhand

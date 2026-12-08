@@ -1,0 +1,29 @@
+# Kevin's List - Historic pricings of the Home Alone basket
+# Split from prices-historic.yaml on 2026-12-05: one file per store.
+# These are OTHER people's pricings, collected for the time axis. They are NOT
+# like-for-like with Kevin's List price checks: baskets vary by store, brand,
+# size and coupon, tax is sometimes included and sometimes not.
+# The toy is flagged include_in_index: false wherever it appears, per the
+# basket spec - kept for authenticity, excluded from national comparisons.
+# Personal Finance Club, Dec 2023 - composite of Target and Walmart online
+# prices; not attributable to a single store, so it gets its own file.
+
+date_compiled: 2026-12-05
+basket: home-alone-1990
+currency: USD
+store: Target / Walmart (online, composite)
+entries:
+- date: '2023-12-26'
+  who: Personal Finance Club (Vivi & Shane)
+  source: Personal Finance Club
+  source_url: https://personalfinanceclub.com/how-much-we-spend-staying-home-alone/
+  store: Target / Walmart (online)
+  address: null
+  latitude: null
+  longitude: null
+  total: 54.0
+  total_note: Approximate
+  items: null
+  note: No breakdown; notes the Chicago reporter found $72.
+  verification: live
+  store_type: online

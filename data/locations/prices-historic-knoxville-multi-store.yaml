@@ -1,0 +1,31 @@
+# Kevin's List - Historic pricings of the Home Alone basket
+# Split from prices-historic.yaml on 2026-12-05: one file per store.
+# These are OTHER people's pricings, collected for the time axis. They are NOT
+# like-for-like with Kevin's List price checks: baskets vary by store, brand,
+# size and coupon, tax is sometimes included and sometimes not.
+# The toy is flagged include_in_index: false wherever it appears, per the
+# basket spec - kept for authenticity, excluded from national comparisons.
+# Knoxville News Sentinel, Dec 2024 - one article pricing three stores
+# (Walmart $53.57; Food City $55.93; Kroger $55.93) in Knoxville, TN;
+# kept together because the source reports them as one comparison.
+
+date_compiled: 2026-12-05
+basket: home-alone-1990
+currency: USD
+store: Walmart / Food City / Kroger, Knoxville, TN
+entries:
+- date: '2025-12-24'
+  who: Knoxville News Sentinel (Allison Kiehl)
+  source: Knoxville News Sentinel
+  source_url: https://www.knoxnews.com/story/money/2025/12/24/home-alone-kevin-mccallister-grocery-store-haul-cost-2025/87884365007/
+  store: Walmart / Food City / Kroger, Knoxville, TN
+  address: Knoxville, TN
+  latitude: null
+  longitude: null
+  total: 53.57
+  total_note: Walmart $53.57; Food City $55.93; Kroger $55.93
+  items: null
+  note: Full per-store table in the source. Wrappit! became Glad Cling'NSeal; frozen Kraft mac became
+    Stouffer's; army figurines $8.81 imputed to Food City/Kroger (not sold there).
+  verification: live
+  store_type: national_chain

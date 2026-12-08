@@ -1,0 +1,213 @@
+# Kevin's List - Home Alone grocery basket price check
+# Date: 2026-12-05 (Saturday)
+# Region: Akron, OH
+# Source: each store's own website / official channel, with that store selected.
+#   Nothing bought.
+# Basket: the 10 items from Kevin McCallister's grocery run in Home Alone (1990).
+#   In-film total was $19.83 after a $1 coupon.
+# Notes: sizes and brands vary by store; substitutions are flagged per item.
+#   Prices are the sale / "Your Price" shown on the site that day, before tax.
+#   A price counts only if the item is available for pickup / in-store at that
+#   store. Shipping-only or marketplace listings are not store prices: the
+#   item is recorded as unpriced with a note (Walmart Saran Wrap was
+#   shipping-only, not used; Glad is the national-brand fallback).
+#   Digital coupons were NOT applied.
+# Toy: kept in the file for authenticity, but EXCLUDED from national
+#   comparisons - the substitute toy varies by store and is not nationally
+#   comparable. Filter it out with include_in_index: false (see
+#   excluded_from_index below and the per-store toy entries). The
+#   total_9_items_normalized figure is the comparable index total (see
+#   METHODOLOGY.md section 5 — prices normalized to reference sizes by unit price).
+# Store types: national_chain (same everywhere, easy to pull), regional_chain,
+#   local (independent / single-area shops, harder to pull), online.
+#
+date: 2026-12-05
+region: Akron, OH
+currency: USD
+basket: home-alone-1990
+items:
+- milk-1gal-whole
+- tropicana-oj-52oz
+- wonder-bread-white-loaf
+- kraft-mac-cheese-7.25oz
+- stouffers-turkey-dinner
+- tide-liquid
+- quilted-northern-toilet-paper
+- snuggle-dryer-sheets
+- plastic-wrap-roll
+- toy-soldiers
+excluded_from_index:
+- id: toy-soldiers
+  reason: Substitute toy varies by store; not nationally comparable. Kept in the file
+    for authenticity.
+stores:
+- name: Walmart
+  address: 2887 S Arlington Rd, Akron, OH 44312
+  latitude: 40.992554
+  longitude: -81.489733
+  note: Supercenter store 1911 (Arlington Rd) — the Walmart in Akron proper.
+    Prices via the Walmart connector for ZIP 44312, fulfilled by delivery
+    from this store; the Kraft price was confirmed in the connector as
+    delivery from the store to Akron 44312. 9-item total $52.74 (normalized $53.25)
+  prices:
+    milk-1gal-whole:
+      product: Great Value Whole Vitamin D Milk, Gallon, 128 fl oz
+      price: 3.38
+      url: https://www.walmart.com/ip/10450114
+    tropicana-oj-52oz:
+      product: Tropicana Pure Premium 100% Orange Juice Original, No Pulp, No Sugar Added, 46 fl oz
+      price: 3.88
+      normalized_price: 4.39
+      normalized_note: 46 fl oz at $3.88 → $0.0843/fl oz × 52 fl oz = $4.39
+      note: No 52 oz stocked for pickup/delivery
+      url: https://www.walmart.com/ip/5512318310
+    wonder-bread-white-loaf:
+      product: Wonder Bread Classic White Sandwich Bread, Sliced White Bread, 20 oz Loaf, Shelf-Stable
+      price: 2.47
+      url: https://www.walmart.com/ip/37858875
+    kraft-mac-cheese-7.25oz:
+      product: Kraft Mac and Cheese, 1 Box, for Easy Dinner or Dinner Sides, Original Flavor, No Artificial Flavors, Preservatives or Dyes, 7.25 oz
+      price: 1.24
+      url: https://www.walmart.com/ip/10295756
+    stouffers-turkey-dinner:
+      product: Stouffer's Roast Turkey, Single Serve Frozen Meal, Frozen Turkey Dinner, 9.625 oz (frozen)
+      price: 3.47
+      url: https://www.walmart.com/ip/10804761
+    tide-liquid:
+      product: Tide Laundry Detergent Liquid with 6X Boosted Cleaning Power, Original Scent, 100 fl oz, 80 Loads
+      price: 15.94
+      url: https://www.walmart.com/ip/5926769723
+    quilted-northern-toilet-paper:
+      product: Quilted Northern Ultra Soft & Strong 2-Ply Toilet Paper, 12 Mega Rolls, 255 Sheets Per Roll
+      price: 13.68
+      url: https://www.walmart.com/ip/19253819216
+    snuggle-dryer-sheets:
+      product: Snuggle Blue Sparkle Cuddle Up Fresh Dryer Sheets, 120 Count
+      price: 4.96
+      url: https://www.walmart.com/ip/13908607
+    plastic-wrap-roll:
+      product: Glad Cling'N Seal Food Wrap, 200 sq ft Roll
+      price: 3.72
+      note: National-brand fallback — Saran Cling Plus returned only
+        shipping-only listings (single roll $6.68), nothing for pickup or
+        delivery, so the Glad fallback was used per BASKET_SPEC.md
+      url: https://www.walmart.com/ip/12442826
+    toy-soldiers:
+      product: Hot Wheels 1:64 Scale Basic Toy Car or Truck (1 Car, Styles and Colors May Vary)
+      price: 1.28
+      include_in_index: false
+      note: Substitute — Green Army Men listings were shipping-only
+        marketplace items, none available for pickup or delivery; the
+        Hot Wheels basic car is the cheapest low-cost plastic toy for a kid
+      url: https://www.walmart.com/ip/34253677
+  total_9_items: 52.74
+  total_10_items: 54.02
+  total_9_items_normalized: 53.25
+  total_10_items_normalized: 54.53
+  store_type: national_chain
+  source: Walmart (connector, ZIP 44312)
+  source_url: https://www.walmart.com
+- name: Acme Fresh Market
+  address: 1835 W Market St, Akron, OH 44313
+  latitude: 41.11294
+  longitude: -81.57403
+  note: Acme Fresh Market store 1 (W Market St, Wallhaven) — the Akron local,
+    a Northeast Ohio regional chain. Prices read from Acme's own Order Acme
+    site (acmestores.com) today; Acme states its app prices are the same as
+    in-store. The text fetch could not confirm the prices are pinned to this
+    specific store rather than chain-wide, so they are recorded with that
+    caveat, following the Safeway/Fry's precedent. 9-item total $72.61
+    (normalized $74.67)
+  prices:
+    milk-1gal-whole:
+      product: Borden Milk, Vitamin D, 1 gal
+      price: 5.49
+      note: Borden is the national-brand whole milk stocked at the store
+      url: https://www.acmestores.com/product/00815473010322/borden-milk-vitamin-d
+    tropicana-oj-52oz:
+      product: Tropicana Pure Premium No Pulp Orange Juice, 46 fl oz
+      price: 3.99
+      was: 4.99
+      normalized_price: 4.51
+      normalized_note: 46 fl oz at $3.99 → $0.0867/fl oz × 52 fl oz = $4.51
+      note: No 52 oz Tropicana stocked; the 52 oz orange juice on the shelf
+        was Florida's Natural, so the 46 oz Tropicana is used and normalized.
+        Sale price valid 12/3/2026 - 12/9/2026
+      url: https://www.acmestores.com/product/00048500205723/tropicana-pure-premium-no-pulp-orange-juice
+    wonder-bread-white-loaf:
+      product: Wonder Classic White Calcium Fortified Enriched Bread, 20 oz
+      price: 2.59
+      was: 3.99
+      note: Acme lists this UPC as "Wonder RTOP 20 OZ"; the product details
+        confirm it is Wonder Classic White calcium-fortified enriched bread.
+        Price is the one shown in the Dec 5 search results; the product page
+        crawl from Dec 2 showed the prior $2.50 sale, which ended 12/2/2026
+      url: https://www.acmestores.com/product/00072250011372/wonder-rtop-20-oz
+    kraft-mac-cheese-7.25oz:
+      product: Kraft Original Flavor Mac & Cheese, 7.25 oz
+      price: 1.39
+      was: 1.79
+      note: Sale price valid 12/3/2026 - 4/7/2027
+      url: https://www.acmestores.com/product/00021000658831/kraft-original-flavor-mac-cheese
+    stouffers-turkey-dinner:
+      product: Stouffer's Roast Turkey, 9.6 oz
+      price: 3.99
+      was: 4.19
+      normalized_price: 4.00
+      normalized_note: 9.6 oz at $3.99 → $0.4156/oz × 9.625 oz = $4.00
+      note: Sale price valid 10/22/2026 - 12/30/2026
+      url: https://www.acmestores.com/product/00013800101723/stouffers-roast-turkey
+    tide-liquid:
+      product: Tide Free & Gentle Detergent, 105 fl oz
+      price: 22.99
+      normalized_price: 21.90
+      normalized_note: 105 fl oz at $22.99 → $0.2190/fl oz × 100 fl oz = $21.90
+      note: No 100 oz stocked; the 105 oz is the closest stocked size
+      url: https://www.acmestores.com/product/00030772121412/tide-free-gentle-detergent
+    quilted-northern-toilet-paper:
+      product: Quilted Northern Ultra Plush 3-Ply Unscented Mega Rolls Bathroom Tissue, 12 Mega Rolls
+      price: 22.99
+      normalized_price: 23.26
+      normalized_note: 12 mega rolls = 48 regular rolls × 63 sheets = 3,024 sheets; $22.99 → $0.0076/sheet × 3,060 sheets = $23.26
+      note: Ultra Plush 3-ply variant; sheet count derived from the listing
+        (12 mega = 48 regular, regular roll 63 sheets)
+      url: https://www.acmestores.com/product/00042000875967/quilted-northern-ultra-plush-3-ply-unscented
+    snuggle-dryer-sheets:
+      product: Snuggle Blue Sparkle Dryer Sheets, 80 ct
+      price: 4.69
+      was: 6.99
+      normalized_price: 7.04
+      normalized_note: 80 ct at $4.69 → $0.0586/sheet × 120 sheets = $7.04
+      note: No 120 ct stocked; the 80 ct is the closest stocked size. Acme
+        lists it as "Snuggie" (its own data typo; the details reference
+        snuggle.com). Price is the one shown in the Dec 5 search results;
+        the product page crawl from Dec 2 showed the same $4.69
+      url: https://www.acmestores.com/product/00072613451111/snuggie-blue-sparkle-dryer-sheets
+    plastic-wrap-roll:
+      product: Glad Cling 'n Seal Clear 200 Sq Ft Food Wrap
+      price: 4.49
+      note: National-brand fallback — a "saran cling plus" search returned no
+        Saran product at the store (only Glad Press 'n Seal and wine), so the
+        Glad fallback was used per BASKET_SPEC.md
+      url: https://www.acmestores.com/product/00012587000205/glad-cling-n-seal-clear-200-sq-ft-food-wrap
+    toy-soldiers:
+      product: Hot Wheels Art Cars Rocket Oil Special Toy
+      price: 1.50
+      was: 1.98
+      include_in_index: false
+      note: Substitute — no toy soldiers stocked at the store; the Hot Wheels
+        car is the cheapest low-cost plastic toy for a kid (ages 3+).
+        Sale price valid 9/24/2026 - 12/30/2026
+      url: https://www.acmestores.com/product/00027084120134/hot-wheels-art-cars-rocket-oil-special-toy
+  total_9_items: 72.61
+  total_10_items: 74.11
+  total_9_items_normalized: 74.67
+  total_10_items_normalized: 76.17
+  store_type: regional_chain
+  source: Acme Fresh Market website (Order Acme)
+  source_url: https://www.acmestores.com/
+totals:
+  cheapest_9_items: Walmart Akron — $52.74 (vs Acme Fresh Market — $72.61)
+  cheapest_9_items_normalized: Walmart Akron — $53.25 (vs Acme Fresh Market — $74.67)
+  with_toy_substitute: Walmart — $54.02 (vs Acme — $74.11)
+  with_toy_substitute_normalized: Walmart — $54.53 (vs Acme — $76.17)

@@ -1,0 +1,171 @@
+# Kevin's List - Home Alone grocery basket price check
+# Date: 2026-12-05 (Saturday)
+# Region: Clay County, NE (county seat Clay Center)
+# Source: each store's own website / official channel, with that store selected.
+#   Nothing bought.
+# Basket: the 10 items from Kevin McCallister's grocery run in Home Alone (1990).
+#   In-film total was $19.83 after a $1 coupon.
+# Notes: sizes and brands vary by store; substitutions are flagged per item.
+#   Prices are the sale / "Your Price" shown on the site that day, before tax.
+#   A price counts only if the item is available for pickup / in-store at that
+#   store. Shipping-only or marketplace listings are not store prices: the
+#   item is recorded as unpriced with a note (Walmart Saran Wrap was
+#   shipping-only, not used; Glad is the national-brand fallback).
+#   Digital coupons were NOT applied.
+#   There is NO Walmart in Clay County, NE. The Walmart connector for
+#   ZIP 68933 (Clay Center) fulfills from the Hastings Supercenter, about
+#   25 miles east in Adams County. The Walmart entry below is therefore an
+#   OUT-OF-COUNTY reference store, clearly flagged, not a Clay County store.
+#   The in-county local store, Brown's Grocery Store in Sutton, could not be
+#   priced. Its website is a JavaScript app that renders only a loading
+#   shell in a text fetch, with no per-item prices reachable, and no
+#   Instacart storefront for it was found. Dollar General in Clay Center was
+#   tried as the substitute: its product pages show site-default prices not
+#   pinned to the Clay Center store, so it was left unpriced too. Per the
+#   no-bot-defeat rule neither was worked around. See the store notes and
+#   rollout-failures.md.
+# Toy: kept in the file for authenticity, but EXCLUDED from national
+#   comparisons - the substitute toy varies by store and is not nationally
+#   comparable. Filter it out with include_in_index: false (see
+#   excluded_from_index below and the per-store toy entries). The
+#   total_9_items_normalized figure is the comparable index total (see
+#   METHODOLOGY.md section 5 — prices normalized to reference sizes by unit price).
+# Store types: national_chain (same everywhere, easy to pull), regional_chain,
+#   local (independent / single-area shops, harder to pull), online.
+#
+date: 2026-12-05
+region: Clay County, NE
+currency: USD
+basket: home-alone-1990
+items:
+- milk-1gal-whole
+- tropicana-oj-52oz
+- wonder-bread-white-loaf
+- kraft-mac-cheese-7.25oz
+- stouffers-turkey-dinner
+- tide-liquid
+- quilted-northern-toilet-paper
+- snuggle-dryer-sheets
+- plastic-wrap-roll
+- toy-soldiers
+excluded_from_index:
+- id: toy-soldiers
+  reason: Substitute toy varies by store; not nationally comparable. Kept in the file
+    for authenticity.
+stores:
+- name: Walmart
+  address: 3803 Osborne Dr W, Hastings, NE 68901
+  latitude: 40.624108
+  longitude: -98.385879
+  note: OUT-OF-COUNTY REFERENCE — there is no Walmart in Clay County, NE.
+    The Walmart connector for ZIP 68933 (Clay Center) fulfills from this
+    Hastings Supercenter, about 25 miles east in Adams County. Do not
+    present this as a Clay County store. 9-item total $53.23 (normalized $53.74)
+  prices:
+    milk-1gal-whole:
+      product: Great Value Whole Vitamin D Milk, Gallon, 128 fl oz
+      price: 3.52
+      url: https://www.walmart.com/ip/10450114
+    tropicana-oj-52oz:
+      product: Tropicana Pure Premium 100% Orange Juice Original, No Pulp, No Sugar Added, 46 fl oz
+      price: 3.88
+      was: 4.34
+      normalized_price: 4.39
+      normalized_note: 46 fl oz at $3.88 → $0.0843/fl oz × 52 fl oz = $4.39
+      note: No 52 oz stocked for delivery
+      url: https://www.walmart.com/ip/5512318310
+    wonder-bread-white-loaf:
+      product: Sara Lee Classic Bread, 20 oz
+      price: 2.82
+      note: National-brand fallback — the Wonder Bread 20 oz loaf was out of
+        stock for delivery from the Hastings store for ZIP 68933, so Sara Lee
+        Classic White 20 oz was used per BASKET_SPEC.md
+      url: https://www.walmart.com/ip/10533915
+    kraft-mac-cheese-7.25oz:
+      product: Kraft Mac and Cheese, 1 Box, for Easy Dinner or Dinner Sides, Original Flavor, No Artificial Flavors, Preservatives or Dyes, 7.25 oz
+      price: 1.24
+      url: https://www.walmart.com/ip/10295756
+    stouffers-turkey-dinner:
+      product: Stouffer's Roast Turkey, Single Serve Frozen Meal, Frozen Turkey Dinner, 9.625 oz (frozen)
+      price: 3.47
+      url: https://www.walmart.com/ip/10804761
+    tide-liquid:
+      product: Tide Laundry Detergent Liquid with 6X Boosted Cleaning Power, Original Scent, 100 fl oz, 80 Loads
+      price: 15.94
+      url: https://www.walmart.com/ip/5926769723
+    quilted-northern-toilet-paper:
+      product: Quilted Northern Ultra Soft & Strong 2-Ply Toilet Paper, 12 Mega Rolls, 255 Sheets Per Roll
+      price: 13.68
+      url: https://www.walmart.com/ip/19253819216
+    snuggle-dryer-sheets:
+      product: Snuggle Blue Sparkle Cuddle Up Fresh Dryer Sheets, 120 Count
+      price: 4.96
+      url: https://www.walmart.com/ip/13908607
+    plastic-wrap-roll:
+      product: Glad Cling'N Seal Food Wrap, 200 sq ft Roll
+      price: 3.72
+      note: National-brand fallback — Saran Cling Plus returned only a
+        shipping-only marketplace listing (single roll $6.68), nothing for
+        delivery from the store, so the Glad fallback was used per
+        BASKET_SPEC.md
+      url: https://www.walmart.com/ip/12442826
+    toy-soldiers:
+      product: Hot Wheels 1:64 Scale Basic Toy Car or Truck (1 Car, Styles and Colors May Vary)
+      price: 1.28
+      include_in_index: false
+      note: Substitute — Green Army Men listings were shipping-only
+        marketplace items, none available for delivery from the store; the
+        Hot Wheels basic car is the cheapest low-cost plastic toy for a kid
+      url: https://www.walmart.com/ip/34253677
+  total_9_items: 53.23
+  total_10_items: 54.51
+  total_9_items_normalized: 53.74
+  total_10_items_normalized: 55.02
+  store_type: national_chain
+  source: Walmart (connector, ZIP 68933, fulfilled from Hastings, NE)
+  source_url: https://www.walmart.com
+- name: Brown's Grocery Store
+  address: 125 S Saunders Ave, Sutton, NE 68979
+  latitude: 40.605693
+  longitude: -97.8596
+  note: NOT PRICED — Brown's Thrift Store is the locally owned hometown
+    grocery store in Sutton and the only full grocery store in Clay County
+    (Clay Center itself has no full grocery store). Its website is a
+    JavaScript app that renders only a loading shell in a text fetch, with
+    no per-item prices reachable, and no Instacart storefront for the store
+    was found. Per the project rules the store was not worked around. A
+    retry with a live browser or a connected Instacart account selecting
+    this store may succeed.
+  prices: {}
+  total_9_items: null
+  total_10_items: null
+  total_9_items_normalized: null
+  total_10_items_normalized: null
+  store_type: local
+  source: Brown's Grocery Store website (JavaScript app, no prices readable in text fetch, not priced)
+  source_url: https://brownsgrocerystore.com/
+- name: Dollar General
+  address: 700 N Center St, Clay Center, NE 68933
+  latitude: 40.52852
+  longitude: -98.050862
+  note: NOT PRICED — tried as the substitute after Brown's could not be
+    priced. Dollar General product pages show site-default prices that are
+    not pinned to the Clay Center store, and the one product page checked
+    (whole milk, half gallon) showed a default price with OutOfStock
+    availability and no store selection. No store-pinned per-item prices
+    were reachable by text fetch, so the store was left unpriced rather
+    than priced from unpinned defaults. A retry with a live browser or
+    the Dollar General app selecting this store may succeed.
+  prices: {}
+  total_9_items: null
+  total_10_items: null
+  total_9_items_normalized: null
+  total_10_items_normalized: null
+  store_type: national_chain
+  source: Dollar General website (site-default prices, not pinned to the Clay Center store, not priced)
+  source_url: https://www.dollargeneral.com/store-directory/ne/clay-center/17752
+totals:
+  cheapest_9_items: Walmart Hastings, NE (out-of-county reference) — $53.23 (Brown's Sutton and Dollar General Clay Center not priced)
+  cheapest_9_items_normalized: Walmart Hastings, NE (out-of-county reference) — $53.74 (Brown's Sutton and Dollar General Clay Center not priced)
+  with_toy_substitute: Walmart — $54.51 (Brown's Sutton and Dollar General Clay Center not priced)
+  with_toy_substitute_normalized: Walmart — $55.02 (Brown's Sutton and Dollar General Clay Center not priced)

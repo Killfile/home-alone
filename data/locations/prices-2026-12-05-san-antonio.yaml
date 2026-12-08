@@ -1,0 +1,199 @@
+# Kevin's List - Home Alone grocery basket price check
+# Date: 2026-12-05 (Saturday)
+# Region: San Antonio-New Braunfels, TX
+# Source: each store's own website / official channel, with that store selected.
+#   Nothing bought.
+# Basket: the 10 items from Kevin McCallister's grocery run in Home Alone (1990).
+#   In-film total was $19.83 after a $1 coupon.
+# Notes: sizes and brands vary by store; substitutions are flagged per item.
+#   Prices are the sale / "Your Price" shown on the site that day, before tax.
+#   A price counts only if the item is available for pickup / in-store at that
+#   store. Shipping-only or marketplace listings are not store prices: the
+#   item is recorded as unpriced with a note (Walmart Saran Wrap was
+#   shipping-only, not used; Glad is the national-brand fallback).
+#   Digital coupons were NOT applied.
+# Toy: kept in the file for authenticity, but EXCLUDED from national
+#   comparisons - the substitute toy varies by store and is not nationally
+#   comparable. Filter it out with include_in_index: false (see
+#   excluded_from_index below and the per-store toy entries). The
+#   total_9_items_normalized figure is the comparable index total (see
+#   METHODOLOGY.md section 5 — prices normalized to reference sizes by unit price).
+# Store types: national_chain (same everywhere, easy to pull), regional_chain,
+#   local (independent / single-area shops, harder to pull), online.
+#
+date: 2026-12-05
+region: San Antonio-New Braunfels, TX
+currency: USD
+basket: home-alone-1990
+items:
+- milk-1gal-whole
+- tropicana-oj-52oz
+- wonder-bread-white-loaf
+- kraft-mac-cheese-7.25oz
+- stouffers-turkey-dinner
+- tide-liquid
+- quilted-northern-toilet-paper
+- snuggle-dryer-sheets
+- plastic-wrap-roll
+- toy-soldiers
+excluded_from_index:
+- id: toy-soldiers
+  reason: Substitute toy varies by store; not nationally comparable. Kept in the file
+    for authenticity.
+stores:
+- name: Walmart
+  address: 11210 Potranco Rd, San Antonio, TX 78253
+  latitude: 29.43366
+  longitude: -98.71382
+  note: Potranco Rd Supercenter (store 3888) — the nearest Walmart to ZIP 78245
+    (2.85 mi; the Military Dr W Supercenter store 2239 in 78245 is 6.49 mi away).
+    Prices via the Walmart connector for ZIP 78245, which serves the nearest
+    store; store selection could not be confirmed in a live browser on this
+    run, so the store pin rests on the connector's ZIP-based serving plus
+    Sparky's confirmation that Potranco Rd is the closer store. 9-item total
+    $53.50 (normalized $54.01)
+  prices:
+    milk-1gal-whole:
+      product: Great Value Whole Vitamin D Milk, Gallon, 128 fl oz
+      price: 4.14
+      url: https://www.walmart.com/ip/10450114
+    tropicana-oj-52oz:
+      product: Tropicana Pure Premium 100% Orange Juice Original, No Pulp, No Sugar Added, 46 fl oz
+      price: 3.88
+      was: 4.34
+      normalized_price: 4.39
+      normalized_note: 46 fl oz at $3.88 → $0.0843/fl oz × 52 fl oz = $4.39
+      note: No 52 oz stocked
+      url: https://www.walmart.com/ip/5512318310
+    wonder-bread-white-loaf:
+      product: Wonder Bread Classic White Sandwich Bread, Sliced White Bread, 20 oz Loaf, Shelf-Stable
+      price: 2.47
+      url: https://www.walmart.com/ip/37858875
+    kraft-mac-cheese-7.25oz:
+      product: Kraft Mac and Cheese, 1 Box, for Easy Dinner or Dinner Sides, Original Flavor, No Artificial Flavors, Preservatives or Dyes, 7.25 oz
+      price: 1.24
+      url: https://www.walmart.com/ip/10295756
+    stouffers-turkey-dinner:
+      product: Stouffer's Roast Turkey, Single Serve Frozen Meal, Frozen Turkey Dinner, 9.625 oz (frozen)
+      price: 3.47
+      url: https://www.walmart.com/ip/10804761
+    tide-liquid:
+      product: Tide Laundry Detergent Liquid with 6X Boosted Cleaning Power, Original Scent, 100 fl oz, 80 Loads
+      price: 15.94
+      url: https://www.walmart.com/ip/5926769723
+    quilted-northern-toilet-paper:
+      product: Quilted Northern Ultra Soft & Strong 2-Ply Toilet Paper, 12 Mega Rolls, 255 Sheets Per Roll
+      price: 13.68
+      note: 255 sheets per roll × 12 rolls = 3,060 sheets, the reference size,
+        so no normalization is needed
+      url: https://www.walmart.com/ip/19253819216
+    snuggle-dryer-sheets:
+      product: Snuggle Blue Sparkle Cuddle Up Fresh Dryer Sheets, 120 Count
+      price: 4.96
+      url: https://www.walmart.com/ip/13908607
+    plastic-wrap-roll:
+      product: Glad Cling'N Seal Food Wrap, 200 sq ft Roll
+      price: 3.72
+      note: National-brand fallback — Saran Cling Plus returned only
+        shipping-only listings (single roll $6.68), nothing for pickup or
+        delivery, so the Glad fallback was used per BASKET_SPEC.md
+      url: https://www.walmart.com/ip/12442826
+    toy-soldiers:
+      product: Hot Wheels 1:64 Scale Basic Toy Car or Truck (1 Car, Styles and Colors May Vary)
+      price: 1.28
+      include_in_index: false
+      note: Substitute — Green Army Men listings were shipping-only
+        marketplace items, none available for pickup or delivery; the
+        Hot Wheels basic car is the cheapest low-cost plastic toy for a kid
+      url: https://www.walmart.com/ip/34253677
+  total_9_items: 53.50
+  total_10_items: 54.78
+  total_9_items_normalized: 54.01
+  total_10_items_normalized: 55.29
+  store_type: national_chain
+  source: Walmart (connector, ZIP 78245)
+  source_url: https://www.walmart.com
+- name: H-E-B
+  address: 1600 S New Braunfels Ave, San Antonio, TX 78210
+  latitude: 29.40373
+  longitude: -98.46108
+  note: H-E-B (New Braunfels Ave, Denver Heights). Prices read from heb.com
+    search and product pages via text fetch; the store could not be selected
+    in a live browser on this run, so these prices are heb.com's default-store
+    prices and are not confirmed as pinned to this store — recorded with that
+    caveat. 9-item total $56.30 (normalized $54.71)
+  prices:
+    milk-1gal-whole:
+      product: H-E-B Whole Milk, 1 gal
+      price: 4.18
+      url: https://www.heb.com/product-detail/h-e-b-whole-milk-1-gal/314130
+    tropicana-oj-52oz:
+      product: Tropicana No Pulp Pure Premium Orange 100% Juice, 46 oz
+      price: 3.88
+      normalized_price: 4.39
+      normalized_note: 46 fl oz at $3.88 → $0.0843/fl oz × 52 fl oz = $4.39
+      note: No 52 oz stocked; the 46 oz is the closest stocked Tropicana
+      url: https://www.heb.com/product-detail/tropicana-no-pulp-pure-premium-orange-100-juice-46-oz/12316016
+    wonder-bread-white-loaf:
+      product: Wonder Classic White Sliced Bread, 20 oz
+      price: 2.47
+      url: https://www.heb.com/search?q=Wonder+Bread+white+bread
+    kraft-mac-cheese-7.25oz:
+      product: Kraft Original Flavor Macaroni and Cheese Dinner, 7.25 oz
+      price: 1.24
+      url: https://www.heb.com/product-detail/kraft-original-flavor-macaroni-and-cheese-dinner-7-25-oz/81462
+    stouffers-turkey-dinner:
+      product: Stouffer's Roast Turkey Single Serve Frozen Meal, 9.625 oz
+      price: 3.47
+      url: https://www.heb.com/product-detail/stouffer-s-roast-turkey-single-serve-frozen-meal-9-625-oz/1632226
+    tide-liquid:
+      product: Tide Laundry Detergent Liquid, 100 Loads, Original Scent, 125 oz
+      price: 19.94
+      normalized_price: 15.95
+      normalized_note: 125 fl oz at $19.94 → $0.1595/fl oz × 100 fl oz = $15.95
+      note: No 100 oz Original stocked; the 125 oz is the closest stocked
+        Original (a 107 oz scented variant was closer in size but a different
+        scent). A digital-coupon badge appeared on the listing; the coupon was
+        NOT applied — $19.94 is the shelf price
+      url: https://www.heb.com/product-detail/tide-laundry-detergent-liquid-100-loads-original-scent-125-oz/6320082
+    quilted-northern-toilet-paper:
+      product: Quilted Northern Ultra Soft & Strong Toilet Paper, 12 Mega Rolls, 255 Sheets Per Roll
+      price: 13.68
+      note: 255 sheets per roll × 12 rolls = 3,060 sheets, the reference size,
+        so no normalization is needed (sheet count confirmed on the product
+        detail page)
+      url: https://www.heb.com/product-detail/quilted-northern-ultra-soft-strong-toilet-paper-12-mega-rolls/3811537
+    snuggle-dryer-sheets:
+      product: Snuggle Fabric Softener Dryer Sheets, Blue Sparkle, 80 ct
+      price: 3.77
+      normalized_price: 5.66
+      normalized_note: 80 sheets at $3.77 → $0.0471/sheet × 120 sheets = $5.66
+      note: No 120 ct stocked; the 80 ct is the closest stocked size
+      url: https://www.heb.com/product-detail/snuggle-fabric-softener-dryer-sheets-blue-sparkle-80-ct/1647665
+    plastic-wrap-roll:
+      product: Glad Cling'N Seal Food Plastic Wrap, 1 ct, 200 sq ft
+      price: 3.67
+      note: National-brand fallback — a "Saran plastic wrap" search returned
+        no Saran product at the store, so the Glad fallback was used per
+        BASKET_SPEC.md
+      url: https://www.heb.com/product-detail/glad-cling-n-seal-food-plastic-wrap-1-ct/27521
+    toy-soldiers:
+      product: Transformers Tiny Turbo Changers Mini Action Figures Surprise Blind Pack, Each
+      price: 3.98
+      include_in_index: false
+      note: Substitute — Green Army Men not stocked; the cheapest low-cost
+        plastic toy in the search results (Soldier Force playsets ran
+        $7.00–$15.00)
+      url: https://www.heb.com/product-detail/transformers-tiny-turbo-changers-mini-action-figures-surprise-blind-pack/15902014
+  total_9_items: 56.30
+  total_10_items: 60.28
+  total_9_items_normalized: 54.71
+  total_10_items_normalized: 58.69
+  store_type: regional_chain
+  source: H-E-B website
+  source_url: https://www.heb.com
+totals:
+  cheapest_9_items: Walmart Potranco Rd — $53.50 (vs H-E-B New Braunfels Ave — $56.30)
+  cheapest_9_items_normalized: Walmart Potranco Rd — $54.01 (vs H-E-B New Braunfels Ave — $54.71)
+  with_toy_substitute: Walmart — $54.78 (vs H-E-B — $60.28)
+  with_toy_substitute_normalized: Walmart — $55.29 (vs H-E-B — $58.69)

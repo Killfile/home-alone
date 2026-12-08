@@ -61,7 +61,6 @@ if (invokedDirectly) {
     console.log(`\n  Home Alone — grocery cost map`);
     console.log(`  http://localhost:${config.port}`);
     console.log(`  data dir: ${config.dataDir}`);
-    console.log(`  examples: ${config.includeExamples ? "included" : "excluded"}`);
     console.log(`  validate: ${config.validate ? "on" : "off"}\n`);
   });
 }

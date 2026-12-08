@@ -1,0 +1,204 @@
+# Kevin's List - Historic pricings of the Home Alone basket
+# Split from prices-historic.yaml on 2026-12-05: one file per store.
+# These are OTHER people's pricings, collected for the time axis. They are NOT
+# like-for-like with Kevin's List price checks: baskets vary by store, brand,
+# size and coupon, tax is sometimes included and sometimes not.
+# The toy is flagged include_in_index: false wherever it appears, per the
+# basket spec - kept for authenticity, excluded from national comparisons.
+# Schnucks, Rockford, IL (2642 Charles St) - the ongoing Schnucks series.
+# FLAG: the 2025-12-16 USA Today entry says 'Schnucks, near Chicago' with no
+# address; it is grouped here as the same Schnucks website series, but the
+# exact store is not confirmed as the Rockford one.
+
+date_compiled: 2026-12-05
+basket: home-alone-1990
+currency: USD
+store: Schnucks, Rockford, IL
+entries:
+- date: '2022-11-13'
+  who: Jim Hagerty / Nexstar (WTVO/WCIA)
+  source: WCIA/WTVO
+  source_url: https://www.wcia.com/news/national/how-much-would-kevins-grocery-order-in-home-alone-cost-today/amp/
+  store: Schnucks
+  address: 2642 Charles St, Rockford, IL 61108
+  latitude: 42.26135
+  longitude: -89.05374
+  total: 47.52
+  total_note: $50.20 with tax; $57.27 including Amazon army men
+  items:
+    milk-1gal-whole:
+      product: Milk
+      price: 4.29
+    tropicana-oj-52oz:
+      product: Orange juice
+      price: 5.14
+    wonder-bread-white-loaf:
+      product: Butternut white bread
+      price: 2.79
+      note: Substitute for Wonder Bread
+    kraft-mac-cheese-7.25oz:
+      product: Kraft mac & cheese
+      price: 1.69
+    stouffers-turkey-dinner:
+      product: Stouffer's turkey dinner
+      price: 3.0
+    tide-liquid:
+      product: Tide, 46 oz
+      price: 10.64
+    quilted-northern-toilet-paper:
+      product: Essential Everyday toilet paper, 6-pack
+      price: 9.84
+      note: 4-pack unavailable
+    snuggle-dryer-sheets:
+      product: Snuggle fabric softener
+      price: 7.49
+      note: Substituted for dryer sheets (out of stock)
+    plastic-wrap-roll:
+      product: Glad wrap
+      price: 2.64
+    toy-soldiers:
+      product: null
+      price: null
+      include_in_index: false
+      note: Army men via Amazon, included in the $57.27 figure
+  verification: live
+  store_type: regional_chain
+- date: 2023-12
+  who: USA Today (Sara Chernikoff)
+  source: USA Today
+  source_url: https://www.usatoday.com/story/graphics/2025/12/16/home-alone-grocery-prices-kevin-mccallister-2025/87670458007/
+  store: Schnucks (website, Rockford, IL)
+  address: 2642 Charles St, Rockford, IL 61108
+  latitude: 42.26135
+  longitude: -89.05374
+  total: 54.94
+  total_note: Including IL tax; $53.94 with coupon
+  items:
+    milk-1gal-whole:
+      product: Milk
+      price: 1.71
+    tropicana-oj-52oz:
+      product: Orange juice
+      price: 3.99
+    wonder-bread-white-loaf:
+      product: Butternut bread
+      price: 2.79
+      note: Substitute for Wonder Bread
+    kraft-mac-cheese-7.25oz:
+      product: Frozen mac & cheese
+      price: 1.49
+    stouffers-turkey-dinner:
+      product: TV dinner
+      price: 4.49
+    tide-liquid:
+      product: Tide
+      price: 12.99
+    quilted-northern-toilet-paper:
+      product: Toilet paper
+      price: 7.99
+    snuggle-dryer-sheets:
+      product: Snuggle sheets
+      price: 2.94
+    plastic-wrap-roll:
+      product: Plastic wrap
+      price: 3.39
+    toy-soldiers:
+      product: Toy soldiers (Amazon)
+      price: 9.99
+      include_in_index: false
+  verification: live
+  store_type: online
+- date: 2024-12
+  who: USA Today (updated)
+  source: USA Today
+  source_url: https://www.usatoday.com/story/graphics/2025/12/16/home-alone-grocery-prices-kevin-mccallister-2025/87670458007/
+  store: Schnucks (website)
+  address: 2642 Charles St, Rockford, IL 61108
+  latitude: 42.26135
+  longitude: -89.05374
+  total: 58.54
+  total_note: $57.54 with coupon, including tax
+  items:
+    milk-1gal-whole:
+      product: Milk
+      price: 1.89
+    tropicana-oj-52oz:
+      product: Orange juice
+      price: 3.79
+    wonder-bread-white-loaf:
+      product: Butternut bread
+      price: 2.89
+      note: Substitute for Wonder Bread
+    kraft-mac-cheese-7.25oz:
+      product: Frozen mac & cheese
+      price: 3.69
+    stouffers-turkey-dinner:
+      product: TV dinner
+      price: 3.99
+    tide-liquid:
+      product: Tide
+      price: 12.99
+    quilted-northern-toilet-paper:
+      product: Toilet paper
+      price: 8.39
+    snuggle-dryer-sheets:
+      product: Bounce sheets
+      price: 6.99
+      note: Substitute brand
+    plastic-wrap-roll:
+      product: Plastic wrap
+      price: 2.99
+    toy-soldiers:
+      product: Toy soldiers (Amazon)
+      price: 7.49
+      include_in_index: false
+  note: Items sum to $55.10; balance is tax.
+  verification: live
+  store_type: online
+- date: '2025-12-16'
+  who: USA Today (updated)
+  source: USA Today
+  source_url: https://www.usatoday.com/story/graphics/2025/12/16/home-alone-grocery-prices-kevin-mccallister-2025/87670458007/
+  store: Schnucks, near Chicago
+  address: null
+  latitude: null
+  longitude: null
+  total: 53.95
+  total_note: Plus tax; $52.95 with coupon
+  items:
+    milk-1gal-whole:
+      product: Milk
+      price: 1.44
+    tropicana-oj-52oz:
+      product: Orange juice
+      price: 5.69
+    wonder-bread-white-loaf:
+      product: Butternut bread
+      price: 2.89
+      note: Substitute for Wonder Bread
+    kraft-mac-cheese-7.25oz:
+      product: Frozen mac & cheese
+      price: 2.99
+    stouffers-turkey-dinner:
+      product: TV dinner
+      price: 2.99
+    tide-liquid:
+      product: Tide
+      price: 12.99
+    quilted-northern-toilet-paper:
+      product: Toilet paper
+      price: 6.49
+    snuggle-dryer-sheets:
+      product: Downy sheets
+      price: 8.19
+      note: Substitute brand
+    plastic-wrap-roll:
+      product: Plastic wrap
+      price: 4.29
+    toy-soldiers:
+      product: Toy soldiers (Amazon)
+      price: 5.99
+      include_in_index: false
+  note: Lower than its own 2024 figure — different products and sale prices.
+  verification: live
+  store_type: regional_chain

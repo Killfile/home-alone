@@ -278,7 +278,7 @@ function renderMeta() {
     footer.textContent =
       `Kevin's 10-item grocery list (Home Alone, 1990 · Grand Food Center, Winnetka IL · ` +
       `1990 total $19.83). Data: ${m.files ? m.files.length : 0} file(s). ` +
-      `Totals computed server-side from the catalog basket.`;
+      `Totals read from each location's data file (normalized 9-item index).`;
   }
 }
 

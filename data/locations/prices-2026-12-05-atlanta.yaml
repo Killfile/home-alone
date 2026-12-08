@@ -1,0 +1,193 @@
+# Kevin's List - Home Alone grocery basket price check
+# Date: 2026-12-05 (Saturday)
+# Region: Atlanta-Sandy Springs-Alpharetta, GA
+# Source: each store's own website, with that store selected. Nothing bought.
+# Basket: the 10 items from Kevin McCallister's grocery run in Home Alone (1990).
+#   In-film total was $19.83 after a $1 coupon.
+# Notes: sizes and brands vary by store; substitutions are flagged per item.
+#   Prices are the sale / "Your Price" shown on the site that day, before tax.
+#   A price counts only if the item is available for pickup / in-store at that
+#   store. Shipping-only or marketplace listings are not store prices: the
+#   item is recorded as unpriced with a note (Walmart Saran Wrap, $8.41
+#   shipping-only, was not used; Glad is the national-brand fallback).
+#   Kroger digital coupons were NOT applied (they require signing in and
+#   clipping).
+#   Walmart's site intermittently reverted the selected store to its IP-based
+#   default (Alexandria, VA) when navigating between pages; every Walmart
+#   price was verified on a page showing "Pickup from East Point Supercenter".
+# Toy: kept in the file for authenticity, but EXCLUDED from national
+#   comparisons - the substitute toy varies by store and is not nationally
+#   comparable. Filter it out with include_in_index: false (see
+#   excluded_from_index below and the per-store toy entries). The
+#   total_9_items_normalized figure is the comparable index total (see
+#   METHODOLOGY.md section 5 — prices normalized to reference sizes by unit price).
+# Store types: national_chain (same everywhere, easy to pull), regional_chain,
+#   local (independent / single-area shops, harder to pull), online.
+#
+date: 2026-12-05
+region: Atlanta-Sandy Springs-Alpharetta, GA
+currency: USD
+basket: home-alone-1990
+items:
+- milk-1gal-whole
+- tropicana-oj-52oz
+- wonder-bread-white-loaf
+- kraft-mac-cheese-7.25oz
+- stouffers-turkey-dinner
+- tide-liquid
+- quilted-northern-toilet-paper
+- snuggle-dryer-sheets
+- plastic-wrap-roll
+- toy-soldiers
+excluded_from_index:
+- id: toy-soldiers
+  reason: Substitute toy varies by store; not nationally comparable. Kept in the file
+    for authenticity.
+stores:
+- name: Walmart
+  address: 844 Cleveland Ave, East Point, GA 30344
+  latitude: 33.6789
+  longitude: -84.4167
+  note: Supercenter (East Point). The brief's example address, 835 Martin Luther
+    King Jr Dr SW, Atlanta, is a Walmart Neighborhood Market, not a Supercenter,
+    so the nearest Supercenter (East Point, about 5 miles away) was used instead.
+    9-item total $52.58 (normalized $53.09)
+  prices:
+    milk-1gal-whole:
+      product: Great Value Whole Vitamin D Milk, Gallon, 128 fl oz
+      price: 3.22
+      url: https://www.walmart.com/ip/Great-Value-Whole-Vitamin-D-Milk-Gallon-Plastic-Jug-128-Fl-Oz/10450114
+    tropicana-oj-52oz:
+      product: Tropicana Pure Premium 100% Orange Juice Original, No Pulp, 46 fl oz
+      price: 3.88
+      was: 4.34
+      normalized_price: 4.39
+      normalized_note: 46 fl oz at $3.88 → $0.0843/fl oz × 52 fl oz = $4.39
+      url: https://www.walmart.com/ip/Tropicana-Pure-Premium-100-Orange-Juice-Original-No-Pulp-nbsp-No-Sugar-Added-46-Fl-oz-Bottle/5512318310
+    wonder-bread-white-loaf:
+      product: Wonder Bread Classic White Sandwich Bread, 20 oz Loaf
+      price: 2.47
+      url: https://www.walmart.com/ip/Wonder-Bread-Classic-White-Sandwich-Bread-Sliced-White-Bread-20-oz-Loaf-Shelf-Stable/37858875
+    kraft-mac-cheese-7.25oz:
+      product: Kraft Mac and Cheese, Original, 7.25 oz
+      price: 1.24
+      url: https://www.walmart.com/ip/Kraft-Mac-and-Cheese-1-Box-for-Easy-Dinner-or-Dinner-Sides-Original-Flavor-No-Artificial-Flavors-Preservatives-or-Dyes-7-25-oz/10295756
+    stouffers-turkey-dinner:
+      product: Stouffer's Roast Turkey, Single Serve Frozen Meal, 9.625 oz
+      price: 3.47
+      url: https://www.walmart.com/ip/Stouffer-s-Roast-Turkey-Single-Serve-Frozen-Meal-Frozen-Turkey-Dinner-9-625-oz-frozen/10804761
+    tide-liquid:
+      product: Tide Laundry Detergent Liquid, Original Scent, 100 fl oz
+      price: 15.94
+      note: Page URL slug says 105 fl oz, but the page title and the selected
+        size on the page are 100 fl oz
+      url: https://www.walmart.com/ip/Tide-Laundry-Detergent-Liquid-Original-Scent-105-fl-oz-80-Loads-HE-Compatible/5926769723
+    quilted-northern-toilet-paper:
+      product: Quilted Northern Ultra Soft & Strong Toilet Paper, 12 Mega Rolls, 255 sheets/roll
+      price: 13.68
+      note: A 295-sheets/roll variant of the same 12 Mega Rolls pack was also
+        listed at the same $13.68
+      url: https://www.walmart.com/ip/Quilted-Northern-Ultra-Soft-Strong-2-Ply-Toilet-Paper-12-Mega-Rolls-255-Sheets-Per-Roll/19253819216
+    snuggle-dryer-sheets:
+      product: Snuggle Blue Sparkle Cuddle Up Fresh Dryer Sheets, 120 Count
+      price: 4.96
+      url: https://www.walmart.com/ip/Snuggle-Blue-Sparkle-Cuddle-Up-Fresh-Dryer-Sheets-120-Count/13908607
+    plastic-wrap-roll:
+      product: Glad Cling'N Seal Plastic Food Wrap, 200 sq ft
+      price: 3.72
+      note: National-brand fallback — Saran Cling Plus 200 sq ft $8.41
+        shipping-only, not available for pickup; Glad is the accepted
+        fallback per BASKET_SPEC.md
+      url: https://www.walmart.com/ip/Glad-Cling-N-Seal-Plastic-Food-Wrap-200-sq-ft-Roll/12442826
+    toy-soldiers:
+      product: Adventure Force Covert Ops Roleplay Set, 4 Pieces
+      price: 12.97
+      include_in_index: false
+      note: Substitute — Green Army Men 36-pack ($10.99) were shipping-only at
+        this store; this military roleplay set (ages 5-15) was the sole pickup
+        result for the toy-soldier search
+      url: https://www.walmart.com/ip/Adventure-Force-Covert-Ops-Roleplay-Set-4-Pieces/19355965073
+  total_9_items: 52.58
+  total_10_items: 65.55
+  total_9_items_normalized: 53.09
+  total_10_items_normalized: 66.06
+  store_type: national_chain
+  source: Walmart website
+  source_url: https://www.walmart.com
+- name: Kroger
+  address: 725 Ponce de Leon Ave NE, Atlanta, GA 30306
+  latitude: 33.7717
+  longitude: -84.3634
+  note: Kroger (Ponce). The brief gave the ZIP as 30308; the store's actual ZIP,
+    shown by both Kroger and Google Maps, is 30306. 9-item total $56.67
+    (normalized $57.29)
+  prices:
+    milk-1gal-whole:
+      product: Kroger Vitamin D Whole Milk Gallon, 1 gal
+      price: 3.29
+      url: https://www.kroger.com/p/kroger-vitamin-d-whole-milk-gallon/0001111040101
+    tropicana-oj-52oz:
+      product: Tropicana Pure Premium Original No Pulp, 46 fl oz
+      price: 4.79
+      normalized_price: 5.41
+      normalized_note: 46 fl oz at $4.79 → $0.1041/fl oz × 52 fl oz = $5.41
+      note: Only the 46 fl oz size was offered
+      url: https://www.kroger.com/p/tropicana-pure-premium-original-no-pulp-no-sugar-added-100-orange-juice/0004850020571
+    wonder-bread-white-loaf:
+      product: Wonder Classic White Bread, 20 oz
+      price: 2.99
+      url: https://www.kroger.com/p/wonder-classic-white-bread/0007225001137
+    kraft-mac-cheese-7.25oz:
+      product: Kraft Original Mac & Cheese, 7.25 OZ
+      price: 1.25
+      was: 1.29
+      note: A $1.00-off-4 digital coupon was shown but NOT applied
+      url: https://www.kroger.com/p/kraft-original-mac-cheese/0002100065883
+    stouffers-turkey-dinner:
+      product: Stouffer's Roast Turkey Frozen Meal, 9.625 OZ
+      price: 3.69
+      url: https://www.kroger.com/p/stouffer-s-roast-turkey-frozen-meal/0001380010172
+    tide-liquid:
+      product: Tide Original Scent Liquid Laundry Detergent, 100 fl oz
+      price: 15.99
+      note: A $3.00 digital coupon was shown but NOT applied
+      url: https://www.kroger.com/p/tide-original-scent-liquid-laundry-detergent/0003077212104
+    quilted-northern-toilet-paper:
+      product: Quilted Northern Ultra Soft & Strong Toilet Paper, 12 Mega Rolls, 255 sheets/roll
+      price: 14.99
+      note: Product details confirm "Each Mega Roll … has 255 sheets". A $2.00
+        digital coupon was shown but NOT applied
+      url: https://www.kroger.com/p/quilted-northern-ultra-soft-strong-toilet-paper-12-mega-rolls/0004200094676
+    snuggle-dryer-sheets:
+      product: Snuggle Dryer Sheets Blue Sparkle Cuddle Up Fresh Scent, 120 ct
+      price: 5.49
+      was: 6.99
+      url: https://www.kroger.com/p/snuggle-dryer-sheets-blue-sparkle-cuddle-up-fresh-scent/0007261345115
+    plastic-wrap-roll:
+      product: Glad Cling N Seal Plastic Food Wrap, 200 sf
+      price: 4.19
+      was: 4.38
+      note: National-brand fallback — Saran was not stocked for pickup at this
+        store at all (three brand searches returned no Saran-branded product);
+        Glad is the accepted fallback per BASKET_SPEC.md
+      url: https://www.kroger.com/p/glad-cling-n-seal-plastic-food-wrap/0001258700020
+    toy-soldiers:
+      product: Fisher-Price Toy Story Bullseye, 1 ct
+      price: 5.99
+      include_in_index: false
+      note: Substitute — Green Army Men were not stocked at this store at all;
+        Bullseye was the lowest-priced kid-appropriate plastic toy in the
+        toy-soldier search
+      url: https://www.kroger.com/p/fisher-price-toy-story-bullseye/0019473537860
+  total_9_items: 56.67
+  total_10_items: 62.66
+  total_9_items_normalized: 57.29
+  total_10_items_normalized: 63.28
+  store_type: regional_chain
+  source: Kroger website
+  source_url: https://www.kroger.com
+totals:
+  cheapest_9_items: Walmart East Point — $52.58 (vs Kroger Ponce — $56.67)
+  cheapest_9_items_normalized: Walmart East Point — $53.09 (vs Kroger Ponce — $57.29)
+  with_toy_substitute: Walmart — $65.55 (vs Kroger — $62.66)
+  with_toy_substitute_normalized: Walmart — $66.06 (vs Kroger — $63.28)

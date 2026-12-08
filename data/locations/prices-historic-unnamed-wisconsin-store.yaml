@@ -1,0 +1,28 @@
+# Kevin's List - Historic pricings of the Home Alone basket
+# Split from prices-historic.yaml on 2026-12-05: one file per store.
+# These are OTHER people's pricings, collected for the time axis. They are NOT
+# like-for-like with Kevin's List price checks: baskets vary by store, brand,
+# size and coupon, tax is sometimes included and sometimes not.
+# The toy is flagged include_in_index: false wherever it appears, per the
+# basket spec - kept for authenticity, excluded from national comparisons.
+# Unnamed Wisconsin store (WQOW report; store never named).
+
+date_compiled: 2026-12-05
+basket: home-alone-1990
+currency: USD
+store: Unnamed Wisconsin store
+entries:
+- date: '2022'
+  who: Katie Phernetton, WQOW News 18 Daybreak anchor, Wisconsin
+  source: Breaking Battlegrounds Substack (secondhand)
+  source_url: https://breakingbattlegrounds.substack.com/p/is-the-kevin-mccallister-grocery
+  store: Unnamed Wisconsin store
+  address: null
+  latitude: null
+  longitude: null
+  total: 46.78
+  total_note: null
+  items: null
+  note: Secondhand only - the WQOW primary could not be opened. Exact date, store and per-item prices
+    unknown.
+  verification: secondhand

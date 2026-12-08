@@ -1,0 +1,153 @@
+# Kevin's List - Home Alone grocery basket price check
+# Date: 2026-12-05 (Saturday)
+# Region: Lawrence County, PA (county seat New Castle)
+# Source: each store's own website / official channel, with that store selected.
+#   Nothing bought.
+# Basket: the 10 items from Kevin McCallister's grocery run in Home Alone (1990).
+#   In-film total was $19.83 after a $1 coupon.
+# Notes: sizes and brands vary by store; substitutions are flagged per item.
+#   Prices are the sale / "Your Price" shown on the site that day, before tax.
+#   A price counts only if the item is available for pickup / in-store at that
+#   store. Shipping-only or marketplace listings are not store prices: the
+#   item is recorded as unpriced with a note (Walmart Saran Wrap was
+#   shipping-only marketplace listings, not used; Glad is the national-brand
+#   fallback. Green Army Men were shipping-only marketplace listings too, so
+#   the Hot Wheels basic car is the toy substitute, as in San Francisco and
+#   Pittsburgh).
+#   Digital coupons were NOT applied.
+#   Giant Eagle could not be priced at all: gianteagle.com is a JavaScript
+#   app whose product pages return no extractable text in a text fetch for
+#   the Butler Road store, so per the project rules it was left unpriced
+#   rather than worked around. Search-engine cached copies show prices, but
+#   for other Giant Eagle stores, not Butler Road, so they cannot be used
+#   as Butler Road prices. This matches the Pittsburgh run the same day,
+#   which left its Giant Eagle unpriced for the same reason. Instacart is
+#   not connected, so it could not supply store-pinned prices either. The
+#   one substitute tried, Shop n Save in New Castle, has no online product
+#   pricing at all (its site is a weekly-ad and store-locator site), so it
+#   could not be priced either. Both failures are recorded in
+#   rollout-failures.md. Retry Giant Eagle with a live browser selecting
+#   the Butler Road store.
+# Toy: kept in the file for authenticity, but EXCLUDED from national
+#   comparisons - the substitute toy varies by store and is not nationally
+#   comparable. Filter it out with include_in_index: false (see
+#   excluded_from_index below and the per-store toy entries). The
+#   total_9_items_normalized figure is the comparable index total (see
+#   METHODOLOGY.md section 5 — prices normalized to reference sizes by unit price).
+# Store types: national_chain (same everywhere, easy to pull), regional_chain,
+#   local (independent / single-area shops, harder to pull), online.
+#
+date: 2026-12-05
+region: Lawrence County, PA
+currency: USD
+basket: home-alone-1990
+items:
+- milk-1gal-whole
+- tropicana-oj-52oz
+- wonder-bread-white-loaf
+- kraft-mac-cheese-7.25oz
+- stouffers-turkey-dinner
+- tide-liquid
+- quilted-northern-toilet-paper
+- snuggle-dryer-sheets
+- plastic-wrap-roll
+- toy-soldiers
+excluded_from_index:
+- id: toy-soldiers
+  reason: Substitute toy varies by store; not nationally comparable. Kept in the file
+    for authenticity.
+stores:
+- name: Walmart
+  address: 2501 W State St, New Castle, PA 16101
+  latitude: 41.00898
+  longitude: -80.39441
+  note: Supercenter (New Castle, store 2287). Prices via the Walmart
+    connector for ZIP 16101, fulfilled by delivery from the New Castle
+    store. 9-item total $54.50 (normalized $55.01)
+  prices:
+    milk-1gal-whole:
+      product: Great Value Whole Vitamin D Milk, Gallon, 128 fl oz
+      price: 5.14
+      url: https://www.walmart.com/ip/10450114
+    tropicana-oj-52oz:
+      product: Tropicana Pure Premium 100% Orange Juice Original, No Pulp, No Sugar Added, 46 fl oz
+      price: 3.88
+      was: 4.34
+      normalized_price: 4.39
+      normalized_note: 46 fl oz at $3.88 → $0.0843/fl oz × 52 fl oz = $4.39
+      note: No 52 oz stocked for pickup/delivery
+      url: https://www.walmart.com/ip/5512318310
+    wonder-bread-white-loaf:
+      product: Wonder Bread Classic White Sandwich Bread, Sliced White Bread, 20 oz Loaf, Shelf-Stable
+      price: 2.47
+      url: https://www.walmart.com/ip/37858875
+    kraft-mac-cheese-7.25oz:
+      product: Kraft Mac and Cheese, 1 Box, for Easy Dinner or Dinner Sides, Original Flavor, No Artificial Flavors, Preservatives or Dyes, 7.25 oz
+      price: 1.24
+      url: https://www.walmart.com/ip/10295756
+    stouffers-turkey-dinner:
+      product: Stouffer's Roast Turkey, Single Serve Frozen Meal, Frozen Turkey Dinner, 9.625 oz (frozen)
+      price: 3.47
+      url: https://www.walmart.com/ip/10804761
+    tide-liquid:
+      product: Tide Laundry Detergent Liquid with 6X Boosted Cleaning Power, Original Scent, 100 fl oz, 80 Loads
+      price: 15.94
+      url: https://www.walmart.com/ip/5926769723
+    quilted-northern-toilet-paper:
+      product: Quilted Northern Ultra Soft & Strong 2-Ply Toilet Paper, 12 Mega Rolls, 255 Sheets Per Roll
+      price: 13.68
+      note: 255 sheets per roll × 12 rolls = 3,060 sheets, the reference size,
+        so no normalization is needed
+      url: https://www.walmart.com/ip/19253819216
+    snuggle-dryer-sheets:
+      product: Snuggle Blue Sparkle Cuddle Up Fresh Dryer Sheets, 120 Count
+      price: 4.96
+      url: https://www.walmart.com/ip/13908607
+    plastic-wrap-roll:
+      product: Glad Cling'N Seal Food Wrap, 200 sq ft Roll
+      price: 3.72
+      note: National-brand fallback — Saran Cling Plus returned only
+        shipping-only marketplace listings (single roll $6.68), nothing for
+        pickup or delivery, so the Glad fallback was used per BASKET_SPEC.md
+      url: https://www.walmart.com/ip/12442826
+    toy-soldiers:
+      product: Hot Wheels 1:64 Scale Basic Toy Car or Truck (1 Car, Styles and Colors May Vary)
+      price: 1.28
+      include_in_index: false
+      note: Substitute — Green Army Men listings were shipping-only
+        marketplace items, none available for pickup or delivery; the
+        Hot Wheels basic car is the cheapest low-cost plastic toy for a kid
+      url: https://www.walmart.com/ip/34253677
+  total_9_items: 54.50
+  total_10_items: 55.78
+  total_9_items_normalized: 55.01
+  total_10_items_normalized: 56.29
+  store_type: national_chain
+  source: Walmart (connector, ZIP 16101)
+  source_url: https://www.walmart.com
+- name: Giant Eagle
+  address: 1700 New Butler Rd, New Castle, PA 16101
+  latitude: 40.98632
+  longitude: -80.31328
+  note: NOT PRICED — Butler Road Giant Eagle (store 6386). gianteagle.com is
+    a JavaScript app whose product pages return no extractable text in a
+    text fetch for this store, so no prices could be read. Search-engine
+    cached copies show prices, but for other Giant Eagle stores (Barberton,
+    Tallmadge, Poland, Waverly), not Butler Road, so they cannot be used as
+    Butler Road prices. Instacart is not connected. The one substitute
+    tried, Shop n Save in New Castle, has no online product pricing at all,
+    so it could not be priced either. Retry with a live browser selecting
+    the Butler Road store.
+  prices: {}
+  total_9_items: null
+  total_10_items: null
+  total_9_items_normalized: null
+  total_10_items_normalized: null
+  store_type: regional_chain
+  source: Giant Eagle website - product pages not readable, not priced
+  source_url: https://www.gianteagle.com/stores/6386
+totals:
+  cheapest_9_items: Walmart New Castle — $54.50 (Giant Eagle not priced)
+  cheapest_9_items_normalized: Walmart New Castle — $55.01 (Giant Eagle not priced)
+  with_toy_substitute: Walmart — $55.78
+  with_toy_substitute_normalized: Walmart — $56.29

@@ -1,0 +1,200 @@
+# Kevin's List - Home Alone grocery basket price check
+# Date: 2026-12-05 (Saturday)
+# Region: Riverside-San Bernardino-Ontario, CA
+# Source: each store's own website / official channel, with that store selected.
+#   Nothing bought.
+# Basket: the 10 items from Kevin McCallister's grocery run in Home Alone (1990).
+#   In-film total was $19.83 after a $1 coupon.
+# Notes: sizes and brands vary by store; substitutions are flagged per item.
+#   Prices are the sale / "Your Price" shown on the site that day, before tax.
+#   A price counts only if the item is available for pickup / in-store at that
+#   store. Shipping-only or marketplace listings are not store prices: the
+#   item is recorded as unpriced with a note (Walmart Saran Wrap was
+#   shipping-only, not used; Glad is the national-brand fallback).
+#   Digital coupons were NOT applied.
+#   Stater Bros. prices were read from staterbros.com product pages (all
+#   listed InStock); the Arlington store's page confirms pickup and delivery
+#   at that location. The text fetch cannot confirm store-level selection on
+#   the Stater Bros. site, so those are the site's listed prices rather than
+#   a store-selected checkout - noted on the store entry below.
+# Toy: kept in the file for authenticity, but EXCLUDED from national
+#   comparisons - the substitute toy varies by store and is not nationally
+#   comparable. Filter it out with include_in_index: false (see
+#   excluded_from_index below and the per-store toy entries). The
+#   total_9_items_normalized figure is the comparable index total (see
+#   METHODOLOGY.md section 5 — prices normalized to reference sizes by unit price).
+# Store types: national_chain (same everywhere, easy to pull), regional_chain,
+#   local (independent / single-area shops, harder to pull), online.
+#
+date: 2026-12-05
+region: Riverside-San Bernardino-Ontario, CA
+currency: USD
+basket: home-alone-1990
+items:
+- milk-1gal-whole
+- tropicana-oj-52oz
+- wonder-bread-white-loaf
+- kraft-mac-cheese-7.25oz
+- stouffers-turkey-dinner
+- tide-liquid
+- quilted-northern-toilet-paper
+- snuggle-dryer-sheets
+- plastic-wrap-roll
+- toy-soldiers
+excluded_from_index:
+- id: toy-soldiers
+  reason: Substitute toy varies by store; not nationally comparable. Kept in the file
+    for authenticity.
+stores:
+- name: Walmart
+  address: 6250 Valley Springs Pkwy, Riverside, CA 92507
+  latitude: 33.93853
+  longitude: -117.28613
+  note: Supercenter No. 1899 (Valley Springs Pkwy, Sycamore Canyon / Canyon
+    Springs). Prices via the Walmart connector for ZIP 92507, fulfilled by
+    delivery from the Riverside store. 9-item total $52.54 (normalized $53.05)
+  prices:
+    milk-1gal-whole:
+      product: Great Value Whole Vitamin D Milk, Gallon, 128 fl oz
+      price: 2.98
+      url: https://www.walmart.com/ip/10450114
+    tropicana-oj-52oz:
+      product: Tropicana Pure Premium 100% Orange Juice Original, No Pulp, No Sugar Added, 46 fl oz
+      price: 3.88
+      normalized_price: 4.39
+      normalized_note: 46 fl oz at $3.88 → $0.0843/fl oz × 52 fl oz = $4.39
+      note: No 52 oz stocked for pickup/delivery
+      url: https://www.walmart.com/ip/5512318310
+    wonder-bread-white-loaf:
+      product: Wonder Bread Classic White Sandwich Bread, Sliced White Bread, 20 oz Loaf, Shelf-Stable
+      price: 2.47
+      url: https://www.walmart.com/ip/37858875
+    kraft-mac-cheese-7.25oz:
+      product: Kraft Mac and Cheese, 1 Box, for Easy Dinner or Dinner Sides, Original Flavor, No Artificial Flavors, Preservatives or Dyes, 7.25 oz
+      price: 1.24
+      url: https://www.walmart.com/ip/10295756
+    stouffers-turkey-dinner:
+      product: Stouffer's Roast Turkey, Single Serve Frozen Meal, Frozen Turkey Dinner, 9.625 oz (frozen)
+      price: 3.47
+      url: https://www.walmart.com/ip/10804761
+    tide-liquid:
+      product: Tide Laundry Detergent Liquid with 6X Boosted Cleaning Power, Original Scent, 100 fl oz, 80 Loads
+      price: 15.94
+      url: https://www.walmart.com/ip/5926769723
+    quilted-northern-toilet-paper:
+      product: Quilted Northern Ultra Soft & Strong 2-Ply Toilet Paper, 12 Mega Rolls, 255 Sheets Per Roll
+      price: 13.68
+      url: https://www.walmart.com/ip/19253819216
+    snuggle-dryer-sheets:
+      product: Snuggle Blue Sparkle Cuddle Up Fresh Dryer Sheets, 120 Count
+      price: 4.96
+      url: https://www.walmart.com/ip/13908607
+    plastic-wrap-roll:
+      product: Glad Cling'N Seal Food Wrap, 200 sq ft Roll
+      price: 3.92
+      note: National-brand fallback — Saran Cling Plus returned only
+        shipping-only listings (single roll $6.68), nothing for pickup or
+        delivery, so the Glad fallback was used per BASKET_SPEC.md
+      url: https://www.walmart.com/ip/12442826
+    toy-soldiers:
+      product: Hot Wheels 1:64 Scale Basic Toy Car or Truck (1 Car, Styles and Colors May Vary)
+      price: 1.28
+      include_in_index: false
+      note: Substitute — Green Army Men listings were shipping-only
+        marketplace items, none available for pickup or delivery; the
+        Hot Wheels basic car is the cheapest low-cost plastic toy for a kid
+      url: https://www.walmart.com/ip/34253677
+  total_9_items: 52.54
+  total_10_items: 53.82
+  total_9_items_normalized: 53.05
+  total_10_items_normalized: 54.33
+  store_type: national_chain
+  source: Walmart (connector, ZIP 92507)
+  source_url: https://www.walmart.com
+- name: Stater Bros. Markets
+  address: 9225 Magnolia Ave, Riverside, CA 92503
+  latitude: 33.92389
+  longitude: -117.44192
+  note: Stater Bros. Markets No. 001 (Arlington). Prices read from
+    staterbros.com product pages, all listed InStock; the store's page
+    confirms pickup and delivery at this location. The text fetch cannot
+    confirm store-level selection on the Stater Bros. site, so these are
+    the site's listed prices rather than a store-selected checkout.
+    9-item total $55.91 (normalized $66.41)
+  prices:
+    milk-1gal-whole:
+      product: Alta Dena Vitamin D Whole Milk, 64 fl oz
+      price: 3.99
+      normalized_price: 7.98
+      normalized_note: 64 fl oz at $3.99 → $0.0623/fl oz × 128 fl oz = $7.98
+      note: No whole-milk gallon stocked on staterbros.com (the gallon
+        listings are 2% and 1%); the half gallon is the closest stocked
+        whole-milk size, normalized to 1 gal
+      url: https://www.staterbros.com/groceries/product-detail/alta-dena-vitamin-d-whole-milk-00070399100100
+    tropicana-oj-52oz:
+      product: Tropicana Pure Premium No Pulp Orange Juice, 46 fl oz
+      price: 4.49
+      normalized_price: 5.08
+      normalized_note: 46 fl oz at $4.49 → $0.0976/fl oz × 52 fl oz = $5.08
+      note: No 52 oz stocked; the 46 oz (seasonal "Happy Holidays" label,
+        with calcium and vitamin D) is the closest stocked Tropicana
+      url: https://www.staterbros.com/groceries/product-detail/tropicana-pure-premium-no-pulp-orange-happy-holidays-juice-00048500205723
+    wonder-bread-white-loaf:
+      product: Wonder Classic White Bread, 20 oz loaf
+      price: 3.49
+      url: https://www.staterbros.com/groceries/product-detail/wonder-rtop-20-oz-00072250011372
+    kraft-mac-cheese-7.25oz:
+      product: Kraft Original Macaroni & Cheese Dinner, 7.25 oz
+      price: 1.29
+      url: https://www.staterbros.com/groceries/product-detail/kraft-original-macaroni-and-cheese-dinner-00021000658831
+    stouffers-turkey-dinner:
+      product: Stouffer's Roast Turkey Frozen Meal, 9.625 oz
+      price: 3.99
+      url: https://www.staterbros.com/groceries/product-detail/stouffer-s-roast-turkey-frozen-meal-9625-oz-00013800101723
+    tide-liquid:
+      product: Tide Liquid Detergent Original, 80 fl oz, 64 loads
+      price: 13.69
+      normalized_price: 17.11
+      normalized_note: 80 fl oz at $13.69 → $0.1711/fl oz × 100 fl oz = $17.11
+      note: No 100 oz stocked; the 80 oz is the closest stocked size (next
+        is 125 fl oz)
+      url: https://www.staterbros.com/groceries/product-detail/tide-liquid-detergent-original-64-lds-80-fl-oz-00030772121108
+    quilted-northern-toilet-paper:
+      product: Quilted Northern Ultra Soft & Strong 2-Ply Bathroom Tissue, 12 Mega Rolls, 255 sheets per roll
+      price: 14.99
+      note: 255 sheets per roll × 12 rolls = 3,060 sheets, the reference size,
+        so no normalization is needed
+      url: https://www.staterbros.com/groceries/product-detail/quilted-northern-2-ply-ultra-soft-strong-unscented-mega-bathroom-tissue-00042000946780
+    snuggle-dryer-sheets:
+      product: Snuggle Blue Sparkle Dryer Sheets, 80 ct
+      price: 4.99
+      normalized_price: 7.49
+      normalized_note: 80 ct at $4.99 → $0.0624/sheet × 120 sheets = $7.49
+      note: No 120 ct stocked; the 80 ct is the closest stocked size
+      url: https://www.staterbros.com/groceries/product-detail/snuggle-blue-sparkle-dryer-sheets-00072613451111
+    plastic-wrap-roll:
+      product: Glad Cling'n Seal Clear Food Wrap, 200 sq ft
+      price: 4.99
+      note: National-brand fallback — no Saran product is listed on
+        staterbros.com, so the Glad fallback was used per BASKET_SPEC.md
+      url: https://www.staterbros.com/groceries/product-detail/glad-cling-n-seal-200-sq-ft-clear-food-wrap-00012587000205
+    toy-soldiers:
+      product: Kinder Joy Treat + Toy, single egg
+      price: 2.50
+      include_in_index: false
+      note: Substitute — no toy soldiers, army men, or toy cars are listed
+        on staterbros.com; the Kinder Joy egg (chocolate egg with a surprise
+        toy inside, for children 3+) is the cheapest kid's toy stocked
+      url: https://www.staterbros.com/groceries/product-detail/kinder-joy-treat-toy-00009800000524
+  total_9_items: 55.91
+  total_10_items: 58.41
+  total_9_items_normalized: 66.41
+  total_10_items_normalized: 68.91
+  store_type: regional_chain
+  source: Stater Bros. Markets website
+  source_url: https://www.staterbros.com/
+totals:
+  cheapest_9_items: Walmart Riverside — $52.54 (vs Stater Bros. Arlington — $55.91)
+  cheapest_9_items_normalized: Walmart Riverside — $53.05 (vs Stater Bros. Arlington — $66.41)
+  with_toy_substitute: Walmart — $53.82 (vs Stater Bros. — $58.41)
+  with_toy_substitute_normalized: Walmart — $54.33 (vs Stater Bros. — $68.91)
