@@ -355,7 +355,11 @@ function renderRank(rows) {
   }
   body.innerHTML = rows
     .map((r, i) => {
-      const where = r.state ? `${esc(r.name)}, ${esc(r.state)}` : esc(r.name);
+      const where = r.label
+        ? esc(r.label)
+        : r.state
+          ? `${esc(r.name)}, ${esc(r.state)}`
+          : esc(r.name);
       return (
         `<tr data-id="${esc(r.id)}">` +
         `<td class="col-rank">${i + 1}</td>` +
@@ -556,7 +560,8 @@ function flyTo(id) {
 function popupHtml(row) {
   const loc = state.locationById.get(row.id);
   const snap = loc ? findSnapshot(loc, row.date, row.store) : null;
-  const where = loc && loc.state ? `${row.name}, ${loc.state}` : row.name;
+  const where =
+    row.label || (loc && loc.state ? `${row.name}, ${loc.state}` : row.name);
   const cur = row.currency || "USD";
 
   let itemsHtml = "";

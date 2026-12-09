@@ -249,16 +249,33 @@ test("summary: skips unpriced stores (null totals)", () => {
   assert.ok(Math.abs(s.lowest - 49.2) < 1e-9);
 });
 
-test("summary: excludes historic by default; an explicit kind wins", () => {
+test("summary: defaults to price-check only when no date is chosen", () => {
   const ds = makeMixedDataset();
-  // Default: price-check only.
-  const pc = summary(ds, { asOf: Date.parse("2026-12-01") });
+  // No asOf: the comparable index is price-check snapshots only, so the
+  // historic figure is excluded even though it exists in the dataset.
+  const pc = summary(ds, {});
   assert.equal(pc.count, 1);
   assert.equal(pc.maxLabel, "Winnetka, IL (2026-11-20)");
-  // Explicit kind: historic only.
+});
+
+test("summary: an explicit date spans every kind (historic included)", () => {
+  // A chosen date is a point in time, so it must surface whatever data exists
+  // as of then — including historic figures that have no price-check snapshot.
+  const ds = makeMixedDataset();
+  // 2026-12-01: both the price-check (Nov 2026) and the historic (1985) figures.
+  const all = summary(ds, { asOf: Date.parse("2026-12-01") });
+  assert.equal(all.count, 2);
+  // 1990-06-01: only the 1985 historic figure exists yet.
+  const old = summary(ds, { asOf: Date.parse("1990-06-01") });
+  assert.equal(old.count, 1);
+  assert.equal(old.maxLabel, "Phoenix, AZ (1985-03)");
+});
+
+test("summary: an explicit kind still wins over the date-driven default", () => {
+  const ds = makeMixedDataset();
   const hist = summary(ds, { asOf: Date.parse("2026-12-01"), kind: "historic" });
   assert.equal(hist.count, 1);
-  assert.equal(hist.maxLabel, "Aldi, AZ (1985-03)");
+  assert.equal(hist.maxLabel, "Phoenix, AZ (1985-03)");
 });
 
 test("summary: label falls back to region when state is null", () => {
@@ -269,6 +286,26 @@ test("summary: label falls back to region when state is null", () => {
   const s = summary(ds, { asOf: Date.parse("2026-12-01") });
   // Albertsons (55.0) is the new highest; its label uses the region.
   assert.equal(s.maxLabel, "Albertsons, Arizona (2026-09-01)");
+});
+
+test("summary: label uses the cleaned region, not the store name (county)", () => {
+  // A store whose name ("Walmart") differs from its region ("Adair County,
+  // OK"): the label must read the region, not the store name.
+  const ds = makeDataset();
+  ds.locations.push(storeInCountyLocation());
+  const s = summary(ds, { asOf: Date.parse("2026-12-31") });
+  // 60.0 is the new highest; its label is the cleaned county region.
+  assert.equal(s.maxLabel, "Adair County, OK (2026-12-05)");
+});
+
+test("summary: label cleans a full street address down to City, ST", () => {
+  // A store whose region is a full street address must be reduced to the
+  // city + state, dropping the street and ZIP.
+  const ds = makeDataset();
+  ds.locations.push(streetAddressLocation());
+  const s = summary(ds, { asOf: Date.parse("2026-12-31") });
+  // 70.0 is the new highest; its label is "Winnetka, IL".
+  assert.equal(s.maxLabel, "Winnetka, IL (2026-12-05)");
 });
 
 // ---------------------------------------------------------------------------
@@ -438,6 +475,40 @@ function regionOnlyLocation() {
     lng: null,
     store: "Albertsons",
     snapshots: [pcSnap("2026-09-01", "Albertsons", { "milk-1gal-whole": { price: 3.0, unit: "fl oz" } }, 55.0)],
+  };
+}
+
+// A price-check location whose store name differs from its region, so the
+// label must use the (cleaned) region, not the store name.
+function storeInCountyLocation() {
+  return {
+    id: "adair-walmart",
+    name: "Walmart",
+    kind: "price-check",
+    state: "OK",
+    region: "Adair County, OK",
+    country: "US",
+    lat: null,
+    lng: null,
+    store: "Walmart",
+    snapshots: [pcSnap("2026-12-05", "Walmart", { "milk-1gal-whole": { price: 3.5, unit: "fl oz" } }, 60.0)],
+  };
+}
+
+// A price-check location whose region is a full street address, so the label
+// must strip the leading street and trailing ZIP and keep "City, ST".
+function streetAddressLocation() {
+  return {
+    id: "grand-winnetka",
+    name: "Grand Food Center",
+    kind: "price-check",
+    state: "IL",
+    region: "606 Green Bay Rd, Winnetka, IL 60093",
+    country: "US",
+    lat: null,
+    lng: null,
+    store: "Grand Food Center",
+    snapshots: [pcSnap("2026-12-05", "Grand Food Center", { "milk-1gal-whole": { price: 2.99, unit: "fl oz" } }, 70.0)],
   };
 }
 

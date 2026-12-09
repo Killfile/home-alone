@@ -130,8 +130,11 @@ export function summarize(totals) {
  * }}
  */
 export function summary(dataset, query = {}) {
-  // Default to price-check snapshots only; a caller's explicit query.kind wins.
-  const rows = filterLocations(dataset, { kind: "price-check", ...query });
+  // A chosen date is a point in time, so it must span every kind; only the
+  // "no date chosen" default is restricted to price-check snapshots. An
+  // explicit query.kind always wins over both.
+  const kind = query.kind ?? (query.asOf == null ? "price-check" : undefined);
+  const rows = filterLocations(dataset, { ...query, kind });
 
   // Unpriced stores carry a null total; exclude them from the statistics.
   const priced = rows.filter((r) => r.total != null);
@@ -157,8 +160,11 @@ export function summary(dataset, query = {}) {
  *                  average:number, count:number}>}
  */
 export function perItemStats(dataset, query = {}) {
-  // Default to price-check snapshots only; a caller's explicit query.kind wins.
-  const rows = filterLocations(dataset, { kind: "price-check", ...query });
+  // A chosen date is a point in time, so it must span every kind; only the
+  // "no date chosen" default is restricted to price-check snapshots. An
+  // explicit query.kind always wins over both.
+  const kind = query.kind ?? (query.asOf == null ? "price-check" : undefined);
+  const rows = filterLocations(dataset, { ...query, kind });
 
   // Only index the items that belong in the basket index (toy-soldiers is
   // excluded via includeInIndex:false in the catalog).
@@ -237,8 +243,11 @@ export function timeSeries(dataset, query = {}) {
  * @returns {Array<{location:object, snapshot:object, total:number}>}
  */
 export function rankLocations(dataset, query = {}, order = "desc") {
-  // Default to price-check snapshots only; a caller's explicit query.kind wins.
-  const rows = filterLocations(dataset, { kind: "price-check", ...query });
+  // A chosen date is a point in time, so it must span every kind; only the
+  // "no date chosen" default is restricted to price-check snapshots. An
+  // explicit query.kind always wins over both.
+  const kind = query.kind ?? (query.asOf == null ? "price-check" : undefined);
+  const rows = filterLocations(dataset, { ...query, kind });
   // Unpriced stores carry a null total; drop them so the sort stays well-ordered.
   const priced = rows.filter((r) => r.total != null);
   priced.sort((a, b) => (order === "asc" ? a.total - b.total : b.total - a.total));
@@ -249,18 +258,50 @@ export function rankLocations(dataset, query = {}, order = "desc") {
 // Helpers
 // ---------------------------------------------------------------------------
 
-/** A human label for a location row, e.g. "Winnetka, IL". */
+/**
+ * The geographic descriptor for a location, e.g. "Winnetka, IL", "Adair
+ * County, OK", "Phoenix, AZ". This is the "where" part of a label — the region,
+ * NOT the store name: a store called "Walmart" in "Adair County, OK" must read
+ * "Adair County, OK", not "Walmart, OK". When a state code is present we clean
+ * the region down to "City, ST"; without one we fall back to the raw region,
+ * then to the store name.
+ */
+export function locationLabel(location) {
+  if (location.region) {
+    return location.state
+      ? cleanRegion(location.region) || location.name
+      : `${location.name}, ${location.region}`;
+  }
+  if (location.state) return `${location.name}, ${location.state}`;
+  return location.name;
+}
+
+/**
+ * A human label for a location row, e.g. "Winnetka, IL (2026-11-20)".
+ */
 function label(row) {
-  const { location, snapshot } = row;
-  // Prefer the state code; fall back to the free-text region when the state
-  // couldn't be derived (e.g. a bare "Arizona" with no city); else just the name.
-  const where = location.state
-    ? `${location.name}, ${location.state}`
-    : location.region
-      ? `${location.name}, ${location.region}`
-      : location.name;
-  const when = snapshot.date;
-  return `${where} (${when})`;
+  return `${locationLabel(row.location)} (${row.snapshot.date})`;
+}
+
+/**
+ * Reduce a free-text region down to a "City, ST" descriptor.
+ *
+ * Real regions arrive in several shapes: a clean "Winnetka, IL", a county
+ * "Adair County, OK", or a full street address "606 Green Bay Rd, Winnetka,
+ * IL 60093". We trim each comma-separated part, drop a leading street when
+ * there are three or more parts, and strip a trailing ZIP (and optional +4)
+ * from the final part.
+ */
+function cleanRegion(region) {
+  if (!region) return "";
+  const parts = region
+    .split(",")
+    .map((p) => p.trim())
+    .filter((p) => p.length > 0);
+  if (parts.length === 0) return "";
+  if (parts.length >= 3) parts.shift(); // drop the leading street
+  parts[parts.length - 1] = parts[parts.length - 1].replace(/\s+\d{5}(-\d{4})?$/, "");
+  return parts.join(", ");
 }
 
 function round2(n) {

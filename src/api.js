@@ -14,6 +14,7 @@ import {
   timeSeries,
   rankLocations,
   filterLocations,
+  locationLabel,
 } from "./domain/model.js";
 
 export function createApiRouter() {
@@ -137,6 +138,9 @@ export function createApiRouter() {
         date: r.snapshot.date,
         total: r.total,
         currency: r.snapshot.currency,
+        // Server-computed "where" descriptor (e.g. "Adair County, OK",
+        // "Winnetka, IL") so the client never rebuilds it from the store name.
+        label: locationLabel(r.location),
       })));
     } catch (err) {
       next(err);
