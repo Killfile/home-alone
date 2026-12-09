@@ -240,10 +240,10 @@ async function refresh() {
     renderMeta();
     renderFilterHint();
     renderCards(summary);
-    renderRank(rank);
+    renderRank(rank.rows);
     renderItems(items);
     renderTimeseries(series);
-    renderMap(rank);
+    renderMap(rank.rows, rank.noCoords);
   } catch (err) {
     console.error(err);
     showError(err.message);
@@ -504,13 +504,14 @@ function initMap() {
   renderLegend();
 }
 
-function renderMap(rows) {
+function renderMap(rows, noCoords = []) {
   if (!markerLayer) return;
   markerLayer.clearLayers();
   markers.clear();
 
   if (!rows.length) {
     renderLegend(null, null);
+    renderNoCoords([]);
     return;
   }
 
@@ -544,6 +545,37 @@ function renderMap(rows) {
   }
 
   renderLegend(min, max);
+  renderNoCoords(noCoords);
+}
+
+// Render the "No coordinates" overlay: ranked rows that have a total but no
+// lat/lng, so the map can't plot them. Surfaced as a list rather than dropped.
+function renderNoCoords(noCoords) {
+  const host = $("no-coords");
+  if (!host) return;
+  if (!noCoords || !noCoords.length) {
+    host.hidden = true;
+    host.innerHTML = "";
+    return;
+  }
+  host.hidden = false;
+  host.innerHTML =
+    '<div class="noc-title">No coordinates</div>' +
+    '<div class="noc-list">' +
+    noCoords
+      .map((r) => {
+        const where = r.label || (r.state ? `${r.name}, ${r.state}` : r.name);
+        return (
+          `<div class="noc-row" data-id="${esc(r.id)}">` +
+          `<span class="noc-where">${esc(where)}</span>` +
+          `<span class="noc-store">${esc(r.store || "—")}</span>` +
+          `<span class="noc-date">${esc(r.date)}</span>` +
+          `<span class="noc-total">${money(r.total, r.currency)}</span>` +
+          `</div>`
+        );
+      })
+      .join("") +
+    "</div>";
 }
 
 function flyTo(id) {

@@ -254,6 +254,31 @@ export function rankLocations(dataset, query = {}, order = "desc") {
   return priced;
 }
 
+/**
+ * Split ranked rows into those the map can plot (their location carries
+ * coordinates) and those it can't (a missing location, or a null/missing lat or
+ * lng). Rows are expected pre-sorted (from rankLocations), so each bucket keeps
+ * that order. The `noCoords` bucket is what the UI lists instead of silently
+ * dropping — a store like "Kroger (appears to be)" or a county-only price-check
+ * still has a total and deserves to be seen.
+ *
+ * @param {Array<{location:object, snapshot:object, total:number}>} rows
+ * @returns {{plottable: Array, noCoords: Array}}
+ */
+export function partitionByCoords(rows) {
+  const plottable = [];
+  const noCoords = [];
+  for (const row of rows) {
+    const loc = row.location;
+    if (loc && loc.lat != null && loc.lng != null) {
+      plottable.push(row);
+    } else {
+      noCoords.push(row);
+    }
+  }
+  return { plottable, noCoords };
+}
+
 // ---------------------------------------------------------------------------
 // Helpers
 // ---------------------------------------------------------------------------

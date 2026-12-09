@@ -13,6 +13,7 @@ import {
   perItemStats,
   timeSeries,
   rankLocations,
+  partitionByCoords,
   filterLocations,
   locationLabel,
 } from "./domain/model.js";
@@ -129,8 +130,10 @@ export function createApiRouter() {
     try {
       const ds = await getDataset();
       const order = req.query.order === "asc" ? "asc" : "desc";
-      const rows = rankLocations(ds, domainQuery(req.query), order);
-      res.json(rows.map((r) => ({
+      // The full sorted priced array (rows carry their location, with lat/lng,
+      // so the partition can run before serialization).
+      const full = rankLocations(ds, domainQuery(req.query), order);
+      const serialize = (r) => ({
         id: r.location.id,
         name: r.location.name,
         state: r.location.state,
@@ -141,7 +144,16 @@ export function createApiRouter() {
         // Server-computed "where" descriptor (e.g. "Adair County, OK",
         // "Winnetka, IL") so the client never rebuilds it from the store name.
         label: locationLabel(r.location),
-      })));
+      });
+      // `rows` is the full ranked list (the table renders it unchanged);
+      // `noCoords` is the additive subset the map can't plot — stores that have
+      // a total but no coordinates, surfaced as a "No coordinates" list instead
+      // of being silently dropped.
+      const { noCoords } = partitionByCoords(full);
+      res.json({
+        rows: full.map(serialize),
+        noCoords: noCoords.map(serialize),
+      });
     } catch (err) {
       next(err);
     }

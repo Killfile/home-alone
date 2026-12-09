@@ -28,6 +28,7 @@ import {
   perItemStats,
   timeSeries,
   rankLocations,
+  partitionByCoords,
 } from "../src/domain/model.js";
 
 // ---------------------------------------------------------------------------
@@ -554,3 +555,62 @@ function makeMixedDataset() {
     meta: { locationCount: 2, snapshotCount: 2 },
   };
 }
+
+// ---------------------------------------------------------------------------
+// Coordinate partition (map plotting vs. the "no coordinates" list)
+//
+// rankLocations returns rows of the shape { location, snapshot, total }. The
+// map can only plot a row whose location carries coordinates; the rest are
+// surfaced as a "No coordinates" list rather than silently dropped.
+// ---------------------------------------------------------------------------
+
+// Build a rankLocations-style row from a location fixture.
+function row(loc, total) {
+  return { location: loc, snapshot: loc.snapshots[0], total };
+}
+
+test("partitionByCoords: splits rows into plottable and no-coords", () => {
+  const plottable = row(makeDataset().locations.find((l) => l.id === "60094"), 50.7);
+  const noCoords = row(storeInCountyLocation(), 60.0);
+  const out = partitionByCoords([plottable, noCoords]);
+  assert.equal(out.plottable.length, 1);
+  assert.equal(out.noCoords.length, 1);
+  assert.equal(out.plottable[0].location.id, "60094");
+  assert.equal(out.noCoords[0].location.id, "adair-walmart");
+});
+
+test("partitionByCoords: preserves input order within each bucket", () => {
+  // Feed rows pre-sorted descending (as rankLocations returns them): 70, 60, 55.
+  const rows = [
+    row(streetAddressLocation(), 70.0), // grand-winnetka, no coords
+    row(storeInCountyLocation(), 60.0), // adair-walmart, no coords
+    row(regionOnlyLocation(), 55.0), // tucson, no coords
+  ];
+  const { noCoords } = partitionByCoords(rows);
+  assert.deepEqual(
+    noCoords.map((r) => r.location.id),
+    ["grand-winnetka", "adair-walmart", "tucson"],
+  );
+});
+
+test("partitionByCoords: all-plottable yields an empty no-coords bucket", () => {
+  const ds = makeDataset();
+  const rows = [
+    row(ds.locations.find((l) => l.id === "60094"), 50.7),
+    row(ds.locations.find((l) => l.id === "06035"), 49.2),
+  ];
+  const { plottable, noCoords } = partitionByCoords(rows);
+  assert.equal(plottable.length, 2);
+  assert.equal(noCoords.length, 0);
+});
+
+test("partitionByCoords: a row with no location lands in no-coords", () => {
+  const { noCoords } = partitionByCoords([{ location: null, snapshot: {}, total: 10 }]);
+  assert.equal(noCoords.length, 1);
+  assert.equal(noCoords[0].location, null);
+});
+
+test("partitionByCoords: a row with null coords lands in no-coords", () => {
+  const { noCoords } = partitionByCoords([row(storeInCountyLocation(), 60.0)]);
+  assert.equal(noCoords.length, 1);
+});

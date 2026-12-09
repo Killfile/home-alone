@@ -209,6 +209,62 @@ html, body {
   font-family: var(--mono);
 }
 
+/* ---- "No coordinates" overlay: ranked stores with a total but no lat/lng ---- */
+.no-coords {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  z-index: 500;
+  max-width: 320px;
+  max-height: 60%;
+  overflow-y: auto;
+  background: rgba(15, 20, 25, 0.88);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 10px 12px;
+  font-size: 11px;
+  color: var(--text-dim);
+  backdrop-filter: blur(4px);
+}
+.no-coords .noc-title {
+  font-weight: 600;
+  color: var(--text);
+  margin-bottom: 6px;
+}
+.no-coords .noc-list {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.no-coords .noc-row {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  grid-template-areas:
+    "where total"
+    "store date";
+  gap: 0 8px;
+  align-items: baseline;
+}
+.no-coords .noc-where {
+  grid-area: where;
+  color: var(--text);
+  font-weight: 500;
+}
+.no-coords .noc-total {
+  grid-area: total;
+  font-family: var(--mono);
+  color: var(--text);
+}
+.no-coords .noc-store {
+  grid-area: store;
+  color: var(--text-dim);
+}
+.no-coords .noc-date {
+  grid-area: date;
+  font-family: var(--mono);
+  color: var(--text-faint);
+}
+
 /* ---- Panel ---- */
 .panel {
   display: flex;
