@@ -1,4 +1,5 @@
 # Kevin's List - Home Alone grocery basket price check
+# Correction 2026-12-09: Safeway section replaced after verified store-selection recheck; site-default prices removed.
 # Date: 2026-12-05 (Saturday)
 # Region: San Jose-Sunnyvale-Santa Clara, CA
 # Source: each store's own website / official channel, with that store selected.
@@ -125,82 +126,80 @@ stores:
   address: 5146 Stevens Creek Blvd, San Jose, CA 95129
   latitude: 37.3205
   longitude: -121.99277
-  note: Safeway (Stevens Creek Blvd). Prices read from safeway.com product
-    pages by text fetch on 2026-12-05; the fetch shows each item's listed
-    price and InStock status but does not show which store is selected, so
-    the prices below could not be confirmed as pinned to the Stevens Creek
-    Blvd store — the same method as the San Francisco, Seattle, Denver and
-    Sacramento checks, where the fetched prices matched the chain-wide
-    prices. 9-item total $58.92 (normalized $63.53)
+  note: Safeway (Stevens Creek Blvd). Rechecked 2026-12-09 with the 5146
+    Stevens Creek Blvd store verified as selected for pickup; this replaces
+    the earlier site-default Safeway prices. 9-item total $59.92 (normalized
+    $63.82).
   prices:
     milk-1gal-whole:
-      product: Lucerne Milk Whole 1 Gallon - 128 Fl. Oz.
+      product: Lucerne Milk Whole 1 Gallon - 128 Fl Oz
       price: 4.99
       url: https://www.safeway.com/shop/pd/lucerne-milk-whole-1-gallon-128-fl-oz/136010121
     tropicana-oj-52oz:
-      product: Tropicana Pure Premium 100% Orange Juice Original No Pulp with Calcium and Vitamin D, 46 fl oz
+      product: Tropicana Pure Premium Some Pulp 100% Orange Juice - 46 Fl Oz
       price: 4.99
       normalized_price: 5.64
       normalized_note: 46 fl oz at $4.99 → $0.1085/fl oz × 52 fl oz = $5.64
-      note: No 52 oz stocked; the 46 oz with Calcium and Vitamin D is the
-        closest stocked Tropicana
-      url: https://www.safeway.com/shop/pd/tropicana-pure-premium-100-percent-orange-juice-original-no-pulp-with-calcium-and-vitamin-d-46-fl-oz/971032948
+      note: No 52 oz shown; No Pulp 46 oz was out of stock, so the available
+        Some Pulp 46 oz was used
+      url: https://www.safeway.com/shop/pd/tropicana-pure-premium-some-pulp-100-orange-juice-46-fl-oz/960089968
     wonder-bread-white-loaf:
-      product: Wonder Bread Classic White Sandwich Bread Sliced White Bread Loaf - 20 Oz
+      product: Wonder Bread Classic White - 20 Oz
       price: 4.99
-      url: https://www.safeway.com/shop/pd/wonder-bread-classic-white-sandwich-bread-sliced-white-bread-loaf-20-oz/960094483
+      url: https://www.safeway.com/shop/pd/wonder-bread-classic-white-20-oz/960094483
     kraft-mac-cheese-7.25oz:
-      product: Kraft Original Mac & Cheese Macaroni and Cheese Dinner - 7.25 Oz
+      product: Kraft Original Mac & Cheese Dinner - 7.25 Oz
       price: 1.50
-      url: https://www.safeway.com/shop/pd/kraft-original-mac-and-cheese-macaroni-and-cheese-dinner-7-25-oz/126250016
+      was: 1.99
+      url: https://www.safeway.com/shop/pd/kraft-original-mac-cheese-dinner-7-25-oz/149010014
     stouffers-turkey-dinner:
       product: Stouffer's Roast Turkey Frozen Meal - 9.625 Oz
-      price: 2.99
-      url: https://www.safeway.com/shop/pd/stouffers-roast-turkey-frozen-meal-9-625-oz/148010381
+      price: 3.99
+      was: 4.99
+      url: https://www.safeway.com/shop/pd/stouffer-s-roast-turkey-frozen-meal-9-625-oz/960004822
     tide-liquid:
-      product: Tide Liquid Detergent Original, 80 fl oz
+      product: Tide Original Liquid Laundry Detergent - 80 Fl Oz
       price: 12.99
+      was: 15.99
       normalized_price: 16.24
       normalized_note: 80 fl oz at $12.99 → $0.1624/fl oz × 100 fl oz = $16.24
-      note: No 100 oz stocked; the 80 oz is the closest stocked size
-      url: https://www.safeway.com/shop/pd/tide-liquid-detergent-original-80-fl-oz/970745597
+      note: Closest plain Original size to 100 fl oz; digital-coupon price not applied
+      url: https://www.safeway.com/shop/pd/tide-original-liquid-laundry-detergent-80-fl-oz/970745597
     quilted-northern-toilet-paper:
-      product: Quilted Northern Ultra Soft & Strong Bath Tissue, 12 Mega Rolls, 255 sheets per roll
+      product: Quilted Northern Ultra Soft & Strong Bath Tissue, 12 Mega Rolls - 12 RL
       price: 16.99
-      note: 255 sheets per roll × 12 rolls = 3,060 sheets, the reference size,
-        so no normalization is needed
-      url: https://www.safeway.com/shop/pd/quilted-northern-ultra-soft-and-strong-bath-tissue-12-mega-rolls-12-rl/971388714
+      was: 19.99
+      note: Sheets per roll were not shown on the pickup card, so this stands
+        at shelf price, not normalized, because no sheet count was recorded
+      url: https://www.safeway.com/shop/pd/quilted-northern-ultra-soft-strong-bath-tissue-12-mega-rolls-12-rl/970767363
     snuggle-dryer-sheets:
-      product: Snuggle Dryer Sheets 5 In 1 Super Fresh Original - 105 Count
+      product: Snuggle Blue Sparkle Dryer Sheets - 120 Count
       price: 4.99
-      normalized_price: 5.70
-      normalized_note: 105 ct at $4.99 → $0.0475/sheet × 120 sheets = $5.70
-      note: No 120 ct stocked; the 105 ct is the closest stocked size
-      url: https://www.safeway.com/shop/pd/snuggle-dryer-sheets-5-in-1-super-fresh-original-105-ct/970746301
+      url: https://www.safeway.com/shop/pd/snuggle-blue-sparkle-dryer-sheets-120-count/970010042
     plastic-wrap-roll:
-      product: Glad Cling 'N Seal Plastic Food Wrap, 200 sq ft Roll
+      product: Glad Cling 'N Seal Clear Plastic Wrap - 200 sq ft
       price: 4.49
-      note: National-brand fallback — no Saran product appears in the
-        fetched "Saran Cling Plus" search results (results do not render in
-        a text fetch), and Saran was not stocked at Safeway in the San
-        Francisco check of the same chain catalog either, so the Glad
-        fallback was used per BASKET_SPEC.md
-      url: https://www.safeway.com/shop/pd/glad-cling-n-seal-plastic-food-wrap-200-square-foot-roll/130050215
+      was: 4.99
+      note: National-brand fallback — no Saran Wrap shown in pickup results, so
+        the Glad fallback was used per BASKET_SPEC.md
+      url: https://www.safeway.com/shop/pd/glad-cling-n-seal-clear-plastic-wrap-200-sq-ft/970015015
     toy-soldiers:
-      price: null
+      product: Bol The Wild Soft Dino - Each
+      price: 5.50
+      was: 10.99
       include_in_index: false
-      note: Unpriced — Safeway search results do not render in a text fetch,
-        so no toy-soldiers substitute price could be confirmed at this store
-      url: https://www.safeway.com/shop/search-results.html?q=toy%20soldiers&tab=products
-  total_9_items: 58.92
-  total_10_items: null
-  total_9_items_normalized: 63.53
-  total_10_items_normalized: null
+      note: Substitute toy — no Green Army Men/toy soldiers shown and Hot Wheels
+        Basic Car was out of stock; low-cost toy substitute, excluded from the index
+      url: https://www.safeway.com/shop/pd/bol-wild-soft-dino-each/971383672
+  total_9_items: 59.92
+  total_10_items: 65.42
+  total_9_items_normalized: 63.82
+  total_10_items_normalized: 69.32
   store_type: regional_chain
-  source: Safeway website
+  source: Safeway website (5146 Stevens Creek Blvd store selected for pickup; rechecked 2026-12-09)
   source_url: https://www.safeway.com/
 totals:
-  cheapest_9_items: Walmart Stevens Creek Blvd — $53.18 (vs Safeway Stevens Creek Blvd — $58.92)
-  cheapest_9_items_normalized: Walmart Stevens Creek Blvd — $53.69 (vs Safeway Stevens Creek Blvd — $63.53)
-  with_toy_substitute: Walmart — $54.46 (vs Safeway — unpriced toy, no 10-item total)
-  with_toy_substitute_normalized: Walmart — $54.97 (vs Safeway — unpriced toy, no 10-item total)
+  cheapest_9_items: Walmart Stevens Creek Blvd — $53.18 (vs Safeway Stevens Creek Blvd — $59.92)
+  cheapest_9_items_normalized: Walmart Stevens Creek Blvd — $53.69 (vs Safeway Stevens Creek Blvd — $63.82)
+  with_toy_substitute: Walmart — $54.46 (vs Safeway — $65.42)
+  with_toy_substitute_normalized: Walmart — $54.97 (vs Safeway — $69.32)

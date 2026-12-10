@@ -1,4 +1,5 @@
 # Kevin's List - Home Alone grocery basket price check
+# Correction 2026-12-09: failure-retry store section replaced after verified store-selection recheck.
 # Date: 2026-12-05 (Saturday)
 # Region: Detroit-Warren-Dearborn, MI
 # Source: each store's own website / official channel, with that store selected.
@@ -127,24 +128,68 @@ stores:
   address: 1301 W Eight Mile Rd, Detroit, MI 48203
   latitude: 42.44446
   longitude: -83.11922
-  note: NOT PRICED — Meijer store 268 (Detroit, Eight Mile Rd). This run
-    had no live browser, so the Detroit store could not be selected on
-    meijer.com; text fetches of meijer.com product pages returned prices
-    for other stores (e.g. Evergreen Park, IL) or store-unpinned prices,
-    and the Instacart connector (which also serves Meijer) is not
-    connected. No Detroit-store price could be verified, so nothing was
-    recorded rather than attributing another store's prices to Detroit.
-    A retry with a live browser selecting store 268 may succeed.
-  prices: {}
-  total_9_items: null
-  total_10_items: null
-  total_9_items_normalized: null
-  total_10_items_normalized: null
+  note: Meijer (W Eight Mile Rd, Detroit, store 268). Priced 2026-12-09 on failure retry with the exact store verified as selected for pickup. 9-item total $55.85 (normalized $56.47).
+  prices:
+    milk-1gal-whole:
+      product: Meijer Whole Milk - 1 Gallon
+      price: 3.32
+      url: https://www.meijer.com/shopping/product/meijer-whole-milk-gallon/4125010200
+    tropicana-oj-52oz:
+      product: Tropicana Some Pulp Pure Premium Orange Juice - 46 fl oz
+      price: 4.79
+      normalized_price: 5.41
+      normalized_note: 46 fl oz at $4.79 → $0.1041/fl oz × 52 fl oz = $5.41
+      note: No 52 fl oz shown; No Pulp 46 fl oz was out of stock, Some Pulp used
+      url: https://www.meijer.com/shopping/product/tropicana-some-pulp-pure-premium-orange-juice-46-oz-/4850020567
+    wonder-bread-white-loaf:
+      product: Wonder Classic White Bread - 20 oz loaf
+      price: 2.49
+      was: 2.99
+      url: https://www.meijer.com/shopping/product/wonder-classic-white-bread-20-oz-loaf/7225000060
+    kraft-mac-cheese-7.25oz:
+      product: Kraft Original Macaroni and Cheese Dinner - 7.25 oz box
+      price: 1.29
+      url: https://www.meijer.com/shopping/product/kraft-original-macaroni-and-cheese-dinner-7-25-oz-box/2100065883
+    stouffers-turkey-dinner:
+      product: Stouffer's Roast Turkey with Gravy and Dressing - 9.625 oz
+      price: 3.00
+      was: 3.49
+      note: Buy 4 for $12 promotion noted; single-unit price recorded
+      url: https://www.meijer.com/shopping/product/stouffer-s-roast-turkey-with-gravy-and-dressing-9-625-oz-/1380001004
+    tide-liquid:
+      product: Tide Original Liquid Laundry Detergent - 100 fl oz
+      price: 16.49
+      url: https://www.meijer.com/shopping/product/tide-original-liquid-laundry-detergent-100-fl-oz/3700012272
+    quilted-northern-toilet-paper:
+      product: Quilted Northern Ultra Plush Toilet Paper, 12 Mega Rolls, 255 sheets per roll
+      price: 12.99
+      was: 14.69
+      note: 255 sheets per roll × 12 rolls = 3,060 sheets, the reference size, so no normalization is needed
+      url: https://www.meijer.com/shopping/product/quilted-northern-ultra-plush-toilet-paper-12-mega-rolls/4200087596
+    snuggle-dryer-sheets:
+      product: Snuggle Blue Sparkle Fabric Softener Dryer Sheets - 120 Count
+      price: 7.99
+      url: https://www.meijer.com/shopping/product/snuggle-blue-sparkle-fabric-softener-dryer-sheets-120-ct/7261320015
+    plastic-wrap-roll:
+      product: Glad Cling 'N Seal Plastic Wrap - 200 sq ft
+      price: 3.49
+      note: National-brand fallback — Saran Wrap only shown in 100 sq ft, so Glad 200 sq ft was used
+      url: https://www.meijer.com/shopping/product/glad-cling-n-seal-plastic-wrap-200-sq-ft-roll/1258770451
+    toy-soldiers:
+      product: Hot Wheels US Basic Car - 1 Count
+      price: 1.49
+      include_in_index: false
+      note: Substitute toy — no Green Army Men/toy soldiers found; excluded from the index
+      url: https://www.meijer.com/shopping/product/hot-wheels-us-basic-car/2708495704
+  total_9_items: 55.85
+  total_10_items: 57.34
+  total_9_items_normalized: 56.47
+  total_10_items_normalized: 57.96
   store_type: regional_chain
-  source: Meijer website - not priced (Detroit store could not be selected; see note)
-  source_url: https://www.meijer.com/shopping/store-locator/268.html
+  source: Meijer website (1301 W Eight Mile Rd store selected for pickup; rechecked 2026-12-09)
+  source_url: https://www.meijer.com/
 totals:
-  cheapest_9_items: Walmart Dearborn — $52.44 (Meijer not priced)
-  cheapest_9_items_normalized: Walmart Dearborn — $52.95 (Meijer not priced)
-  with_toy_substitute: Walmart — $53.72
-  with_toy_substitute_normalized: Walmart — $54.23
+  cheapest_9_items: Walmart Dearborn — $52.44 (vs Meijer Detroit — $55.85)
+  cheapest_9_items_normalized: Walmart Dearborn — $52.95 (vs Meijer Detroit — $56.47)
+  with_toy_substitute: Walmart Dearborn — $53.72 (vs Meijer Detroit — $57.34)
+  with_toy_substitute_normalized: Walmart Dearborn — $54.23 (vs Meijer Detroit — $57.96)

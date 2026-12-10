@@ -126,7 +126,7 @@ stores:
     giantfood.com product pages via text fetch on 2026-12-05; the site does
     not expose a store selection in a text fetch, so prices could not be
     pinned to the 41st St store specifically (see header). 9-item total
-    $66.81 (normalized $70.39)
+    $66.81 (normalized $70.18)
   prices:
     milk-1gal-whole:
       product: Giant Vitamin D Whole Milk, 1 gallon, 128 fl oz
@@ -158,14 +158,13 @@ stores:
         applied
       url: https://giantfood.com/product/tide-original-scent-liquid-laundry-detergent-100-oz-btl/361750
     quilted-northern-toilet-paper:
-      product: Quilted Northern Ultra Soft & Strong 2-Ply Mega Roll Toilet Paper, 12 ct, 323 sq ft
+      product: Quilted Northern Ultra Soft & Strong 2-Ply Mega Roll Toilet Paper, 12 Mega Rolls, 323 sq ft, 255 Sheets Per Roll
       price: 17.29
-      normalized_price: 17.50
-      normalized_note: Listing states no sheets-per-roll; details say "12 mega =
-        48 regular" and a regular roll has 63 sheets, so 12 × 4 × 63 = 3,024
-        sheets — $17.29 / 3,024 sheets = $0.005717/sheet × 3,060 sheets = $17.50
-      note: Sheet count derived from the listing details (12 mega = 48 regular
-        rolls at 63 sheets each = 3,024 sheets), not printed on the listing
+      note: 255 sheets per roll × 12 rolls = 3,060 sheets, the reference size,
+        so no normalization is needed (the listing gives 323 sq ft, consistent
+        with 3,060 sheets at 3.8 × 4 in per sheet; corrected 2026-12-09 —
+        the earlier 3,024-sheet derivation from the “12 mega = 48 regular”
+        marketing equivalence was wrong).
       url: https://giantfood.com/product/quilted-northern-ultra-soft-strong-2-ply-mega-roll-toilet-paper-12-ct-323-sq-ft/409624
     snuggle-dryer-sheets:
       product: Snuggle Blue Sparkle Fabric Softener Dryer Sheets with Fresh Release, 80 ct box
@@ -190,13 +189,13 @@ stores:
       url: https://giantfood.com/product/hot-wheels-car-1-ct-pkg/295038
   total_9_items: 66.81
   total_10_items: 68.80
-  total_9_items_normalized: 70.39
-  total_10_items_normalized: 72.38
+  total_9_items_normalized: 70.18
+  total_10_items_normalized: 72.17
   store_type: regional_chain
   source: Giant Food website
   source_url: https://giantfood.com/
 totals:
   cheapest_9_items: Walmart Petrie Way — $52.02 (vs Giant Food — $66.81)
-  cheapest_9_items_normalized: Walmart Petrie Way — $52.53 (vs Giant Food — $70.39)
+  cheapest_9_items_normalized: Walmart Petrie Way — $52.53 (vs Giant Food — $70.18)
   with_toy_substitute: Walmart — $53.30 (vs Giant — $68.80)
-  with_toy_substitute_normalized: Walmart — $53.81 (vs Giant — $72.38)
+  with_toy_substitute_normalized: Walmart — $53.81 (vs Giant — $72.17)

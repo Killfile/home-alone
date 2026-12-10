@@ -1,4 +1,5 @@
 # Kevin's List - Home Alone grocery basket price check
+# Correction 2026-12-09: failure-retry store section replaced after verified store-selection recheck.
 # Date: 2026-12-05 (Saturday)
 # Region: Grand Rapids-Wyoming-Kentwood, MI
 # Source: each store's own website / official channel, with that store selected.
@@ -134,30 +135,67 @@ stores:
   address: 1540 28th St SE, Grand Rapids, MI 49508
   latitude: 42.911043
   longitude: -85.629344
-  note: NOT PRICED — Meijer store 311 (Grand Rapids, 28th and Kalamazoo).
-    This run had no live browser, so the Grand Rapids store could not be
-    selected on meijer.com; text fetches of meijer.com search pages mostly
-    failed (the milk and orange-juice searches timed out or returned no
-    content), one Tide search page rendered a price but with no store
-    named on the page, and meijer.com product pages render no price at
-    all in a text fetch. Family Fare and D&W Fresh Market shop pages
-    render only a JavaScript app shell with no prices in a text fetch,
-    Gordon Food Service Store requires a store to be selected before
-    showing products, and the Instacart connector (which also serves
-    Meijer) is not connected. No Grand Rapids-store price could be
-    verified, so nothing was recorded rather than attributing another
-    store's prices to Grand Rapids. A retry with a live browser selecting
-    store 311 may succeed.
-  prices: {}
-  total_9_items: null
-  total_10_items: null
-  total_9_items_normalized: null
-  total_10_items_normalized: null
+  note: Meijer (28th and Kalamazoo, 28th St SE, store 311). Priced 2026-12-09 on failure retry with the exact store verified as selected for pickup. 9-item total $56.11 (normalized $56.73).
+  prices:
+    milk-1gal-whole:
+      product: Meijer Whole Milk - 1 Gallon
+      price: 3.58
+      url: https://www.meijer.com/shopping/product/meijer-whole-milk-gallon/7405000018.html
+    tropicana-oj-52oz:
+      product: Tropicana No Pulp Pure Premium Orange Juice - 46 fl oz
+      price: 4.79
+      normalized_price: 5.41
+      normalized_note: 46 fl oz at $4.79 → $0.1041/fl oz × 52 fl oz = $5.41
+      note: No 52 fl oz shown; 46 fl oz closest stocked
+      url: https://www.meijer.com/shopping/product/tropicana-no-pulp-pure-premium-orange-100-juice/4850020571
+    wonder-bread-white-loaf:
+      product: Wonder Bread Round Top Classic White Bread - 20 oz
+      price: 2.49
+      was: 2.99
+      url: https://www.meijer.com/shopping/product/wonder-bread-round-top-classic-white-bread/7225001137
+    kraft-mac-cheese-7.25oz:
+      product: Kraft Original Macaroni and Cheese Dinner - 7.25 oz
+      price: 1.29
+      url: https://www.meijer.com/shopping/product/kraft-original-macaroni-and-cheese-dinner-7-25-oz-box/2100065883
+    stouffers-turkey-dinner:
+      product: Stouffer's Roast Turkey Frozen Dinner - 9.625 oz
+      price: 3.00
+      was: 3.49
+      url: https://www.meijer.com/shopping/product/stouffers-roast-turkey-single-serve-frozen-turkey-dinner-single-frozen-meals/1380010172
+    tide-liquid:
+      product: Tide Liquid Laundry Detergent Original Scent - 100 fl oz
+      price: 16.49
+      url: https://www.meijer.com/shopping/product/tide-liquid-laundry-detergent-original-scent-80-loads-100-fl-oz-boosted-clean-great-for-cold-wash/3077212104
+    quilted-northern-toilet-paper:
+      product: Quilted Northern Soft & Strong Toilet Paper, 12 Mega Rolls, 255 sheets per roll
+      price: 12.99
+      was: 14.69
+      note: 255 sheets per roll × 12 rolls = 3,060 sheets, the reference size, so no normalization is needed
+      url: https://www.meijer.com/shopping/product/quilted-northern-soft-strong-12-mega-roll/4200094676
+    snuggle-dryer-sheets:
+      product: Snuggle Blue Sparkle Dryer Sheets - 120 Count
+      price: 7.99
+      url: https://www.meijer.com/shopping/product/snuggle-blue-sparkle-dryer-sheets/7261324510
+    plastic-wrap-roll:
+      product: Glad Cling N Seal Plastic Food Wrap - 200 sq ft
+      price: 3.49
+      note: National-brand fallback - Saran Wrap 200 sq ft not found, so Glad fallback was used
+      url: https://www.meijer.com/shopping/product/glad-cling-n-seal-plastic-food-wrap/1258770446
+    toy-soldiers:
+      product: Marvel Iron Man Action Figures & Vehicles Toy - 1 Count
+      price: 9.99
+      include_in_index: false
+      note: Substitute toy - Green Army Men shipping-only; excluded from the index
+      url: https://www.meijer.com/shopping/product/marvel-iron-man-and-his-awesome-friends-action-figures-vehicles/501099628873
+  total_9_items: 56.11
+  total_10_items: 66.10
+  total_9_items_normalized: 56.73
+  total_10_items_normalized: 66.72
   store_type: regional_chain
-  source: Meijer website - not priced (Grand Rapids store could not be selected; see note)
-  source_url: https://www.meijer.com/shopping/store-locator/311.html
+  source: Meijer website (1540 28th St SE store selected for pickup; rechecked 2026-12-09)
+  source_url: https://www.meijer.com/
 totals:
-  cheapest_9_items: Walmart Comstock Park — $52.89 (Meijer not priced)
-  cheapest_9_items_normalized: Walmart Comstock Park — $53.40 (Meijer not priced)
-  with_toy_substitute: Walmart — $54.17
-  with_toy_substitute_normalized: Walmart — $54.68
+  cheapest_9_items: Walmart Comstock Park — $52.89 (vs Meijer 28th and Kalamazoo — $56.11)
+  cheapest_9_items_normalized: Walmart Comstock Park — $53.40 (vs Meijer 28th and Kalamazoo — $56.73)
+  with_toy_substitute: Walmart Comstock Park — $54.17 (vs Meijer 28th and Kalamazoo — $66.10)
+  with_toy_substitute_normalized: Walmart Comstock Park — $54.68 (vs Meijer 28th and Kalamazoo — $66.72)

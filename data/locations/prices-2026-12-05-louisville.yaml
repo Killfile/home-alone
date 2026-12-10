@@ -1,4 +1,5 @@
 # Kevin's List - Home Alone grocery basket price check
+# Correction 2026-12-09: failure-retry store section replaced after verified store-selection recheck.
 # Date: 2026-12-05 (Saturday)
 # Region: Louisville/Jefferson County, KY-IN
 # Source: each store's own website / official channel, with that store selected.
@@ -126,27 +127,68 @@ stores:
   address: 9440 Brownsboro Rd, Louisville, KY 40241
   latitude: 38.30555
   longitude: -85.57503
-  note: NOT PRICED — no live browser on this run, so the Springhurst store
-    could not be selected on kroger.com; text fetches of kroger.com product
-    pages returned store-unpinned prices with no store named on the page
-    (Kroger whole milk 1 gal fetched at $3.19 vs $3.29 at the verified
-    Atlanta and Dallas Kroger stores; Tropicana 46 oz at $4.79), on the
-    first fetch and a retry. Meijer was checked as the alternative regional
-    store and has the same problem in the other direction — its product pages
-    render a price, but for the Alpine Ave, Grand Rapids, MI store, not a
-    Louisville store. ValuMarket's site is blocked by policy in a text
-    fetch, and its shop is a store-selected app flow. Retry with a live
-    browser selecting the Springhurst Kroger store.
-  prices: {}
-  total_9_items: null
-  total_10_items: null
-  total_9_items_normalized: null
-  total_10_items_normalized: null
+  note: Kroger (Springhurst, Brownsboro Rd, store 12). Priced 2026-12-09 on failure retry with the exact store verified as selected for pickup. 9-item total $53.91 (normalized $54.53).
+  prices:
+    milk-1gal-whole:
+      product: Kroger Whole Milk - 1 Gallon
+      price: 2.79
+      url: https://www.kroger.com/p/kroger-whole-milk/0001111041700
+    tropicana-oj-52oz:
+      product: Tropicana Pure Premium No Pulp Orange Juice - 46 fl oz
+      price: 4.79
+      normalized_price: 5.41
+      normalized_note: 46 fl oz at $4.79 → $0.1041/fl oz × 52 fl oz = $5.41
+      note: No 52 fl oz shown; 46 fl oz closest stocked
+      url: https://www.kroger.com/p/tropicana-pure-premium-no-pulp-orange-juice/0004850002017
+    wonder-bread-white-loaf:
+      product: Wonder Classic White Bread - 20 oz
+      price: 2.79
+      url: https://www.kroger.com/p/wonder-classic-white-bread/0007225004239
+    kraft-mac-cheese-7.25oz:
+      product: Kraft Original Macaroni and Cheese Dinner - 7.25 oz
+      price: 1.29
+      url: https://www.kroger.com/p/kraft-original-macaroni-and-cheese-dinner/0002100065883
+    stouffers-turkey-dinner:
+      product: Stouffer's Classics Roast Turkey - 9.625 oz
+      price: 3.49
+      was: 3.69
+      url: https://www.kroger.com/p/stouffers-classics-roast-turkey/0001380001097
+    tide-liquid:
+      product: Tide Original Scent Liquid Laundry Detergent - 100 fl oz
+      price: 15.99
+      url: https://www.kroger.com/p/tide-original-scent-liquid-laundry-detergent/0003700091166
+    quilted-northern-toilet-paper:
+      product: Quilted Northern Ultra Plush Toilet Paper, 12 Mega Rolls, 255 sheets per roll
+      price: 13.39
+      was: 14.99
+      note: 255 sheets per roll × 12 rolls = 3,060 sheets, the reference size, so no normalization is needed
+      url: https://www.kroger.com/p/quilted-northern-ultra-plush-toilet-paper-mega-roll/0004200087596
+    snuggle-dryer-sheets:
+      product: Snuggle SuperFresh Original Dryer Sheets - 120 Count
+      price: 5.39
+      was: 6.99
+      url: https://www.kroger.com/p/snuggle-superfresh-original-dryer-sheets/0007261345233
+    plastic-wrap-roll:
+      product: Glad Cling 'N Seal Plastic Wrap - 200 sq ft
+      price: 3.99
+      was: 4.19
+      note: National-brand fallback - Saran Wrap not found, so Glad fallback was used
+      url: https://www.kroger.com/p/glad-cling-n-seal-plastic-wrap/0001258770441
+    toy-soldiers:
+      product: Fisher-Price Toy Story Bullseye - 1 Count
+      price: 5.99
+      include_in_index: false
+      note: Substitute toy - no Green Army Men/toy soldiers found; excluded from the index
+      url: https://www.kroger.com/p/fisher-price-toy-story-bullseye/0019473537860
+  total_9_items: 53.91
+  total_10_items: 59.90
+  total_9_items_normalized: 54.53
+  total_10_items_normalized: 60.52
   store_type: regional_chain
-  source: Kroger website - store could not be selected, not priced
-  source_url: https://www.kroger.com
+  source: Kroger website (9440 Brownsboro Rd store selected for pickup; rechecked 2026-12-09)
+  source_url: https://www.kroger.com/
 totals:
-  cheapest_9_items: Walmart Dixie Hwy — $52.04 (Kroger not priced)
-  cheapest_9_items_normalized: Walmart Dixie Hwy — $52.55 (Kroger not priced)
-  with_toy_substitute: Walmart — $53.32
-  with_toy_substitute_normalized: Walmart — $53.83
+  cheapest_9_items: Walmart Dixie Hwy — $52.04 (vs Kroger Springhurst — $53.91)
+  cheapest_9_items_normalized: Walmart Dixie Hwy — $52.55 (vs Kroger Springhurst — $54.53)
+  with_toy_substitute: Walmart Dixie Hwy — $53.32 (vs Kroger Springhurst — $59.90)
+  with_toy_substitute_normalized: Walmart Dixie Hwy — $53.83 (vs Kroger Springhurst — $60.52)

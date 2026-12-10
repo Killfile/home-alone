@@ -1,4 +1,5 @@
 # Kevin's List - Home Alone grocery basket price check
+# Correction 2026-12-09: Safeway section replaced after verified store-selection recheck; site-default prices removed.
 # Date: 2026-12-05 (Saturday)
 # Region: El Dorado County, CA (county seat Placerville; largest city South Lake Tahoe)
 # Source: each store's own website / official channel, with that store selected.
@@ -121,83 +122,73 @@ stores:
   address: 3955 Missouri Flat Rd, Placerville, CA 95667
   latitude: 38.714257
   longitude: -120.839521
-  note: Safeway (Missouri Flat Rd, Placerville). Prices read from safeway.com
-    product pages today; the pages do not pin prices to the Placerville
-    store, so these are the site-default Northern California division
-    prices, per the Safeway precedent. 9-item total $58.92
-    (normalized $63.53)
+  note: Safeway (Missouri Flat Rd, Placerville). Rechecked 2026-12-09 with the exact store verified as selected for pickup; this replaces the earlier site-default Safeway prices. 9-item total $59.92 (normalized $63.82). Toy unpriced.
   prices:
     milk-1gal-whole:
-      product: Lucerne Milk Whole 1 Gallon - 128 Fl. Oz.
+      product: Lucerne Milk Whole 1 Gallon - 128 fl oz
       price: 4.99
       url: https://www.safeway.com/shop/pd/lucerne-milk-whole-1-gallon-128-fl-oz/136010121
     tropicana-oj-52oz:
-      product: Tropicana Pure Premium 100% Orange Juice Original No Pulp with Calcium and Vitamin D, 46 fl oz
+      product: Tropicana Pure Premium 100% Orange Juice Original Some Pulp No Sugar Added - 46 fl oz
       price: 4.99
       normalized_price: 5.64
       normalized_note: 46 fl oz at $4.99 → $0.1085/fl oz × 52 fl oz = $5.64
-      note: No 52 oz stocked; the 46 oz with Calcium and Vitamin D is the
-        closest stocked Tropicana
-      url: https://www.safeway.com/shop/pd/tropicana-pure-premium-100-percent-orange-juice-original-no-pulp-with-calcium-and-vitamin-d-46-fl-oz/971032948
+      note: No 52 fl oz Tropicana shown; closest size 46 fl oz used
+      url: https://www.safeway.com/shop/pd/tropicana-pure-premium-100-orange-juice-original-some-pulp-no-sugar-added-46-fl-oz/960022913
     wonder-bread-white-loaf:
-      product: Wonder Bread Classic White Sandwich Bread Sliced White Bread Loaf - 20 Oz
+      product: Wonder Bread Classic White Sandwich Bread - 20 oz
       price: 4.99
-      url: https://www.safeway.com/shop/pd/wonder-bread-classic-white-sandwich-bread-sliced-white-bread-loaf-20-oz/960094483
+      url: https://www.safeway.com/shop/pd/wonder-bread-classic-white-sandwich-bread-20-oz/960094483
     kraft-mac-cheese-7.25oz:
-      product: Kraft Original Mac & Cheese Macaroni and Cheese Dinner - 7.25 Oz
+      product: Kraft Original Mac & Cheese Macaroni and Cheese Dinner - 7.25 oz
       price: 1.50
+      was: 1.99
       url: https://www.safeway.com/shop/pd/kraft-original-mac-and-cheese-macaroni-and-cheese-dinner-7-25-oz/126250016
     stouffers-turkey-dinner:
-      product: Stouffer's Roast Turkey Frozen Meal - 9.625 Oz
-      price: 2.99
-      url: https://www.safeway.com/shop/pd/stouffers-roast-turkey-frozen-meal-9-625-oz/148010381
+      product: Stouffer's Roast Turkey with Stuffing and Gravy Frozen Meal - 9.625 oz
+      price: 3.99
+      was: 4.99
+      url: https://www.safeway.com/shop/pd/stouffer-s-roast-turkey-with-stuffing-and-gravy-frozen-meal-9-625-oz/148010381
     tide-liquid:
-      product: Tide Liquid Detergent Original, 80 fl oz
+      product: Tide Liquid Detergent Original - 80 fl oz
       price: 12.99
+      was: 15.99
       normalized_price: 16.24
       normalized_note: 80 fl oz at $12.99 → $0.1624/fl oz × 100 fl oz = $16.24
-      note: No 100 oz stocked; the 80 oz is the closest stocked size
-      url: https://www.safeway.com/shop/pd/tide-liquid-detergent-original-80-fl-oz/970745597
+      note: Closest plain Original size to 100 fl oz; digital-coupon price not applied
+      url: https://www.safeway.com/shop/search-results.html?q=Tide%20Liquid%20Detergent%20Original%2080%20Fl%20Oz&tab=products
     quilted-northern-toilet-paper:
       product: Quilted Northern Ultra Soft & Strong Bath Tissue, 12 Mega Rolls, 255 sheets per roll
       price: 16.99
-      note: 255 sheets per roll × 12 rolls = 3,060 sheets, the reference size,
-        so no normalization is needed
+      was: 19.99
+      note: 255 sheets per roll × 12 rolls = 3,060 sheets, the reference size, so no normalization is needed; digital coupon not applied
       url: https://www.safeway.com/shop/pd/quilted-northern-ultra-soft-and-strong-bath-tissue-12-mega-rolls-12-rl/971388714
     snuggle-dryer-sheets:
-      product: Snuggle Dryer Sheets 5 In 1 Super Fresh Original - 105 Count
+      product: Snuggle Dryer Sheets Blue Sparkle - 120 Count
       price: 4.99
-      normalized_price: 5.70
-      normalized_note: 105 ct at $4.99 → $0.0475/sheet × 120 sheets = $5.70
-      note: No 120 ct stocked; the 105 ct is the closest stocked size
-      url: https://www.safeway.com/shop/pd/snuggle-dryer-sheets-5-in-1-super-fresh-original-105-ct/970746301
+      note: Digital coupon not applied
+      url: https://www.safeway.com/shop/search-results.html?q=Snuggle%20dryer%20sheets&tab=products
     plastic-wrap-roll:
-      product: Glad Cling 'N Seal Plastic Food Wrap, 200 sq ft Roll
+      product: Glad Cling 'N Seal Plastic Food Wrap - 200 sq ft
       price: 4.49
-      note: National-brand fallback — no Saran product page exists on
-        safeway.com, so the Glad fallback was used per BASKET_SPEC.md
+      was: 4.99
+      note: National-brand fallback — no Saran Wrap shown for pickup, so the Glad fallback was used per BASKET_SPEC.md
       url: https://www.safeway.com/shop/pd/glad-cling-n-seal-plastic-food-wrap-200-square-foot-roll/130050215
     toy-soldiers:
-      product: Grupo Ruz Grinch Solar Bobble Head - Each
-      price: 6.50
-      was: 12.99
+      product: Toy soldiers (Green Army Men) — none found for pickup
+      price: null
       include_in_index: false
-      note: Substitute — "Green Army Men", "army men" and "toy soldiers"
-        searches returned no toy soldiers; the only "toy soldiers" result
-        was this low-cost plastic toy. Price is the one shown in the
-        store's search results in the same Northern California division
-        today; the search results page is JavaScript-rendered and could
-        not be re-read by text fetch for Placerville specifically
-      url: https://www.safeway.com/shop/search-results.html?q=toy%20soldiers&tab=products
-  total_9_items: 58.92
-  total_10_items: 65.42
-  total_9_items_normalized: 63.53
-  total_10_items_normalized: 70.03
+      note: Unpriced — no Green Army Men/toy soldiers or equivalent low-cost plastic kid toy shown for pickup at the selected store on 2026-12-09
+      url: https://www.safeway.com/shop/search-results.html?q=green%20army%20men%20toy%20soldiers&tab=products
+  total_9_items: 59.92
+  total_10_items: null
+  total_9_items_normalized: 63.82
+  total_10_items_normalized: null
   store_type: regional_chain
-  source: Safeway website
+  source: Safeway website (3955 Missouri Flat Rd store selected for pickup; rechecked 2026-12-09)
   source_url: https://www.safeway.com/
 totals:
-  cheapest_9_items: Walmart Placerville — $53.94 (vs Safeway Placerville — $58.92)
-  cheapest_9_items_normalized: Walmart Placerville — $54.55 (vs Safeway Placerville — $63.53)
-  with_toy_substitute: Walmart — $55.22 (vs Safeway — $65.42)
-  with_toy_substitute_normalized: Walmart — $55.83 (vs Safeway — $70.03)
+  cheapest_9_items: Walmart Placerville — $53.94 (vs Safeway Placerville — $59.92)
+  cheapest_9_items_normalized: Walmart Placerville — $54.55 (vs Safeway Placerville — $63.82)
+  with_toy_substitute: Walmart — $55.22 (Safeway toy unpriced)
+  with_toy_substitute_normalized: Walmart — $55.83 (Safeway toy unpriced)

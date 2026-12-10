@@ -154,6 +154,7 @@ stores:
     caveat, following the Safeway/Fry's precedent. Every price matches the
     Hartford and Bridgeport metro checks exactly. 9-item total $65.41
     (normalized $68.79)
+    FLAG 2026-12-09 - identical-total cluster entry; prices could not be confirmed as pinned to this store, so this total is not location-specific / not comparable until re-pulled with the exact store verified. Added to the retry queue in rollout-failures.md.
   prices:
     milk-1gal-whole:
       product: Garelick Farms Vitamin D Whole Milk, 1 gallon

@@ -1,4 +1,5 @@
 # Kevin's List - Home Alone grocery basket price check
+# Correction 2026-12-09: failure-retry store section replaced after verified store-selection recheck.
 # Date: 2026-12-05 (Saturday)
 # Region: Tampa-St. Petersburg-Clearwater, FL
 # Source: each store's own website / official channel, with that store selected.
@@ -128,27 +129,68 @@ stores:
   address: 1700 N Blvd, Tampa, FL 33607
   latitude: 27.957402
   longitude: -82.469018
-  note: NOT PRICED — Publix Super Market at West River (store 1884, opened
-    Oct 23, 2025; phone (813) 462-4243). This run had no live browser, so
-    the Tampa store could not be selected on delivery.publix.com, Publix's
-    Instacart-powered pickup storefront; text fetches of its product pages
-    return store-unpinned prices for an unidentified default store (e.g.
-    Publix Milk Whole 1 gal fetched at $3.87, while the same product at
-    the Miami store verified earlier today is $4.41), and the Instacart
-    connector is not connected. No Tampa-store price could be verified, so
-    nothing was recorded rather than attributing another store's prices to
-    Tampa. A retry with a live browser selecting the West River store may
-    succeed.
-  prices: {}
-  total_9_items: null
-  total_10_items: null
-  total_9_items_normalized: null
-  total_10_items_normalized: null
+  note: Publix (West River, store 1884). Priced 2026-12-09 on failure retry with the exact store verified as selected for pickup on delivery.publix.com. FLAG - prices are from Publix Instacart-powered pickup storefront and may be higher than in-store shelf prices; not directly comparable to shelf-price totals. 9-item total $63.27 (normalized $66.75).
+  prices:
+    milk-1gal-whole:
+      product: Publix Milk, Whole - 1 Gallon
+      price: 4.41
+      url: https://delivery.publix.com/store/publix/products/324942-publix-milk-whole-1-ea
+    tropicana-oj-52oz:
+      product: Tropicana Pure Premium 100% Orange Juice Original No Pulp - 46 fl oz
+      price: 5.53
+      normalized_price: 6.25
+      normalized_note: 46 fl oz at $5.53 → $0.1202/fl oz × 52 fl oz = $6.25
+      note: No 52 fl oz shown; 46 fl oz closest stocked
+      url: https://delivery.publix.com/store/publix/products/48118930-tropicana-100-orange-juice-no-pulp-46-fl-oz
+    wonder-bread-white-loaf:
+      product: Wonder Bread Classic White Bread - 20 oz
+      price: 3.43
+      note: Buy 1 Get 1 Free noted; single-loaf price recorded
+      url: https://delivery.publix.com/store/publix/products/3425518-wonder-bread-classic-white-bread-20-oz
+    kraft-mac-cheese-7.25oz:
+      product: Kraft Original Mac & Cheese Dinner - 7.25 oz
+      price: 1.87
+      url: https://delivery.publix.com/store/publix/products/16850770-kraft-original-macaroni-cheese-dinner-7-25-oz
+    stouffers-turkey-dinner:
+      product: Stouffer's Roast Turkey - 9.625 oz
+      price: 3.61
+      url: https://delivery.publix.com/store/publix/products/93288-stouffer-s-roast-turkey-9-625-oz
+    tide-liquid:
+      product: Tide Liquid Detergent Original - 100 fl oz
+      price: 20.99
+      url: https://delivery.publix.com/store/publix/products/37005342-tide-liquid-laundry-detergent-105-fl-oz
+    quilted-northern-toilet-paper:
+      product: Quilted Northern Ultra Plush Toilet Paper - 6 Mega Rolls
+      price: 12.59
+      note: 12 Mega Rolls not listed at this store; sheets per roll not shown, so this stands at shelf price, not normalized, because no sheet count was recorded
+      url: https://delivery.publix.com/store/publix/products/28954576-quilted-northern-bathroom-tissue-unscented-mega-roll-3-ply-255-ea
+    snuggle-dryer-sheets:
+      product: Snuggle Blue Sparkle Dryer Sheets - 80 Count
+      price: 5.53
+      normalized_price: 8.29
+      normalized_note: 80 sheets at $5.53 → $0.0691/sheets × 120 sheets = $8.29
+      note: 120 Count not listed in Tampa search; closest available count used
+      url: https://delivery.publix.com/store/publix/products/70673-snuggle-dryer-sheets-blue-sparkle-80-ct
+    plastic-wrap-roll:
+      product: Glad Clingwrap Plastic Food Wrap Winter Edition - 200 sq ft
+      price: 5.31
+      note: National-brand fallback — no Saran Wrap found, so Glad fallback was used
+      url: https://delivery.publix.com/store/publix/products/23062097-glad-clingwrap-54-200sf-sidekick-each
+    toy-soldiers:
+      product: Hot Wheels Toy - 1 ea
+      price: 1.83
+      include_in_index: false
+      note: Substitute toy — no Green Army Men/toy soldiers found; excluded from the index
+      url: https://delivery.publix.com/store/publix/products/219981-hot-wheels-toy-surf-n-turf-1-ea
+  total_9_items: 63.27
+  total_10_items: 65.10
+  total_9_items_normalized: 66.75
+  total_10_items_normalized: 68.58
   store_type: regional_chain
-  source: Publix pickup storefront (delivery.publix.com, Instacart-powered) - not priced (Tampa store could not be selected; see note)
-  source_url: https://www.publix.com/locations/1884-publix-at-west-river
+  source: Publix delivery website, Instacart-powered pickup storefront (1700 N Blvd store selected; rechecked 2026-12-09)
+  source_url: https://delivery.publix.com/
 totals:
-  cheapest_9_items: Walmart — $52.64 (Publix not priced)
-  cheapest_9_items_normalized: Walmart — $53.15 (Publix not priced)
-  with_toy_substitute: Walmart — $53.92
-  with_toy_substitute_normalized: Walmart — $54.43
+  cheapest_9_items: Walmart — $52.64 (vs Publix West River (Instacart-powered pickup storefront) — $63.27)
+  cheapest_9_items_normalized: Walmart — $53.15 (vs Publix West River (Instacart-powered pickup storefront) — $66.75)
+  with_toy_substitute: Walmart — $53.92 (vs Publix West River (Instacart-powered pickup storefront) — $65.10)
+  with_toy_substitute_normalized: Walmart — $54.43 (vs Publix West River (Instacart-powered pickup storefront) — $68.58)

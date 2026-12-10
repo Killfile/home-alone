@@ -1,4 +1,5 @@
 # Kevin's List - Home Alone grocery basket price check
+# Correction 2026-12-09: failure-retry store section replaced after verified store-selection recheck.
 # Date: 2026-12-05 (Saturday)
 # Region: Kansas City, MO-KS
 # Source: each store's own website / official channel, with that store selected.
@@ -123,26 +124,72 @@ stores:
   address: 5330 NW 64th St, Kansas City, MO 64151
   latitude: 39.21148
   longitude: -94.641658
-  note: NOT PRICED — Hy-Vee (NW 64th St, Kansas City store 1322). Its Aisles Online
-    shop (hy-vee.com/aisles-online/search) renders only a shell in a text
-    fetch — no products, prices, or store selection — on the first fetch and
-    on a retry. Instacart, which carries Hy-Vee, is not connected, so no
-    store-pinned prices could be read. Price Chopper (Cosentino's/Ball's,
-    500 NE Barry Rd, Kansas City, MO 64155) was checked as the alternative
-    regional store — its homepage renders in a text fetch but carries no shop
-    or product links, and its online ordering is a store-selected app flow
-    with no prices readable in a text fetch. A retry with a live browser
-    selecting the NW 64th St store may succeed.
-  prices: {}
-  total_9_items: null
-  total_10_items: null
-  total_9_items_normalized: null
-  total_10_items_normalized: null
+  note: Hy-Vee (Kansas City #3, NW 64th St, store 1322). Priced 2026-12-09 on failure retry with the exact store verified as selected. 9-item total $59.19 (normalized $63.20).
+  prices:
+    milk-1gal-whole:
+      product: Hy-Vee Vitamin D Milk - 1 Gallon
+      price: 5.99
+      url: https://www.hy-vee.com/aisles-online/p/23934/hy-vee-vitamin-d-milk
+    tropicana-oj-52oz:
+      product: Tropicana Pure Premium Original No Pulp 100% Orange Juice - 46 fl oz
+      price: 3.88
+      was: 4.98
+      normalized_price: 4.39
+      normalized_note: 46 fl oz at $3.88 → $0.0843/fl oz × 52 fl oz = $4.39
+      note: No 52 fl oz shown; 46 fl oz closest stocked
+      url: https://www.hy-vee.com/aisles-online/p/3976876/tropicana-pure-premium-original-no-pulp-100-orange-juice
+    wonder-bread-white-loaf:
+      product: Wonder Bread Classic White Bread - 20 oz
+      price: 2.69
+      was: 3.99
+      url: https://www.hy-vee.com/aisles-online/p/3867741/wonder-bread-classic-white-bread
+    kraft-mac-cheese-7.25oz:
+      product: Kraft Original Macaroni & Cheese Dinner - 7.25 oz
+      price: 1.24
+      note: Duplicate listing at $2.58 also shown; first listing price recorded
+      url: https://www.hy-vee.com/aisles-online/p/41912/kraft-original-flavor-dinners-dry
+    stouffers-turkey-dinner:
+      product: Stouffer's Roast Turkey - 9.625 oz
+      price: 3.99
+      url: https://www.hy-vee.com/aisles-online/p/37676/stouffers-roast-turkey
+    tide-liquid:
+      product: Tide Original Liquid Laundry Detergent - 100 fl oz
+      price: 15.94
+      note: Product title says 100 fl oz; size field said 105 fl oz
+      url: https://www.hy-vee.com/aisles-online/p/3826954/tide-original-liquid-laundry-detergent-80-loads-100-fl-oz
+    quilted-northern-toilet-paper:
+      product: Quilted Northern Ultra Soft & Strong Toilet Paper, 12 Mega Rolls, 255 sheets per roll
+      price: 13.88
+      was: 15.88
+      note: 255 sheets per roll × 12 rolls = 3,060 sheets, the reference size, so no normalization is needed
+      url: https://www.hy-vee.com/aisles-online/p/4234892/quilted-northern-ultra-soft-and-strong-toilet-paper-12-mega-rolls
+    snuggle-dryer-sheets:
+      product: Snuggle Fabric Softener Dryer Sheets Blue Sparkle - 80 Count
+      price: 6.99
+      normalized_price: 10.49
+      normalized_note: 80 sheets at $6.99 → $0.0874/sheets × 120 sheets = $10.49
+      note: Only count shown; closest available to 120 Count
+      url: https://www.hy-vee.com/aisles-online/p/37953/snuggle-fabric-softener-dryer-sheets-blue-sparkle
+    plastic-wrap-roll:
+      product: Glad Cling 'N Seal Plastic Food Wrap - 200 sq ft
+      price: 4.59
+      note: National-brand fallback - Saran Wrap 200 sq ft not listed, so Glad fallback was used; duplicate $4.49 listing also shown
+      url: https://www.hy-vee.com/aisles-online/p/38236/glad-clingn-seal-plastic-food-wrap
+    toy-soldiers:
+      product: Toysmith Balloon Dogs - 1 Count
+      price: 2.50
+      include_in_index: false
+      note: Substitute toy - no Green Army Men/toy soldiers found; excluded from the index
+      url: https://www.hy-vee.com/aisles-online/p/3508877/toysmith-balloon-dogs
+  total_9_items: 59.19
+  total_10_items: 61.69
+  total_9_items_normalized: 63.20
+  total_10_items_normalized: 65.70
   store_type: regional_chain
-  source: Hy-Vee website - Aisles Online shop pages render no prices in a text fetch, not priced
-  source_url: https://www.hy-vee.com/stores/detail.aspx?s=1002
+  source: Hy-Vee Aisles Online website (5330 NW 64th St store selected; rechecked 2026-12-09)
+  source_url: https://www.hy-vee.com/
 totals:
-  cheapest_9_items: Walmart E US Hwy 40 — $52.60 (Hy-Vee not priced)
-  cheapest_9_items_normalized: Walmart E US Hwy 40 — $53.11 (Hy-Vee not priced)
-  with_toy_substitute: Walmart — $53.88
-  with_toy_substitute_normalized: Walmart — $54.39
+  cheapest_9_items: Walmart E US Hwy 40 — $52.60 (vs Hy-Vee Kansas City #3 — $59.19)
+  cheapest_9_items_normalized: Walmart E US Hwy 40 — $53.11 (vs Hy-Vee Kansas City #3 — $63.20)
+  with_toy_substitute: Walmart E US Hwy 40 — $53.88 (vs Hy-Vee Kansas City #3 — $61.69)
+  with_toy_substitute_normalized: Walmart E US Hwy 40 — $54.39 (vs Hy-Vee Kansas City #3 — $65.70)

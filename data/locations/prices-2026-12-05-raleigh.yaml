@@ -135,6 +135,7 @@ stores:
     is selected, so these prices could not be confirmed as pinned to the
     4317 Falls of Neuse Rd store — recorded with that caveat, not presented
     as confirmed store-pinned prices. 9-item total $56.01 (normalized $58.62)
+    FLAG 2026-12-09 - identical-total cluster entry; prices could not be confirmed as pinned to this store, so this total is not location-specific / not comparable until re-pulled with the exact store verified. Added to the retry queue in rollout-failures.md.
   prices:
     milk-1gal-whole:
       product: Food Lion Vitamin D Whole Milk, 1 gallon

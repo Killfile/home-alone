@@ -1,4 +1,5 @@
 # Kevin's List - Home Alone grocery basket price check
+# Correction 2026-12-09: failure-retry store section replaced after verified store-selection recheck.
 # Date: 2026-12-05 (Saturday)
 # Region: Jacksonville, FL
 # Source: each store's own website / official channel, with that store selected.
@@ -133,28 +134,64 @@ stores:
   address: 11406 San Jose Blvd, Jacksonville, FL 32223
   latitude: 30.1665
   longitude: -81.63337
-  note: NOT PRICED — Publix Super Market at Mandarin Oaks Shopping Center
-    (store 1022, phone (904) 262-5258). This run had no live browser, so
-    the Jacksonville store could not be selected on delivery.publix.com,
-    Publix's Instacart-powered pickup storefront; text fetches of its
-    product pages return store-unpinned prices for an unidentified default
-    store (e.g. Publix Milk Whole 1 gal fetched at $3.87 and Tide Liquid
-    105 fl oz at $20.99, while the same products at the Miami store verified
-    earlier today are $4.41 and $21.89 — the same unpinned default seen at
-    Tampa and Orlando), and the Instacart connector is not connected. No
-    Jacksonville-store price could be verified, so nothing was recorded
-    rather than attributing another store's prices to Jacksonville. A retry
-    with a live browser selecting the Mandarin Oaks store may succeed.
-  prices: {}
-  total_9_items: null
-  total_10_items: null
-  total_9_items_normalized: null
-  total_10_items_normalized: null
+  note: Publix (Mandarin Oaks, store 1022). Priced 2026-12-09 on failure retry with the exact store verified as selected for pickup on delivery.publix.com. FLAG - prices are from Publix Instacart-powered pickup storefront and may be higher than in-store shelf prices; not directly comparable to shelf-price totals. 9-item total $75.69 (normalized $76.41).
+  prices:
+    milk-1gal-whole:
+      product: Publix Milk, Whole - 1 Gallon
+      price: 4.41
+      url: https://delivery.publix.com/store/publix/products/324942-publix-milk-whole-1-ea
+    tropicana-oj-52oz:
+      product: Tropicana Pure Premium 100% Orange Juice Original No Pulp - 46 fl oz
+      price: 5.53
+      normalized_price: 6.25
+      normalized_note: 46 fl oz at $5.53 → $0.1202/fl oz × 52 fl oz = $6.25
+      note: No 52 fl oz shown; 46 fl oz closest stocked
+      url: https://delivery.publix.com/store/publix/products/48118930-tropicana-100-orange-juice-no-pulp-46-fl-oz
+    wonder-bread-white-loaf:
+      product: Wonder Bread Classic White Sandwich Bread - 20 oz
+      price: 3.43
+      note: Buy 1 Get 1 Free noted; single-loaf price recorded
+      url: https://delivery.publix.com/store/publix/products/3425518-wonder-bread-classic-white-bread-20-oz
+    kraft-mac-cheese-7.25oz:
+      product: Kraft Original Mac & Cheese Dinner - 7.25 oz
+      price: 1.87
+      url: https://delivery.publix.com/store/publix/products/16850770-kraft-original-macaroni-cheese-dinner-7-25-oz
+    stouffers-turkey-dinner:
+      product: Stouffer's Roast Turkey - 9.625 oz
+      price: 3.61
+      url: https://delivery.publix.com/store/publix/products/93288-stouffer-s-roast-turkey-9-625-oz
+    tide-liquid:
+      product: Tide Liquid Detergent Original - 100 fl oz
+      price: 20.99
+      url: https://delivery.publix.com/store/publix/products/37005342-tide-liquid-laundry-detergent-105-fl-oz
+    quilted-northern-toilet-paper:
+      product: Quilted Northern Bathroom Tissue Unscented - 12 Mega Rolls
+      price: 21.69
+      note: Sheets per roll not shown, so this stands at shelf price, not normalized, because no sheet count was recorded
+      url: https://delivery.publix.com/store/publix/products/20968710-quilted-northern-bathroom-tissue-mega-rolls-2-ply-12-ea
+    snuggle-dryer-sheets:
+      product: Snuggle Fabric Softener Dryer Sheets Blue Sparkle - 120 Count
+      price: 9.75
+      url: https://delivery.publix.com/store/publix/products/88861-snuggle-fabric-softener-dryer-sheets-120-ct
+    plastic-wrap-roll:
+      product: Saran Cling Plus Clear Plastic Wrap - 200 sq ft
+      price: 4.41
+      url: https://delivery.publix.com/store/publix/products/120523-saran-plastic-wrap-clear-200-square-feet-1-ea
+    toy-soldiers:
+      product: Hot Wheels Toy - 1 ea
+      price: 1.83
+      include_in_index: false
+      note: Substitute toy - no Green Army Men/toy soldiers found; excluded from the index
+      url: https://delivery.publix.com/store/publix/products/219981-hot-wheels-toy-surf-n-turf-1-ea
+  total_9_items: 75.69
+  total_10_items: 77.52
+  total_9_items_normalized: 76.41
+  total_10_items_normalized: 78.24
   store_type: regional_chain
-  source: Publix pickup storefront (delivery.publix.com, Instacart-powered) - not priced (Jacksonville store could not be selected; see note)
-  source_url: https://www.publix.com/locations/1022-mandarin-oaks-shopping-center
+  source: Publix delivery website, Instacart-powered pickup storefront (11406 San Jose Blvd store selected; rechecked 2026-12-09)
+  source_url: https://delivery.publix.com/
 totals:
-  cheapest_9_items: Walmart — $52.50 (Publix not priced)
-  cheapest_9_items_normalized: Walmart — $53.01 (Publix not priced)
-  with_toy_substitute: Walmart — $53.78
-  with_toy_substitute_normalized: Walmart — $54.29
+  cheapest_9_items: Walmart — $52.50 (vs Publix Mandarin Oaks (Instacart-powered pickup storefront) — $75.69)
+  cheapest_9_items_normalized: Walmart — $53.01 (vs Publix Mandarin Oaks (Instacart-powered pickup storefront) — $76.41)
+  with_toy_substitute: Walmart — $53.78 (vs Publix Mandarin Oaks (Instacart-powered pickup storefront) — $77.52)
+  with_toy_substitute_normalized: Walmart — $54.29 (vs Publix Mandarin Oaks (Instacart-powered pickup storefront) — $78.24)

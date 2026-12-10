@@ -125,7 +125,7 @@ stores:
     and InStock status but does not show which store is selected, so these
     prices could not be confirmed as pinned to the 1030 Forrest Ave store
     — recorded with that caveat, not presented as confirmed store-pinned
-    prices. 9-item total $56.31 (normalized $59.10)
+    prices. 9-item total $56.31 (normalized $58.92)
   prices:
     milk-1gal-whole:
       product: Food Lion Vitamin D Whole Milk, 1 gallon
@@ -163,14 +163,13 @@ stores:
       was: 19.99
       url: https://foodlion.com/product/tide-original-scent-liquid-laundry-detergent-100-oz-btl/361750
     quilted-northern-toilet-paper:
-      product: Quilted Northern Ultra Plush Mega Roll 3-Ply Toilet Paper Unscented, 12 Mega Rolls
+      product: Quilted Northern Ultra Plush Mega Roll 3-Ply Toilet Paper Unscented, 12 Mega Rolls, 255 Sheets Per Roll
       price: 14.99
-      normalized_price: 15.17
-      normalized_note: 3,024 sheets at $14.99 → $0.0050/sheet × 3,060 sheets = $15.17
-      note: Sheet count derived from the listing details, 12 mega rolls
-        equal 48 regular rolls and a regular roll has 63 sheets, so 48
-        times 63 equals 3,024 sheets, slightly under the 3,060-sheet
-        reference size
+      note: 255 sheets per roll × 12 rolls = 3,060 sheets, the reference size,
+        so no normalization is needed (the listing gives 323 sq ft, consistent
+        with 3,060 sheets at 3.8 × 4 in per sheet; corrected 2026-12-09 —
+        the earlier 3,024-sheet derivation from the “12 mega = 48 regular”
+        marketing equivalence was wrong).
       url: https://foodlion.com/groceries/product/quilted-northern-ultra-plush-mega-roll-3-ply-toilet-paper-unscented-12ct-323-sq-ft/222403
     snuggle-dryer-sheets:
       product: Snuggle Blue Sparkle Fabric Softener Dryer Sheets with Fresh Release, 80 ct box
@@ -195,13 +194,13 @@ stores:
       url: https://foodlion.com/groceries/product/banzai-aqua-dive-sea-pals-ages-5-3-ct-pkg/324564
   total_9_items: 56.31
   total_10_items: 60.30
-  total_9_items_normalized: 59.10
-  total_10_items_normalized: 63.09
+  total_9_items_normalized: 58.92
+  total_10_items_normalized: 62.91
   store_type: regional_chain
   source: Food Lion website
   source_url: https://foodlion.com/
 totals:
   cheapest_9_items: Walmart Dover — $52.14 (vs Food Lion Forrest Ave — $56.31)
-  cheapest_9_items_normalized: Walmart Dover — $52.65 (vs Food Lion Forrest Ave — $59.10)
+  cheapest_9_items_normalized: Walmart Dover — $52.65 (vs Food Lion Forrest Ave — $58.92)
   with_toy_substitute: Walmart — $53.42 (vs Food Lion — $60.30)
-  with_toy_substitute_normalized: Walmart — $53.93 (vs Food Lion — $63.09)
+  with_toy_substitute_normalized: Walmart — $53.93 (vs Food Lion — $62.91)

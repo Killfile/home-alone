@@ -130,6 +130,7 @@ stores:
     fetched today, recorded with that caveat following the Fry's/H-E-B
     precedent, not presented as confirmed Woodruff Rd prices. 9-item total
     $76.67 (normalized $76.39)
+    FLAG 2026-12-09 - identical-total cluster entry; prices could not be confirmed as pinned to this store, so this total is not location-specific / not comparable until re-pulled with the exact store verified. Added to the retry queue in rollout-failures.md.
   prices:
     milk-1gal-whole:
       product: Publix Milk, Whole, 1 gal, 128 fl oz

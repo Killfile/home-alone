@@ -1,4 +1,5 @@
 # Kevin's List - Home Alone grocery basket price check
+# Correction 2026-12-09: failure-retry store section replaced after verified store-selection recheck.
 # Date: 2026-12-05 (Saturday)
 # Region: Cleveland, OH
 # Source: each store's own website / official channel, with that store selected.
@@ -135,32 +136,75 @@ stores:
   address: 3050 W 117th St, Cleveland, OH 44111
   latitude: 41.468885
   longitude: -81.771502
-  note: NOT PRICED — 117Th & I90 Giant Eagle (store 230). gianteagle.com is
-    a JavaScript app whose product pages return only the app shell ("no
-    results found") for this store in a text fetch, on the first fetch and
-    on a retry (milk, Stouffer's turkey), and two further product-page
-    fetches (Kraft Mac & Cheese, Wonder Bread) returned no extractable
-    content at all. Search-engine cached copies show prices, but for other
-    Giant Eagle stores (Barberton, Tallmadge, Canfield, Franklin, Stow),
-    not the W 117th St store, so they cannot be used as W 117th St prices.
-    The one cached copy that did render for store 230 was an unrelated
-    snack mix (Market District Sweet & Spicy Snack Mix, $6.49), not a
-    basket item. Heinen's (900 Euclid Ave, downtown Cleveland) was checked
-    as the alternative local store — its shop at shop.heinens.com prices
-    vary by store id and the downtown store's id is not identifiable from
-    its public pages, so no Heinen's price could be pinned to the downtown
-    store either. Instacart is not connected. Retry with a live browser
-    selecting the W 117th St store.
-  prices: {}
-  total_9_items: null
-  total_10_items: null
-  total_9_items_normalized: null
-  total_10_items_normalized: null
+  note: Giant Eagle (117th & I90, store 230). Priced 2026-12-09 on failure retry with the exact store verified as selected. FLAG - selector showed Delivery only, no Pickup option, so these are exact-store storefront prices with in-store aisle availability, not pickup-mode prices. 9-item total $55.73 (normalized $58.09).
+  prices:
+    milk-1gal-whole:
+      product: Giant Eagle Whole Milk with Vitamin D Grade A - 1 Gallon
+      price: 2.99
+      url: https://www.gianteagle.com/230/search/product/00030034000608
+    tropicana-oj-52oz:
+      product: Tropicana Pure Premium Original No Pulp 100% Orange Juice - 46 fl oz
+      price: 4.69
+      was: 4.99
+      normalized_price: 5.30
+      normalized_note: 46 fl oz at $4.69 → $0.1020/fl oz × 52 fl oz = $5.30
+      note: No 52 fl oz shown; 46 fl oz closest stocked
+      url: https://www.gianteagle.com/230/search/product/00048500205716
+    wonder-bread-white-loaf:
+      product: Wonder Calcium Fortified Enriched Classic White Bread - 20 oz
+      price: 3.99
+      url: https://www.gianteagle.com/230/search/product/00072250011372
+    kraft-mac-cheese-7.25oz:
+      product: Kraft Original Mac & Cheese - 7.25 oz
+      price: 1.29
+      was: 1.79
+      url: https://www.gianteagle.com/230/search/product/00021000658831
+    stouffers-turkey-dinner:
+      product: Stouffer's Roast Turkey Single Serve - 9.625 oz
+      price: 2.50
+      was: 3.99
+      note: Multi-buy price - 4 for $10, unit price recorded
+      url: https://www.gianteagle.com/230/search/product/00013800101723
+    tide-liquid:
+      product: Tide Liquid Detergent Original - 100 fl oz
+      price: 18.99
+      url: https://www.gianteagle.com/230/search/product/00030772121047
+    quilted-northern-toilet-paper:
+      product: Quilted Northern Ultra Plush Toilet Paper, 12 Mega Rolls, 255 sheets per roll
+      price: 14.49
+      was: 16.49
+      note: 255 sheets per roll × 12 rolls = 3,060 sheets, the reference size, so no normalization is needed
+      url: https://www.gianteagle.com/230/search/product/00042000875967
+    snuggle-dryer-sheets:
+      product: Snuggle Fabric Softener Dryer Sheets Blue Sparkle - 80 Count
+      price: 3.50
+      was: 5.49
+      normalized_price: 5.25
+      normalized_note: 80 sheets at $3.50 → $0.0437/sheets × 120 sheets = $5.25
+      note: Closest count shown to 120 Count; multi-buy price - 2 for $7, unit price recorded; digital coupon not applied
+      url: https://www.gianteagle.com/230/search/product/00072613451111
+    plastic-wrap-roll:
+      product: Glad Cling 'N Seal Plastic Food Wrap - 200 sq ft
+      price: 3.29
+      was: 3.99
+      note: National-brand fallback - Saran Wrap shown only in 100 sq ft, so Glad fallback was used
+      url: https://www.gianteagle.com/230/search/product/00012587000205
+    toy-soldiers:
+      product: Toast Squishy Toy - 1 Count
+      price: 4.49
+      was: 5.99
+      include_in_index: false
+      note: Substitute toy - no Green Army Men/toy soldiers found; excluded from the index
+      url: https://www.gianteagle.com/230/search/product/00850077818899
+  total_9_items: 55.73
+  total_10_items: 60.22
+  total_9_items_normalized: 58.09
+  total_10_items_normalized: 62.58
   store_type: regional_chain
-  source: Giant Eagle website - product pages not readable, not priced
-  source_url: https://www.gianteagle.com/stores/230
+  source: Giant Eagle website (3050 W 117th St store selected, delivery mode; rechecked 2026-12-09)
+  source_url: https://www.gianteagle.com/
 totals:
-  cheapest_9_items: Walmart Steelyard — $52.73 (Giant Eagle not priced)
-  cheapest_9_items_normalized: Walmart Steelyard — $53.24 (Giant Eagle not priced)
-  with_toy_substitute: Walmart — $53.97
-  with_toy_substitute_normalized: Walmart — $54.48
+  cheapest_9_items: Walmart Steelyard — $52.73 (vs Giant Eagle 117th & I90 - delivery-mode storefront prices — $55.73)
+  cheapest_9_items_normalized: Walmart Steelyard — $53.24 (vs Giant Eagle 117th & I90 - delivery-mode storefront prices — $58.09)
+  with_toy_substitute: Walmart Steelyard — $53.97 (vs Giant Eagle 117th & I90 - delivery-mode storefront prices — $60.22)
+  with_toy_substitute_normalized: Walmart Steelyard — $54.48 (vs Giant Eagle 117th & I90 - delivery-mode storefront prices — $62.58)

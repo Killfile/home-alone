@@ -139,6 +139,7 @@ stores:
     be priced, since Albertsons search results do not render in a text fetch,
     so no toy price could be confirmed; the 10-item totals are therefore null.
     9-item total $54.71 (normalized $59.32)
+    FLAG 2026-12-09 - identical-total cluster entry; prices could not be confirmed as pinned to this store, so this total is not location-specific / not comparable until re-pulled with the exact store verified. Added to the retry queue in rollout-failures.md.
   prices:
     milk-1gal-whole:
       product: Lucerne Milk Whole 1 Gallon - 128 Fl. Oz.

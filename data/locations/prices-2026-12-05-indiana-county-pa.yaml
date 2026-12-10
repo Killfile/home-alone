@@ -129,7 +129,7 @@ stores:
     in the text fetch, so they are the site's default prices and are NOT
     confirmed as pinned to the Indiana store; the total is flagged as not
     directly comparable to store-pinned totals. 9-item total $62.42
-    (normalized $65.75)
+    (normalized $65.57)
   prices:
     milk-1gal-whole:
       product: Lehigh Valley Vitamin D Whole Milk, 1 gallon
@@ -161,12 +161,13 @@ stores:
       price: 18.79
       url: https://giantfoodstores.com/groceries/product/tide-original-scent-liquid-laundry-detergent-100-oz-btl/361750
     quilted-northern-toilet-paper:
-      product: Quilted Northern Ultra Plush Mega Roll 3-Ply Toilet Paper Unscented, 12 Mega Rolls
+      product: Quilted Northern Ultra Plush Mega Roll 3-Ply Toilet Paper Unscented, 12 Mega Rolls, 255 Sheets Per Roll
       price: 15.49
-      normalized_price: 15.67
-      normalized_note: 3,024 sheets at $15.49 → $0.0051/sheet × 3,060 sheets = $15.67
-      note: Sheet count derived from the product page, 12 mega rolls equal
-        48 regular rolls at 63 sheets each, giving 3,024 sheets
+      note: 255 sheets per roll × 12 rolls = 3,060 sheets, the reference size,
+        so no normalization is needed (the listing gives 323 sq ft, consistent
+        with 3,060 sheets at 3.8 × 4 in per sheet; corrected 2026-12-09 —
+        the earlier 3,024-sheet derivation from the “12 mega = 48 regular”
+        marketing equivalence was wrong).
       url: https://giantfoodstores.com/groceries/product/quilted-northern-ultra-plush-mega-roll-3-ply-toilet-paper-unscented-12ct-323-sq-ft/222403
     snuggle-dryer-sheets:
       product: Snuggle Blue Sparkle Fabric Softener Dryer Sheets with Fresh Release, 80 ct box
@@ -188,13 +189,13 @@ stores:
       url: https://giantfoodstores.com/groceries/product/hot-wheels-car-1-ct-pkg/295038
   total_9_items: 62.42
   total_10_items: 63.92
-  total_9_items_normalized: 65.75
-  total_10_items_normalized: 67.25
+  total_9_items_normalized: 65.57
+  total_10_items_normalized: 67.07
   store_type: regional_chain
   source: GIANT Food Stores website (default prices, no store selected)
   source_url: https://giantfoodstores.com/
 totals:
   cheapest_9_items: Walmart Indiana — $54.78 (vs GIANT Food Stores Indiana — $62.42)
-  cheapest_9_items_normalized: Walmart Indiana — $55.29 (vs GIANT Food Stores Indiana — $65.75)
+  cheapest_9_items_normalized: Walmart Indiana — $55.29 (vs GIANT Food Stores Indiana — $65.57)
   with_toy_substitute: Walmart — $56.06 (vs GIANT Food Stores — $63.92)
-  with_toy_substitute_normalized: Walmart — $56.57 (vs GIANT Food Stores — $67.25)
+  with_toy_substitute_normalized: Walmart — $56.57 (vs GIANT Food Stores — $67.07)

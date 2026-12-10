@@ -131,7 +131,8 @@ stores:
     InStock status but does not show which store is selected, so these
     prices could not be confirmed as pinned to the 2400 Holloway St store
     — recorded with that caveat, not presented as confirmed store-pinned
-    prices. 9-item total $56.01 (normalized $58.80)
+    prices. 9-item total $56.01 (normalized $58.62)
+    FLAG 2026-12-09 - identical-total cluster entry; prices could not be confirmed as pinned to this store, so this total is not location-specific / not comparable until re-pulled with the exact store verified. Added to the retry queue in rollout-failures.md.
   prices:
     milk-1gal-whole:
       product: Food Lion Vitamin D Whole Milk, 1 gallon
@@ -168,14 +169,13 @@ stores:
       was: 19.99
       url: https://foodlion.com/product/tide-original-scent-liquid-laundry-detergent-100-oz-btl/361750
     quilted-northern-toilet-paper:
-      product: Quilted Northern Ultra Plush Mega Roll 3-Ply Toilet Paper Unscented, 12 Mega Rolls
+      product: Quilted Northern Ultra Plush Mega Roll 3-Ply Toilet Paper Unscented, 12 Mega Rolls, 255 Sheets Per Roll
       price: 14.99
-      normalized_price: 15.17
-      normalized_note: 3,024 sheets at $14.99 → $0.0050/sheet × 3,060 sheets = $15.17
-      note: Sheet count derived from the listing details (12 mega = 48
-        regular rolls, regular roll = 63 sheets, so 3,024 sheets), which
-        is below the 3,060-sheet reference size, so the price was
-        normalized up per METHODOLOGY.md section 5
+      note: 255 sheets per roll × 12 rolls = 3,060 sheets, the reference size,
+        so no normalization is needed (the listing gives 323 sq ft, consistent
+        with 3,060 sheets at 3.8 × 4 in per sheet; corrected 2026-12-09 —
+        the earlier 3,024-sheet derivation from the “12 mega = 48 regular”
+        marketing equivalence was wrong).
       url: https://foodlion.com/groceries/product/quilted-northern-ultra-plush-mega-roll-3-ply-toilet-paper-unscented-12ct-323-sq-ft/222403
     snuggle-dryer-sheets:
       product: Snuggle Blue Sparkle Fabric Softener Dryer Sheets with Fresh Release, 80 ct box
@@ -200,13 +200,13 @@ stores:
       url: https://foodlion.com/groceries/product/banzai-aqua-dive-sea-pals-ages-5-3-ct-pkg/324564
   total_9_items: 56.01
   total_10_items: 60.00
-  total_9_items_normalized: 58.80
-  total_10_items_normalized: 62.79
+  total_9_items_normalized: 58.62
+  total_10_items_normalized: 62.61
   store_type: regional_chain
   source: Food Lion website
   source_url: https://foodlion.com/
 totals:
   cheapest_9_items: Walmart Glenn School Rd — $51.75 (vs Food Lion Holloway St — $56.01)
-  cheapest_9_items_normalized: Walmart Glenn School Rd — $52.26 (vs Food Lion Holloway St — $58.80)
+  cheapest_9_items_normalized: Walmart Glenn School Rd — $52.26 (vs Food Lion Holloway St — $58.62)
   with_toy_substitute: Walmart — $53.03 (vs Food Lion — $60.00)
-  with_toy_substitute_normalized: Walmart — $53.54 (vs Food Lion — $62.79)
+  with_toy_substitute_normalized: Walmart — $53.54 (vs Food Lion — $62.61)

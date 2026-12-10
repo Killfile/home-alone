@@ -134,6 +134,7 @@ stores:
     pages by text fetch; the fetched copy shows the site's default price
     with no store selected, so they could not be confirmed as pinned to
     the Cedar Ave store. 9-item total $60.42 (normalized $65.10)
+    FLAG 2026-12-09 - identical-total cluster entry; prices could not be confirmed as pinned to this store, so this total is not location-specific / not comparable until re-pulled with the exact store verified. Added to the retry queue in rollout-failures.md.
   prices:
     milk-1gal-whole:
       product: Lucerne Milk Whole 1 Gallon - 128 Fl. Oz.

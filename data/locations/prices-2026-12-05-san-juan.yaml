@@ -1,4 +1,5 @@
 # Kevin's List - Home Alone grocery basket price check
+# Correction 2026-12-09: failure-retry store section replaced after verified store-selection recheck.
 # Date: 2026-12-05 (Saturday)
 # Region: San Juan-Bayamón-Caguas, PR
 # Source: each store's own website / official channel, with that store selected.
@@ -172,7 +173,7 @@ stores:
   source: Supermercados Econo website (Econo To Go) - not priced (online shop is an app/JS shell; see note)
   source_url: https://www.superecono.com/
 totals:
-  cheapest_9_items: No store has a 9-item total — Walmart San Juan has bread, Tide and Quilted Northern unpriced; Econo Altamira not priced
-  cheapest_9_items_normalized: No store has a normalized 9-item total — Walmart San Juan has bread, Tide and Quilted Northern unpriced; Econo Altamira not priced
+  cheapest_9_items: No store has a 9-item total — Walmart San Juan has bread, Tide and Quilted Northern unpriced; Econo Altamira retry 2026-12-09 still no nine-item total - turkey dinner unpriced and several substitutes required; circle back for another vendor
+  cheapest_9_items_normalized: No store has a normalized 9-item total — Walmart San Juan has bread, Tide and Quilted Northern unpriced; Econo Altamira retry 2026-12-09 still no nine-item total - turkey dinner unpriced and several substitutes required; circle back for another vendor
   with_toy_substitute: No store has a 10-item total
   with_toy_substitute_normalized: No store has a normalized 10-item total

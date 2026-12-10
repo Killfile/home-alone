@@ -104,7 +104,7 @@
       "$ref": "#/$defs/priceMapCommon"
     },
     "priceMapBrands": {
-      "description": "Price map with brand rules (price-check files only). White bread must be a national name brand (Wonder / Sara Lee / Butternut), never a store brand; plastic wrap must be Saran or Glad.",
+      "description": "Price map with brand rules (price-check files only). White bread must be a national name brand (Wonder / Sara Lee / Butternut / Nature's Own), never a store brand; plastic wrap must be Saran or Glad.",
       "allOf": [
         { "$ref": "#/$defs/priceMapCommon" },
         {
@@ -114,7 +114,7 @@
               "then": {
                 "properties": {
                   "product": {
-                    "pattern": "([Ww][Oo][Nn][Dd][Ee][Rr]|[Ss][Aa][Rr][Aa] [Ll][Ee][Ee]|[Bb][Uu][Tt][Tt][Ee][Rr][Nn][Uu][Tt])",
+                    "pattern": "([Ww][Oo][Nn][Dd][Ee][Rr]|[Ss][Aa][Rr][Aa] [Ll][Ee][Ee]|[Bb][Uu][Tt][Tt][Ee][Rr][Nn][Uu][Tt]|[Nn][Aa][Tt][Uu][Rr][Ee]'[Ss] [Oo][Ww][Nn])",
                     "not": { "pattern": "([Gg][Rr][Ee][Aa][Tt] [Vv][Aa][Ll][Uu][Ee]|[Ss][Ii][Gg][Nn][Aa][Tt][Uu][Rr][Ee] [Ss][Ee][Ll][Ee][Cc][Tt]|[Kk][Rr][Oo][Gg][Ee][Rr]|[Rr][Oo][Uu][Nn][Dd][Yy]'[Ss]|[Rr][Oo][Uu][Nn][Dd][Yy][Ss]|[Ee][Ss][Ss][Ee][Nn][Tt][Ii][Aa][Ll] [Ee][Vv][Ee][Rr][Yy][Dd][Aa][Yy]|[Ss][Tt][Oo][Rr][Ee] [Bb][Rr][Aa][Nn][Dd]|[Gg][Ee][Nn][Ee][Rr][Ii][Cc])" }
                   }
                 }

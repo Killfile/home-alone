@@ -117,7 +117,7 @@ stores:
     in-store. The text fetch could not confirm the prices are pinned to this
     specific store rather than chain-wide, so they are recorded with that
     caveat, following the Safeway/Fry's precedent. 9-item total $72.61
-    (normalized $74.67)
+    (normalized $74.40)
   prices:
     milk-1gal-whole:
       product: Borden Milk, Vitamin D, 1 gal
@@ -165,12 +165,13 @@ stores:
       note: No 100 oz stocked; the 105 oz is the closest stocked size
       url: https://www.acmestores.com/product/00030772121412/tide-free-gentle-detergent
     quilted-northern-toilet-paper:
-      product: Quilted Northern Ultra Plush 3-Ply Unscented Mega Rolls Bathroom Tissue, 12 Mega Rolls
+      product: Quilted Northern Ultra Plush 3-Ply Unscented Mega Rolls Bathroom Tissue, 12 Mega Rolls, 255 Sheets Per Roll
       price: 22.99
-      normalized_price: 23.26
-      normalized_note: 12 mega rolls = 48 regular rolls × 63 sheets = 3,024 sheets; $22.99 → $0.0076/sheet × 3,060 sheets = $23.26
-      note: Ultra Plush 3-ply variant; sheet count derived from the listing
-        (12 mega = 48 regular, regular roll 63 sheets)
+      note: Ultra Plush 3-ply variant. 255 sheets per roll × 12 rolls = 3,060 sheets, the reference size,
+        so no normalization is needed (the 323 sq ft pack is consistent
+        with 3,060 sheets at 3.8 × 4 in per sheet; corrected 2026-12-09 —
+        the earlier 3,024-sheet derivation from the “12 mega = 48 regular”
+        marketing equivalence was wrong).
       url: https://www.acmestores.com/product/00042000875967/quilted-northern-ultra-plush-3-ply-unscented
     snuggle-dryer-sheets:
       product: Snuggle Blue Sparkle Dryer Sheets, 80 ct
@@ -201,13 +202,13 @@ stores:
       url: https://www.acmestores.com/product/00027084120134/hot-wheels-art-cars-rocket-oil-special-toy
   total_9_items: 72.61
   total_10_items: 74.11
-  total_9_items_normalized: 74.67
-  total_10_items_normalized: 76.17
+  total_9_items_normalized: 74.40
+  total_10_items_normalized: 75.90
   store_type: regional_chain
   source: Acme Fresh Market website (Order Acme)
   source_url: https://www.acmestores.com/
 totals:
   cheapest_9_items: Walmart Akron — $52.74 (vs Acme Fresh Market — $72.61)
-  cheapest_9_items_normalized: Walmart Akron — $53.25 (vs Acme Fresh Market — $74.67)
+  cheapest_9_items_normalized: Walmart Akron — $53.25 (vs Acme Fresh Market — $74.40)
   with_toy_substitute: Walmart — $54.02 (vs Acme — $74.11)
-  with_toy_substitute_normalized: Walmart — $54.53 (vs Acme — $76.17)
+  with_toy_substitute_normalized: Walmart — $54.53 (vs Acme — $75.90)

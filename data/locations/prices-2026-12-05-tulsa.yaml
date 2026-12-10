@@ -1,4 +1,5 @@
 # Kevin's List - Home Alone grocery basket price check
+# Correction 2026-12-09: failure-retry store section replaced after verified store-selection recheck.
 # Date: 2026-12-05 (Saturday)
 # Region: Tulsa, OK
 # Source: each store's own website / official channel, with that store selected.
@@ -124,22 +125,75 @@ stores:
   address: 3915 S Peoria Ave, Tulsa, OK 74105
   latitude: 36.10548
   longitude: -95.97421
-  note: NOT PRICED — Reasor's (Brookside). reasors.com is a brochure site;
-    its online shopping ("Reasor's Curbside") runs through the Reasor's
-    mobile app and an account-walled shop — the homepage and curbside pages
-    render no product pages, prices, or store selection in a text fetch, and
-    the shop link is not exposed on the site. Reasor's delivery also runs
-    through Instacart and DoorDash, and Instacart is not connected. No live
-    browser was available on this run. Retry with a live browser or the
-    Reasor's app, selecting the Brookside store.
-  prices: {}
-  total_9_items: null
-  total_10_items: null
-  total_9_items_normalized: null
-  total_10_items_normalized: null
+  note: Reasor's (Brookside, S Peoria Ave). Priced 2026-12-09 on failure retry with the exact store verified as selected for pickup. 9-item total $55.72 (normalized $63.79).
+  prices:
+    milk-1gal-whole:
+      product: Reasors Milk Vitamin D Whole - 1 Gallon
+      price: 3.69
+      url: https://reasors.com/shop/dairy/milk/whole_milk/reasors_milk_vit_d_gal/p/10401
+    tropicana-oj-52oz:
+      product: Tropicana Orange Juice No Pulp - 46 fl oz
+      price: 2.50
+      was: 5.19
+      normalized_price: 2.83
+      normalized_note: 46 fl oz at $2.50 → $0.0543/fl oz × 52 fl oz = $2.83
+      note: No 52 fl oz shown; 46 fl oz closest stocked; multi-buy sale 2 for $5.00, unit price recorded
+      url: https://reasors.com/shop/beverages/juice/cold_juice/tropicana_oj_no_pulp/p/11024
+    wonder-bread-white-loaf:
+      product: Sara Lee Classic White Bread - 20 oz
+      price: 3.29
+      note: National-brand fallback - Wonder Bread not found
+      url: https://reasors.com/shop/bakery/bread_rolls_buns/white_bread/sara_lee_bread_classic_white/p/10009
+    kraft-mac-cheese-7.25oz:
+      product: Kraft Original Flavor Mac & Cheese - 7.25 oz
+      price: 1.25
+      was: 1.49
+      note: Multi-buy sale 4 for $5.00, unit price recorded
+      url: https://reasors.com/shop/grocery/packaged_meals_side_dishes/macaroni_cheese/kraft_original_flavor_mac_cheese_7_25_oz/p/10276
+    stouffers-turkey-dinner:
+      product: Stouffer's Roast Turkey - 9.625 oz
+      price: 3.33
+      was: 3.99
+      note: Multi-buy sale 3 for $10.00, unit price recorded
+      url: https://reasors.com/shop/frozen/frozen_meals/single_serve_meals/stouffer_s_roast_turkey/p/10531
+    tide-liquid:
+      product: Tide Liquid Detergent Original - 80 fl oz
+      price: 17.99
+      normalized_price: 22.49
+      normalized_note: 80 fl oz at $17.99 → $0.2249/fl oz × 100 fl oz = $22.49
+      note: Closest Tide Original liquid size to 100 fl oz found
+      url: https://reasors.com/shop/household/laundry_detergent/liquid/tide_liquid_detergent_original_64_lds_80_fl_oz_80_fl_oz/p/1564405684714566131
+    quilted-northern-toilet-paper:
+      product: Quilted Northern Toilet Paper - 12 Mega Rolls
+      price: 12.99
+      was: 17.99
+      note: Sheets per roll not shown, so this stands at shelf price, not normalized, because no sheet count was recorded
+      url: https://reasors.com/shop/household/paper_goods/toilet_paper/quilted_northern_toilet_paper_2_ply_mega_rolls/p/10481
+    snuggle-dryer-sheets:
+      product: Snuggle Blue Sparkle Dryer Sheets - 80 Count
+      price: 6.49
+      normalized_price: 9.73
+      normalized_note: 80 sheets at $6.49 → $0.0811/sheets × 120 sheets = $9.73
+      note: Closest Snuggle count to 120 Count found
+      url: https://reasors.com/shop/household/laundry_supplies/dryer_sheets/snuggle_blue_sparkle_dryer_sheets/p/10530
+    plastic-wrap-roll:
+      product: Glad Clear Food Wrap - 200 sq ft
+      price: 4.19
+      note: National-brand fallback - Saran Wrap not found, so Glad fallback was used
+      url: https://reasors.com/shop/household/wraps_foils/plastic_wraps/glad_200_sq_ft_clear_food_wrap/p/10905
+    toy-soldiers:
+      product: Red Pull Back Fire Truck Toy Car - 1 Count
+      price: 9.99
+      include_in_index: false
+      note: Substitute toy - no Green Army Men/toy soldiers found; excluded from the index
+      url: https://reasors.com/shop/household/home_kitchen/home/toys_games/strategic_retail_partners_red_pull_back_fire_truck_5_inch_toy_car_1_ea/p/1564405684713395081
+  total_9_items: 55.72
+  total_10_items: 65.71
+  total_9_items_normalized: 63.79
+  total_10_items_normalized: 73.78
   store_type: regional_chain
-  source: Reasor's website - shop not readable in text fetch, not priced
-  source_url: https://www.reasors.com/
+  source: Reasor's website (3915 S Peoria Ave store selected for pickup; rechecked 2026-12-09)
+  source_url: https://reasors.com/
 - name: Homeland
   address: 3139 S Harvard Ave, Tulsa, OK 74135
   latitude: 36.11747
@@ -159,7 +213,7 @@ stores:
   source: Homeland website - shop not readable in text fetch, not priced
   source_url: https://www.homelandstores.com/
 totals:
-  cheapest_9_items: Walmart — $52.70 (Reasor's and Homeland not priced)
-  cheapest_9_items_normalized: Walmart — $53.21 (Reasor's and Homeland not priced)
-  with_toy_substitute: Walmart — $53.98
-  with_toy_substitute_normalized: Walmart — $54.49
+  cheapest_9_items: Walmart — $52.70 (vs Reasor's Brookside — $55.72)
+  cheapest_9_items_normalized: Walmart — $53.21 (vs Reasor's Brookside — $63.79)
+  with_toy_substitute: Walmart — $53.98 (vs Reasor's Brookside — $65.71)
+  with_toy_substitute_normalized: Walmart — $54.49 (vs Reasor's Brookside — $73.78)

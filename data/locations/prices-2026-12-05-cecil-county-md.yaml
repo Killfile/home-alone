@@ -129,7 +129,7 @@ stores:
     confirmed store-pinned prices. Milk and Kraft prices are from fresh
     Dec 5 fetches; an earlier Dec 3 crawl showed milk at $4.09 and Kraft
     on sale at $1.29, so the Kraft sale appears to have ended. 9-item
-    total $56.41 (normalized $59.20)
+    total $56.41 (normalized $59.02)
   prices:
     milk-1gal-whole:
       product: Food Lion Vitamin D Whole Milk, 1 gallon
@@ -166,13 +166,13 @@ stores:
       was: 19.99
       url: https://foodlion.com/product/tide-original-scent-liquid-laundry-detergent-100-oz-btl/361750
     quilted-northern-toilet-paper:
-      product: Quilted Northern Ultra Plush Mega Roll 3-Ply Toilet Paper Unscented, 12 Mega Rolls
+      product: Quilted Northern Ultra Plush Mega Roll 3-Ply Toilet Paper Unscented, 12 Mega Rolls, 255 Sheets Per Roll
       price: 14.99
-      normalized_price: 15.17
-      normalized_note: 3,024 sheets at $14.99 → $0.0050/sheet × 3,060 sheets = $15.17
-      note: Sheet count derived from the listing details — 12 mega rolls
-        equals 48 regular rolls, and a regular roll has 63 sheets, so
-        48 × 63 = 3,024 sheets, slightly under the 3,060-sheet reference
+      note: 255 sheets per roll × 12 rolls = 3,060 sheets, the reference size,
+        so no normalization is needed (the listing gives 323 sq ft, consistent
+        with 3,060 sheets at 3.8 × 4 in per sheet; corrected 2026-12-09 —
+        the earlier 3,024-sheet derivation from the “12 mega = 48 regular”
+        marketing equivalence was wrong).
       url: https://foodlion.com/groceries/product/quilted-northern-ultra-plush-mega-roll-3-ply-toilet-paper-unscented-12ct-323-sq-ft/222403
     snuggle-dryer-sheets:
       product: Snuggle Blue Sparkle Fabric Softener Dryer Sheets with Fresh Release, 80 ct box
@@ -197,13 +197,13 @@ stores:
       url: https://foodlion.com/groceries/product/banzai-aqua-dive-sea-pals-ages-5-3-ct-pkg/324564
   total_9_items: 56.41
   total_10_items: 60.40
-  total_9_items_normalized: 59.20
-  total_10_items_normalized: 63.19
+  total_9_items_normalized: 59.02
+  total_10_items_normalized: 63.01
   store_type: regional_chain
   source: Food Lion website
   source_url: https://foodlion.com/
 totals:
   cheapest_9_items: Walmart Elkton — $52.63 (vs Food Lion Elkton — $56.41)
-  cheapest_9_items_normalized: Walmart Elkton — $53.14 (vs Food Lion Elkton — $59.20)
+  cheapest_9_items_normalized: Walmart Elkton — $53.14 (vs Food Lion Elkton — $59.02)
   with_toy_substitute: Walmart — $53.91 (vs Food Lion — $60.40)
-  with_toy_substitute_normalized: Walmart — $54.42 (vs Food Lion — $63.19)
+  with_toy_substitute_normalized: Walmart — $54.42 (vs Food Lion — $63.01)

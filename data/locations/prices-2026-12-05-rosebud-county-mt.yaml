@@ -97,6 +97,7 @@ stores:
     source: Albertsons website
     source_url: https://www.albertsons.com/
     note: OUT OF COUNTY — there is no Albertsons or Safeway in Rosebud County. This is the nearest Albertsons, in Miles City, Custer County, about 42 miles straight-line east of the county seat, Forsyth. Prices were read from albertsons.com product pages by text fetch; the pages name no store, and the prices could not be confirmed as pinned to this Miles City store. Every one of the nine prices is identical to the Albertsons prices fetched for Valley County MT, Las Vegas NV, Albuquerque NM, and Baton Rouge LA the same day, so these are site-default or division prices; they are recorded here with this caveat, per the Albertsons precedent. The toy was not priced because Albertsons search results do not render in a text fetch, so no toy-soldiers substitute price could be confirmed at this store. 9-item total $54.71 (normalized $59.32).
+      FLAG 2026-12-09 - identical-total cluster entry; prices could not be confirmed as pinned to this store, so this total is not location-specific / not comparable until re-pulled with the exact store verified. Added to the retry queue in rollout-failures.md.
     prices:
       milk-1gal-whole:
         product: Lucerne Milk Whole 1 Gallon - 128 Fl. Oz.

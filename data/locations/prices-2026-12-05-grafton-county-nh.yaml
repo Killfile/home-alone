@@ -141,6 +141,7 @@ stores:
     hannaford.com product pages on 2026-12-05, except Wonder Bread, whose
     page copy was crawled 2026-12-03. 9-item total $55.04
     (normalized $61.73). The toy is unpriced (see its note).
+    FLAG 2026-12-09 - identical-total cluster entry; prices could not be confirmed as pinned to this store, so this total is not location-specific / not comparable until re-pulled with the exact store verified. Added to the retry queue in rollout-failures.md.
   prices:
     milk-1gal-whole:
       product: Hannaford Vitamin C & D Whole Milk, 1 Gallon

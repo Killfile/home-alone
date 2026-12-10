@@ -1,4 +1,5 @@
 # Kevin's List - Home Alone grocery basket price check
+# Correction 2026-12-09: Safeway section replaced with verified store-selected pickup prices; out-of-stock items are unpriced.
 # Date: 2026-12-05 (Saturday)
 # Region: San Francisco-Oakland-Berkeley, CA
 # Source: each store's own website / official channel, with that store selected.
@@ -119,42 +120,56 @@ stores:
   address: 2020 Market St, San Francisco, CA 94114
   latitude: 37.76908
   longitude: -122.4283
-  note: Safeway (Market St, Duboce Triangle). 9-item total $58.92 (normalized $63.53)
+  note: Safeway (Market St, Duboce Triangle). Rechecked 2026-12-09 with the
+    2020 Market St store verified as selected for pickup; this replaces the
+    earlier site-default Safeway prices. No 9-item total — Stouffer's turkey
+    dinner was out of stock for pickup and is recorded unpriced; the 8 priced
+    index items sum to $54.93 at shelf prices ($59.54 normalized). Toy
+    unpriced — no Green Army Men/toy soldiers or equivalent low-cost plastic
+    kid toy found for pickup.
   prices:
     milk-1gal-whole:
-      product: Lucerne Milk Whole 1 Gallon - 128 Fl. Oz.
+      product: Lucerne Milk Whole - 1 Gallon, 128 Fl Oz
       price: 4.99
       url: https://www.safeway.com/shop/pd/lucerne-milk-whole-1-gallon-128-fl-oz/136010121
     tropicana-oj-52oz:
-      product: Tropicana Pure Premium 100% Orange Juice Original No Pulp with Calcium and Vitamin D, 46 fl oz
+      product: Tropicana Pure Premium 100% Orange Juice Original No Pulp With Calcium And Vitamin D - 46 Fl Oz
       price: 4.99
       normalized_price: 5.64
       normalized_note: 46 fl oz at $4.99 → $0.1085/fl oz × 52 fl oz = $5.64
       note: No 52 oz stocked; the 46 oz with Calcium and Vitamin D is the
         closest stocked Tropicana
-      url: https://www.safeway.com/shop/pd/tropicana-pure-premium-100-percent-orange-juice-original-no-pulp-with-calcium-and-vitamin-d-46-fl-oz/971032948
+      url: https://www.safeway.com/shop/pd/tropicana-pure-premium-100-orange-juice-original-no-pulp-with-calcium-and-vitamin-d-46-fl-oz/971032948
     wonder-bread-white-loaf:
-      product: Wonder Bread Classic White Sandwich Bread Sliced White Bread Loaf - 20 Oz
+      product: Wonder Bread Classic White Bread - 20 Oz
       price: 4.99
-      url: https://www.safeway.com/shop/pd/wonder-bread-classic-white-sandwich-bread-sliced-white-bread-loaf-20-oz/960094483
+      url: https://www.safeway.com/shop/pd/wonder-bread-classic-white-bread-20-oz/148140007
     kraft-mac-cheese-7.25oz:
       product: Kraft Original Mac & Cheese Macaroni and Cheese Dinner - 7.25 Oz
       price: 1.50
+      was: 1.99
       url: https://www.safeway.com/shop/pd/kraft-original-mac-and-cheese-macaroni-and-cheese-dinner-7-25-oz/126250016
     stouffers-turkey-dinner:
       product: Stouffer's Roast Turkey Frozen Meal - 9.625 Oz
-      price: 2.99
+      price: null
+      note: Out of stock for pickup at the selected store on 2026-12-09; the
+        $3.99 shelf price shown for the out-of-stock listing is not counted;
+        no available pickup national-brand turkey dinner of the same 9.625 oz
+        size was found on recheck
       url: https://www.safeway.com/shop/pd/stouffers-roast-turkey-frozen-meal-9-625-oz/148010381
     tide-liquid:
-      product: Tide Liquid Detergent Original, 80 fl oz
+      product: Tide Liquid Detergent Original - 80 Fl Oz
       price: 12.99
+      was: 15.99
       normalized_price: 16.24
       normalized_note: 80 fl oz at $12.99 → $0.1624/fl oz × 100 fl oz = $16.24
-      note: No 100 oz stocked; the 80 oz is the closest stocked size
+      note: No 100 oz stocked; the 80 oz Original is the closest standard
+        Original size
       url: https://www.safeway.com/shop/pd/tide-liquid-detergent-original-80-fl-oz/970745597
     quilted-northern-toilet-paper:
-      product: Quilted Northern Ultra Soft & Strong Bath Tissue, 12 Mega Rolls, 255 sheets per roll
-      price: 16.99
+      product: Quilted Northern Ultra Soft & Strong Bath Tissue, 12 Mega Rolls - 12 RL, 255 sheets per roll
+      price: 15.99
+      was: 17.99
       note: 255 sheets per roll × 12 rolls = 3,060 sheets, the reference size,
         so no normalization is needed
       url: https://www.safeway.com/shop/pd/quilted-northern-ultra-soft-and-strong-bath-tissue-12-mega-rolls-12-rl/971388714
@@ -163,34 +178,32 @@ stores:
       price: 4.99
       normalized_price: 5.70
       normalized_note: 105 ct at $4.99 → $0.0475/sheet × 120 sheets = $5.70
-      note: No 120 ct stocked; the 105 ct is the closest stocked size
+      note: The 120-count Blue Sparkle was out of stock for pickup; the
+        in-stock 105-count at the same $4.99 is the closest available size
       url: https://www.safeway.com/shop/pd/snuggle-dryer-sheets-5-in-1-super-fresh-original-105-ct/970746301
     plastic-wrap-roll:
       product: Glad Cling 'N Seal Plastic Food Wrap, 200 sq ft Roll
       price: 4.49
-      note: National-brand fallback — a "Saran Cling Plus" search returned no
-        Saran product at the store, so the Glad fallback was used per
-        BASKET_SPEC.md
-      url: https://www.safeway.com/shop/pd/glad-cling-n-seal-plastic-food-wrap-200-square-foot-roll/130050215
+      was: 4.99
+      note: National-brand fallback — no Saran Wrap found for pickup, so the
+        Glad fallback was used per BASKET_SPEC.md
+      url: https://www.safeway.com/shop/pd/glad-cling-n-seal-plastic-food-wrap-200-square-foot-roll-1-count/182050035
     toy-soldiers:
-      product: Grupo Ruz Grinch Solar Bobble Head - Each
-      price: 6.50
-      was: 12.99
+      product: Toy soldiers (Green Army Men) — none found for pickup
+      price: null
       include_in_index: false
-      note: Substitute — "Green Army Men", "army men" and "toy soldiers"
-        searches returned no toy soldiers; the only "toy soldiers" result
-        was this low-cost plastic toy. Price is the one shown in the
-        store's search results at the Market St store
+      note: Unpriced — no Green Army Men/toy soldiers or equivalent low-cost
+        plastic kid toy found for pickup at the selected store on 2026-12-09
       url: https://www.safeway.com/shop/search-results.html?q=toy%20soldiers&tab=products
-  total_9_items: 58.92
-  total_10_items: 65.42
-  total_9_items_normalized: 63.53
-  total_10_items_normalized: 70.03
+  total_9_items: null
+  total_10_items: null
+  total_9_items_normalized: null
+  total_10_items_normalized: null
   store_type: regional_chain
-  source: Safeway website
-  source_url: https://www.safeway.com/
+  source: Safeway website (2020 Market St store selected for pickup; rechecked 2026-12-09)
+  source_url: https://local.safeway.com/safeway/ca/san-francisco/2020-market-st.html
 totals:
-  cheapest_9_items: Walmart Richmond — $53.14 (vs Safeway Market St — $58.92)
-  cheapest_9_items_normalized: Walmart Richmond — $53.65 (vs Safeway Market St — $63.53)
-  with_toy_substitute: Walmart — $54.42 (vs Safeway — $65.42)
-  with_toy_substitute_normalized: Walmart — $54.93 (vs Safeway — $70.03)
+  cheapest_9_items: Walmart Richmond — $53.14 (Safeway Market St has no 9-item total; Stouffer's turkey dinner out of stock for pickup)
+  cheapest_9_items_normalized: Walmart Richmond — $53.65 (Safeway Market St has no normalized 9-item total)
+  with_toy_substitute: Walmart — $54.42 (Safeway has no 10-item total)
+  with_toy_substitute_normalized: Walmart — $54.93 (Safeway has no normalized 10-item total)

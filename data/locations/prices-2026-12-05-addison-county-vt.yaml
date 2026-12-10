@@ -135,7 +135,8 @@ stores:
     product pages today; the site shows prices without a store selected, so
     these could not be confirmed as pinned to the Middlebury store
     specifically — priced anyway with this caveat, per the Safeway/Fry's
-    precedent. 9-item total $55.04 (normalized $61.90)
+    precedent. 9-item total $55.04 (normalized $61.73)
+    FLAG 2026-12-09 - identical-total cluster entry; prices could not be confirmed as pinned to this store, so this total is not location-specific / not comparable until re-pulled with the exact store verified. Added to the retry queue in rollout-failures.md.
   prices:
     milk-1gal-whole:
       product: Hannaford Vitamin C & D Whole Milk, 1 gallon
@@ -173,12 +174,13 @@ stores:
         size of the plain Original variant
       url: https://hannaford.com/groceries/product/tide-original-scent-liquid-laundry-detergent-80-oz-btl/361751
     quilted-northern-toilet-paper:
-      product: Quilted Northern Ultra Soft & Strong 2-Ply Mega Roll Toilet Paper, 12 ct
+      product: Quilted Northern Ultra Soft & Strong 2-Ply Mega Roll Toilet Paper, 12 Mega Rolls, 255 Sheets Per Roll
       price: 13.99
-      normalized_price: 14.16
-      normalized_note: 3,024 sheets at $13.99 → $0.0046/sheet × 3,060 sheets = $14.16
-      note: Sheet count derived from the listing details, 12 mega equals 48
-        regular rolls at 63 sheets each, 3,024 sheets in the pack
+      note: 255 sheets per roll × 12 rolls = 3,060 sheets, the reference size,
+        so no normalization is needed (the listing gives 323 sq ft, consistent
+        with 3,060 sheets at 3.8 × 4 in per sheet; corrected 2026-12-09 —
+        the earlier 3,024-sheet derivation from the “12 mega = 48 regular”
+        marketing equivalence was wrong).
       url: https://hannaford.com/groceries/product/quilted-northern-ultra-soft-strong-2-ply-mega-roll-toilet-paper-12-ct-323-sq-ft/409624
     snuggle-dryer-sheets:
       product: Snuggle Blue Sparkle Fabric Softener Dryer Sheets with Fresh Release, 80 ct box
@@ -203,13 +205,13 @@ stores:
       url: https://hannaford.com/product/kinder-joy-eggs-christmas-candy-with-toy-inside-3-ct-2-1-oz-pkg/372121
   total_9_items: 55.04
   total_10_items: 60.03
-  total_9_items_normalized: 61.9
-  total_10_items_normalized: 66.89
+  total_9_items_normalized: 61.73
+  total_10_items_normalized: 66.72
   store_type: regional_chain
   source: Hannaford website
   source_url: https://www.hannaford.com/
 totals:
   cheapest_9_items: Walmart Ticonderoga — $53.20 (vs Hannaford Middlebury — $55.04)
-  cheapest_9_items_normalized: Walmart Ticonderoga — $53.71 (vs Hannaford Middlebury — $61.90)
+  cheapest_9_items_normalized: Walmart Ticonderoga — $53.71 (vs Hannaford Middlebury — $61.73)
   with_toy_substitute: Walmart — $54.48 (vs Hannaford — $60.03)
-  with_toy_substitute_normalized: Walmart — $54.99 (vs Hannaford — $66.89)
+  with_toy_substitute_normalized: Walmart — $54.99 (vs Hannaford — $66.72)

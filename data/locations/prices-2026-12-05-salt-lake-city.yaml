@@ -1,4 +1,5 @@
 # Kevin's List - Home Alone grocery basket price check
+# Correction 2026-12-09: failure-retry store section replaced after verified store-selection recheck.
 # Date: 2026-12-05 (Saturday)
 # Region: Salt Lake City-Murray, UT
 # Source: each store's own website / official channel, with that store selected.
@@ -124,23 +125,67 @@ stores:
   address: 665 W 5300 S, Murray, UT 84123
   latitude: 40.652676
   longitude: -111.909268
-  note: NOT PRICED — Smith's site returned no prices by text fetch — the
-    search page errored ("We're sorry, but there was a problem displaying
-    these items") on the first fetch and on a retry. The store page itself
-    loads and confirms the address and hours, but no product prices are
-    reachable without a live browser selecting this store. Per the project
-    rules it was not worked around. A retry with a live browser selecting
-    this store may succeed.
-  prices: {}
-  total_9_items: null
-  total_10_items: null
-  total_9_items_normalized: null
-  total_10_items_normalized: null
+  note: Smith's Food and Drug (Riverview Properties, W 5300 S). Priced 2026-12-09 on failure retry with the exact store verified as selected for pickup. 9-item total $57.67 (normalized $58.32).
+  prices:
+    milk-1gal-whole:
+      product: Smith's Vitamin D Whole Milk - 1 Gallon
+      price: 3.69
+      url: https://www.smithsfoodanddrug.com/p/smith-s-vitamin-d-whole-milk-gallon/0001111040138
+    tropicana-oj-52oz:
+      product: Tropicana No Pulp Original Orange Juice - 46 fl oz
+      price: 4.99
+      normalized_price: 5.64
+      normalized_note: 46 fl oz at $4.99 → $0.1085/fl oz × 52 fl oz = $5.64
+      note: No 52 fl oz shown; 46 fl oz closest stocked
+      url: https://www.smithsfoodanddrug.com/p/tropicana-no-pulp-original-orange-juice/0004850020571
+    wonder-bread-white-loaf:
+      product: Wonder Classic White Bread - 20 oz
+      price: 2.79
+      url: https://www.smithsfoodanddrug.com/p/wonder-classic-white-bread/0007225001137
+    kraft-mac-cheese-7.25oz:
+      product: Kraft Original Mac & Cheese - 7.25 oz
+      price: 1.25
+      was: 1.29
+      url: https://www.smithsfoodanddrug.com/p/kraft-original-mac-cheese/0002100065883
+    stouffers-turkey-dinner:
+      product: Stouffer's Roast Turkey Frozen Meal - 9.625 oz
+      price: 3.69
+      url: https://www.smithsfoodanddrug.com/p/stouffer-s-roast-turkey-frozen-meal/0001380010172
+    tide-liquid:
+      product: Tide Original Scent Liquid Laundry Detergent - 100 fl oz
+      price: 15.99
+      url: https://www.smithsfoodanddrug.com/p/tide-original-scent-liquid-laundry-detergent/0003077212104
+    quilted-northern-toilet-paper:
+      product: Quilted Northern Ultra Soft & Strong Toilet Paper, 12 Mega Rolls, 255 sheets per roll
+      price: 14.99
+      note: 255 sheets per roll × 12 rolls = 3,060 sheets, the reference size, so no normalization is needed
+      url: https://www.smithsfoodanddrug.com/p/quilted-northern-ultra-soft-strong-toilet-paper-12-mega-rolls/0004200094676
+    snuggle-dryer-sheets:
+      product: Snuggle Blue Sparkle Fabric Softener Dryer Sheets - 120 Count
+      price: 5.49
+      was: 5.99
+      url: https://www.smithsfoodanddrug.com/p/snuggle-blue-sparkle-fabric-softener-dryer-sheets/0007261324510
+    plastic-wrap-roll:
+      product: Glad Cling N Seal Plastic Food Wrap - 200 sq ft
+      price: 4.79
+      was: 4.99
+      note: National-brand fallback - Saran Wrap not found, so Glad fallback was used
+      url: https://www.smithsfoodanddrug.com/p/glad-cling-n-seal-plastic-food-wrap/0001258770446
+    toy-soldiers:
+      product: Mattel Disney Pixar Cars Mini Racers Toy - 1 Count
+      price: 2.49
+      include_in_index: false
+      note: Substitute toy - no Green Army Men/toy soldiers found; excluded from the index
+      url: https://www.smithsfoodanddrug.com/p/mattel-disney-pixar-cars-3-mini-racers/0088796143086
+  total_9_items: 57.67
+  total_10_items: 60.16
+  total_9_items_normalized: 58.32
+  total_10_items_normalized: 60.81
   store_type: regional_chain
-  source: Smith's Food and Drug website - search failed, not priced
+  source: Smith's Food and Drug website (665 W 5300 S store selected for pickup; rechecked 2026-12-09)
   source_url: https://www.smithsfoodanddrug.com/
 totals:
-  cheapest_9_items: Walmart S 900 E — $52.38 (Smith's not priced)
-  cheapest_9_items_normalized: Walmart S 900 E — $52.89 (Smith's not priced)
-  with_toy_substitute: Walmart — $53.66 (Smith's not priced)
-  with_toy_substitute_normalized: Walmart — $54.17 (Smith's not priced)
+  cheapest_9_items: Walmart S 900 E — $52.38 (vs Smith's Riverview Properties — $57.67)
+  cheapest_9_items_normalized: Walmart S 900 E — $52.89 (vs Smith's Riverview Properties — $58.32)
+  with_toy_substitute: Walmart S 900 E — $53.66 (vs Smith's Riverview Properties — $60.16)
+  with_toy_substitute_normalized: Walmart S 900 E — $54.17 (vs Smith's Riverview Properties — $60.81)

@@ -127,6 +127,7 @@ stores:
     OutOfStock for pickup, so the Shamrock Farms gallon was used; Saran Wrap
     is not carried at Fry's, so Glad is the fallback. 9-item total $58.47
     (normalized $59.09)
+    FLAG 2026-12-09 - identical-total cluster entry; prices could not be confirmed as pinned to this store, so this total is not location-specific / not comparable until re-pulled with the exact store verified. Added to the retry queue in rollout-failures.md.
   prices:
     milk-1gal-whole:
       product: Shamrock Farms® Vitamin D Whole Milk, 1 gal

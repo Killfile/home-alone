@@ -1,4 +1,5 @@
 # Kevin's List - Home Alone grocery basket price check
+# Correction 2026-12-09: failure-retry store section replaced after verified store-selection recheck.
 # Date: 2026-12-05 (Saturday)
 # Region: Las Vegas-Henderson-North Las Vegas, NV
 # Source: each store's own website / official channel, with that store selected.
@@ -134,6 +135,7 @@ stores:
     Albertsons search results do not render in a text fetch, so no toy price
     could be confirmed; the 10-item totals are therefore null. 9-item total
     $54.71 (normalized $59.32)
+    FLAG 2026-12-09 - identical-total cluster entry; prices could not be confirmed as pinned to this store, so this total is not location-specific / not comparable until re-pulled with the exact store verified. Added to the retry queue in rollout-failures.md.
   prices:
     milk-1gal-whole:
       product: Lucerne Milk Whole 1 Gallon - 128 Fl. Oz.
@@ -217,7 +219,7 @@ stores:
   source: Smith's Food and Drug website - search failed, not priced
   source_url: https://www.smithsfoodanddrug.com/
 totals:
-  cheapest_9_items: Walmart S Eastern Ave — $52.55 (vs Albertsons Eastern Ave — $54.71; Smith's not priced)
-  cheapest_9_items_normalized: Walmart S Eastern Ave — $53.12 (vs Albertsons Eastern Ave — $59.32; Smith's not priced)
-  with_toy_substitute: Walmart — $53.83 (vs Albertsons — unpriced toy, no 10-item total; Smith's not priced)
-  with_toy_substitute_normalized: Walmart — $54.40 (vs Albertsons — unpriced toy, no 10-item total; Smith's not priced)
+  cheapest_9_items: Walmart S Eastern Ave — $52.55 (vs Albertsons Eastern Ave — $54.71; Smith's not priced - exact store could not be selected/verified on smithsfoodanddrug.com on 2026-12-09 retry; nearest selectable stores were Paradise Marketplace 3850 E Flamingo Rd, Sahara Towne 2540 S Maryland Pkwy, and Silverado Ranch 9710 S Maryland Pkwy)
+  cheapest_9_items_normalized: Walmart S Eastern Ave — $53.12 (vs Albertsons Eastern Ave — $59.32; Smith's not priced - exact store could not be selected/verified on smithsfoodanddrug.com on 2026-12-09 retry; nearest selectable stores were Paradise Marketplace 3850 E Flamingo Rd, Sahara Towne 2540 S Maryland Pkwy, and Silverado Ranch 9710 S Maryland Pkwy)
+  with_toy_substitute: Walmart — $53.83 (vs Albertsons — unpriced toy, no 10-item total; Smith's not priced - exact store could not be selected/verified on smithsfoodanddrug.com on 2026-12-09 retry; nearest selectable stores were Paradise Marketplace 3850 E Flamingo Rd, Sahara Towne 2540 S Maryland Pkwy, and Silverado Ranch 9710 S Maryland Pkwy)
+  with_toy_substitute_normalized: Walmart — $54.40 (vs Albertsons — unpriced toy, no 10-item total; Smith's not priced - exact store could not be selected/verified on smithsfoodanddrug.com on 2026-12-09 retry; nearest selectable stores were Paradise Marketplace 3850 E Flamingo Rd, Sahara Towne 2540 S Maryland Pkwy, and Silverado Ranch 9710 S Maryland Pkwy)

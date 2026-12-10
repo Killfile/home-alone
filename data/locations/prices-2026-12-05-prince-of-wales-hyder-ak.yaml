@@ -1,4 +1,5 @@
 # Kevin's List - Home Alone grocery basket price check
+# Correction 2026-12-09: Safeway section replaced after verified store-selection recheck; site-default prices removed.
 # Date: 2026-12-05 (Saturday)
 # Region: Prince of Wales-Hyder Census Area, AK (median-population county;
 #   largest towns Craig and Klawock on Prince of Wales Island)
@@ -177,24 +178,75 @@ stores:
   address: 2417 Tongass Ave, Ketchikan, AK 99901
   latitude: 55.348304
   longitude: -131.673852
-  note: NOT PRICED — and OUTSIDE THE COUNTY (Ketchikan Gateway Borough,
-    not Prince of Wales-Hyder Census Area). Safeway product pages fetched by
-    text show a default-store price with no way to pin the Ketchikan store
-    without browser interaction (the fetched Lucerne milk page showed the
-    same $4.99 as the San Francisco store, so the price shown is not
-    Ketchikan's). Rather than price it at another store's price, it is
-    recorded unpriced. A live-browser retry that can select the Ketchikan
-    store on safeway.com may succeed.
-  prices: {}
-  total_9_items: null
+  note: Safeway (Tongass Ave, Ketchikan) — OUTSIDE Prince of Wales-Hyder Census Area. Rechecked 2026-12-09 with the exact store verified as selected for pickup. 9-item total $67.02 (normalized $71.42). Toy unpriced.
+  prices:
+    milk-1gal-whole:
+      product: Lucerne Milk Whole 1 Gallon - 128 fl oz
+      price: 4.79
+      note: Digital-coupon price not applied
+      url: https://www.safeway.com/shop/pd/lucerne-milk-whole-1-gallon-128-fl-oz/136010121
+    tropicana-oj-52oz:
+      product: Tropicana Pure Premium 100% Orange Juice Original No Pulp No Sugar Added - 46 fl oz
+      price: 5.99
+      was: 6.49
+      normalized_price: 6.77
+      normalized_note: 46 fl oz at $5.99 → $0.1302/fl oz × 52 fl oz = $6.77
+      note: No 52 fl oz shown; 46 fl oz closest stocked
+      url: https://www.safeway.com/shop/pd/tropicana-pure-premium-100-percent-orange-juice-original-no-pulp-no-sugar-added-46-fl-oz/971032551
+    wonder-bread-white-loaf:
+      product: Wonder Bread Classic White Sandwich Bread - 20 oz
+      price: 6.79
+      url: https://www.safeway.com/shop/pd/wonder-bread-classic-white-sliced-sandwich-bread-20-oz/960094483
+    kraft-mac-cheese-7.25oz:
+      product: Kraft Original Mac & Cheese Macaroni and Cheese Dinner - 7.25 oz
+      price: 1.50
+      was: 2.29
+      url: https://www.safeway.com/shop/pd/kraft-original-mac-and-cheese-macaroni-and-cheese-dinner-7-25-oz/970010325
+    stouffers-turkey-dinner:
+      product: Stouffer's Roast Turkey with Stuffing, Mashed Potatoes and Gravy - 9.625 oz
+      price: 4.99
+      was: 5.49
+      url: https://www.safeway.com/shop/pd/stouffer-s-roast-turkey-with-stuffing-mashed-potatoes-and-gravy-9-625-oz/148010381
+    tide-liquid:
+      product: Tide Liquid Detergent Original - 80 fl oz
+      price: 14.49
+      was: 15.49
+      normalized_price: 18.11
+      normalized_note: 80 fl oz at $14.49 → $0.1811/fl oz × 100 fl oz = $18.11
+      note: Closest plain Original size to 100 fl oz by named size; digital-coupon price not applied
+      url: https://www.safeway.com/shop/pd/tide-liquid-detergent-original-80-fl-oz/970745597
+    quilted-northern-toilet-paper:
+      product: Quilted Northern Ultra Soft & Strong Bath Tissue, 12 Mega Rolls, 255 sheets per roll
+      price: 16.99
+      was: 20.99
+      note: 255 sheets per roll × 12 rolls = 3,060 sheets, the reference size, so no normalization is needed; coupon price not applied
+      url: https://www.safeway.com/shop/pd/quilted-northern-ultra-soft-and-strong-bath-tissue-12-mega-rolls-12-rl/971388714
+    snuggle-dryer-sheets:
+      product: Snuggle Dryer Sheets Blue Sparkle - 120 Count
+      price: 5.99
+      note: Coupon price not applied
+      url: https://www.safeway.com/shop/pd/snuggle-dryer-sheets-blue-sparkle-120-count/970746303
+    plastic-wrap-roll:
+      product: Glad Cling 'N Seal Plastic Wrap - 200 sq ft
+      price: 5.49
+      was: 5.99
+      note: National-brand fallback — Saran Wrap not shown for pickup, so the Glad fallback was used per BASKET_SPEC.md
+      url: https://www.safeway.com/shop/pd/glad-cling-n-seal-plastic-wrap-200-sq-ft/130050215
+    toy-soldiers:
+      product: Toy soldiers (Green Army Men) — none found for pickup
+      price: null
+      include_in_index: false
+      note: Unpriced — Green Army Men/toy soldiers not shown, Hot Wheels Basic Car was out of stock, and no equivalently low-cost available plastic kid toy was found
+      url: https://www.safeway.com/shop/search-results.html?q=toy%20soldiers%20green%20army%20men&tab=products
+  total_9_items: 67.02
   total_10_items: null
-  total_9_items_normalized: null
+  total_9_items_normalized: 71.42
   total_10_items_normalized: null
   store_type: regional_chain
-  source: Safeway website - store selection required, not priced
+  source: Safeway website (2417 Tongass Ave store selected for pickup; rechecked 2026-12-09)
   source_url: https://www.safeway.com/
 totals:
-  cheapest_9_items: Walmart Ketchikan (OUTSIDE county) — $52.92 (AC Craig, AC Klawock and Safeway Ketchikan not priced)
-  cheapest_9_items_normalized: Walmart Ketchikan (OUTSIDE county) — $53.43 (AC Craig, AC Klawock and Safeway Ketchikan not priced)
-  with_toy_substitute: Walmart Ketchikan — $54.20
-  with_toy_substitute_normalized: Walmart Ketchikan — $54.71
+  cheapest_9_items: Walmart Ketchikan (OUTSIDE county) — $52.92 (vs Safeway Ketchikan (OUTSIDE county) — $67.02; AC Craig and AC Klawock not priced)
+  cheapest_9_items_normalized: Walmart Ketchikan (OUTSIDE county) — $53.43 (vs Safeway Ketchikan (OUTSIDE county) — $71.42; AC Craig and AC Klawock not priced)
+  with_toy_substitute: Walmart Ketchikan — $54.20 (Safeway toy unpriced)
+  with_toy_substitute_normalized: Walmart Ketchikan — $54.71 (Safeway toy unpriced)

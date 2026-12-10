@@ -1,4 +1,5 @@
 # Kevin's List - Home Alone grocery basket price check
+# Correction 2026-12-09: failure-retry store section replaced after verified store-selection recheck.
 # Date: 2026-12-05 (Saturday)
 # Region: Milwaukee-Waukesha, WI
 # Source: each store's own website / official channel, with that store selected.
@@ -133,28 +134,70 @@ stores:
   address: 605 E Lyon St, Milwaukee, WI 53202
   latitude: 43.04906
   longitude: -87.90426
-  note: NOT PRICED — Pick 'n Save (Lyon St, Lower East Side, Milwaukee).
-    This run had no live browser, so the Milwaukee store could not be
-    selected on picknsave.com; text fetches of picknsave.com product pages
-    render no price at all (the Kroger-platform pages show only the SEO
-    shell, no Product Offer), on the first fetch and on a retry, and the
-    Instacart connector (which also serves Pick 'n Save) is not connected.
-    Meijer was checked as the alternative regional store — its product
-    pages render a price, but for the wrong store (Alpine Ave, Grand
-    Rapids, MI), so no Milwaukee Meijer price could be verified either.
-    No Milwaukee-store price could be verified, so nothing was recorded
-    rather than attributing another store's prices to Milwaukee. A retry
-    with a live browser selecting the Lyon St store may succeed.
-  prices: {}
-  total_9_items: null
-  total_10_items: null
-  total_9_items_normalized: null
-  total_10_items_normalized: null
+  note: Pick 'n Save (East Point, E Lyon St). Priced 2026-12-09 on failure retry with the exact store verified as selected for pickup. 9-item total $57.47 (normalized $58.09).
+  prices:
+    milk-1gal-whole:
+      product: Roundy's Select Vitamin D Whole Milk - 1 Gallon
+      price: 3.49
+      url: https://www.picknsave.com/p/roundys-select-vitamin-d-whole-milk/0001115010070
+    tropicana-oj-52oz:
+      product: Tropicana Pure Premium Original No Pulp Orange Juice - 46 fl oz
+      price: 4.79
+      normalized_price: 5.41
+      normalized_note: 46 fl oz at $4.79 → $0.1041/fl oz × 52 fl oz = $5.41
+      note: No 52 fl oz shown; 46 fl oz closest stocked
+      url: https://www.picknsave.com/p/tropicana-pure-premium-no-pulp-orange-juice/0004850000190
+    wonder-bread-white-loaf:
+      product: Sara Lee Classic White Bread - 20 oz
+      price: 2.99
+      was: 3.19
+      note: National-brand fallback - Wonder Bread unavailable at this store
+      url: https://www.picknsave.com/p/sara-lee-classic-bread/0007294560133
+    kraft-mac-cheese-7.25oz:
+      product: Kraft Original Mac & Cheese - 7.25 oz
+      price: 1.25
+      was: 1.29
+      note: Multi-buy price shown - 4 for $5.00, unit price recorded
+      url: https://www.picknsave.com/p/kraft-original-macaroni-and-cheese-dinner/0002100065883
+    stouffers-turkey-dinner:
+      product: Stouffer's Classics Roast Turkey Frozen Meal - 9.625 oz
+      price: 3.69
+      url: https://www.picknsave.com/p/stouffers-classics-roast-turkey-frozen-meal/0001380010172
+    tide-liquid:
+      product: Tide Original Liquid Laundry Detergent - 100 fl oz
+      price: 15.99
+      url: https://www.picknsave.com/p/tide-original-liquid-laundry-detergent/0003077212097
+    quilted-northern-toilet-paper:
+      product: Quilted Northern Ultra Plush Toilet Paper, 12 Mega Rolls, 255 sheets per roll
+      price: 14.99
+      note: 255 sheets per roll × 12 rolls = 3,060 sheets, the reference size, so no normalization is needed
+      url: https://www.picknsave.com/p/quilted-northern-ultra-plush-toilet-paper-mega-roll/0004200087596
+    snuggle-dryer-sheets:
+      product: Snuggle SuperFresh Original Fabric Softener Dryer Sheets - 120 Count
+      price: 5.49
+      was: 6.99
+      url: https://www.picknsave.com/p/snuggle-superfresh-original-fabric-softener-dryer-sheets/0007261345004
+    plastic-wrap-roll:
+      product: Glad Cling 'N Seal Plastic Wrap - 200 sq ft
+      price: 4.79
+      was: 4.99
+      note: National-brand fallback - Saran Wrap not found, so Glad fallback was used
+      url: https://www.picknsave.com/p/glad-cling-n-seal-plastic-wrap/0001258770441
+    toy-soldiers:
+      product: Mattel Hot Wheels Basic Car Assortment - 1 Count
+      price: 1.49
+      include_in_index: false
+      note: Substitute toy - no Green Army Men/toy soldiers found; excluded from the index
+      url: https://www.picknsave.com/p/mattel-hot-wheels-basic-car-assortment/0002708448066
+  total_9_items: 57.47
+  total_10_items: 58.96
+  total_9_items_normalized: 58.09
+  total_10_items_normalized: 59.58
   store_type: regional_chain
-  source: Pick 'n Save website - not priced (Milwaukee store could not be selected; see note)
+  source: Pick 'n Save website (605 E Lyon St store selected for pickup; rechecked 2026-12-09)
   source_url: https://www.picknsave.com/
 totals:
-  cheapest_9_items: Walmart Milwaukee Southgate — $52.83 (Pick 'n Save not priced)
-  cheapest_9_items_normalized: Walmart Milwaukee Southgate — $53.34 (Pick 'n Save not priced)
-  with_toy_substitute: Walmart — $54.11
-  with_toy_substitute_normalized: Walmart — $54.62
+  cheapest_9_items: Walmart Milwaukee Southgate — $52.83 (vs Pick 'n Save East Point — $57.47)
+  cheapest_9_items_normalized: Walmart Milwaukee Southgate — $53.34 (vs Pick 'n Save East Point — $58.09)
+  with_toy_substitute: Walmart Milwaukee Southgate — $54.11 (vs Pick 'n Save East Point — $58.96)
+  with_toy_substitute_normalized: Walmart Milwaukee Southgate — $54.62 (vs Pick 'n Save East Point — $59.58)

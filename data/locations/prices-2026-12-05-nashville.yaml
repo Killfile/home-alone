@@ -1,4 +1,5 @@
 # Kevin's List - Home Alone grocery basket price check
+# Correction 2026-12-09: failure-retry store section replaced after verified store-selection recheck.
 # Date: 2026-12-05 (Saturday)
 # Region: Nashville-Davidson--Murfreesboro--Franklin, TN
 # Source: each store's own website / official channel, with that store selected.
@@ -120,26 +121,68 @@ stores:
   address: 800 Monroe St, Nashville, TN 37208
   latitude: 36.17543
   longitude: -86.7932
-  note: NOT PRICED — Kroger (Monroe St, Germantown, store 502, Nashville
-    division 026). No live browser on this run, so the Nashville store could
-    not be selected on kroger.com; text fetches of kroger.com product pages
-    returned store-unpinned prices (Kroger whole milk 1 gal fetched at $3.19
-    vs $3.29 at the verified Atlanta and Dallas Kroger stores, Tide 100 fl oz
-    at $15.99, matching Atlanta's verified store price) with no store named
-    anywhere on the page, on the first fetch and on a retry, and Instacart is
-    not connected. No Nashville-store price could be verified, so nothing was
-    recorded rather than attributing another store's prices to Nashville. A
-    retry with a live browser selecting store 502 may succeed.
-  prices: {}
+  note: Kroger (Monroe/Germantown, store 502). Priced 2026-12-09 on failure retry with the exact store verified as selected for pickup. No 9-item total - no 9.625 oz Stouffer turkey dinner or same-size national-brand substitute was found.
+  prices:
+    milk-1gal-whole:
+      product: Kroger Whole Milk - 1 Gallon
+      price: 3.79
+      url: https://www.kroger.com/p/kroger-whole-milk-gallon/0001111040102
+    tropicana-oj-52oz:
+      product: Tropicana Pure Premium Original No Pulp Orange Juice - 46 fl oz
+      price: 4.99
+      normalized_price: 5.64
+      normalized_note: 46 fl oz at $4.99 → $0.1085/fl oz × 52 fl oz = $5.64
+      note: No 52 fl oz shown; 46 fl oz closest stocked
+      url: https://www.kroger.com/p/tropicana-pure-premium-original-no-pulp-no-sugar-added-orange-juice/0004850002017
+    wonder-bread-white-loaf:
+      product: Wonder Classic White Bread - 20 oz
+      price: 2.79
+      url: https://www.kroger.com/p/wonder-classic-white-bread/0007225001322
+    kraft-mac-cheese-7.25oz:
+      product: Kraft Original Mac & Cheese - 7.25 oz
+      price: 1.25
+      was: 1.29
+      url: https://www.kroger.com/p/kraft-original-mac-cheese/0002100065460
+    stouffers-turkey-dinner:
+      product: Stouffer's Roast Turkey - 9.625 oz
+      price: null
+      note: Unpriced - no 9.625 oz Stouffer turkey dinner or same-size national-brand turkey dinner found at this store; only a 16 oz Stouffer turkey meal was shown
+      url: https://www.kroger.com/search?query=turkey%20dinner%209.625%20oz&searchType=default_search
+    tide-liquid:
+      product: Tide Original Liquid Laundry Detergent - 100 fl oz
+      price: 15.99
+      url: https://www.kroger.com/p/tide-original-liquid-laundry-detergent/0003700013770
+    quilted-northern-toilet-paper:
+      product: Quilted Northern Ultra Plush Toilet Paper, 12 Mega Rolls, 255 sheets per roll
+      price: 14.99
+      note: 255 sheets per roll × 12 rolls = 3,060 sheets, the reference size, so no normalization is needed; digital coupon shown was not applied
+      url: https://www.kroger.com/p/quilted-northern-ultra-plush-toilet-paper-mega-roll/0004200087596
+    snuggle-dryer-sheets:
+      product: Snuggle Blue Sparkle Dryer Sheets - 120 Count
+      price: 5.49
+      was: 5.99
+      url: https://www.kroger.com/p/snuggle-blue-sparkle-dryer-sheets/0007261300030
+    plastic-wrap-roll:
+      product: Glad Cling 'N Seal Plastic Wrap - 200 sq ft
+      price: 4.09
+      was: 4.29
+      note: National-brand fallback - Saran Wrap not found, so Glad fallback was used
+      url: https://www.kroger.com/p/glad-cling-n-seal-plastic-wrap/0001258777043
+    toy-soldiers:
+      product: Fisher-Price Bullseye Toy - 1 Count
+      price: 5.99
+      include_in_index: false
+      note: Substitute toy - no Green Army Men/toy soldiers found; excluded from the index
+      url: https://www.kroger.com/p/fisher-price-bullseye/0007467752483
   total_9_items: null
   total_10_items: null
   total_9_items_normalized: null
   total_10_items_normalized: null
   store_type: regional_chain
-  source: Kroger website - not priced (Nashville store could not be selected; see note)
-  source_url: https://www.kroger.com/stores/grocery/tn/nashville/monroe/026/00502
+  source: Kroger website (800 Monroe St store selected for pickup; rechecked 2026-12-09)
+  source_url: https://www.kroger.com/
 totals:
-  cheapest_9_items: Walmart Nolensville Pike — $52.08 (Kroger not priced)
-  cheapest_9_items_normalized: Walmart Nolensville Pike — $52.59 (Kroger not priced)
-  with_toy_substitute: Walmart — $53.36
-  with_toy_substitute_normalized: Walmart — $53.87
+  cheapest_9_items: Walmart Nolensville Pike — $52.08 (Kroger Monroe - no 9-item total, turkey dinner unpriced)
+  cheapest_9_items_normalized: Walmart Nolensville Pike — $52.59 (Kroger Monroe - no 9-item total, turkey dinner unpriced)
+  with_toy_substitute: Walmart Nolensville Pike — $53.36 (Kroger Monroe - no 9-item total, turkey dinner unpriced)
+  with_toy_substitute_normalized: Walmart Nolensville Pike — $53.87 (Kroger Monroe - no 9-item total, turkey dinner unpriced)

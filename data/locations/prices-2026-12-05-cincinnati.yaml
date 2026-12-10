@@ -1,4 +1,5 @@
 # Kevin's List - Home Alone grocery basket price check
+# Correction 2026-12-09: failure-retry store section replaced after verified store-selection recheck.
 # Date: 2026-12-05 (Saturday)
 # Region: Cincinnati, OH-KY-IN
 # Source: each store's own website / official channel, with that store selected.
@@ -133,26 +134,69 @@ stores:
   address: 100 E Court St, Cincinnati, OH 45202
   latitude: 39.10682
   longitude: -84.51253
-  note: NOT PRICED — Kroger On the Rhine (100 E Court St, store 513).
-    This run had no live browser, so the Cincinnati store could not be
-    selected on kroger.com; text fetches of kroger.com product pages
-    returned store-unpinned prices (e.g. Kroger whole milk 1 gal at
-    $3.19, versus $3.29 at the Atlanta and Dallas Kroger stores) with no
-    store named anywhere on the page, and the Instacart connector (which
-    also serves Kroger) is not connected. No Cincinnati-store price could
-    be verified, so nothing was recorded rather than attributing another
-    store's prices to Cincinnati. A retry with a live browser selecting
-    store 513 may succeed.
-  prices: {}
-  total_9_items: null
-  total_10_items: null
-  total_9_items_normalized: null
-  total_10_items_normalized: null
+  note: Kroger (On the Rhine, E Court St, store 513). Priced 2026-12-09 on failure retry with the exact store verified as selected in-store; pickup is unavailable at this store, so prices are in-store prices. 9-item total $55.27 (normalized $55.92).
+  prices:
+    milk-1gal-whole:
+      product: Kroger Vitamin D Whole Milk - 1 Gallon
+      price: 1.49
+      was: 3.29
+      url: https://www.kroger.com/p/kroger-vitamin-d-whole-milk-gallon/0001111040103
+    tropicana-oj-52oz:
+      product: Tropicana Pure Premium Original Orange Juice Bottle - 46 fl oz
+      price: 4.99
+      normalized_price: 5.64
+      normalized_note: 46 fl oz at $4.99 → $0.1085/fl oz × 52 fl oz = $5.64
+      note: No 52 fl oz shown; 46 fl oz closest stocked
+      url: https://www.kroger.com/p/tropicana-pure-premium-original-orange-juice-bottle/0004850002023
+    wonder-bread-white-loaf:
+      product: Wonder Classic White Bread Loaf - 20 oz
+      price: 2.79
+      url: https://www.kroger.com/p/wonder-classic-white-bread-loaf/0007225000109
+    kraft-mac-cheese-7.25oz:
+      product: Kraft Original Macaroni & Cheese Dinner - 7.25 oz
+      price: 1.25
+      was: 1.29
+      url: https://www.kroger.com/p/kraft-original-macaroni-cheese-dinner/0002100006589
+    stouffers-turkey-dinner:
+      product: Stouffer's Roast Turkey Frozen Meal - 9.625 oz
+      price: 3.69
+      url: https://www.kroger.com/p/stouffer-s-roast-turkey-frozen-meal/0001380010172
+    tide-liquid:
+      product: Tide Original Liquid Laundry Detergent - 100 fl oz
+      price: 15.99
+      url: https://www.kroger.com/p/tide-original-liquid-laundry-detergent/0003700012786
+    quilted-northern-toilet-paper:
+      product: Quilted Northern Ultra Plush Toilet Paper, 12 Mega Rolls, 255 sheets per roll
+      price: 14.99
+      note: 255 sheets per roll × 12 rolls = 3,060 sheets, the reference size, so no normalization is needed
+      url: https://www.kroger.com/p/quilted-northern-ultra-plush-toilet-paper-mega-roll/0004200087596
+    snuggle-dryer-sheets:
+      product: Snuggle Blue Sparkle Dryer Sheets - 120 Count
+      price: 5.49
+      was: 5.99
+      url: https://www.kroger.com/p/snuggle-blue-sparkle-dryer-sheets/0007261300129
+    plastic-wrap-roll:
+      product: Glad Cling 'N Seal Plastic Wrap - 200 sq ft
+      price: 4.59
+      was: 4.79
+      note: National-brand fallback - no Saran Wrap found, so Glad fallback was used
+      url: https://www.kroger.com/p/glad-cling-n-seal-plastic-wrap/0001258770446
+    toy-soldiers:
+      product: PEZ Toy Story Twin Pack - 1 Count
+      price: 6.99
+      was: 8.49
+      include_in_index: false
+      note: Substitute toy - no Green Army Men/toy soldiers found; excluded from the index
+      url: https://www.kroger.com/p/pez-toy-story-twin-pack-unit/0007362102222
+  total_9_items: 55.27
+  total_10_items: 62.26
+  total_9_items_normalized: 55.92
+  total_10_items_normalized: 62.91
   store_type: regional_chain
-  source: Kroger website - not priced (Cincinnati store could not be selected; see note)
-  source_url: https://www.kroger.com/stores/grocery/oh/cincinnati/kroger-on-the-rhine/014/00513
+  source: Kroger website (100 E Court St store selected in-store; rechecked 2026-12-09)
+  source_url: https://www.kroger.com/
 totals:
-  cheapest_9_items: Walmart Ferguson Rd — $52.50 (Kroger not priced)
-  cheapest_9_items_normalized: Walmart Ferguson Rd — $53.01 (Kroger not priced)
-  with_toy_substitute: Walmart — $53.78
-  with_toy_substitute_normalized: Walmart — $54.29
+  cheapest_9_items: Walmart Ferguson Rd — $52.50 (vs Kroger On the Rhine — $55.27)
+  cheapest_9_items_normalized: Walmart Ferguson Rd — $53.01 (vs Kroger On the Rhine — $55.92)
+  with_toy_substitute: Walmart Ferguson Rd — $53.78 (vs Kroger On the Rhine — $62.26)
+  with_toy_substitute_normalized: Walmart Ferguson Rd — $54.29 (vs Kroger On the Rhine — $62.91)

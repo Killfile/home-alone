@@ -1,4 +1,5 @@
 # Kevin's List - Home Alone grocery basket price check
+# Correction 2026-12-09: failure-retry store section replaced after verified store-selection recheck.
 # Date: 2026-12-05 (Saturday)
 # Region: Buffalo-Cheektowaga, NY
 # Source: each store's own website / official channel, with that store selected.
@@ -125,26 +126,67 @@ stores:
   address: 1989 Seneca St, Buffalo, NY 14210
   latitude: 42.85701
   longitude: -78.81192
-  note: NOT PRICED — Tops' online store (shop.topsmarkets.com) is an
-    Instacart Storefront Pro site whose search and results pages are
-    JavaScript-rendered; without a live browser only product pages already in
-    the search index are retrievable, and only 2 of the 10 basket items
-    surfaced (Snuggle Fabric Conditioner Sheets, Summer Showers, 80 ct,
-    $3.99; Kraft Four Cheese Mac & Cheese Dinner, 14 oz, $3.79 — both verified
-    on the storefront 2026-12-05). The Instacart connector is not connected,
-    so no live Instacart search was possible. Per the no-bot-defeat rule the
-    store was left unpriced rather than worked around. A retry with a live
-    browser may succeed.
-  prices: {}
-  total_9_items: null
-  total_10_items: null
-  total_9_items_normalized: null
-  total_10_items_normalized: null
+  note: Tops Friendly Markets (Seneca St). Priced 2026-12-09 on failure retry with the exact store verified as selected in-store. 9-item total $62.71 (normalized $66.15).
+  prices:
+    milk-1gal-whole:
+      product: TOPS Whole Milk - 1 Gallon
+      price: 3.99
+      url: https://shop.topsmarkets.com/store/tops-markets/products/20632360-tops-vitamin-d-whole-milk-1-gal
+    tropicana-oj-52oz:
+      product: Tropicana Pure Premium Orange Juice Original No Pulp - 46 fl oz
+      price: 4.99
+      normalized_price: 5.64
+      normalized_note: 46 fl oz at $4.99 → $0.1085/fl oz × 52 fl oz = $5.64
+      note: 52 fl oz variant unavailable; 46 fl oz closest stocked
+      url: https://shop.topsmarkets.com/store/tops-markets/products/48118930-tropicana-100-orange-juice-no-pulp-46-fl-oz
+    wonder-bread-white-loaf:
+      product: Wonder Bread Classic White Sandwich Bread - 20 oz
+      price: 2.99
+      url: https://shop.topsmarkets.com/store/tops-markets/products/3425518-wonder-bread-classic-white-bread-20-oz
+    kraft-mac-cheese-7.25oz:
+      product: Kraft Original Mac & Cheese Dinner - 7.25 oz
+      price: 1.79
+      url: https://shop.topsmarkets.com/store/tops-markets/products/16850770-kraft-original-macaroni-cheese-dinner-7-25-oz
+    stouffers-turkey-dinner:
+      product: Stouffer's Roast Turkey - 9.625 oz
+      price: 4.59
+      url: https://shop.topsmarkets.com/store/tops-markets/products/93288-stouffer-s-roast-turkey-9-625-oz
+    tide-liquid:
+      product: Tide Liquid Detergent Original - 100 fl oz
+      price: 16.99
+      url: https://shop.topsmarkets.com/store/tops-markets/products/37005342-tide-liquid-laundry-detergent-105-fl-oz
+    quilted-northern-toilet-paper:
+      product: Quilted Northern Ultra Soft & Strong Toilet Paper, 12 Mega Rolls, 255 sheets per roll
+      price: 17.79
+      note: 255 sheets per roll × 12 rolls = 3,060 sheets, the reference size, so no normalization is needed
+      url: https://shop.topsmarkets.com/store/tops-markets/products/96596837-quilted-northern-ultra-soft-strong-unscented-255-2ply-sheets-per-roll-bathroom-tissue-12-each
+    snuggle-dryer-sheets:
+      product: Snuggle Fabric Softener Dryer Sheets Blue Sparkle - 80 Count
+      price: 5.59
+      normalized_price: 8.38
+      normalized_note: 80 sheets at $5.59 → $0.0699/sheets × 120 sheets = $8.38
+      note: Closest Snuggle count to 120 Count shown
+      url: https://shop.topsmarkets.com/store/tops-markets/products/70673-snuggle-dryer-sheets-blue-sparkle-80-ct
+    plastic-wrap-roll:
+      product: Glad Cling 'N Seal Plastic Food Wrap - 200 sq ft
+      price: 3.99
+      note: National-brand fallback - Saran Wrap 200 sq ft not stocked, so Glad fallback was used
+      url: https://shop.topsmarkets.com/store/tops-markets/products/41884-glad-clingwrap-plastic-wrap-200-sq-ft
+    toy-soldiers:
+      product: JA-RU Battle Force Plastic Army Men Soldiers - 50 Count
+      price: 3.39
+      include_in_index: false
+      note: Plastic army men; excluded from the index
+      url: https://shop.topsmarkets.com/store/tops-markets/products/1723248-ja-ru-team-xtreme-soldiers-plastic-army-men-set-50-ct
+  total_9_items: 62.71
+  total_10_items: 66.10
+  total_9_items_normalized: 66.15
+  total_10_items_normalized: 69.54
   store_type: regional_chain
-  source: Tops Friendly Markets website (shop.topsmarkets.com) - search failed, not priced
+  source: Tops Friendly Markets website (1989 Seneca St store selected in-store; rechecked 2026-12-09)
   source_url: https://shop.topsmarkets.com/
 totals:
-  cheapest_9_items: Walmart — $52.70 (Tops not priced)
-  cheapest_9_items_normalized: Walmart — $53.21 (Tops not priced)
-  with_toy_substitute: Walmart — $53.98
-  with_toy_substitute_normalized: Walmart — $54.49
+  cheapest_9_items: Walmart — $52.70 (vs Tops Seneca St — $62.71)
+  cheapest_9_items_normalized: Walmart — $53.21 (vs Tops Seneca St — $66.15)
+  with_toy_substitute: Walmart — $53.98 (vs Tops Seneca St — $66.10)
+  with_toy_substitute_normalized: Walmart — $54.49 (vs Tops Seneca St — $69.54)

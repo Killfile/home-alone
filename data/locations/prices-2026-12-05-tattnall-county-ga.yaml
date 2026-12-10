@@ -128,7 +128,7 @@ stores:
     the pages name no store and no store was selected in the fetch, so these
     are site-default prices rather than prices pinned to the Reidsville
     store, and the Food Lion total is flagged as not directly comparable to
-    store-pinned totals. 9-item total $55.71 (normalized $58.49)
+    store-pinned totals. 9-item total $55.71 (normalized $58.31)
   prices:
     milk-1gal-whole:
       product: Food Lion Vitamin D Whole Milk, 1 Gallon
@@ -164,14 +164,13 @@ stores:
       was: 19.99
       url: https://foodlion.com/product/tide-original-scent-liquid-laundry-detergent-100-oz-btl/361750
     quilted-northern-toilet-paper:
-      product: Quilted Northern Ultra Plush Mega Roll 3-Ply Toilet Paper Unscented, 12 ct, 323 sq ft
+      product: Quilted Northern Ultra Plush Mega Roll 3-Ply Toilet Paper Unscented, 12 Mega Rolls, 323 sq ft, 255 Sheets Per Roll
       price: 14.99
-      normalized_price: 15.17
-      normalized_note: Listing states no sheets-per-roll; details say 12 mega =
-        48 regular and a regular roll has 63 sheets, so 12 × 4 × 63 = 3,024
-        sheets — $14.99 / 3,024 sheets = $0.004957/sheet × 3,060 sheets = $15.17
-      note: Sheet count derived from the listing details (12 mega = 48 regular
-        rolls at 63 sheets each = 3,024 sheets), not printed on the listing
+      note: 255 sheets per roll × 12 rolls = 3,060 sheets, the reference size,
+        so no normalization is needed (the listing gives 323 sq ft, consistent
+        with 3,060 sheets at 3.8 × 4 in per sheet; corrected 2026-12-09 —
+        the earlier 3,024-sheet derivation from the “12 mega = 48 regular”
+        marketing equivalence was wrong).
       url: https://foodlion.com/groceries/product/quilted-northern-ultra-plush-mega-roll-3-ply-toilet-paper-unscented-12ct-323-sq-ft/222403
     snuggle-dryer-sheets:
       product: Snuggle Blue Sparkle Fabric Softener Dryer Sheets with Fresh Release, 80 ct box
@@ -199,13 +198,13 @@ stores:
       url: https://foodlion.com/groceries/product/banzai-aqua-dive-sea-pals-ages-5-3-ct-pkg/324564
   total_9_items: 55.71
   total_10_items: 59.70
-  total_9_items_normalized: 58.49
-  total_10_items_normalized: 62.48
+  total_9_items_normalized: 58.31
+  total_10_items_normalized: 62.30
   store_type: regional_chain
   source: Food Lion website
   source_url: https://www.foodlion.com/
 totals:
   cheapest_9_items: Walmart Vidalia — $53.30 (vs Food Lion Reidsville — $55.71)
-  cheapest_9_items_normalized: Walmart Vidalia — $53.81 (vs Food Lion Reidsville — $58.49)
+  cheapest_9_items_normalized: Walmart Vidalia — $53.81 (vs Food Lion Reidsville — $58.31)
   with_toy_substitute: Walmart — $54.58 (vs Food Lion — $59.70)
-  with_toy_substitute_normalized: Walmart — $55.09 (vs Food Lion — $62.48)
+  with_toy_substitute_normalized: Walmart — $55.09 (vs Food Lion — $62.30)

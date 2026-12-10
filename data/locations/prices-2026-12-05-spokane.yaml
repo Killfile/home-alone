@@ -1,4 +1,5 @@
 # Kevin's List - Home Alone grocery basket price check
+# Correction 2026-12-09: Safeway section replaced after verified store-selection recheck; site-default prices removed.
 # Date: 2026-12-05 (Saturday)
 # Region: Spokane-Spokane Valley, WA
 # Source: each store's own website / official channel, with that store selected.
@@ -118,80 +119,73 @@ stores:
   address: 2509 E 29th Ave, Spokane, WA 99223
   latitude: 47.62954
   longitude: -117.37475
-  note: Safeway (Lincoln Heights, 29th Ave). 9-item total $58.92 (normalized $63.53).
-    Caveat — every price read from safeway.com product pages came back identical
-    to the San Francisco Safeway prices read the same day, so these are most
-    likely site-default/division prices rather than prices pinned to this
-    specific Spokane store; the totals are recorded with that caveat, following
-    the Safeway precedent.
+  note: Safeway (E 29th Ave). Rechecked 2026-12-09 with the 2509 E 29th Ave store verified as selected for pickup; this replaces the earlier site-default Safeway prices. 9-item total $55.07 (normalized $58.97).
   prices:
     milk-1gal-whole:
-      product: Lucerne Milk Whole 1 Gallon - 128 Fl. Oz.
-      price: 4.99
-      url: https://www.safeway.com/shop/pd/lucerne-milk-whole-1-gallon-128-fl-oz/136010121
+      product: Lucerne Milk Whole - 1 Gallon, 128 fl oz
+      price: 3.59
+      url: https://www.safeway.com/shop/search-results.html?q=whole%20milk%201%20gallon&tab=products
     tropicana-oj-52oz:
-      product: Tropicana Pure Premium 100% Orange Juice Original No Pulp with Calcium and Vitamin D, 46 fl oz
+      product: Tropicana Pure Premium 100% Orange Juice - 46 fl oz
       price: 4.99
+      was: 5.49
       normalized_price: 5.64
       normalized_note: 46 fl oz at $4.99 → $0.1085/fl oz × 52 fl oz = $5.64
-      note: No 52 oz stocked; the 46 oz with Calcium and Vitamin D is the
-        closest stocked Tropicana
-      url: https://www.safeway.com/shop/pd/tropicana-pure-premium-100-percent-orange-juice-original-no-pulp-with-calcium-and-vitamin-d-46-fl-oz/971032948
+      note: No 52 oz stocked; 46 oz is the closest stocked size
+      url: https://www.safeway.com/shop/search-results.html?q=Tropicana%20orange%20juice&tab=products
     wonder-bread-white-loaf:
-      product: Wonder Bread Classic White Sandwich Bread Sliced White Bread Loaf - 20 Oz
-      price: 4.99
-      url: https://www.safeway.com/shop/pd/wonder-bread-classic-white-sandwich-bread-sliced-white-bread-loaf-20-oz/960094483
+      product: Wonder Bread Classic White Bread - 20 oz
+      price: 4.29
+      url: https://www.safeway.com/shop/search-results.html?q=Wonder%20Bread%20white%20loaf&tab=products
     kraft-mac-cheese-7.25oz:
-      product: Kraft Original Mac & Cheese Macaroni and Cheese Dinner - 7.25 Oz
-      price: 1.50
-      url: https://www.safeway.com/shop/pd/kraft-original-mac-and-cheese-macaroni-and-cheese-dinner-7-25-oz/126250016
+      product: Kraft Original Mac & Cheese Macaroni and Cheese Dinner - 7.25 oz
+      price: 1.25
+      was: 1.29
+      url: https://www.safeway.com/shop/search-results.html?q=Kraft%20Macaroni%20%26%20Cheese%207.25%20oz&tab=products
     stouffers-turkey-dinner:
-      product: Stouffer's Roast Turkey Frozen Meal - 9.625 Oz
-      price: 2.99
-      url: https://www.safeway.com/shop/pd/stouffers-roast-turkey-frozen-meal-9-625-oz/148010381
+      product: Stouffer's Roast Turkey Frozen Meal - 9.625 oz
+      price: 3.99
+      was: 4.49
+      url: https://www.safeway.com/shop/search-results.html?q=Stouffer%27s%20roast%20turkey%20dinner&tab=products
     tide-liquid:
-      product: Tide Liquid Detergent Original, 80 fl oz
+      product: Tide Liquid Detergent Original - 80 fl oz
       price: 12.99
+      was: 13.99
       normalized_price: 16.24
       normalized_note: 80 fl oz at $12.99 → $0.1624/fl oz × 100 fl oz = $16.24
-      note: No 100 oz stocked; the 80 oz is the closest stocked size
-      url: https://www.safeway.com/shop/pd/tide-liquid-detergent-original-80-fl-oz/970745597
+      note: Closest plain Original size to 100 fl oz stocked; digital-coupon price not applied
+      url: https://www.safeway.com/shop/search-results.html?q=Tide%20liquid%20laundry%20detergent%20Original&tab=products
     quilted-northern-toilet-paper:
       product: Quilted Northern Ultra Soft & Strong Bath Tissue, 12 Mega Rolls, 255 sheets per roll
-      price: 16.99
-      note: 255 sheets per roll × 12 rolls = 3,060 sheets, the reference size,
-        so no normalization is needed
+      price: 13.99
+      was: 18.99
+      note: 255 sheets per roll × 12 rolls = 3,060 sheets, the reference size, so no normalization is needed
       url: https://www.safeway.com/shop/pd/quilted-northern-ultra-soft-and-strong-bath-tissue-12-mega-rolls-12-rl/971388714
     snuggle-dryer-sheets:
-      product: Snuggle Dryer Sheets 5 In 1 Super Fresh Original - 105 Count
+      product: Snuggle Dryer Sheets Blue Sparkle - 120 Count
       price: 4.99
-      normalized_price: 5.70
-      normalized_note: 105 ct at $4.99 → $0.0475/sheet × 120 sheets = $5.70
-      note: No 120 ct stocked; the 105 ct is the closest stocked size
-      url: https://www.safeway.com/shop/pd/snuggle-dryer-sheets-5-in-1-super-fresh-original-105-ct/970746301
+      url: https://www.safeway.com/shop/search-results.html?q=Snuggle%20dryer%20sheets&tab=products
     plastic-wrap-roll:
-      product: Glad Cling 'N Seal Plastic Food Wrap, 200 sq ft Roll
-      price: 4.49
-      note: National-brand fallback — no Saran product is listed on
-        safeway.com, so the Glad fallback was used per BASKET_SPEC.md
-      url: https://www.safeway.com/shop/pd/glad-cling-n-seal-plastic-food-wrap-200-square-foot-roll/130050215
+      product: Glad Cling 'N Seal Plastic Wrap - 200 sq ft
+      price: 4.99
+      note: National-brand fallback — no Saran Wrap stocked for pickup, so the Glad fallback was used per BASKET_SPEC.md
+      url: https://www.safeway.com/shop/search-results.html?q=Saran%20Wrap&tab=products
     toy-soldiers:
-      product: Cis/jaru Sidewalk Chalk - EA
-      price: 2.49
+      product: Mattel Hot Wheels Basic Car - 1 Count
+      price: 1.33
+      was: 2.49
       include_in_index: false
-      note: Substitute — "toy soldiers" and "army men" searches returned no
-        toy soldiers on safeway.com; sidewalk chalk (age 4+) is the
-        low-cost plastic toy for a kid's age
-      url: https://www.safeway.com/shop/pd/cis-jaru-sidewalk-chalk-ea/970415855
-  total_9_items: 58.92
-  total_10_items: 61.41
-  total_9_items_normalized: 63.53
-  total_10_items_normalized: 66.02
+      note: Substitute toy — no Green Army Men/toy soldiers stocked; low-cost toy substitute, excluded from the index
+      url: https://www.safeway.com/shop/search-results.html?q=toy%20car&tab=products
+  total_9_items: 55.07
+  total_10_items: 56.40
+  total_9_items_normalized: 58.97
+  total_10_items_normalized: 60.30
   store_type: regional_chain
-  source: Safeway website
+  source: Safeway website (2509 E 29th Ave store selected for pickup; rechecked 2026-12-09)
   source_url: https://www.safeway.com/
 totals:
-  cheapest_9_items: Walmart Hayford Rd — $52.84 (vs Safeway 29th Ave — $58.92)
-  cheapest_9_items_normalized: Walmart Hayford Rd — $53.35 (vs Safeway 29th Ave — $63.53)
-  with_toy_substitute: Walmart — $54.12 (vs Safeway — $61.41)
-  with_toy_substitute_normalized: Walmart — $54.63 (vs Safeway — $66.02)
+  cheapest_9_items: Walmart Hayford Rd — $52.84 (vs Safeway 29th Ave — $55.07)
+  cheapest_9_items_normalized: Walmart Hayford Rd — $53.35 (vs Safeway 29th Ave — $58.97)
+  with_toy_substitute: Walmart — $54.12 (vs Safeway — $56.40)
+  with_toy_substitute_normalized: Walmart — $54.63 (vs Safeway — $60.30)

@@ -1,4 +1,5 @@
 # Kevin's List - Home Alone grocery basket price check
+# Correction 2026-12-09: failure-retry store section replaced after verified store-selection recheck.
 # Date: 2026-12-05 (Saturday)
 # Region: New Orleans-Metairie, LA
 # Source: each store's own website / official channel, with that store selected.
@@ -158,7 +159,7 @@ stores:
   source: Breaux Mart website - no online shopping or prices, not priced
   source_url: https://www.breauxmart.com/
 totals:
-  cheapest_9_items: Walmart Bullard Ave — $53.97 (Rouses Markets and Breaux Mart not priced)
-  cheapest_9_items_normalized: Walmart Bullard Ave — $54.48 (Rouses Markets and Breaux Mart not priced)
+  cheapest_9_items: Walmart Bullard Ave — $53.97 (Rouses retry 2026-12-09 still no nine-item total - national-brand plastic wrap unpriced; circle back for another vendor)
+  cheapest_9_items_normalized: Walmart Bullard Ave — $54.48 (Rouses retry 2026-12-09 still no nine-item total - national-brand plastic wrap unpriced; circle back for another vendor)
   with_toy_substitute: Walmart — $55.25
   with_toy_substitute_normalized: Walmart — $55.76

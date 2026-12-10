@@ -122,7 +122,7 @@ stores:
     pages fetched today. The site shows a default price per product and it
     could not be confirmed that the prices are pinned to this Keene store
     specifically, so this total carries that caveat. 9-item total $55.86
-    (normalized $62.72)
+    (normalized $62.55)
   prices:
     milk-1gal-whole:
       product: Hood Vitamin D Whole Milk, 1 gallon
@@ -158,12 +158,13 @@ stores:
         size, closer than the 125 oz
       url: https://hannaford.com/groceries/product/tide-original-scent-liquid-laundry-detergent-80-oz-btl/361751
     quilted-northern-toilet-paper:
-      product: Quilted Northern Ultra Soft & Strong 2-Ply Mega Roll Toilet Paper, 12 ct
+      product: Quilted Northern Ultra Soft & Strong 2-Ply Mega Roll Toilet Paper, 12 Mega Rolls, 255 Sheets Per Roll
       price: 13.99
-      normalized_price: 14.16
-      normalized_note: 3,024 sheets at $13.99 → $0.0046/sheet × 3,060 sheets = $14.16
-      note: Sheet count derived from the product details, 12 mega rolls equal
-        48 regular rolls and a regular roll has 63 sheets, so 48 × 63 = 3,024 sheets
+      note: 255 sheets per roll × 12 rolls = 3,060 sheets, the reference size,
+        so no normalization is needed (the listing gives 323 sq ft, consistent
+        with 3,060 sheets at 3.8 × 4 in per sheet; corrected 2026-12-09 —
+        the earlier 3,024-sheet derivation from the “12 mega = 48 regular”
+        marketing equivalence was wrong).
       url: https://hannaford.com/groceries/product/quilted-northern-ultra-soft-strong-2-ply-mega-roll-toilet-paper-12-ct-323-sq-ft/409624
     snuggle-dryer-sheets:
       product: Snuggle Blue Sparkle Fabric Softener Dryer Sheets with Fresh Release, 80 ct box
@@ -188,13 +189,13 @@ stores:
       url: https://hannaford.com/groceries/product/smart-living-holiday-plush-blue-monster-1-ea/409496
   total_9_items: 55.86
   total_10_items: 65.85
-  total_9_items_normalized: 62.72
-  total_10_items_normalized: 72.71
+  total_9_items_normalized: 62.55
+  total_10_items_normalized: 72.54
   store_type: regional_chain
   source: Hannaford website
   source_url: https://www.hannaford.com/
 totals:
   cheapest_9_items: Walmart Keene — $52.10 (vs Hannaford Keene — $55.86)
-  cheapest_9_items_normalized: Walmart Keene — $52.61 (vs Hannaford Keene — $62.72)
+  cheapest_9_items_normalized: Walmart Keene — $52.61 (vs Hannaford Keene — $62.55)
   with_toy_substitute: Walmart — $53.38 (vs Hannaford — $65.85)
-  with_toy_substitute_normalized: Walmart — $53.89 (vs Hannaford — $72.71)
+  with_toy_substitute_normalized: Walmart — $53.89 (vs Hannaford — $72.54)

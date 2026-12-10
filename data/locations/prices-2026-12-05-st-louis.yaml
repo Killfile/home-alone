@@ -1,4 +1,5 @@
 # Kevin's List - Home Alone grocery basket price check
+# Correction 2026-12-09: failure-retry store section replaced after verified store-selection recheck.
 # Date: 2026-12-05 (Saturday)
 # Region: St. Louis, MO-IL
 # Source: each store's own website / official channel, with that store selected.
@@ -123,26 +124,74 @@ stores:
   address: 6600 Clayton Rd, Richmond Heights, MO 63117
   latitude: 38.63328
   longitude: -90.31486
-  note: NOT PRICED — Schnucks Richmond Center. The Schnucks shop
-    (schnucks.com/shop) is a JavaScript app whose category pages
-    (e.g. /shop/dairy-eggs/milk) and the shop home render only SEO text in a
-    text fetch, with no products, prices, or store selection, on the first
-    fetch and on a retry. Instacart, which carries Schnucks, is not
-    connected, so no store-pinned prices could be read. Dierbergs
-    (Brentwood Pointe, 8450 Eager Rd, St. Louis, MO 63144) was checked as
-    the alternative regional store and its site is the same kind of
-    JavaScript shell with no prices readable in a text fetch. A retry with
-    a live browser selecting the Richmond Center store may succeed.
-  prices: {}
-  total_9_items: null
-  total_10_items: null
-  total_9_items_normalized: null
-  total_10_items_normalized: null
+  note: Schnucks (Richmond Center, store 272). Priced 2026-12-09 on failure retry with the exact store verified as selected in-store. Site showed price inconsistencies - milk search tile $4.09 vs product page $2.54, and Tide earlier view $15.99 vs latest product page $12.99; product-page prices recorded and discrepancies flagged in item notes. 9-item total $58.01 (normalized $62.54).
+  prices:
+    milk-1gal-whole:
+      product: Schnucks Whole Milk - 1 Gallon, 128 fl oz
+      price: 2.54
+      note: Price discrepancy on site - search tile showed $4.09 under same Richmond Center header; product-page price recorded
+      url: https://schnucks.com/products/41050/schnucks-whole-milk-128-oz
+    tropicana-oj-52oz:
+      product: Tropicana Pulp Free Orange Juice - 46 fl oz
+      price: 4.49
+      was: 5.69
+      normalized_price: 5.08
+      normalized_note: 46 fl oz at $4.49 → $0.0976/fl oz × 52 fl oz = $5.08
+      note: No 52 fl oz shown; 46 fl oz closest stocked
+      url: https://schnucks.com/products/682355/tropicana-pulp-free-orange-juice-46-oz
+    wonder-bread-white-loaf:
+      product: Sara Lee Classic White Bread - 20 oz
+      price: 3.99
+      note: National-brand fallback — no Wonder Bread found; in-store search tile price recorded, product page returned unavailable
+      url: https://schnucks.com/products/10948/sara-lee-classic-white-bread-20-oz
+    kraft-mac-cheese-7.25oz:
+      product: Kraft Mac & Cheese Original - 7.25 oz
+      price: 1.39
+      note: In-store search tile price recorded; product page was blank
+      url: https://schnucks.com/products/12963/kraft-mac-cheese-original-725-oz
+    stouffers-turkey-dinner:
+      product: Stouffer's Roast Turkey - 9.625 oz
+      price: 4.19
+      url: https://schnucks.com/products/12941/stouffers-roast-turkey-962-oz
+    tide-liquid:
+      product: Tide Original Liquid Laundry Detergent - 80 fl oz
+      price: 12.99
+      normalized_price: 16.24
+      normalized_note: 80 fl oz at $12.99 → $0.1624/fl oz × 100 fl oz = $16.24
+      note: Closest available to 100 fl oz; price discrepancy on site - earlier view showed $15.99, latest product-page price recorded
+      url: https://schnucks.com/products/567677/tide-original-liquid-laundry-detergent-64-ld
+    quilted-northern-toilet-paper:
+      product: Quilted Northern Ultra Plush Bath Tissue, 12 Mega Rolls, 255 sheets per roll
+      price: 15.99
+      note: 255 sheets per roll × 12 rolls = 3,060 sheets, the reference size, so no normalization is needed
+      url: https://schnucks.com/products/992179/quilted-northern-ultra-plush-mega-roll-bath-tissue-12-count
+    snuggle-dryer-sheets:
+      product: Bounce Outdoor Fresh Dryer Sheets - 110 Count
+      price: 7.64
+      normalized_price: 8.33
+      normalized_note: 110 sheets at $7.64 → $0.0695/sheets × 120 sheets = $8.33
+      note: National-brand substitute — no Snuggle products found at Schnucks
+      url: https://schnucks.com/products/984913/bounce-outdoor-fresh-dryer-sheets-110-count
+    plastic-wrap-roll:
+      product: Glad Cling Wrap Plastic Food Wrap - 200 sq ft
+      price: 4.79
+      note: National-brand fallback — no Saran Wrap found, so Glad fallback was used
+      url: https://schnucks.com/products/12779/glad-cling-wrap-plastic-food-wrap-200-sq-ft
+    toy-soldiers:
+      product: Hot Wheels Basic Car - 1 Count
+      price: 1.49
+      include_in_index: false
+      note: Substitute toy — no Green Army Men/toy soldiers found; excluded from the index
+      url: https://schnucks.com/products/983925/hot-wheels-basic-car-1-count
+  total_9_items: 58.01
+  total_10_items: 59.50
+  total_9_items_normalized: 62.54
+  total_10_items_normalized: 64.03
   store_type: regional_chain
-  source: Schnucks website - shop pages render no prices in a text fetch, not priced
-  source_url: https://schnucks.com/locations/272
+  source: Schnucks website (Richmond Center store selected in-store; rechecked 2026-12-09)
+  source_url: https://schnucks.com/
 totals:
-  cheapest_9_items: Walmart Shrewsbury — $52.62 (Schnucks not priced)
-  cheapest_9_items_normalized: Walmart Shrewsbury — $53.13 (Schnucks not priced)
-  with_toy_substitute: Walmart — $53.90
-  with_toy_substitute_normalized: Walmart — $54.41
+  cheapest_9_items: Walmart Shrewsbury — $52.62 (vs Schnucks Richmond Center — $58.01)
+  cheapest_9_items_normalized: Walmart Shrewsbury — $53.13 (vs Schnucks Richmond Center — $62.54)
+  with_toy_substitute: Walmart Shrewsbury — $53.90 (vs Schnucks Richmond Center — $59.50)
+  with_toy_substitute_normalized: Walmart Shrewsbury — $54.41 (vs Schnucks Richmond Center — $64.03)
