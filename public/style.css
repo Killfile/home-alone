@@ -206,7 +206,7 @@ html, body {
   width: 120px;
   height: 8px;
   border-radius: 4px;
-  background: linear-gradient(90deg, #3fb950, #d29922, #f85149);
+  background: linear-gradient(90deg, #4292c6, #8c9196, #e6550d);
 }
 .legend .scale-ends {
   display: flex;

@@ -95,17 +95,20 @@ function buildQuery() {
 }
 
 // ---------------------------------------------------------------------------
-// Cost -> color (green = cheap, yellow = mid, red = expensive)
+// Cost -> color (diverging, colorblind-safe): blue = cheaper than the national
+// median, gray = at the median, orange = pricier. The position `t` is [-1,+1]
+// and is computed server-side against the national-median baseline, so a marker's
+// color is absolute and comparable across views.
 // ---------------------------------------------------------------------------
 
 const COLOR_STOPS = [
-  [0.0, [63, 185, 80]], //  #3fb950 green
-  [0.5, [210, 153, 34]], //  #d29922 yellow
-  [1.0, [248, 81, 73]], //  #f85149 red
+  [-1.0, [66, 146, 198]], //  #4292c6 blue  (cheaper than median)
+  [0.0, [140, 145, 150]], //  #8c9196 gray  (at the median)
+  [1.0, [230, 85, 13]], //   #e6550d orange (pricier than median)
 ];
 
 function costColor(t) {
-  t = Math.max(0, Math.min(1, t));
+  t = Math.max(-1, Math.min(1, t));
   for (let i = 0; i < COLOR_STOPS.length - 1; i++) {
     const [t0, c0] = COLOR_STOPS[i];
     const [t1, c1] = COLOR_STOPS[i + 1];
@@ -297,7 +300,7 @@ async function refresh() {
     renderRank(rank.rows);
     renderItems(items);
     renderTimeseries(series);
-    renderMap(rank.rows, rank.noCoords);
+    renderMap(rank.rows, rank.noCoords, rank.baseline);
   } catch (err) {
     console.error(err);
     showError(err.message);
@@ -560,27 +563,24 @@ function initMap() {
   renderLegend();
 }
 
-function renderMap(rows, noCoords = []) {
+function renderMap(rows, noCoords = [], baseline = null) {
   if (!markerLayer) return;
   markerLayer.clearLayers();
   markers.clear();
 
   if (!rows.length) {
-    renderLegend(null, null);
+    renderLegend(null);
     renderNoCoords([]);
     return;
   }
-
-  const totals = rows.map((r) => r.total);
-  const min = Math.min(...totals);
-  const max = Math.max(...totals);
-  const span = max - min || 1;
 
   for (const r of rows) {
     const loc = state.locationById.get(r.id);
     if (!loc || loc.lat === null || loc.lng === null) continue; // can't plot
 
-    const t = (r.total - min) / span;
+    // `t` is the server-computed diverging position [-1,+1] vs the national
+    // median baseline; the client only maps it to a color.
+    const t = typeof r.t === "number" ? r.t : 0;
     const color = costColor(t);
     const marker = L.circleMarker([loc.lat, loc.lng], {
       radius: 8,
@@ -607,7 +607,7 @@ function renderMap(rows, noCoords = []) {
     map.fitBounds(group.getBounds().pad(0.3));
   }
 
-  renderLegend(min, max);
+  renderLegend(baseline);
   renderNoCoords(noCoords);
 }
 
@@ -767,19 +767,21 @@ function findSnapshot(loc, date, store) {
 // Render: legend
 // ---------------------------------------------------------------------------
 
-function renderLegend(min, max) {
+function renderLegend(baseline) {
   const host = $("legend");
   if (!host) return;
-  if (min === null || max === null) {
+  if (!baseline || baseline.median == null) {
     host.innerHTML =
-      '<div class="legend-title">Cost</div><div class="ts-empty" style="padding:4px 0">no data</div>';
+      '<div class="legend-title">Basket vs. national median</div><div class="ts-empty" style="padding:4px 0">no data</div>';
     return;
   }
+  const cur = baseline.currency || "USD";
   host.innerHTML =
-    '<div class="legend-title">Total cost</div>' +
+    '<div class="legend-title">Basket vs. national median</div>' +
     '<div class="scale"><div class="scale-bar"></div></div>' +
-    `<div class="scale-ends"><span>${money(min, "USD")}</span>` +
-    `<span>${money(max, "USD")}</span></div>`;
+    `<div class="scale-ends"><span>${money(baseline.min, cur)}</span>` +
+    `<span>${money(baseline.median, cur)}</span>` +
+    `<span>${money(baseline.max, cur)}</span></div>`;
 }
 
 // ---------------------------------------------------------------------------

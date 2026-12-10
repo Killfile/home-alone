@@ -14,6 +14,8 @@ import {
   timeSeries,
   rankLocations,
   partitionByCoords,
+  baseline,
+  divergingT,
   filterLocations,
   locationLabel,
 } from "./domain/model.js";
@@ -153,9 +155,14 @@ export function createApiRouter() {
     try {
       const ds = await getDataset();
       const order = req.query.order === "asc" ? "asc" : "desc";
+      // The baseline is national (state/store-agnostic) so a marker's color is
+      // absolute and comparable across views; the ranked rows are still filtered
+      // by the current view.
+      const q = domainQuery(req.query, ds.meta.latestDate);
+      const base = baseline(ds, q);
       // The full sorted priced array (rows carry their location, with lat/lng,
       // so the partition can run before serialization).
-      const full = rankLocations(ds, domainQuery(req.query, ds.meta.latestDate), order);
+      const full = rankLocations(ds, q, order);
       const serialize = (r) => ({
         id: r.location.id,
         name: r.location.name,
@@ -167,6 +174,9 @@ export function createApiRouter() {
         // Server-computed "where" descriptor (e.g. "Adair County, OK",
         // "Winnetka, IL") so the client never rebuilds it from the store name.
         label: locationLabel(r.location),
+        // Diverging position [-1,+1] vs the national median, so the client maps a
+        // marker to a color without rebuilding the baseline.
+        t: divergingT(r.total, base),
       });
       // `rows` is the full ranked list (the table renders it unchanged);
       // `noCoords` is the additive subset the map can't plot — stores that have
@@ -176,6 +186,9 @@ export function createApiRouter() {
       res.json({
         rows: full.map(serialize),
         noCoords: noCoords.map(serialize),
+        // The national baseline the colors are measured against (min / median /
+        // max + currency) so the legend can label the diverging scale.
+        baseline: base,
       });
     } catch (err) {
       next(err);

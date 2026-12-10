@@ -379,6 +379,63 @@ export function partitionByCoords(rows) {
 }
 
 // ---------------------------------------------------------------------------
+// Diverging baseline (national, view-independent)
+//
+// The map colors each marker by how its basket total compares to a stable
+// national-median baseline. The baseline is computed over the FULL dataset —
+// it ignores state/store filters — so a marker's color means the same thing
+// no matter which slice is on screen. It still respects the time window and
+// currency, so it tracks the selected period.
+// ---------------------------------------------------------------------------
+
+/**
+ * The national baseline for diverging cost coloring.
+ *
+ * @param {object} dataset — normalized dataset
+ * @param {object} [query] — same shape as filterLocations; state/store are
+ *   ignored so the baseline is view-independent
+ * @returns {{median:number|null, min:number|null, max:number|null,
+ *            halfSpan:number, currency:string, count:number}}
+ *   `halfSpan` is max(median − min, max − median), the symmetric half-width of
+ *   the diverging scale; it is at least 1 so a single-value dataset never
+ *   divides by zero.
+ */
+export function baseline(dataset, query = {}) {
+  // Ignore state/store so the baseline is national; keep the time window and
+  // currency so it tracks the selected period.
+  const rows = rankLocations(dataset, { ...query, state: null, store: null });
+  const stats = summarize(rows.map((r) => r.total));
+  const halfSpan = Math.max(stats.median - stats.lowest, stats.highest - stats.median) || 1;
+  const currency = rows[0]?.snapshot.currency ?? "USD";
+  return {
+    median: stats.median,
+    min: stats.lowest,
+    max: stats.highest,
+    halfSpan,
+    currency,
+    count: stats.count,
+  };
+}
+
+/**
+ * Map a basket total to a diverging position in [-1, +1] relative to the
+ * baseline.
+ *
+ *   -1  => cheapest (median − halfSpan)
+ *    0  => at the national median (neutral)
+ *   +1  => priciest (median + halfSpan)
+ *
+ * @param {number} total — basket total
+ * @param {object} baseline — from baseline()
+ * @returns {number} t in [-1, +1]
+ */
+export function divergingT(total, baseline) {
+  if (!baseline || !baseline.halfSpan) return 0;
+  const t = (total - baseline.median) / baseline.halfSpan;
+  return Math.max(-1, Math.min(1, t));
+}
+
+// ---------------------------------------------------------------------------
 // Helpers
 // ---------------------------------------------------------------------------
 

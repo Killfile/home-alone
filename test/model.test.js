@@ -31,6 +31,8 @@ import {
   timeSeries,
   rankLocations,
   partitionByCoords,
+  baseline,
+  divergingT,
 } from "../src/domain/model.js";
 
 // ---------------------------------------------------------------------------
@@ -783,4 +785,58 @@ test("partitionByCoords: a row with no location lands in no-coords", () => {
 test("partitionByCoords: a row with null coords lands in no-coords", () => {
   const { noCoords } = partitionByCoords([row(storeInCountyLocation(), 60.0)]);
   assert.equal(noCoords.length, 1);
+});
+
+// ---------------------------------------------------------------------------
+// Diverging baseline (national, view-independent)
+//
+// The map colors each marker by how its basket total compares to a stable
+// national-median baseline. The baseline is computed over the full dataset
+// (ignoring state/store filters) so a marker's color means the same thing
+// regardless of which slice is on screen.
+// ---------------------------------------------------------------------------
+
+test("baseline: national median/min/max over representative totals", () => {
+  const ds = makeDataset();
+  const b = baseline(ds, {});
+  // winnetka representative = 50.7, westHartford = 49.2
+  assert.equal(b.count, 2);
+  assert.ok(Math.abs(b.median - 49.95) < 1e-9);
+  assert.ok(Math.abs(b.min - 49.2) < 1e-9);
+  assert.ok(Math.abs(b.max - 50.7) < 1e-9);
+  // halfSpan = max(median - min, max - median) = 0.75
+  assert.ok(Math.abs(b.halfSpan - 0.75) < 1e-9);
+  assert.equal(b.currency, "USD");
+});
+
+test("baseline: ignores state/store filters (view-independent)", () => {
+  const ds = makeDataset();
+  const national = baseline(ds, {});
+  const byState = baseline(ds, { state: "IL" });
+  const byStore = baseline(ds, { store: "Kroger" });
+  assert.equal(byState.median, national.median);
+  assert.equal(byState.count, national.count);
+  assert.equal(byStore.median, national.median);
+  assert.equal(byStore.count, national.count);
+});
+
+test("baseline: respects the currency filter", () => {
+  const ds = makeDataset();
+  const b = baseline(ds, { currency: "EUR" });
+  assert.equal(b.count, 0);
+  assert.equal(b.median, null);
+});
+
+test("divergingT: maps totals to [-1, +1] relative to the baseline", () => {
+  const ds = makeDataset();
+  const b = baseline(ds, {});
+  // cheapest (49.2) -> -1, median (49.95) -> 0, priciest (50.7) -> +1
+  assert.ok(Math.abs(divergingT(49.2, b) - -1) < 1e-9);
+  assert.ok(Math.abs(divergingT(49.95, b) - 0) < 1e-9);
+  assert.ok(Math.abs(divergingT(50.7, b) - 1) < 1e-9);
+  // out of range clamps to the ends
+  assert.equal(divergingT(100, b), 1);
+  assert.equal(divergingT(0, b), -1);
+  // defensive: no baseline -> neutral
+  assert.equal(divergingT(50, null), 0);
 });
