@@ -95,33 +95,12 @@ function buildQuery() {
 }
 
 // ---------------------------------------------------------------------------
-// Cost -> color (diverging, colorblind-safe): blue = cheaper than the national
-// median, gray = at the median, orange = pricier. The position `t` is [-1,+1]
-// and is computed server-side against the national-median baseline, so a marker's
-// color is absolute and comparable across views.
+// Cost -> color (diverging, colorblind-safe) is computed server-side: each row
+// carries a ready-to-paint `color` (an "rgb(r, g, b)" string) on the data-
+// adaptive 5-stop scale, and the baseline carries the active `stops` + `domain`
+// the legend renders from. The client only paints — it never rebuilds the
+// baseline or the stop math.
 // ---------------------------------------------------------------------------
-
-const COLOR_STOPS = [
-  [-1.0, [66, 146, 198]], //  #4292c6 blue  (cheaper than median)
-  [0.0, [140, 145, 150]], //  #8c9196 gray  (at the median)
-  [1.0, [230, 85, 13]], //   #e6550d orange (pricier than median)
-];
-
-function costColor(t) {
-  t = Math.max(-1, Math.min(1, t));
-  for (let i = 0; i < COLOR_STOPS.length - 1; i++) {
-    const [t0, c0] = COLOR_STOPS[i];
-    const [t1, c1] = COLOR_STOPS[i + 1];
-    if (t >= t0 && t <= t1) {
-      const f = t1 === t0 ? 0 : (t - t0) / (t1 - t0);
-      const r = Math.round(c0[0] + (c1[0] - c0[0]) * f);
-      const g = Math.round(c0[1] + (c1[1] - c0[1]) * f);
-      const b = Math.round(c0[2] + (c1[2] - c0[2]) * f);
-      return `rgb(${r}, ${g}, ${b})`;
-    }
-  }
-  return `rgb(${COLOR_STOPS[COLOR_STOPS.length - 1][1].join(", ")})`;
-}
 
 // ---------------------------------------------------------------------------
 // Init
@@ -578,10 +557,9 @@ function renderMap(rows, noCoords = [], baseline = null) {
     const loc = state.locationById.get(r.id);
     if (!loc || loc.lat === null || loc.lng === null) continue; // can't plot
 
-    // `t` is the server-computed diverging position [-1,+1] vs the national
-    // median baseline; the client only maps it to a color.
-    const t = typeof r.t === "number" ? r.t : 0;
-    const color = costColor(t);
+    // `color` is the server-computed diverging color on the data-adaptive
+    // scale; the client just paints it. Fall back to neutral gray if absent.
+    const color = r.color || "rgb(140, 145, 150)";
     const marker = L.circleMarker([loc.lat, loc.lng], {
       radius: 8,
       color: "#0f1419",
@@ -767,6 +745,26 @@ function findSnapshot(loc, date, store) {
 // Render: legend
 // ---------------------------------------------------------------------------
 
+// Build a CSS linear-gradient from the server's value-space stops over the
+// [min, max] domain. Each stop is positioned at its percent within the domain
+// (clamped to [0,100]); the outer colors extend to the bar's ends, matching how
+// markers clamp. A single stop (no spread) renders as a solid fill. Pure
+// presentation: the stop values and colors come from the baseline.
+function scaleGradient(stops, domain) {
+  if (!stops || stops.length === 0) return "rgb(140, 145, 150)";
+  const rgb = (c) => `rgb(${c[0]}, ${c[1]}, ${c[2]})`;
+  const [lo, hi] = domain || [];
+  if (stops.length === 1 || lo == null || hi == null || hi === lo) {
+    return rgb(stops[0].color);
+  }
+  const span = hi - lo;
+  const parts = stops.map((s) => {
+    const pct = Math.max(0, Math.min(100, ((s.value - lo) / span) * 100));
+    return `${rgb(s.color)} ${pct}%`;
+  });
+  return `linear-gradient(to right, ${parts.join(", ")})`;
+}
+
 function renderLegend(baseline) {
   const host = $("legend");
   if (!host) return;
@@ -776,9 +774,12 @@ function renderLegend(baseline) {
     return;
   }
   const cur = baseline.currency || "USD";
+  // The gradient is rendered from the server's active stops over [min, max];
+  // the labels stay min / median / max in the baseline currency.
+  const gradient = scaleGradient(baseline.stops, baseline.domain);
   host.innerHTML =
     '<div class="legend-title">Basket vs. national median</div>' +
-    '<div class="scale"><div class="scale-bar"></div></div>' +
+    `<div class="scale"><div class="scale-bar" style="background:${gradient}"></div></div>` +
     `<div class="scale-ends"><span>${money(baseline.min, cur)}</span>` +
     `<span>${money(baseline.median, cur)}</span>` +
     `<span>${money(baseline.max, cur)}</span></div>`;

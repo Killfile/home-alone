@@ -32,7 +32,9 @@ import {
   rankLocations,
   partitionByCoords,
   baseline,
-  divergingT,
+  costStops,
+  colorFor,
+  PALETTE,
 } from "../src/domain/model.js";
 
 // ---------------------------------------------------------------------------
@@ -796,7 +798,7 @@ test("partitionByCoords: a row with null coords lands in no-coords", () => {
 // regardless of which slice is on screen.
 // ---------------------------------------------------------------------------
 
-test("baseline: national median/min/max over representative totals", () => {
+test("baseline: national median/min/max/stdev over representative totals", () => {
   const ds = makeDataset();
   const b = baseline(ds, {});
   // winnetka representative = 50.7, westHartford = 49.2
@@ -804,9 +806,22 @@ test("baseline: national median/min/max over representative totals", () => {
   assert.ok(Math.abs(b.median - 49.95) < 1e-9);
   assert.ok(Math.abs(b.min - 49.2) < 1e-9);
   assert.ok(Math.abs(b.max - 50.7) < 1e-9);
-  // halfSpan = max(median - min, max - median) = 0.75
-  assert.ok(Math.abs(b.halfSpan - 0.75) < 1e-9);
+  // stdev of {49.2, 50.7} = 0.75
+  assert.ok(Math.abs(b.stdev - 0.75) < 1e-9);
+  // domain is [min, max]
+  assert.deepEqual(b.domain, [49.2, 50.7]);
   assert.equal(b.currency, "USD");
+});
+
+test("baseline: surfaces the active color stops (data-adaptive)", () => {
+  const ds = makeDataset();
+  const b = baseline(ds, {});
+  // {49.2, 50.7}: median 49.95, σ 0.75. min/max sit exactly at median ± σ, so
+  // no tail beyond 1σ → no blue/red; a tight 3-stop green/gray/orange scale.
+  assert.equal(b.stops.length, 3);
+  assert.deepEqual(b.stops[0], { value: 49.2, color: PALETTE.green });
+  assert.deepEqual(b.stops[1], { value: 49.95, color: PALETTE.gray });
+  assert.deepEqual(b.stops[2], { value: 50.7, color: PALETTE.orange });
 });
 
 test("baseline: ignores state/store filters (view-independent)", () => {
@@ -827,16 +842,94 @@ test("baseline: respects the currency filter", () => {
   assert.equal(b.median, null);
 });
 
-test("divergingT: maps totals to [-1, +1] relative to the baseline", () => {
-  const ds = makeDataset();
-  const b = baseline(ds, {});
-  // cheapest (49.2) -> -1, median (49.95) -> 0, priciest (50.7) -> +1
-  assert.ok(Math.abs(divergingT(49.2, b) - -1) < 1e-9);
-  assert.ok(Math.abs(divergingT(49.95, b) - 0) < 1e-9);
-  assert.ok(Math.abs(divergingT(50.7, b) - 1) < 1e-9);
-  // out of range clamps to the ends
-  assert.equal(divergingT(100, b), 1);
-  assert.equal(divergingT(0, b), -1);
-  // defensive: no baseline -> neutral
-  assert.equal(divergingT(50, null), 0);
+// ---------------------------------------------------------------------------
+// Diverging cost color scale (data-adaptive, colorblind-safe)
+//
+// costStops builds the active stops from the national baseline stats; the outer
+// stops (blue / red) appear only when the data reaches more than 2σ out.
+// colorFor interpolates a total to a color on those stops.
+// ---------------------------------------------------------------------------
+
+test("costStops: tight data yields a 3-stop green/gray/orange scale", () => {
+  // median 49.95, σ 0.75, min/max sit exactly at median ± σ → no tails.
+  const stops = costStops(49.95, 0.75, 49.2, 50.7);
+  assert.equal(stops.length, 3);
+  assert.deepEqual(stops[0], { value: 49.2, color: PALETTE.green });
+  assert.deepEqual(stops[1], { value: 49.95, color: PALETTE.gray });
+  assert.deepEqual(stops[2], { value: 50.7, color: PALETTE.orange });
+});
+
+test("costStops: a high tail (max > median + σ) adds a red stop", () => {
+  // median 50, σ 5: min 45 == median − σ (no blue), max 70 > median + σ (red).
+  const stops = costStops(50, 5, 45, 70);
+  assert.equal(stops.length, 4);
+  assert.deepEqual(stops[0], { value: 45, color: PALETTE.green });
+  assert.deepEqual(stops[1], { value: 50, color: PALETTE.gray });
+  assert.deepEqual(stops[2], { value: 55, color: PALETTE.orange });
+  assert.deepEqual(stops[3], { value: 60, color: PALETTE.red });
+});
+
+test("costStops: a low tail (min < median − σ) adds a blue stop", () => {
+  // median 50, σ 5: min 30 < median − σ (blue), max 55 == median + σ (no red).
+  const stops = costStops(50, 5, 30, 55);
+  assert.equal(stops.length, 4);
+  assert.deepEqual(stops[0], { value: 40, color: PALETTE.blue });
+  assert.deepEqual(stops[1], { value: 45, color: PALETTE.green });
+  assert.deepEqual(stops[2], { value: 50, color: PALETTE.gray });
+  assert.deepEqual(stops[3], { value: 55, color: PALETTE.orange });
+});
+
+test("costStops: both tails yield the full 5-stop scale", () => {
+  // median 50, σ 5: min 30 < median − σ and max 70 > median + σ.
+  const stops = costStops(50, 5, 30, 70);
+  assert.equal(stops.length, 5);
+  assert.deepEqual(stops[0], { value: 40, color: PALETTE.blue });
+  assert.deepEqual(stops[1], { value: 45, color: PALETTE.green });
+  assert.deepEqual(stops[2], { value: 50, color: PALETTE.gray });
+  assert.deepEqual(stops[3], { value: 55, color: PALETTE.orange });
+  assert.deepEqual(stops[4], { value: 60, color: PALETTE.red });
+});
+
+test("costStops: zero spread collapses to a single gray stop", () => {
+  assert.deepEqual(costStops(50, 0, 50, 50), [{ value: 50, color: PALETTE.gray }]);
+});
+
+test("costStops: a null median (no data) yields no stops", () => {
+  assert.deepEqual(costStops(null, null, null, null), []);
+});
+
+test("costStops: green/orange clamp to min/max when inside 1σ", () => {
+  // min 47, max 53, median 50, σ 5: green = max(47, 45) = 47, orange = min(53, 55) = 53.
+  const stops = costStops(50, 5, 47, 53);
+  assert.equal(stops.length, 3);
+  assert.deepEqual(stops[0], { value: 47, color: PALETTE.green });
+  assert.deepEqual(stops[1], { value: 50, color: PALETTE.gray });
+  assert.deepEqual(stops[2], { value: 53, color: PALETTE.orange });
+});
+
+test("colorFor: returns the stop color at a stop value", () => {
+  const stops = costStops(50, 5, 30, 70);
+  assert.equal(colorFor(50, stops), `rgb(${PALETTE.gray.join(", ")})`);
+  assert.equal(colorFor(60, stops), `rgb(${PALETTE.red.join(", ")})`);
+});
+
+test("colorFor: interpolates between stops", () => {
+  const stops = costStops(50, 5, 30, 70);
+  // halfway (f=0.5) between gray [140,145,150] and orange [253,141,60]:
+  //   r = round(140 + 113*0.5) = 197
+  //   g = round(145 + (-4)*0.5) = 143
+  //   b = round(150 + (-90)*0.5) = 105
+  // (channels need not be monotonic — gray's green exceeds orange's.)
+  assert.equal(colorFor(52.5, stops), "rgb(197, 143, 105)");
+});
+
+test("colorFor: clamps below the first and above the last stop", () => {
+  const stops = costStops(50, 5, 30, 70);
+  assert.equal(colorFor(0, stops), `rgb(${PALETTE.blue.join(", ")})`);
+  assert.equal(colorFor(100, stops), `rgb(${PALETTE.red.join(", ")})`);
+});
+
+test("colorFor: no stops yields neutral gray", () => {
+  assert.equal(colorFor(50, []), `rgb(${PALETTE.gray.join(", ")})`);
+  assert.equal(colorFor(50, null), `rgb(${PALETTE.gray.join(", ")})`);
 });

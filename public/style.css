@@ -206,7 +206,9 @@ html, body {
   width: 120px;
   height: 8px;
   border-radius: 4px;
-  background: linear-gradient(90deg, #4292c6, #8c9196, #e6550d);
+  /* The gradient is set inline from the server's active stops; this neutral
+     gray is only the fallback when no data is present. */
+  background: rgb(140, 145, 150);
 }
 .legend .scale-ends {
   display: flex;

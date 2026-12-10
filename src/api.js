@@ -15,7 +15,7 @@ import {
   rankLocations,
   partitionByCoords,
   baseline,
-  divergingT,
+  colorFor,
   filterLocations,
   locationLabel,
 } from "./domain/model.js";
@@ -174,9 +174,9 @@ export function createApiRouter() {
         // Server-computed "where" descriptor (e.g. "Adair County, OK",
         // "Winnetka, IL") so the client never rebuilds it from the store name.
         label: locationLabel(r.location),
-        // Diverging position [-1,+1] vs the national median, so the client maps a
-        // marker to a color without rebuilding the baseline.
-        t: divergingT(r.total, base),
+        // Server-computed color on the diverging scale, so the client paints a
+        // marker without rebuilding the baseline or the stop math.
+        color: colorFor(r.total, base.stops),
       });
       // `rows` is the full ranked list (the table renders it unchanged);
       // `noCoords` is the additive subset the map can't plot — stores that have
@@ -186,8 +186,9 @@ export function createApiRouter() {
       res.json({
         rows: full.map(serialize),
         noCoords: noCoords.map(serialize),
-        // The national baseline the colors are measured against (min / median /
-        // max + currency) so the legend can label the diverging scale.
+        // The national baseline the colors are measured against: median / min /
+        // max + stdev + currency, plus the active `stops` (value-space, RGB
+        // colors) and `domain: [min, max]` the legend renders the gradient from.
         baseline: base,
       });
     } catch (err) {

@@ -388,6 +388,103 @@ export function partitionByCoords(rows) {
 // currency, so it tracks the selected period.
 // ---------------------------------------------------------------------------
 
+// ---------------------------------------------------------------------------
+// Diverging cost color scale (data-adaptive, colorblind-safe)
+//
+// Each marker is colored by where its basket total falls on a diverging scale
+// anchored at the national median. The scale is data-adaptive: the outer stops
+// (blue / red) appear only when the data actually reaches more than 2σ out, so
+// a lopsided distribution (more headroom at the top, say) earns extra color
+// there instead of wasting a fixed half-span. The stops are computed in the
+// domain and shipped to the client, which only renders them.
+// ---------------------------------------------------------------------------
+
+// Colorblind-safe diverging palette (ColorBrewer-derived). Blue/teal read as
+// "cool / cheaper", gray is the neutral median, orange/red read as "warm /
+// pricier". The teal (#41b6c4) reads as green to most viewers but stays
+// distinguishable under common color-vision deficiencies.
+export const PALETTE = {
+  blue: [33, 102, 172], // #2166ac
+  green: [65, 182, 196], // #41b6c4 (teal — reads green, colorblind-safe)
+  gray: [140, 145, 150], // #8c9196 (neutral median)
+  orange: [253, 141, 60], // #fd8d3c
+  red: [215, 48, 31], // #d7301f
+};
+
+/**
+ * Build the active color stops for a diverging cost scale from the national
+ * baseline statistics.
+ *
+ * Stops (ascending by value):
+ *   blue   = median − 2σ,  only if min < median − σ   (a low tail exists)
+ *   green  = max(min, median − σ)
+ *   gray   = median
+ *   orange = min(max, median + σ)
+ *   red    = median + 2σ,  only if max > median + σ   (a high tail exists)
+ *
+ * When σ = 0 (all values equal) the scale collapses to a single neutral gray
+ * stop; when the median is null (no data) there are no stops.
+ *
+ * @param {number} median
+ * @param {number} stdev
+ * @param {number} min
+ * @param {number} max
+ * @returns {Array<{value:number, color:number[]}>} ascending active stops
+ */
+export function costStops(median, stdev, min, max) {
+  if (median == null) return [];
+  // No spread: a single neutral gray stop at the median.
+  if (!stdev || stdev <= 0) return [{ value: median, color: PALETTE.gray }];
+
+  const lowTail = min < median - stdev; // a low tail more than 1σ below median
+  const highTail = max > median + stdev; // a high tail more than 1σ above median
+
+  const stops = [];
+  if (lowTail) stops.push({ value: median - 2 * stdev, color: PALETTE.blue });
+  stops.push({ value: Math.max(min, median - stdev), color: PALETTE.green });
+  stops.push({ value: median, color: PALETTE.gray });
+  stops.push({ value: Math.min(max, median + stdev), color: PALETTE.orange });
+  if (highTail) stops.push({ value: median + 2 * stdev, color: PALETTE.red });
+  return stops;
+}
+
+function rgbStr(rgb) {
+  return `rgb(${rgb[0]}, ${rgb[1]}, ${rgb[2]})`;
+}
+
+function lerpColor(a, b, f) {
+  return [
+    Math.round(a[0] + (b[0] - a[0]) * f),
+    Math.round(a[1] + (b[1] - a[1]) * f),
+    Math.round(a[2] + (b[2] - a[2]) * f),
+  ];
+}
+
+/**
+ * Interpolate a basket total to a color on the diverging scale.
+ *
+ * @param {number} total — basket total
+ * @param {Array<{value:number, color:number[]}>} stops — from costStops()
+ * @returns {string} an "rgb(r, g, b)" string; the neutral gray when there are
+ *   no stops. Values below the first stop take the first stop's color and
+ *   values above the last take the last stop's color.
+ */
+export function colorFor(total, stops) {
+  if (!stops || stops.length === 0) return rgbStr(PALETTE.gray);
+  if (total <= stops[0].value) return rgbStr(stops[0].color);
+  const last = stops[stops.length - 1];
+  if (total >= last.value) return rgbStr(last.color);
+  for (let i = 0; i < stops.length - 1; i++) {
+    const s0 = stops[i];
+    const s1 = stops[i + 1];
+    if (total >= s0.value && total <= s1.value) {
+      const f = s1.value === s0.value ? 0 : (total - s0.value) / (s1.value - s0.value);
+      return rgbStr(lerpColor(s0.color, s1.color, f));
+    }
+  }
+  return rgbStr(last.color);
+}
+
 /**
  * The national baseline for diverging cost coloring.
  *
@@ -395,44 +492,29 @@ export function partitionByCoords(rows) {
  * @param {object} [query] — same shape as filterLocations; state/store are
  *   ignored so the baseline is view-independent
  * @returns {{median:number|null, min:number|null, max:number|null,
- *            halfSpan:number, currency:string, count:number}}
- *   `halfSpan` is max(median − min, max − median), the symmetric half-width of
- *   the diverging scale; it is at least 1 so a single-value dataset never
- *   divides by zero.
+ *            stdev:number|null, currency:string, count:number,
+ *            stops:Array<{value:number, color:number[]}>,
+ *            domain:(number|null)[]}}
+ *   `stops` are the active color stops (value-space) and `domain` is
+ *   [min, max]; both are what the client renders the legend from.
  */
 export function baseline(dataset, query = {}) {
   // Ignore state/store so the baseline is national; keep the time window and
   // currency so it tracks the selected period.
   const rows = rankLocations(dataset, { ...query, state: null, store: null });
   const stats = summarize(rows.map((r) => r.total));
-  const halfSpan = Math.max(stats.median - stats.lowest, stats.highest - stats.median) || 1;
   const currency = rows[0]?.snapshot.currency ?? "USD";
+  const stops = costStops(stats.median, stats.stdev, stats.lowest, stats.highest);
   return {
     median: stats.median,
     min: stats.lowest,
     max: stats.highest,
-    halfSpan,
+    stdev: stats.stdev,
     currency,
     count: stats.count,
+    stops,
+    domain: [stats.lowest, stats.highest],
   };
-}
-
-/**
- * Map a basket total to a diverging position in [-1, +1] relative to the
- * baseline.
- *
- *   -1  => cheapest (median − halfSpan)
- *    0  => at the national median (neutral)
- *   +1  => priciest (median + halfSpan)
- *
- * @param {number} total — basket total
- * @param {object} baseline — from baseline()
- * @returns {number} t in [-1, +1]
- */
-export function divergingT(total, baseline) {
-  if (!baseline || !baseline.halfSpan) return 0;
-  const t = (total - baseline.median) / baseline.halfSpan;
-  return Math.max(-1, Math.min(1, t));
 }
 
 // ---------------------------------------------------------------------------
