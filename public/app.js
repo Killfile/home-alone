@@ -27,8 +27,10 @@ const state = {
   locationById: new Map(),
   meta: null, // { locationCount, snapshotCount, loadedAt, warnings }
   dates: [], // sorted distinct snapshot dates
-  latest: null,
-  filters: { asOf: null, state: null, currency: null, store: null },
+  earliest: null, // dataset's earliest full date (picker lower bound)
+  latest: null, // dataset's latest full date (picker upper bound)
+  filters: { from: null, to: null, state: null, currency: null, store: null },
+  popup: null, // { id, index } — pager state for the open popup
 };
 
 // Leaflet layer + marker registry (id -> marker) for click-to-fly.
@@ -83,7 +85,8 @@ function esc(s) {
 // Build the query string shared by every filtered endpoint.
 function buildQuery() {
   const q = new URLSearchParams();
-  if (state.filters.asOf) q.set("asOf", state.filters.asOf);
+  if (state.filters.from) q.set("from", state.filters.from);
+  if (state.filters.to) q.set("to", state.filters.to);
   if (state.filters.state) q.set("state", state.filters.state);
   if (state.filters.currency) q.set("currency", state.filters.currency);
   if (state.filters.store) q.set("store", state.filters.store);
@@ -133,6 +136,7 @@ async function init() {
 
     state.meta = meta;
     state.dates = dates.dates || [];
+    state.earliest = dates.earliest;
     state.latest = dates.latest;
     state.catalog = catalog;
     state.locations = locations.locations || [];
@@ -162,11 +166,20 @@ function showError(message) {
 // ---------------------------------------------------------------------------
 
 function populateFilters() {
-  // Date: "Latest" + each distinct snapshot date (ascending).
-  const dateSel = $("f-date");
-  dateSel.innerHTML = "";
-  addOption(dateSel, "Latest", "");
-  for (const d of state.dates) addOption(dateSel, d, d);
+  // Date range: two pickers defaulting to a 30-day lookback ending at the
+  // dataset's latest date. Bounds the pickers to the dataset's date span so a
+  // user can't select outside it.
+  const fromInput = $("f-date-from");
+  const toInput = $("f-date-to");
+  if (isFullDate(state.earliest)) {
+    fromInput.min = state.earliest;
+    toInput.min = state.earliest;
+  }
+  if (isFullDate(state.latest)) {
+    fromInput.max = state.latest;
+    toInput.max = state.latest;
+  }
+  applyDefaultRange();
 
   // State, currency, store: "All" + distinct values from the full dataset.
   const states = distinct(state.locations.map((l) => l.state).filter(Boolean));
@@ -180,6 +193,44 @@ function populateFilters() {
   fillSelect($("f-state"), "All states", states, (v) => v);
   fillSelect($("f-currency"), "All currencies", currencies, (v) => v);
   fillSelect($("f-store"), "All stores", stores, (v) => v);
+}
+
+// True when a date string is a full YYYY-MM-DD (some snapshots are year-only,
+// e.g. "1990", which an <input type=date> can't use as a bound).
+function isFullDate(s) {
+  return typeof s === "string" && /^\d{4}-\d{2}-\d{2}$/.test(s);
+}
+
+// Format a date (or epoch ms) as a YYYY-MM-DD string for a date input.
+function isoDay(d) {
+  const dt = d instanceof Date ? d : new Date(d);
+  const y = dt.getUTCFullYear();
+  const m = String(dt.getUTCMonth() + 1).padStart(2, "0");
+  const day = String(dt.getUTCDate()).padStart(2, "0");
+  return `${y}-${m}-${day}`;
+}
+
+// N days before a YYYY-MM-DD string, returned as a YYYY-MM-DD string.
+function minusDays(iso, n) {
+  const d = new Date(`${iso}T00:00:00Z`);
+  d.setUTCDate(d.getUTCDate() - n);
+  return isoDay(d);
+}
+
+// Set the From/To pickers to the default 30-day lookback ending at the
+// dataset's latest date, and mirror that into state.filters.
+function applyDefaultRange() {
+  const fromInput = $("f-date-from");
+  const toInput = $("f-date-to");
+  if (isFullDate(state.latest)) {
+    toInput.value = state.latest;
+    fromInput.value = minusDays(state.latest, 30);
+  } else {
+    fromInput.value = "";
+    toInput.value = "";
+  }
+  state.filters.from = fromInput.value || null;
+  state.filters.to = toInput.value || null;
 }
 
 function addOption(sel, label, value) {
@@ -200,22 +251,25 @@ function distinct(arr) {
 }
 
 function wireEvents() {
-  for (const id of ["f-date", "f-state", "f-currency", "f-store"]) {
+  for (const id of ["f-date-from", "f-date-to", "f-state", "f-currency", "f-store"]) {
     $(id).addEventListener("change", onFilterChange);
   }
   $("f-reset").addEventListener("click", () => {
-    $("f-date").value = "";
     $("f-state").value = "";
     $("f-currency").value = "";
     $("f-store").value = "";
-    state.filters = { asOf: null, state: null, currency: null, store: null };
+    applyDefaultRange(); // date pickers -> 30-day lookback, mirrors state.filters
+    state.filters.state = null;
+    state.filters.currency = null;
+    state.filters.store = null;
     refresh();
   });
 }
 
 function onFilterChange() {
   state.filters = {
-    asOf: $("f-date").value || null,
+    from: $("f-date-from").value || null,
+    to: $("f-date-to").value || null,
     state: $("f-state").value || null,
     currency: $("f-currency").value || null,
     store: $("f-store").value || null,
@@ -287,7 +341,9 @@ function renderFilterHint() {
   if (!hint) return;
   const f = state.filters;
   const active = [];
-  if (f.asOf) active.push(`as of ${f.asOf}`);
+  if (f.from || f.to) {
+    active.push(`${f.from || "…"} → ${f.to || "…"}`);
+  }
   if (f.state) active.push(`state ${f.state}`);
   if (f.currency) active.push(`currency ${f.currency}`);
   if (f.store) active.push(`store “${f.store}”`);
@@ -533,7 +589,14 @@ function renderMap(rows, noCoords = []) {
       fillColor: color,
       fillOpacity: 0.95,
     });
-    marker.bindPopup(popupHtml(r), { closeButton: true, maxWidth: 320 });
+    marker.bindPopup(popupHtml(r, 0), { closeButton: true, maxWidth: 320 });
+    // On open, page to the representative snapshot (the one that drove the
+    // marker) and wire the prev/next controls through the in-range snapshots.
+    marker.on("popupopen", () => {
+      state.popup = { id: r.id, index: representativeIndex(r) };
+      marker.setPopupContent(popupHtml(r, state.popup.index));
+      wirePopup(marker, r);
+    });
     marker.addTo(markerLayer);
     markers.set(r.id, marker);
   }
@@ -588,13 +651,40 @@ function flyTo(id) {
   }
 }
 
-// Build a popup: location header, total, and the per-item breakdown.
-function popupHtml(row) {
+// The location's snapshots within the current [from, to] range, ascending by
+// ts. Mirrors the server's snapshotsInRange so the popup pages the same set the
+// map ranked. A null bound is open-ended on that side.
+function inRangeSnapshots(loc) {
+  if (!loc || !loc.snapshots) return [];
+  const fromTs = state.filters.from ? Date.parse(state.filters.from) : null;
+  const toTs = state.filters.to ? Date.parse(state.filters.to) : null;
+  return loc.snapshots.filter((s) => {
+    if (fromTs != null && s.ts < fromTs) return false;
+    if (toTs != null && s.ts > toTs) return false;
+    return true;
+  });
+}
+
+// The index, within the in-range snapshots, of the snapshot that drove the
+// marker (match date + store, else the latest in range).
+function representativeIndex(row) {
+  const snaps = inRangeSnapshots(state.locationById.get(row.id));
+  if (!snaps.length) return 0;
+  const i = snaps.findIndex(
+    (s) => s.date === row.date && (!row.store || s.store === row.store)
+  );
+  return i >= 0 ? i : snaps.length - 1;
+}
+
+// Build a popup for one in-range snapshot of a location, with prev/next pager
+// controls when the location has more than one snapshot in the current range.
+function popupHtml(row, index) {
   const loc = state.locationById.get(row.id);
-  const snap = loc ? findSnapshot(loc, row.date, row.store) : null;
+  const snaps = inRangeSnapshots(loc);
+  const snap = snaps[index] || (loc ? findSnapshot(loc, row.date, row.store) : null);
   const where =
     row.label || (loc && loc.state ? `${row.name}, ${loc.state}` : row.name);
-  const cur = row.currency || "USD";
+  const cur = snap ? snap.currency : row.currency || "USD";
 
   let itemsHtml = "";
   if (snap && state.catalog) {
@@ -620,13 +710,48 @@ function popupHtml(row) {
       ? `<div class="popup-warn">⚠ ${snap.itemCount}/${state.catalog ? state.catalog.itemCount : "?"} items priced</div>`
       : "";
 
+  const total = snap ? snap.total : row.total;
+  const sub = snap ? `${snap.store || "—"} · ${snap.date}` : `${row.store || "—"} · ${row.date}`;
+
+  // Pager: only when the location has more than one snapshot in range.
+  let pager = "";
+  if (snaps.length > 1) {
+    pager =
+      `<div class="popup-pager">` +
+      `<button class="popup-prev" data-act="prev" ${index <= 0 ? "disabled" : ""}>‹</button>` +
+      `<span class="popup-pager-label">${index + 1} / ${snaps.length}</span>` +
+      `<button class="popup-next" data-act="next" ${index >= snaps.length - 1 ? "disabled" : ""}>›</button>` +
+      `</div>`;
+  }
+
   return (
     `<div class="popup-title">${esc(where)}</div>` +
-    `<div class="popup-sub">${esc(row.store || "—")} · ${esc(row.date)}</div>` +
-    `<div class="popup-total">${money(row.total, cur)}</div>` +
+    `<div class="popup-sub">${esc(sub)}</div>` +
+    `<div class="popup-total">${money(total, cur)}</div>` +
     `<div class="popup-items">${itemsHtml || '<div class="popup-warn">No item detail</div>'}</div>` +
-    warn
+    warn +
+    pager
   );
+}
+
+// Wire the prev/next controls in the open popup to page through the location's
+// in-range snapshots, re-rendering the popup content on each step.
+function wirePopup(marker, row) {
+  const el = marker.getPopup().getElement();
+  if (!el) return;
+  el.querySelectorAll("[data-act]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      if (!state.popup) return;
+      const snaps = inRangeSnapshots(state.locationById.get(row.id));
+      if (!snaps.length) return;
+      let idx = state.popup.index;
+      if (btn.dataset.act === "prev") idx = Math.max(0, idx - 1);
+      else if (btn.dataset.act === "next") idx = Math.min(snaps.length - 1, idx + 1);
+      state.popup.index = idx;
+      marker.setPopupContent(popupHtml(row, idx));
+      wirePopup(marker, row);
+    });
+  });
 }
 
 // Find the snapshot a rank row refers to (match date, then store, then latest).

@@ -84,7 +84,8 @@ html, body {
   letter-spacing: 0.06em;
   color: var(--text-faint);
 }
-.filter select {
+.filter select,
+.filter input[type="date"] {
   background: var(--bg-card);
   color: var(--text);
   border: 1px solid var(--border);
@@ -94,7 +95,12 @@ html, body {
   min-width: 130px;
   cursor: pointer;
 }
-.filter select:focus {
+.filter input[type="date"] {
+  min-width: 130px;
+  color-scheme: dark;
+}
+.filter select:focus,
+.filter input[type="date"]:focus {
   outline: none;
   border-color: var(--accent);
 }
@@ -375,6 +381,42 @@ tbody tr:hover { background: rgba(74, 163, 255, 0.06); }
   color: var(--warn);
   font-size: 11px;
   margin-top: 6px;
+}
+.popup-pager {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  border-top: 1px solid var(--border);
+  margin-top: 8px;
+  padding-top: 8px;
+}
+.popup-prev,
+.popup-next {
+  background: var(--bg-card);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  width: 28px;
+  height: 28px;
+  font-size: 16px;
+  line-height: 1;
+  cursor: pointer;
+}
+.popup-prev:hover:not(:disabled),
+.popup-next:hover:not(:disabled) {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+.popup-prev:disabled,
+.popup-next:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+.popup-pager-label {
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--text-dim);
 }
 
 /* ---- Footer ---- */

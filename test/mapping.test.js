@@ -417,6 +417,9 @@ test("buildDataset reports meta counts for a mixed corpus", () => {
   assert.equal(ds.meta.locationCount, 2);
   assert.equal(ds.meta.files, 3);
   assert.ok(ds.meta.loadedAt);
+  // latestDate is the newest snapshot ts (epoch ms) across the dataset — here the
+  // 2026-12-05 price-check snapshot, not the 1985-03 historic one.
+  assert.equal(ds.meta.latestDate, Date.UTC(2026, 11, 5));
 });
 
 // ---------------------------------------------------------------------------

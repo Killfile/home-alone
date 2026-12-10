@@ -373,6 +373,18 @@ export function buildDataset(raw, catalog) {
 
   const snapshotCount = locations.reduce((n, l) => n + l.snapshots.length, 0);
 
+  // The latest snapshot timestamp (epoch ms) across the whole dataset. Because
+  // every location's snapshots are sorted ascending, the last snapshot of the
+  // last location with any snapshots is the newest. This anchors the API's
+  // default 30-day lookback so it is relative to the data, not wall-clock "now".
+  let latestDate = null;
+  for (const loc of locations) {
+    const snaps = loc.snapshots;
+    if (snaps.length === 0) continue;
+    const ts = snaps[snaps.length - 1].ts;
+    if (ts != null && (latestDate == null || ts > latestDate)) latestDate = ts;
+  }
+
   return {
     catalog,
     locations,
@@ -384,6 +396,7 @@ export function buildDataset(raw, catalog) {
       inflationCount: inflation.length,
       files: fileCount,
       warnings,
+      latestDate,
     },
   };
 }

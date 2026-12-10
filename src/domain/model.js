@@ -38,6 +38,56 @@ export function snapshotAsOf(location, asOf) {
 }
 
 /**
+ * Every snapshot of a location within the span [from, to] (inclusive on both
+ * ends), ascending by ts. A null/undefined bound is open-ended on that side.
+ * Snapshots are pre-sorted ascending, so this is a simple filter.
+ * @returns {Array<object>}
+ */
+export function snapshotsInRange(location, from, to) {
+  if (!location.snapshots || location.snapshots.length === 0) return [];
+  const out = [];
+  for (const s of location.snapshots) {
+    if (from != null && s.ts < from) continue;
+    if (to != null && s.ts > to) continue;
+    out.push(s);
+  }
+  return out;
+}
+
+/**
+ * The representative snapshot for a location within [from, to]: the latest
+ * snapshot in range, or null when the location has no snapshot in range. This
+ * is the generalization of snapshotAsOf to a span — it drives the map marker
+ * and the ranking, while snapshotsInRange drives the popup pager and the
+ * "all in range" summary.
+ * @returns {object|null}
+ */
+export function representativeInRange(location, from, to) {
+  const inRange = snapshotsInRange(location, from, to);
+  return inRange.length ? inRange[inRange.length - 1] : null;
+}
+
+/**
+ * The snapshots relevant to a location for a given query. A range [from, to]
+ * (when either bound is present) yields every snapshot within it; otherwise the
+ * query's `asOf` cutoff yields the single representative snapshot (or none);
+ * and with no time constraint the latest snapshot is used.
+ * @returns {Array<object>} ascending by ts
+ */
+export function snapshotsForLocation(location, query = {}) {
+  if (query.from != null || query.to != null) {
+    return snapshotsInRange(location, query.from, query.to);
+  }
+  if (query.asOf != null) {
+    if (query.asOf === null) return [];
+    const snap = snapshotAsOf(location, query.asOf);
+    return snap ? [snap] : [];
+  }
+  const latest = latestSnapshot(location);
+  return latest ? [latest] : [];
+}
+
+/**
  * The total cost of a location as of `asOf`, or null if no snapshot yet.
  * @returns {number|null}
  */
@@ -51,36 +101,52 @@ export function locationTotalAsOf(location, asOf) {
 // ---------------------------------------------------------------------------
 
 /**
- * Filter locations by a query. A location is included if it has a snapshot on
- * or before `asOf` and matches every provided predicate.
+ * Filter locations by a query. A location is included if it has at least one
+ * snapshot in the time window and matches every provided predicate.
+ *
+ * The time window is a span [from, to] (inclusive on both ends) when either
+ * bound is present; otherwise the `asOf` cutoff yields the single representative
+ * snapshot on or before it; and with no time constraint the latest snapshot is
+ * used. Each entry carries `inRange` (every snapshot in the window, ascending)
+ * and `snapshot` (the representative — the latest in range — used for the map
+ * marker and ranking).
  *
  * @param {object} dataset — normalized dataset
  * @param {object} [query]
- * @param {number} [query.asOf] — epoch ms; default = now (latest available)
+ * @param {number} [query.from] — epoch ms; lower bound of the span (inclusive)
+ * @param {number} [query.to] — epoch ms; upper bound of the span (inclusive)
+ * @param {number} [query.asOf] — epoch ms; single point (ignored when from/to set)
  * @param {string} [query.state] — two-letter state code
  * @param {string} [query.currency] — ISO 4217 code
  * @param {string} [query.store] — substring match on store name
  * @param {string} [query.kind] — "price-check" | "historic"; restrict to one kind
- * @returns {Array<{location: object, snapshot: object, total: number}>}
- *   Each entry pairs the location with its snapshot as of `asOf`.
+ * @returns {Array<{location: object, snapshot: object, inRange: object[], total: number}>}
+ *   Each entry pairs the location with its representative snapshot and the full
+ *   in-range snapshot list.
  */
 export function filterLocations(dataset, query = {}) {
-  const asOf = query.asOf ?? Date.now();
   const out = [];
 
   for (const location of dataset.locations) {
     if (query.kind && location.kind !== query.kind) continue;
     if (query.state && location.state !== query.state) continue;
 
-    const snapshot = snapshotAsOf(location, asOf);
-    if (!snapshot) continue; // no data yet as of this date
+    // Every snapshot relevant to the query: all in-range when a [from, to]
+    // span is given, otherwise the single representative (asOf or latest).
+    const inRange = snapshotsForLocation(location, query);
+    if (inRange.length === 0) continue; // no data in range
+
+    // The representative is the latest snapshot in range (snapshots are
+    // pre-sorted ascending by ts) — it drives the map marker and ranking,
+    // and is the snapshot the currency/store filters apply to.
+    const snapshot = inRange[inRange.length - 1];
 
     if (query.currency && snapshot.currency !== query.currency) continue;
     if (query.store && !(snapshot.store || "").toLowerCase().includes(query.store.toLowerCase())) {
       continue;
     }
 
-    out.push({ location, snapshot, total: snapshot.total });
+    out.push({ location, snapshot, inRange, total: snapshot.total });
   }
 
   return out;
@@ -120,7 +186,24 @@ export function summarize(totals) {
 }
 
 /**
- * Summary over locations as of a date, with the labels of the extremes.
+ * The kind default for an aggregation.
+ *
+ * A time constraint — a [from, to] range or an explicit asOf — is a span of
+ * time, so it must surface whatever data exists in it, including historic
+ * figures that have no price-check snapshot. Only the "no time chosen" default
+ * (no from, no to, no asOf) is restricted to the comparable price-check index.
+ * An explicit query.kind always wins over both.
+ *
+ * @param {object} [query]
+ * @returns {string|undefined}
+ */
+export function kindDefault(query = {}) {
+  const noTime = query.from == null && query.to == null && query.asOf == null;
+  return query.kind ?? (noTime ? "price-check" : undefined);
+}
+
+/**
+ * Summary over locations in a time window, with the labels of the extremes.
  *
  * @param {object} dataset
  * @param {object} [query] — same shape as filterLocations
@@ -130,21 +213,30 @@ export function summarize(totals) {
  * }}
  */
 export function summary(dataset, query = {}) {
-  // A chosen date is a point in time, so it must span every kind; only the
-  // "no date chosen" default is restricted to price-check snapshots. An
-  // explicit query.kind always wins over both.
-  const kind = query.kind ?? (query.asOf == null ? "price-check" : undefined);
+  // A range (or an explicit asOf) spans every kind; only the "no time chosen"
+  // default is restricted to price-check snapshots. An explicit query.kind wins.
+  const kind = kindDefault(query);
   const rows = filterLocations(dataset, { ...query, kind });
 
-  // Unpriced stores carry a null total; exclude them from the statistics.
-  const priced = rows.filter((r) => r.total != null);
+  // A range aggregates EVERY in-range snapshot of every location (not just the
+  // representative), so the summary reflects the whole window. Unpriced
+  // snapshots carry a null total and are excluded from the statistics.
+  const priced = [];
+  for (const r of rows) {
+    for (const snap of r.inRange) {
+      if (snap.total != null) {
+        priced.push({ location: r.location, snapshot: snap, total: snap.total });
+      }
+    }
+  }
   const stats = summarize(priced.map((r) => r.total));
 
+  // The extreme labels name the snapshot that set them, by its own date.
   let maxLabel = null;
   let minLabel = null;
   for (const r of priced) {
-    if (r.total === stats.highest) maxLabel = label(r);
-    if (r.total === stats.lowest) minLabel = label(r);
+    if (r.total === stats.highest) maxLabel = locationLabel(r.location) + ` (${r.snapshot.date})`;
+    if (r.total === stats.lowest) minLabel = locationLabel(r.location) + ` (${r.snapshot.date})`;
   }
 
   const currency = priced[0]?.snapshot.currency ?? "USD";
@@ -160,10 +252,9 @@ export function summary(dataset, query = {}) {
  *                  average:number, count:number}>}
  */
 export function perItemStats(dataset, query = {}) {
-  // A chosen date is a point in time, so it must span every kind; only the
-  // "no date chosen" default is restricted to price-check snapshots. An
-  // explicit query.kind always wins over both.
-  const kind = query.kind ?? (query.asOf == null ? "price-check" : undefined);
+  // A range (or an explicit asOf) spans every kind; only the "no time chosen"
+  // default is restricted to price-check snapshots. An explicit query.kind wins.
+  const kind = kindDefault(query);
   const rows = filterLocations(dataset, { ...query, kind });
 
   // Only index the items that belong in the basket index (toy-soldiers is
@@ -172,13 +263,18 @@ export function perItemStats(dataset, query = {}) {
     .filter((item) => item.includeInIndex !== false)
     .map((item) => {
       const prices = [];
+      // A range aggregates EVERY in-range snapshot of every location, so page
+      // through each location's in-range snapshots rather than just its
+      // representative.
       for (const r of rows) {
-        const p = r.snapshot.prices[item.id];
-        if (p) {
-          // Prefer the normalized price when the source provides one; fall back
-          // to the raw price otherwise.
-          const value = p.normalizedPrice ?? p.price;
-          if (value != null) prices.push(value);
+        for (const snap of r.inRange) {
+          const p = snap.prices[item.id];
+          if (p) {
+            // Prefer the normalized price when the source provides one; fall
+            // back to the raw price otherwise.
+            const value = p.normalizedPrice ?? p.price;
+            if (value != null) prices.push(value);
+          }
         }
       }
       if (prices.length === 0) {
@@ -207,7 +303,7 @@ export function perItemStats(dataset, query = {}) {
  * @returns {Array<{date:string, ts:number, total:number, count:number}>}
  */
 export function timeSeries(dataset, query = {}) {
-  const { locationId } = query;
+  const { locationId, from, to } = query;
 
   // Collect every (date -> totals) across the relevant locations.
   const byDate = new Map();
@@ -219,6 +315,10 @@ export function timeSeries(dataset, query = {}) {
   for (const location of locations) {
     for (const s of location.snapshots) {
       if (s.total == null) continue; // unpriced stores carry no total
+      // A [from, to] window trims the timeline to the snapshots that fall in it
+      // (inclusive on both ends); a missing bound is unbounded.
+      if (from != null && s.ts < from) continue;
+      if (to != null && s.ts > to) continue;
       if (!byDate.has(s.date)) byDate.set(s.date, { ts: s.ts, totals: [] });
       byDate.get(s.date).totals.push(s.total);
     }
@@ -243,10 +343,9 @@ export function timeSeries(dataset, query = {}) {
  * @returns {Array<{location:object, snapshot:object, total:number}>}
  */
 export function rankLocations(dataset, query = {}, order = "desc") {
-  // A chosen date is a point in time, so it must span every kind; only the
-  // "no date chosen" default is restricted to price-check snapshots. An
-  // explicit query.kind always wins over both.
-  const kind = query.kind ?? (query.asOf == null ? "price-check" : undefined);
+  // A range (or an explicit asOf) spans every kind; only the "no time chosen"
+  // default is restricted to price-check snapshots. An explicit query.kind wins.
+  const kind = kindDefault(query);
   const rows = filterLocations(dataset, { ...query, kind });
   // Unpriced stores carry a null total; drop them so the sort stays well-ordered.
   const priced = rows.filter((r) => r.total != null);
@@ -299,13 +398,6 @@ export function locationLabel(location) {
   }
   if (location.state) return `${location.name}, ${location.state}`;
   return location.name;
-}
-
-/**
- * A human label for a location row, e.g. "Winnetka, IL (2026-11-20)".
- */
-function label(row) {
-  return `${locationLabel(row.location)} (${row.snapshot.date})`;
 }
 
 /**

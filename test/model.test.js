@@ -23,6 +23,8 @@ import {
   latestSnapshot,
   snapshotAsOf,
   locationTotalAsOf,
+  snapshotsInRange,
+  representativeInRange,
   filterLocations,
   summary,
   perItemStats,
@@ -158,6 +160,82 @@ test("locationTotalAsOf: resolves a total at a point in time", () => {
 });
 
 // ---------------------------------------------------------------------------
+// snapshotsInRange / representativeInRange — the span [from, to] selector that
+// replaces the single point-in-time snapshotAsOf. Inclusive on both ends.
+// ---------------------------------------------------------------------------
+
+// A location with four snapshots at controlled instants. The range primitives
+// read only `location.snapshots`, so a minimal object suffices and keeps the
+// test independent of the fixture's real dates.
+function multiSnapLocation() {
+  return {
+    snapshots: [
+      { ts: 100, total: 100 },
+      { ts: 200, total: 200 },
+      { ts: 300, total: 300 },
+      { ts: 400, total: 400 },
+    ],
+  };
+}
+
+// A dataset with one location carrying four snapshots at controlled instants,
+// so the range behavior can be tested independently of the fixture's real dates.
+// The snapshots carry dates and per-item prices so the aggregations (summary,
+// perItemStats) can be exercised over a range; the location carries the
+// metadata (catalog, name, state, region) those aggregations read.
+function rangeDataset() {
+  return {
+    catalog: {
+      version: 1,
+      itemCount: 1,
+      items: [
+        { id: "milk-1gal-whole", name: "Milk, 1 gal whole", unit: "fl oz", quantity: 1, includeInIndex: true },
+      ],
+    },
+    locations: [
+      {
+        id: "winnetka",
+        name: "Winnetka",
+        kind: "price-check",
+        state: "IL",
+        region: "Winnetka, IL",
+        country: "US",
+        lat: 42.093,
+        lng: -87.77,
+        store: "Grand Food Center",
+        snapshots: [
+          { ts: 100, date: "2026-01-01", total: 100, currency: "USD", store: "X", prices: { "milk-1gal-whole": { price: 1.0, unit: "fl oz" } } },
+          { ts: 200, date: "2026-02-01", total: 200, currency: "USD", store: "X", prices: { "milk-1gal-whole": { price: 2.0, unit: "fl oz" } } },
+          { ts: 300, date: "2026-03-01", total: 300, currency: "USD", store: "X", prices: { "milk-1gal-whole": { price: 3.0, unit: "fl oz" } } },
+          { ts: 400, date: "2026-04-01", total: 400, currency: "USD", store: "X", prices: { "milk-1gal-whole": { price: 4.0, unit: "fl oz" } } },
+        ],
+      },
+    ],
+    meta: { locationCount: 1, snapshotCount: 4 },
+  };
+}
+
+test("snapshotsInRange: every snapshot within [from, to], inclusive, ascending", () => {
+  const loc = multiSnapLocation();
+  assert.deepEqual(snapshotsInRange(loc, 100, 300).map((s) => s.ts), [100, 200, 300]);
+  assert.deepEqual(snapshotsInRange(loc, 200, 200).map((s) => s.ts), [200]);
+  assert.deepEqual(snapshotsInRange(loc, 250, 350).map((s) => s.ts), [300]);
+  assert.deepEqual(snapshotsInRange(loc, 0, 0), []);
+  // A null/undefined bound is open-ended on that side.
+  assert.deepEqual(snapshotsInRange(loc, null, null).map((s) => s.ts), [100, 200, 300, 400]);
+  assert.deepEqual(snapshotsInRange(loc, 200, null).map((s) => s.ts), [200, 300, 400]);
+  assert.deepEqual(snapshotsInRange(loc, null, 200).map((s) => s.ts), [100, 200]);
+});
+
+test("representativeInRange: the latest snapshot in range, or null when none", () => {
+  const loc = multiSnapLocation();
+  assert.equal(representativeInRange(loc, 100, 300).ts, 300);
+  assert.equal(representativeInRange(loc, 200, 200).ts, 200);
+  assert.equal(representativeInRange(loc, 250, 290), null); // gap between 200 and 300
+  assert.equal(representativeInRange(loc, 0, 50), null); // before the first snapshot
+});
+
+// ---------------------------------------------------------------------------
 // Filtering
 // ---------------------------------------------------------------------------
 
@@ -204,6 +282,31 @@ test("filterLocations: each row carries its resolved snapshot and total", () => 
   const winnetka = rows.find((r) => r.location.id === "60094");
   assert.equal(winnetka.snapshot.date, "2026-11-20");
   assert.ok(Math.abs(winnetka.total - 50.7) < 1e-9);
+});
+
+test("filterLocations: a range [from, to] carries all in-range snapshots and the representative", () => {
+  const ds = rangeDataset();
+  const filtered = filterLocations(ds, { from: 100, to: 300 });
+  const winnetka = filtered.find((l) => l.location.id === "winnetka");
+  // winnetka has snapshots at ts 100, 200, 300 — all fall in the range.
+  assert.deepEqual(winnetka.inRange.map((s) => s.ts), [100, 200, 300]);
+  // The representative (map marker) is the latest snapshot in range.
+  assert.equal(winnetka.snapshot.ts, 300);
+});
+
+test("filterLocations: range bounds are inclusive on both ends", () => {
+  const ds = rangeDataset();
+  const filtered = filterLocations(ds, { from: 200, to: 200 });
+  const winnetka = filtered.find((l) => l.location.id === "winnetka");
+  assert.deepEqual(winnetka.inRange.map((s) => s.ts), [200]);
+  assert.equal(winnetka.snapshot.ts, 200);
+});
+
+test("filterLocations: a location with no snapshot in range is excluded", () => {
+  const ds = rangeDataset();
+  // No snapshot exists at/after ts 500, so the range [500, 600] is empty.
+  const filtered = filterLocations(ds, { from: 500, to: 600 });
+  assert.equal(filtered.length, 0);
 });
 
 // ---------------------------------------------------------------------------
@@ -309,6 +412,33 @@ test("summary: label cleans a full street address down to City, ST", () => {
   assert.equal(s.maxLabel, "Winnetka, IL (2026-12-05)");
 });
 
+// A range [from, to] aggregates EVERY in-range snapshot of every location
+// (not just the latest-per-location), so the popup can page through them and
+// the summary reflects the whole window.
+test("summary: a range aggregates every in-range snapshot", () => {
+  const ds = rangeDataset();
+  const s = summary(ds, { from: 100, to: 300 });
+  // winnetka has snapshots at ts 100/200/300/400; the range keeps 100/200/300.
+  assert.equal(s.count, 3);
+  assert.equal(s.highest, 300);
+  assert.equal(s.lowest, 100);
+  assert.ok(Math.abs(s.average - 200) < 1e-9);
+  assert.ok(Math.abs(s.median - 200) < 1e-9);
+  // Labels name the snapshot that set the extremes, by its own date.
+  assert.equal(s.maxLabel, "Winnetka, IL (2026-03-01)");
+  assert.equal(s.minLabel, "Winnetka, IL (2026-01-01)");
+});
+
+test("summary: a range spans every kind (historic included)", () => {
+  // A [from, to] window is a span of time, so — like an explicit asOf — it must
+  // surface whatever data exists in the window, including historic figures.
+  const ds = makeMixedDataset();
+  const s = summary(ds, { from: 0 });
+  assert.equal(s.count, 2);
+  assert.equal(s.highest, 50.7);
+  assert.equal(s.lowest, 12.4);
+});
+
 // ---------------------------------------------------------------------------
 // Per-item statistics
 // ---------------------------------------------------------------------------
@@ -367,6 +497,18 @@ test("perItemStats: an item with no prices reports count 0 and null stats", () =
   assert.equal(oj.average, null);
 });
 
+test("perItemStats: a range aggregates every in-range snapshot", () => {
+  const ds = rangeDataset();
+  const stats = perItemStats(ds, { from: 100, to: 300 });
+  const milk = stats.find((s) => s.id === "milk-1gal-whole");
+  // winnetka's milk prices are 1/2/3/4 across ts 100/200/300/400; the range
+  // keeps ts 100/200/300, so milk is 1/2/3.
+  assert.equal(milk.count, 3);
+  assert.ok(Math.abs(milk.min - 1.0) < 1e-9);
+  assert.ok(Math.abs(milk.max - 3.0) < 1e-9);
+  assert.ok(Math.abs(milk.average - 2.0) < 1e-9);
+});
+
 // ---------------------------------------------------------------------------
 // Time series
 // ---------------------------------------------------------------------------
@@ -415,6 +557,22 @@ test("timeSeries: spans every kind (price-check + historic)", () => {
   assert.ok(dates.includes("2026-11-20")); // price-check
 });
 
+test("timeSeries: a range constrains the timeline to the window", () => {
+  // A [from, to] window trims the timeline to the snapshots that fall in it,
+  // so the "cost over time" chart shows only the selected span.
+  const ds = makeDataset();
+  const series = timeSeries(ds, {
+    from: Date.parse("2026-11-01"),
+    to: Date.parse("2026-11-30"),
+  });
+  // Only the November snapshots fall in the window: 2026-11-01 (West Hartford)
+  // and 2026-11-20 (Winnetka). The January snapshot is excluded.
+  assert.deepEqual(
+    series.map((p) => p.date),
+    ["2026-11-01", "2026-11-20"],
+  );
+});
+
 // ---------------------------------------------------------------------------
 // Ranking
 // ---------------------------------------------------------------------------
@@ -440,6 +598,18 @@ test("rankLocations: skips unpriced stores (null totals)", () => {
   // The null-total location is dropped; only the two priced ones remain.
   assert.equal(rows.length, 2);
   assert.ok(rows.every((r) => r.total != null));
+});
+
+test("rankLocations: a range ranks by the representative (latest in range)", () => {
+  // The ranking is one marker per location, so a range ranks by the latest
+  // snapshot in range — not by the most extreme snapshot anywhere in it.
+  const ds = rangeDataset();
+  const rows = rankLocations(ds, { from: 100, to: 300 });
+  // winnetka's snapshots are ts 100/200/300/400; the range [100,300] keeps
+  // 100/200/300, so the representative is ts 300 (total 300), not 400.
+  assert.equal(rows.length, 1);
+  assert.equal(rows[0].total, 300);
+  assert.equal(rows[0].snapshot.ts, 300);
 });
 
 // ---------------------------------------------------------------------------

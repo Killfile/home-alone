@@ -21,18 +21,41 @@ import {
 export function createApiRouter() {
   const router = Router();
 
-  // Parse an optional ?asOf=YYYY-MM-DD into epoch ms. Omit -> "now" (latest).
-  function asOfFromQuery(q) {
-    if (!q.asOf) return undefined;
-    const t = Date.parse(q.asOf);
-    if (Number.isNaN(t)) throw new HttpError(400, `invalid asOf date: ${q.asOf}`);
+  // One day in epoch ms — the unit of the default 30-day lookback.
+  const DAY_MS = 24 * 60 * 60 * 1000;
+
+  // Parse an optional ?date=YYYY-MM-DD param into epoch ms. An empty/absent
+  // value yields null (an open-ended bound); an unparseable value is a 400.
+  function parseDateParam(v, label) {
+    if (v == null || v === "") return null;
+    const t = Date.parse(v);
+    if (Number.isNaN(t)) throw new HttpError(400, `invalid ${label} date: ${v}`);
     return t;
   }
 
-  // Build a domain query object from request query params.
-  function domainQuery(q) {
+  // Build a [from, to] span (epoch ms, inclusive both ends) from ?from / ?to.
+  // A missing bound is anchored to the dataset's latest date, so the default is
+  // a 30-day lookback relative to the newest snapshot, not wall-clock "now":
+  //   - both absent  -> [latest - 30d, latest]
+  //   - only ?to     -> [to - 30d, to]
+  //   - only ?from   -> [from, latest]
+  // A null latestDate (empty dataset) leaves both bounds open-ended.
+  function rangeFromQuery(q, latestDate) {
+    const to = parseDateParam(q.to, "to");
+    const from = parseDateParam(q.from, "from");
+    const toBound = to != null ? to : latestDate;
+    const fromBound = from != null ? from : (toBound != null ? toBound - 30 * DAY_MS : null);
+    return { from: fromBound, to: toBound };
+  }
+
+  // Build a domain query object from request query params. The time axis is a
+  // [from, to] span; both bounds default to a 30-day lookback from the
+  // dataset's latest date when the caller omits them.
+  function domainQuery(q, latestDate) {
+    const { from, to } = rangeFromQuery(q, latestDate);
     return {
-      asOf: asOfFromQuery(q),
+      from,
+      to,
       state: q.state || undefined,
       currency: q.currency || undefined,
       store: q.store || undefined,
@@ -85,7 +108,7 @@ export function createApiRouter() {
   router.get("/summary", async (req, res, next) => {
     try {
       const ds = await getDataset();
-      const result = summary(ds, domainQuery(req.query));
+      const result = summary(ds, domainQuery(req.query, ds.meta.latestDate));
       res.json(result);
     } catch (err) {
       next(err);
@@ -96,7 +119,7 @@ export function createApiRouter() {
   router.get("/items", async (req, res, next) => {
     try {
       const ds = await getDataset();
-      res.json(perItemStats(ds, domainQuery(req.query)));
+      res.json(perItemStats(ds, domainQuery(req.query, ds.meta.latestDate)));
     } catch (err) {
       next(err);
     }
@@ -106,7 +129,7 @@ export function createApiRouter() {
   router.get("/timeseries", async (req, res, next) => {
     try {
       const ds = await getDataset();
-      const q = domainQuery(req.query);
+      const q = domainQuery(req.query, ds.meta.latestDate);
       if (req.query.locationId) q.locationId = String(req.query.locationId);
       res.json(timeSeries(ds, q));
     } catch (err) {
@@ -132,7 +155,7 @@ export function createApiRouter() {
       const order = req.query.order === "asc" ? "asc" : "desc";
       // The full sorted priced array (rows carry their location, with lat/lng,
       // so the partition can run before serialization).
-      const full = rankLocations(ds, domainQuery(req.query), order);
+      const full = rankLocations(ds, domainQuery(req.query, ds.meta.latestDate), order);
       const serialize = (r) => ({
         id: r.location.id,
         name: r.location.name,
@@ -159,14 +182,20 @@ export function createApiRouter() {
     }
   });
 
-  // The list of distinct dates available (for the time slider).
+  // The list of distinct dates available (for the time pickers). `earliest`
+  // and `latest` bound the pickers; the API's default 30-day lookback is
+  // anchored to `latest`.
   router.get("/dates", async (req, res, next) => {
     try {
       const ds = await getDataset();
       const set = new Set();
       for (const l of ds.locations) for (const s of l.snapshots) set.add(s.date);
       const dates = [...set].sort();
-      res.json({ dates, latest: dates[dates.length - 1] ?? null });
+      res.json({
+        dates,
+        earliest: dates[0] ?? null,
+        latest: dates[dates.length - 1] ?? null,
+      });
     } catch (err) {
       next(err);
     }
