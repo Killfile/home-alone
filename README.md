@@ -96,19 +96,39 @@ docker run -p 3000:3000 home-alone   # http://localhost:3000
 ```
 
 The image is a two-stage `node:20-alpine` build: dependencies are installed in a
-cached layer, then the source, frontend, and dataset are copied in. It runs as a
-non-root user and ships a `fetch`-based health check.
+cached layer, then the source, frontend, and a one-time **seed** of the dataset
+are copied in. It runs as a non-root user and ships a `fetch`-based health check.
+
+The dataset is a **runtime store**, not part of the image. On first boot
+[`entrypoint.sh`](entrypoint.sh) copies the baked seed (`/app/data-seed`) into the
+writable store (`/app/data`) so the app has its baseline dataset; on later boots a
+populated store is left untouched. That is what lets a new `data/locations/` file
+appear without a `docker build` and survive a redeploy.
+
+For local development, [`docker-compose.yml`](docker-compose.yml) bind-mounts
+`./data` into `/app/data`, so your working tree **is** the store: add or edit a
+file under `data/locations/` and it is picked up live — no rebuild — and
+`POST /api/reload` re-reads it on demand.
+
+```bash
+docker compose up --build   # http://localhost:3000
+```
 
 ## Deploy to Railway
 
 1. Push the repo to GitHub.
 2. In Railway, **New Project → Deploy from GitHub repo** and select it.
-3. Railway's Nixpacks auto-detects this Node service and runs the `web` process
-   from [`Procfile`](Procfile) (`node src/server.js`), assigning a public URL.
-4. The app reads the `PORT` Railway injects (default `3000`).
+3. Add a **Volume** mounted at `/app/data` — this is the persistent store that
+   holds data across redeploys.
+4. Railway's Nixpacks builds the service ([`nixpacks.toml`](nixpacks.toml) bakes
+   the seed to `/app/data-seed`) and runs the `web` process from
+   [`Procfile`](Procfile) through `entrypoint.sh`, which seeds the empty volume on
+   first boot, then execs the server.
+5. The app reads the `PORT` Railway injects (default `3000`).
 
-No build step is needed — the dataset ships in the repo, so the deploy is a
-straightforward runtime.
+No `docker build` is needed for data changes: the dataset lives in the volume, and
+`POST /api/reload` re-reads it on demand. A redeploy reuses the persisted volume
+instead of reseeding it, so files added to the store survive.
 
 ## Repo layout
 
@@ -136,7 +156,10 @@ home-alone/
   test/                     # node:test suites (mapping + domain)
   BASKET_SPEC.md            # the canonical basket definition
   METHODOLOGY.md           # how totals are normalized and compared
-  Dockerfile                # container image
+  Dockerfile                # container image (bakes a one-time dataset seed)
+  entrypoint.sh             # seed an empty store on first boot, then run the app
+  docker-compose.yml        # local dev: bind-mount ./data into the runtime store
+  nixpacks.toml             # Railway build: bake the seed to /app/data-seed
   Procfile                  # Railway / Nixpacks process definition
   README.md
 ```
@@ -144,7 +167,7 @@ home-alone/
 ## Status
 
 - [x] **Data model** — `prices.schema.json` (draft 2020-12) + static catalog.
-- [x] **Data gathering** — 226 location files (200 price-check, 25 historic, 1 inflation).
+- [x] **Data gathering** — 225 location files (200 price-check, 24 historic, 1 inflation).
 - [x] **App** — filterable map + summary UI (Express API + Leaflet frontend).
 - [x] **Local dev** — Docker container.
 - [x] **Deploy** — Railway (config in `Procfile`; `railway.json` optional).

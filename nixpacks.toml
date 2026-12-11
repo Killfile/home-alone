@@ -1,0 +1,14 @@
+# Nixpacks build config (Railway).
+#
+# Railway builds this service with Nixpacks (see Procfile), which copies the
+# source tree into /app. The dataset is a runtime concern, so the image ships a
+# one-time SEED copy at /app/data-seed; a Railway Volume is mounted at /app/data
+# and the entrypoint seeds it on first boot. The seed must live at a path the
+# volume does NOT shadow, so we copy the runtime-relevant bits of data/ (the
+# locations/ dataset and the schema) into data-seed/ during the build.
+[phases.setup]
+build-commands = [
+  "mkdir -p data-seed",
+  "cp -r data/locations data-seed/locations",
+  "cp data/prices.schema.json data-seed/prices.schema.json"
+]

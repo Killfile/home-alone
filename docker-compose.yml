@@ -1,0 +1,23 @@
+# Local development.
+#
+# The dataset is a RUNTIME concern, not a build concern: it is bind-mounted from
+# ./data into the container's writable store at /app/data. Editing or adding a
+# file under ./data/locations/ is picked up live — no `docker build` — and
+# `POST /api/reload` re-reads it on demand.
+#
+#   docker compose up --build
+#   # http://localhost:3000
+#
+# Because ./data is mounted, the baked seed is never used locally; your working
+# tree IS the store. To mirror the production "seed an empty store" behaviour,
+# point the mount at an empty dir instead of ./data.
+services:
+  web:
+    build: .
+    image: home-alone
+    ports:
+      - "3000:3000"
+    environment:
+      PORT: "3000"
+    volumes:
+      - ./data:/app/data
