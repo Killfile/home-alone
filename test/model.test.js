@@ -263,6 +263,28 @@ test("filterLocations: filters by store", () => {
   assert.equal(rows[0].location.id, "06035");
 });
 
+test("filterLocations: multi-select state array matches ANY of its values", () => {
+  const ds = makeDataset();
+  // Both fixture locations (IL + CT) via an array (the multi-select shape).
+  assert.equal(filterLocations(ds, { state: ["IL", "CT"] }).length, 2);
+  // A one-element array behaves like the single string.
+  const rows = filterLocations(ds, { state: ["IL"] });
+  assert.equal(rows.length, 1);
+  assert.equal(rows[0].location.id, "60094");
+  // An empty array is "no filter", not "match nothing".
+  assert.equal(filterLocations(ds, { state: [] }).length, 2);
+});
+
+test("filterLocations: multi-select store array matches ANY (substring, case-insensitive)", () => {
+  const ds = makeDataset();
+  assert.equal(filterLocations(ds, { store: ["kroger", "grand food"] }).length, 2);
+  assert.equal(filterLocations(ds, { store: [] }).length, 2);
+  // Combined state/store arrays intersect (any-of within each field).
+  const rows = filterLocations(ds, { state: ["IL", "CT"], store: ["Kroger"] });
+  assert.equal(rows.length, 1);
+  assert.equal(rows[0].location.id, "06035");
+});
+
 test("filterLocations: filters by kind", () => {
   // filterLocations honors an explicit kind; it does NOT default to price-check.
   const ds = makeMixedDataset();

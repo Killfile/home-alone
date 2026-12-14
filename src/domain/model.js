@@ -116,20 +116,34 @@ export function locationTotalAsOf(location, asOf) {
  * @param {number} [query.from] — epoch ms; lower bound of the span (inclusive)
  * @param {number} [query.to] — epoch ms; upper bound of the span (inclusive)
  * @param {number} [query.asOf] — epoch ms; single point (ignored when from/to set)
- * @param {string} [query.state] — two-letter state code
+ * @param {string|string[]} [query.state] — two-letter state code(s); an array
+ *   matches ANY of them (multi-select). A single string works as before.
  * @param {string} [query.currency] — ISO 4217 code
- * @param {string} [query.store] — substring match on store name
+ * @param {string|string[]} [query.store] — store name(s); substring match on
+ *   store name, ANY-of when an array is given (multi-select).
  * @param {string} [query.kind] — "price-check" | "historic"; restrict to one kind
  * @returns {Array<{location: object, snapshot: object, inRange: object[], total: number}>}
  *   Each entry pairs the location with its representative snapshot and the full
  *   in-range snapshot list.
  */
+// Normalize a single-value-or-list query field to a (possibly empty) list.
+// Empty/missing means "no filter". Used for the multi-select state/store
+// filters, which the API may deliver as a string, a repeated-param array, or
+// a comma-separated string (split at the API seam).
+function valueList(v) {
+  if (v == null) return [];
+  const list = Array.isArray(v) ? v : [v];
+  return list.map((x) => String(x).trim()).filter(Boolean);
+}
+
 export function filterLocations(dataset, query = {}) {
   const out = [];
+  const states = valueList(query.state);
+  const stores = valueList(query.store);
 
   for (const location of dataset.locations) {
     if (query.kind && location.kind !== query.kind) continue;
-    if (query.state && location.state !== query.state) continue;
+    if (states.length && !states.includes(location.state)) continue;
 
     // Every snapshot relevant to the query: all in-range when a [from, to]
     // span is given, otherwise the single representative (asOf or latest).
@@ -142,8 +156,9 @@ export function filterLocations(dataset, query = {}) {
     const snapshot = inRange[inRange.length - 1];
 
     if (query.currency && snapshot.currency !== query.currency) continue;
-    if (query.store && !(snapshot.store || "").toLowerCase().includes(query.store.toLowerCase())) {
-      continue;
+    if (stores.length) {
+      const storeName = (snapshot.store || "").toLowerCase();
+      if (!stores.some((t) => storeName.includes(t.toLowerCase()))) continue;
     }
 
     out.push({ location, snapshot, inRange, total: snapshot.total });

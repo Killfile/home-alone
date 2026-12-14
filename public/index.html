@@ -29,18 +29,41 @@
       <span>To</span>
       <input type="date" id="f-date-to" />
     </label>
-    <label class="filter">
-      <span>State</span>
-      <select id="f-state"></select>
-    </label>
+    <!-- Multi-selects: closed, these look exactly like the Currency dropdown;
+         open, they show a checkbox list. Label shows the single selection, or
+         "N States" / "N Stores" when several are picked (see app.js). -->
+    <div class="filter multi-filter" data-key="state">
+      <span id="f-state-caption">State</span>
+      <button type="button" class="multi-toggle" id="f-state-toggle" aria-haspopup="true" aria-expanded="false" aria-controls="f-state-panel" aria-label="Filter by state">
+        <span class="multi-label" id="f-state-label">All states</span>
+        <span class="multi-caret" aria-hidden="true">▾</span>
+      </button>
+      <div class="multi-panel" id="f-state-panel" hidden>
+        <div class="multi-tools">
+          <span class="multi-count" id="f-state-count"></span>
+          <button type="button" class="multi-clear" data-clear="state">Clear</button>
+        </div>
+        <div class="multi-list" id="f-state-list" role="group" aria-labelledby="f-state-caption"></div>
+      </div>
+    </div>
     <label class="filter">
       <span>Currency</span>
       <select id="f-currency"></select>
     </label>
-    <label class="filter">
-      <span>Store</span>
-      <select id="f-store"></select>
-    </label>
+    <div class="filter multi-filter" data-key="store">
+      <span id="f-store-caption">Store</span>
+      <button type="button" class="multi-toggle" id="f-store-toggle" aria-haspopup="true" aria-expanded="false" aria-controls="f-store-panel" aria-label="Filter by store">
+        <span class="multi-label" id="f-store-label">All stores</span>
+        <span class="multi-caret" aria-hidden="true">▾</span>
+      </button>
+      <div class="multi-panel" id="f-store-panel" hidden>
+        <div class="multi-tools">
+          <span class="multi-count" id="f-store-count"></span>
+          <button type="button" class="multi-clear" data-clear="store">Clear</button>
+        </div>
+        <div class="multi-list" id="f-store-list" role="group" aria-labelledby="f-store-caption"></div>
+      </div>
+    </div>
     <button id="f-reset" class="btn" type="button">Reset</button>
     <span class="filter-hint" id="filter-hint"></span>
   </section>

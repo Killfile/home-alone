@@ -29,7 +29,8 @@ const state = {
   dates: [], // sorted distinct snapshot dates
   earliest: null, // dataset's earliest full date (picker lower bound)
   latest: null, // dataset's latest full date (picker upper bound)
-  filters: { from: null, to: null, state: null, currency: null, store: null },
+  // state/store are string[] (empty = "All"); currency stays a single value.
+  filters: { from: null, to: null, state: [], currency: null, store: [] },
   popup: null, // { id, index } — pager state for the open popup
 };
 
@@ -82,14 +83,17 @@ function esc(s) {
     .replace(/"/g, "&quot;");
 }
 
-// Build the query string shared by every filtered endpoint.
+// Build the query string shared by every filtered endpoint. The multi-select
+// state/store filters are string[] sent as repeated params
+// (?state=NC&state=VA&store=Kroger&store=...), which the API normalizes to
+// arrays (any-of). Repeated params also survive store names containing commas.
 function buildQuery() {
   const q = new URLSearchParams();
   if (state.filters.from) q.set("from", state.filters.from);
   if (state.filters.to) q.set("to", state.filters.to);
-  if (state.filters.state) q.set("state", state.filters.state);
+  for (const v of state.filters.state || []) q.append("state", v);
   if (state.filters.currency) q.set("currency", state.filters.currency);
-  if (state.filters.store) q.set("store", state.filters.store);
+  for (const v of state.filters.store || []) q.append("store", v);
   const s = q.toString();
   return s ? `?${s}` : "";
 }
@@ -163,7 +167,8 @@ function populateFilters() {
   }
   applyDefaultRange();
 
-  // State, currency, store: "All" + distinct values from the full dataset.
+  // State + store are multi-select checkbox dropdowns; currency stays a
+  // plain single-select. Options are the distinct values in the full dataset.
   const states = distinct(state.locations.map((l) => l.state).filter(Boolean));
   const currencies = distinct(
     state.locations.flatMap((l) => l.snapshots.map((s) => s.currency).filter(Boolean))
@@ -172,9 +177,151 @@ function populateFilters() {
     state.locations.flatMap((l) => l.snapshots.map((s) => s.store).filter(Boolean))
   );
 
-  fillSelect($("f-state"), "All states", states, (v) => v);
+  fillMultiList("state", states);
   fillSelect($("f-currency"), "All currencies", currencies, (v) => v);
-  fillSelect($("f-store"), "All stores", stores, (v) => v);
+  fillMultiList("store", stores);
+  updateMultiControl("state");
+  updateMultiControl("store");
+}
+
+// ---------------------------------------------------------------------------
+// Multi-select dropdowns (State / Store)
+//
+// Closed, each control is styled to match the Currency <select> exactly.
+// Open, it shows a checkbox panel (positioned fixed, clamped to the viewport
+// by positionMultiPanel). The toggle label reads: "All states"/"All stores"
+// when nothing is picked, the single value when one is, or "N States" /
+// "N Stores" when several are — matching the requested form factor.
+// ---------------------------------------------------------------------------
+
+const MULTI_FILTERS = {
+  state: { allLabel: "All states", manyLabel: (n) => `${n} States` },
+  store: { allLabel: "All stores", manyLabel: (n) => `${n} Stores` },
+};
+
+function selectedValues(key) {
+  const v = state.filters[key];
+  return Array.isArray(v) ? v : [];
+}
+
+function fillMultiList(key, values) {
+  const list = $(`f-${key}-list`);
+  if (!list) return;
+  list.innerHTML = "";
+  for (const v of values) {
+    const label = document.createElement("label");
+    label.className = "multi-option";
+    const input = document.createElement("input");
+    input.type = "checkbox";
+    input.value = v;
+    input.dataset.value = v;
+    const text = document.createElement("span");
+    text.textContent = v;
+    label.appendChild(input);
+    label.appendChild(text);
+    list.appendChild(label);
+  }
+}
+
+// Reflect state.filters[key] into the checkboxes, toggle label, count, and
+// Clear button. Called after every change to the selection.
+function updateMultiControl(key) {
+  const cfg = MULTI_FILTERS[key];
+  const selected = selectedValues(key);
+
+  const list = $(`f-${key}-list`);
+  if (list) {
+    for (const input of list.querySelectorAll('input[type="checkbox"]')) {
+      input.checked = selected.includes(input.dataset.value ?? input.value);
+    }
+  }
+
+  const label = $(`f-${key}-label`);
+  if (label) {
+    label.textContent =
+      selected.length === 0
+        ? cfg.allLabel
+        : selected.length === 1
+          ? selected[0]
+          : cfg.manyLabel(selected.length);
+  }
+
+  const count = $(`f-${key}-count`);
+  if (count) count.textContent = selected.length ? `${selected.length} selected` : "";
+
+  const container = document.querySelector(`.multi-filter[data-key="${key}"]`);
+  const clearBtn = container ? container.querySelector("[data-clear]") : null;
+  if (clearBtn) clearBtn.disabled = selected.length === 0;
+}
+
+function isMultiOpen(key) {
+  const panel = $(`f-${key}-panel`);
+  return !!panel && !panel.hidden;
+}
+
+function setMultiOpen(key, open) {
+  const panel = $(`f-${key}-panel`);
+  const toggle = $(`f-${key}-toggle`);
+  const container = document.querySelector(`.multi-filter[data-key="${key}"]`);
+  if (!panel || !toggle) return;
+  panel.hidden = !open;
+  toggle.setAttribute("aria-expanded", String(open));
+  if (container) container.classList.toggle("open", open);
+  if (open) positionMultiPanel(key);
+}
+
+// Clamp the (fixed-positioned) panel inside the viewport: below its toggle,
+// or above it when there isn't room below; horizontally kept on-screen.
+function positionMultiPanel(key) {
+  const panel = $(`f-${key}-panel`);
+  const toggle = $(`f-${key}-toggle`);
+  if (!panel || !toggle) return;
+  const r = toggle.getBoundingClientRect();
+  const w = panel.offsetWidth || Math.min(300, window.innerWidth - 16);
+  const h = panel.offsetHeight || 0;
+  const left = Math.min(
+    Math.max(8, r.left),
+    Math.max(8, window.innerWidth - w - 8)
+  );
+  let top = r.bottom + 6;
+  if (h && top + h > window.innerHeight - 8) {
+    top = Math.max(8, r.top - h - 6);
+  }
+  panel.style.left = `${left}px`;
+  panel.style.top = `${top}px`;
+}
+
+function toggleMultiPanel(key) {
+  const opening = !isMultiOpen(key);
+  closeAllMultiPanels();
+  if (opening) setMultiOpen(key, true);
+  else flushScheduledRefresh();
+}
+
+// Close every panel; flush any pending debounced refresh so the final
+// selection is what renders (rather than firing 250ms later).
+function closeAllMultiPanels() {
+  for (const key of Object.keys(MULTI_FILTERS)) {
+    if (isMultiOpen(key)) setMultiOpen(key, false);
+  }
+  flushScheduledRefresh();
+}
+
+function onMultiChange(key) {
+  const list = $(`f-${key}-list`);
+  if (!list) return;
+  const checked = [...list.querySelectorAll('input[type="checkbox"]:checked')].map(
+    (input) => input.dataset.value ?? input.value
+  );
+  state.filters[key] = checked;
+  updateMultiControl(key);
+  scheduleRefresh();
+}
+
+function onMultiClear(key) {
+  state.filters[key] = [];
+  updateMultiControl(key);
+  scheduleRefresh();
 }
 
 // True when a date string is a full YYYY-MM-DD (some snapshots are year-only,
@@ -233,29 +380,93 @@ function distinct(arr) {
 }
 
 function wireEvents() {
-  for (const id of ["f-date-from", "f-date-to", "f-state", "f-currency", "f-store"]) {
+  // Single-value controls: dates + currency.
+  for (const id of ["f-date-from", "f-date-to", "f-currency"]) {
     $(id).addEventListener("change", onFilterChange);
   }
+
+  // Multi-selects: toggle buttons, checkbox lists (delegated), Clear buttons.
+  for (const key of Object.keys(MULTI_FILTERS)) {
+    $(`f-${key}-toggle`).addEventListener("click", () => toggleMultiPanel(key));
+    $(`f-${key}-list`).addEventListener("change", () => onMultiChange(key));
+    const container = document.querySelector(`.multi-filter[data-key="${key}"]`);
+    const clearBtn = container ? container.querySelector("[data-clear]") : null;
+    if (clearBtn) {
+      clearBtn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        onMultiClear(key);
+      });
+    }
+  }
+
+  // Close panels on outside click / Escape / resize / page scroll (but not
+  // when scrolling inside a panel's own list).
+  document.addEventListener("click", (e) => {
+    if (!e.target.closest(".multi-filter")) closeAllMultiPanels();
+  });
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") {
+      const wasOpen = Object.keys(MULTI_FILTERS).find(isMultiOpen);
+      closeAllMultiPanels();
+      if (wasOpen) $(`f-${wasOpen}-toggle`).focus();
+    }
+  });
+  window.addEventListener("resize", closeAllMultiPanels);
+  document.addEventListener(
+    "scroll",
+    (e) => {
+      if (e.target && e.target.closest && e.target.closest(".multi-panel")) return;
+      closeAllMultiPanels();
+    },
+    true
+  );
+
   $("f-reset").addEventListener("click", () => {
-    $("f-state").value = "";
+    closeAllMultiPanels();
     $("f-currency").value = "";
-    $("f-store").value = "";
     applyDefaultRange(); // date pickers -> 30-day lookback, mirrors state.filters
-    state.filters.state = null;
+    state.filters.state = [];
     state.filters.currency = null;
-    state.filters.store = null;
-    refresh();
+    state.filters.store = [];
+    updateMultiControl("state");
+    updateMultiControl("store");
+    refreshNow();
   });
 }
 
+// Date/currency changed: keep the multi-select arrays as they are.
 function onFilterChange() {
-  state.filters = {
-    from: $("f-date-from").value || null,
-    to: $("f-date-to").value || null,
-    state: $("f-state").value || null,
-    currency: $("f-currency").value || null,
-    store: $("f-store").value || null,
-  };
+  state.filters.from = $("f-date-from").value || null;
+  state.filters.to = $("f-date-to").value || null;
+  state.filters.currency = $("f-currency").value || null;
+  refreshNow();
+}
+
+// Checkbox toggles fire in bursts while picking several values, so the
+// re-fetch is debounced; closing a panel (or any immediate action) flushes
+// the pending refresh via refreshNow()/flushScheduledRefresh() instead of
+// waiting out the debounce.
+let refreshTimer = null;
+
+function scheduleRefresh() {
+  clearTimeout(refreshTimer);
+  refreshTimer = setTimeout(() => {
+    refreshTimer = null;
+    refresh();
+  }, 250);
+}
+
+function flushScheduledRefresh() {
+  if (refreshTimer) {
+    clearTimeout(refreshTimer);
+    refreshTimer = null;
+    refresh();
+  }
+}
+
+function refreshNow() {
+  clearTimeout(refreshTimer);
+  refreshTimer = null;
   refresh();
 }
 
@@ -327,9 +538,19 @@ function renderFilterHint() {
   if (f.from || f.to) {
     active.push(`${f.from || "…"} → ${f.to || "…"}`);
   }
-  if (f.state) active.push(`state ${f.state}`);
+  const states = Array.isArray(f.state) ? f.state : [];
+  if (states.length) {
+    active.push(states.length === 1 ? `state ${states[0]}` : `states ${states.join(", ")}`);
+  }
   if (f.currency) active.push(`currency ${f.currency}`);
-  if (f.store) active.push(`store “${f.store}”`);
+  const stores = Array.isArray(f.store) ? f.store : [];
+  if (stores.length) {
+    active.push(
+      stores.length === 1
+        ? `store “${stores[0]}”`
+        : `stores ${stores.map((s) => `“${s}”`).join(", ")}`
+    );
+  }
   hint.textContent = active.length
     ? `Filtered: ${active.join(" · ")}`
     : "Showing all locations, latest snapshot each.";

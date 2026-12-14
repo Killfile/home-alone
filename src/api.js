@@ -50,6 +50,21 @@ export function createApiRouter() {
     return { from: fromBound, to: toBound };
   }
 
+  // Normalize a multi-valued query param to a string array (or undefined).
+  // Accepts repeated params (?state=NC&state=VA, delivered by Express as an
+  // array) or a single value. With `splitCommas`, a comma-separated string
+  // (?state=NC,VA) is also accepted — safe for state codes only: real store
+  // names contain commas ("Jewel, near Winnetka, IL"), so `store` is never
+  // comma-split (the UI sends repeated params for it).
+  function listParam(v, { splitCommas = false } = {}) {
+    if (v == null) return undefined;
+    const list = (Array.isArray(v) ? v : [v])
+      .flatMap((x) => (splitCommas ? String(x).split(",") : [String(x)]))
+      .map((x) => x.trim())
+      .filter(Boolean);
+    return list.length ? list : undefined;
+  }
+
   // Build a domain query object from request query params. The time axis is a
   // [from, to] span; both bounds default to a 30-day lookback from the
   // dataset's latest date when the caller omits them.
@@ -58,9 +73,9 @@ export function createApiRouter() {
     return {
       from,
       to,
-      state: q.state || undefined,
+      state: listParam(q.state, { splitCommas: true }),
       currency: q.currency || undefined,
-      store: q.store || undefined,
+      store: listParam(q.store),
     };
   }
 
