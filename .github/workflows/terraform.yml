@@ -1,0 +1,164 @@
+name: Terraform (Railway)
+
+# Infrastructure changes only. App code deploys through Railway's own GitHub
+# trigger (source.github + check_suites, gated on the CI workflow) whenever a
+# PR merges to main; this workflow manages the Railway project/service/volume
+# definition itself, so it runs only when terraform/** changes:
+#   pull request  -> terraform plan (posted as a PR comment)
+#   merge to main -> terraform apply
+#   manual        -> choose plan or apply
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - "terraform/**"
+      - ".github/workflows/terraform.yml"
+  push:
+    branches: [main]
+    paths:
+      - "terraform/**"
+      - ".github/workflows/terraform.yml"
+  workflow_dispatch:
+    inputs:
+      action:
+        description: "Plan or apply?"
+        type: choice
+        options: [plan, apply]
+        default: plan
+        required: true
+
+permissions:
+  contents: read
+  pull-requests: write
+
+jobs:
+  validate:
+    name: Format & validate
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: hashicorp/setup-terraform@v3
+        with:
+          terraform_version: "1.11.4"
+      - name: terraform fmt
+        working-directory: terraform
+        run: terraform fmt -check -diff -recursive
+      - name: terraform validate (no backend)
+        working-directory: terraform
+        run: |
+          terraform init -backend=false -input=false
+          terraform validate
+
+  plan:
+    name: Plan
+    needs: validate
+    if: github.event_name == 'pull_request' || (github.event_name == 'workflow_dispatch' && inputs.action == 'plan')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: hashicorp/setup-terraform@v3
+        with:
+          terraform_version: "1.11.4"
+          cli_config_credentials_token: ${{ secrets.TF_API_TOKEN }}
+      - name: Check pipeline wiring
+        id: wiring
+        env:
+          TF_CLOUD_ORGANIZATION: ${{ vars.TF_CLOUD_ORGANIZATION }}
+          TF_API_TOKEN: ${{ secrets.TF_API_TOKEN }}
+          RAILWAY_TOKEN: ${{ secrets.RAILWAY_TOKEN }}
+          ADMIN_USERS_JSON: ${{ secrets.ADMIN_USERS_JSON }}
+        run: |
+          if [ -n "$TF_CLOUD_ORGANIZATION" ] && [ -n "$TF_API_TOKEN" ] \
+             && [ -n "$RAILWAY_TOKEN" ] && [ -n "$ADMIN_USERS_JSON" ]; then
+            echo "wired=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "wired=false" >> "$GITHUB_OUTPUT"
+            echo "::warning::Railway pipeline secrets/vars are not all set yet (TF_CLOUD_ORGANIZATION var, TF_API_TOKEN, RAILWAY_TOKEN, ADMIN_USERS_JSON secrets). See DEPLOY.md — plan skipped."
+          fi
+      - name: terraform init
+        if: steps.wiring.outputs.wired == 'true'
+        working-directory: terraform
+        env:
+          TF_CLOUD_ORGANIZATION: ${{ vars.TF_CLOUD_ORGANIZATION }}
+        run: terraform init -input=false
+      - name: terraform plan
+        if: steps.wiring.outputs.wired == 'true'
+        id: plan
+        working-directory: terraform
+        env:
+          TF_CLOUD_ORGANIZATION: ${{ vars.TF_CLOUD_ORGANIZATION }}
+          RAILWAY_TOKEN: ${{ secrets.RAILWAY_TOKEN }}
+          TF_VAR_admin_users_json: ${{ secrets.ADMIN_USERS_JSON }}
+        run: |
+          terraform plan -no-color -input=false -out=tfplan
+          terraform show -no-color tfplan > plan.txt
+      - name: Comment plan on PR
+        if: steps.wiring.outputs.wired == 'true' && github.event_name == 'pull_request'
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const fs = require('fs');
+            const plan = fs.readFileSync('terraform/plan.txt', 'utf8');
+            const body = '#### Terraform plan\n\n<details><summary>Show plan</summary>\n\n```\n' +
+              plan.slice(-60000) + '\n```\n</details>';
+            const { data: comments } = await github.rest.issues.listComments({
+              owner: context.repo.owner, repo: context.repo.repo,
+              issue_number: context.issue.number,
+            });
+            const marker = '#### Terraform plan';
+            const existing = comments.find(c => c.body && c.body.includes(marker));
+            if (existing) {
+              await github.rest.issues.updateComment({
+                owner: context.repo.owner, repo: context.repo.repo,
+                comment_id: existing.id, body });
+            } else {
+              await github.rest.issues.createComment({
+                owner: context.repo.owner, repo: context.repo.repo,
+                issue_number: context.issue.number, body });
+            }
+
+  apply:
+    name: Apply (production)
+    needs: validate
+    # One apply per environment at a time: the provider warns that concurrent
+    # applies leave whichever ran last. Never cancel an in-flight apply.
+    concurrency:
+      group: terraform-production
+      cancel-in-progress: false
+    if: github.event_name == 'push' || (github.event_name == 'workflow_dispatch' && inputs.action == 'apply')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: hashicorp/setup-terraform@v3
+        with:
+          terraform_version: "1.11.4"
+          cli_config_credentials_token: ${{ secrets.TF_API_TOKEN }}
+      - name: Check pipeline wiring
+        id: wiring
+        env:
+          TF_CLOUD_ORGANIZATION: ${{ vars.TF_CLOUD_ORGANIZATION }}
+          TF_API_TOKEN: ${{ secrets.TF_API_TOKEN }}
+          RAILWAY_TOKEN: ${{ secrets.RAILWAY_TOKEN }}
+          ADMIN_USERS_JSON: ${{ secrets.ADMIN_USERS_JSON }}
+        run: |
+          if [ -n "$TF_CLOUD_ORGANIZATION" ] && [ -n "$TF_API_TOKEN" ] \
+             && [ -n "$RAILWAY_TOKEN" ] && [ -n "$ADMIN_USERS_JSON" ]; then
+            echo "wired=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "wired=false" >> "$GITHUB_OUTPUT"
+            echo "::warning::Railway pipeline secrets/vars are not all set yet (TF_CLOUD_ORGANIZATION var, TF_API_TOKEN, RAILWAY_TOKEN, ADMIN_USERS_JSON secrets). See DEPLOY.md — apply skipped."
+          fi
+      - name: terraform init
+        if: steps.wiring.outputs.wired == 'true'
+        working-directory: terraform
+        env:
+          TF_CLOUD_ORGANIZATION: ${{ vars.TF_CLOUD_ORGANIZATION }}
+        run: terraform init -input=false
+      - name: terraform apply
+        if: steps.wiring.outputs.wired == 'true'
+        working-directory: terraform
+        env:
+          TF_CLOUD_ORGANIZATION: ${{ vars.TF_CLOUD_ORGANIZATION }}
+          RAILWAY_TOKEN: ${{ secrets.RAILWAY_TOKEN }}
+          TF_VAR_admin_users_json: ${{ secrets.ADMIN_USERS_JSON }}
+        run: terraform apply -auto-approve -input=false
