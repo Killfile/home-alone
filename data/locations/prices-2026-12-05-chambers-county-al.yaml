@@ -1,4 +1,5 @@
 # Kevin's List - Home Alone grocery basket price check
+# Correction 2026-12-10: failure-retry recheck noted; still no nine-item total, circle back for another vendor.
 # Date: 2026-12-05 (Saturday)
 # Region: Chambers County, AL (first of the 100 median-population counties;
 #   Alabama median county population 34,253; county seat LaFayette, AL)
@@ -152,7 +153,7 @@ stores:
   source: Piggly Wiggly (pigglywiggly.com listing; JTM site) - not priced (no online prices; see note)
   source_url: https://www.pigglywiggly.com/
 totals:
-  cheapest_9_items: Walmart — $54.59 (Piggly Wiggly not priced)
-  cheapest_9_items_normalized: Walmart — $58.48 (Piggly Wiggly not priced)
+  cheapest_9_items: Walmart — $54.59 (Piggly Wiggly retry 2026-12-10 still no nine-item total - exact store could not be verified online; circle back for another vendor)
+  cheapest_9_items_normalized: Walmart — $58.48 (Piggly Wiggly retry 2026-12-10 still no nine-item total - exact store could not be verified online; circle back for another vendor)
   with_toy_substitute: Walmart — $55.87
   with_toy_substitute_normalized: Walmart — $59.76

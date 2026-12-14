@@ -125,29 +125,8 @@ stores:
   store_type: national_chain
   source: Walmart (connector, ZIP 84601)
   source_url: https://www.walmart.com
-- name: Smith's Food and Drug
-  address: 350 N Freedom Blvd, Provo, UT 84601
-  latitude: 40.23869
-  longitude: -111.66137
-  note: NOT PRICED — Smith's site returned no prices by text fetch — the
-    search page errored ("We're sorry, but there was a problem displaying
-    these items") on the first fetch and on a retry, the same failure as
-    Smith's in Las Vegas, Salt Lake City, and Albuquerque. No product
-    prices are reachable without a live browser selecting this store. Per
-    the project rules it was not worked around. A retry with a live browser
-    selecting this store may succeed. Harmons (470 W 100 N, Provo) was also
-    attempted as a substitute and could not be priced either — its shop is
-    a JS-only Instacart storefront and Instacart is not connected.
-  prices: {}
-  total_9_items: null
-  total_10_items: null
-  total_9_items_normalized: null
-  total_10_items_normalized: null
-  store_type: regional_chain
-  source: Smith's Food and Drug website - search failed, not priced
-  source_url: https://www.smithsfoodanddrug.com/
 totals:
-  cheapest_9_items: Walmart S University Ave — $52.64 (Smith's not priced)
-  cheapest_9_items_normalized: Walmart S University Ave — $53.15 (Smith's not priced)
-  with_toy_substitute: Walmart — $53.92 (Smith's not priced)
-  with_toy_substitute_normalized: Walmart — $54.43 (Smith's not priced)
+  cheapest_9_items: Walmart — $52.64
+  cheapest_9_items_normalized: Walmart — $53.15
+  with_toy_substitute: Walmart — $53.92
+  with_toy_substitute_normalized: Walmart — $54.43

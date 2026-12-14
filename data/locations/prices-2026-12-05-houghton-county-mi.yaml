@@ -123,30 +123,8 @@ stores:
   store_type: national_chain
   source: Walmart (connector, ZIP 49931)
   source_url: https://www.walmart.com
-- name: Tadych's Marketplace Foods (Econo Foods)
-  address: 1000 W Sharon Ave, Houghton, MI 49931
-  latitude: 47.11359
-  longitude: -88.59013
-  note: NOT PRICED — The store trades as Tadych's Marketplace Foods
-    (formerly Tadych's Econofoods) under Coborn's. Its shop at
-    shop.shopmarketplacefoods.com is a JavaScript app whose search page
-    returned 401 in a text fetch, and its other online routes are Instacart
-    (connector not connected) and DoorDash (bot check on the storefront
-    page). Pat's Foods IGA at 801 Market St in Hancock was checked as the
-    substitute second store, but its site carries no online shopping or
-    prices. Per the no-bot-defeat rule the store was left unpriced rather
-    than worked around. A retry with a live browser selecting the Houghton
-    store may succeed.
-  prices: {}
-  total_9_items: null
-  total_10_items: null
-  total_9_items_normalized: null
-  total_10_items_normalized: null
-  store_type: regional_chain
-  source: MarketPlace Foods website - search failed, not priced
-  source_url: https://shopmarketplacefoods.com/
 totals:
-  cheapest_9_items: Walmart — $53.75 (Tadych's Marketplace Foods not priced)
-  cheapest_9_items_normalized: Walmart — $54.26 (Tadych's Marketplace Foods not priced)
+  cheapest_9_items: Walmart — $53.75
+  cheapest_9_items_normalized: Walmart — $54.26
   with_toy_substitute: Walmart — $55.03
   with_toy_substitute_normalized: Walmart — $55.54

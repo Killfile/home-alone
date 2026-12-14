@@ -1,0 +1,101 @@
+# Kevin's List - Home Alone grocery basket price check
+# Date: 2026-12-11 (Friday)
+# Region: Fresno, CA
+# Source: each store's own website / official channel, with that store selected.
+#   Nothing bought.
+# Basket: the 10 items from Kevin McCallister's grocery run in Home Alone (1990).
+#   In-film total was $19.83 after a $1 coupon. Toy excluded from index.
+#
+date: 2026-12-11
+region: Fresno, CA
+currency: USD
+basket: home-alone-1990
+items:
+- milk-1gal-whole
+- tropicana-oj-52oz
+- wonder-bread-white-loaf
+- kraft-mac-cheese-7.25oz
+- stouffers-turkey-dinner
+- tide-liquid
+- quilted-northern-toilet-paper
+- snuggle-dryer-sheets
+- plastic-wrap-roll
+- toy-soldiers
+excluded_from_index:
+- id: toy-soldiers
+  reason: Substitute toy varies by store; not nationally comparable. Kept in the file
+    for authenticity.
+stores:
+- name: Vons
+  address: 8949 N Cedar Ave, Fresno, CA 93720
+  latitude: 36.86466
+  longitude: -119.75848
+  store_type: regional_chain
+  note: Vons (N Cedar Ave, Fresno). Re-pulled 2026-12-11 with the exact store verified as selected for pickup, replacing the identical-total flagged entry. 9-item total $58.22 (normalized $62.12). Toy unpriced.
+  source: Vons website (8949 N Cedar Ave store selected for pickup; rechecked 2026-12-11)
+  source_url: https://www.vons.com/
+  prices:
+    milk-1gal-whole:
+      product: Value Corner Whole Milk - 1 Gallon
+      price: 3.29
+      url: https://www.vons.com/shop/search-results.html?q=Value%20Corner%20whole%20milk%20gallon&tab=products
+    tropicana-oj-52oz:
+      product: Tropicana Pure Premium Orange Juice No Pulp - 46 fl oz
+      price: 4.99
+      normalized_price: 5.64
+      normalized_note: "46 fl oz at $4.99 \u2192 $0.1085/fl oz \xD7 52 fl oz = $5.64"
+      note: No 52 oz stocked for pickup
+      url: https://www.vons.com/shop/search-results.html?q=Tropicana%20orange%20juice%2046&tab=products
+    wonder-bread-white-loaf:
+      product: Wonder Classic White Bread - 20 oz
+      price: 4.99
+      url: https://www.vons.com/shop/search-results.html?q=Wonder%20Classic%20White%20Bread%2020%20oz&tab=products
+    kraft-mac-cheese-7.25oz:
+      product: Kraft Original Macaroni & Cheese Dinner - 7.25 oz
+      price: 1.5
+      was: 1.99
+      note: Listing title 7.25 oz; sub-label said 7 oz, flagged
+      url: https://www.vons.com/shop/search-results.html?q=Kraft%20Original%20Macaroni%20Cheese%207.25&tab=products
+    stouffers-turkey-dinner:
+      product: Stouffer's Roast Turkey Dinner - 9.625 oz
+      price: 3.99
+      was: 4.99
+      url: https://www.vons.com/shop/search-results.html?q=Stouffer%27s%20Roast%20Turkey%209.625&tab=products
+    tide-liquid:
+      product: Tide Original Liquid Detergent - 80 fl oz
+      price: 12.99
+      was: 15.99
+      normalized_price: 16.24
+      normalized_note: "80 fl oz at $12.99 \u2192 $0.1624/fl oz \xD7 100 fl oz = $16.24"
+      note: Closest Tide Original size to 100 fl oz; listing sub-label said 75.8 fl oz vs 80 in title, flagged
+      url: https://www.vons.com/shop/search-results.html?q=Tide%20Original%20liquid%2080&tab=products
+    quilted-northern-toilet-paper:
+      product: Quilted Northern Ultra Plush Toilet Paper Mega Rolls - 12 Count, 255 sheets per roll
+      price: 16.99
+      was: 19.99
+      note: 255 sheets per roll, 3060 total, reference size; not normalized
+      url: https://www.vons.com/shop/search-results.html?q=Quilted%20Northern%20Mega%20Rolls%2012&tab=products
+    snuggle-dryer-sheets:
+      product: Snuggle Blue Sparkle Dryer Sheets - 120 Count
+      price: 4.99
+      url: https://www.vons.com/shop/search-results.html?q=Snuggle%20dryer%20sheets%20120&tab=products
+    plastic-wrap-roll:
+      product: Glad Cling'N Seal Plastic Wrap - 200 sq ft
+      price: 4.49
+      was: 4.99
+      note: Saran not stocked; Glad national-brand fallback
+      url: https://www.vons.com/shop/search-results.html?q=Glad%20Cling%20Seal%20200&tab=products
+    toy-soldiers:
+      product: null
+      price: null
+      include_in_index: false
+      note: No Green Army Men or equivalently low-cost substitute toy found available
+  total_9_items: 58.22
+  total_9_items_normalized: 62.12
+  total_10_items: null
+  total_10_items_normalized: null
+totals:
+  cheapest_9_items: Vons — $58.22
+  cheapest_9_items_normalized: Vons — $62.12
+  with_toy_substitute: null
+  with_toy_substitute_normalized: null

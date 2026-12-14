@@ -1,0 +1,104 @@
+# Kevin's List - Home Alone grocery basket price check
+# Date: 2026-12-10 (Thursday)
+# Region: Houghton County, MI
+# Source: each store's own website / official channel, with that store selected.
+#   Nothing bought. Split from the 2026-12-05 locality file on 2026-12-10
+#   so this file is dated the day these prices were pulled.
+# Basket: the 10 items from Kevin McCallister's grocery run in Home Alone (1990).
+#   In-film total was $19.83 after a $1 coupon. Toy excluded from index.
+#
+date: 2026-12-10
+region: Houghton County, MI
+currency: USD
+basket: home-alone-1990
+items:
+- milk-1gal-whole
+- tropicana-oj-52oz
+- wonder-bread-white-loaf
+- kraft-mac-cheese-7.25oz
+- stouffers-turkey-dinner
+- tide-liquid
+- quilted-northern-toilet-paper
+- snuggle-dryer-sheets
+- plastic-wrap-roll
+- toy-soldiers
+excluded_from_index:
+- id: toy-soldiers
+  reason: Substitute toy varies by store; not nationally comparable. Kept in the file
+    for authenticity.
+stores:
+- name: Tadych's Marketplace Foods (Econo Foods)
+  address: 1000 W Sharon Ave, Houghton, MI 49931
+  latitude: 47.11359
+  longitude: -88.59013
+  note: Tadych's Marketplace Foods (W Sharon Ave, Houghton). Priced 2026-12-10 on failure retry with the exact store verified as selected for pickup. 9-item total $56.21 (normalized $60.33).
+  prices:
+    milk-1gal-whole:
+      product: DairyPure Vitamin D Whole Milk - 1 Gallon
+      price: 4.29
+      url: https://shop.shopmarketplacefoods.com/store/marketplace-foods/products/2575747-dairypure-vitamin-d-whole-milk-1-gal
+    tropicana-oj-52oz:
+      product: Tropicana No Pulp Orange Juice - 52 fl oz
+      price: 4.79
+      was: 5.49
+      url: https://shop.shopmarketplacefoods.com/store/marketplace-foods/products/18685380-tropicana-no-pulp-100-orange-juice-52-0-fl-oz
+    wonder-bread-white-loaf:
+      product: Sara Lee Classic White Bread - 20 oz
+      price: 3.59
+      was: 3.79
+      note: National-brand fallback - Wonder not stocked, so Sara Lee Classic White was used
+      url: https://shop.shopmarketplacefoods.com/store/marketplace-foods/products/17313568-sara-lee-classic-white-bread-20-oz
+    kraft-mac-cheese-7.25oz:
+      product: Kraft Original Mac & Cheese Dinner - 7.25 oz
+      price: 1.29
+      was: 1.69
+      url: https://shop.shopmarketplacefoods.com/store/marketplace-foods/products/16850770-kraft-original-macaroni-cheese-dinner-7-25-oz
+    stouffers-turkey-dinner:
+      product: Stouffer's Roast Turkey - 9.625 oz
+      price: 3.99
+      url: https://shop.shopmarketplacefoods.com/store/marketplace-foods/products/93288-stouffer-s-roast-turkey-9-625-oz
+    tide-liquid:
+      product: Tide Liquid Laundry Detergent Original - 92 fl oz
+      price: 12.99
+      was: 14.99
+      normalized_price: 14.12
+      normalized_note: 92 fl oz at $12.99 → $0.1412/fl oz × 100 fl oz = $14.12
+      note: Closest Tide Original liquid size to 100 fl oz found
+      url: https://shop.shopmarketplacefoods.com/store/marketplace-foods/products/21009222-tide-liquid-laundry-detergent-original-2-72-l
+    quilted-northern-toilet-paper:
+      product: Quilted Northern Ultra Soft & Strong Toilet Paper, 12 Mega Rolls, 255 sheets per roll
+      price: 14.99
+      was: 15.99
+      note: 255 sheets per roll × 12 rolls = 3,060 sheets, the reference size, so no normalization is needed
+      url: https://shop.shopmarketplacefoods.com/store/marketplace-foods/products/96596837-quilted-northern-ultra-soft-strong-unscented-255-2ply-sheets-per-roll-bathroom-tissue-12-each
+    snuggle-dryer-sheets:
+      product: Snuggle Fabric Softener Dryer Sheets Blue Sparkle - 80 Count
+      price: 5.99
+      normalized_price: 8.98
+      normalized_note: 80 sheets at $5.99 → $0.0749/sheets × 120 sheets = $8.98
+      note: Closest Snuggle count to 120 Count shown
+      url: https://shop.shopmarketplacefoods.com/store/marketplace-foods/products/70673-snuggle-dryer-sheets-blue-sparkle-80-ct
+    plastic-wrap-roll:
+      product: Glad Cling 'N Seal Plastic Food Wrap - 200 sq ft
+      price: 4.29
+      note: National-brand fallback - Saran Wrap 200 sq ft not stocked, so Glad fallback was used
+      url: https://shop.shopmarketplacefoods.com/store/marketplace-foods/products/41884-glad-clingwrap-plastic-wrap-200-sq-ft
+    toy-soldiers:
+      product: Hot Wheels Toy Car - 1 Count
+      price: 1.79
+      was: 1.99
+      include_in_index: false
+      note: Substitute toy - no Green Army Men/toy soldiers found; excluded from the index
+      url: https://shop.shopmarketplacefoods.com/store/marketplace-foods/products/219981-hot-wheels-toy-surf-n-turf-1-ea
+  total_9_items: 56.21
+  total_10_items: 58.00
+  total_9_items_normalized: 60.33
+  total_10_items_normalized: 62.12
+  store_type: regional_chain
+  source: Marketplace Foods website (1000 W Sharon Ave store selected for pickup; rechecked 2026-12-10)
+  source_url: https://shop.shopmarketplacefoods.com/
+totals:
+  cheapest_9_items: Tadych's Marketplace Foods (Econo Foods) — $56.21
+  cheapest_9_items_normalized: Tadych's Marketplace Foods (Econo Foods) — $60.33
+  with_toy_substitute: Tadych's Marketplace Foods (Econo Foods) — $58.00
+  with_toy_substitute_normalized: Tadych's Marketplace Foods (Econo Foods) — $62.12

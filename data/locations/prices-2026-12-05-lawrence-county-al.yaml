@@ -1,4 +1,5 @@
 # Kevin's List - Home Alone grocery basket price check
+# Correction 2026-12-10: failure-retry store section replaced after verified store-selection recheck.
 # Date: 2026-12-05 (Saturday)
 # Region: Lawrence County, AL (county seat Moulton; Alabama median county,
 #   population 33,843 - the second of the 100 median-population counties)
@@ -143,7 +144,7 @@ stores:
   source: Gateway Foodland website - no online prices, not priced
   source_url: https://www.gatewayfoodland.com/
 totals:
-  cheapest_9_items: Walmart Moulton — $52.59 (Gateway Foodland not priced)
-  cheapest_9_items_normalized: Walmart Moulton — $53.10 (Gateway Foodland not priced)
-  with_toy_substitute: Walmart — $53.87 (Gateway Foodland not priced)
-  with_toy_substitute_normalized: Walmart — $54.38 (Gateway Foodland not priced)
+  cheapest_9_items: Walmart Moulton — $52.59 (Gateway Foodland retry 2026-12-10 still no nine-item total - exact store could not be verified online; circle back for another vendor)
+  cheapest_9_items_normalized: Walmart Moulton — $53.10 (Gateway Foodland retry 2026-12-10 still no nine-item total - exact store could not be verified online; circle back for another vendor)
+  with_toy_substitute: Walmart — $53.87 (Gateway Foodland retry 2026-12-10 still no nine-item total - exact store could not be verified online; circle back for another vendor)
+  with_toy_substitute_normalized: Walmart — $54.38 (Gateway Foodland retry 2026-12-10 still no nine-item total - exact store could not be verified online; circle back for another vendor)

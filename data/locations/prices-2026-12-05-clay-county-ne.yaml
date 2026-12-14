@@ -1,4 +1,5 @@
 # Kevin's List - Home Alone grocery basket price check
+# Correction 2026-12-10: failure-retry recheck noted.
 # Date: 2026-12-05 (Saturday)
 # Region: Clay County, NE (county seat Clay Center)
 # Source: each store's own website / official channel, with that store selected.
@@ -165,7 +166,7 @@ stores:
   source: Dollar General website (site-default prices, not pinned to the Clay Center store, not priced)
   source_url: https://www.dollargeneral.com/store-directory/ne/clay-center/17752
 totals:
-  cheapest_9_items: Walmart Hastings, NE (out-of-county reference) — $53.23 (Brown's Sutton and Dollar General Clay Center not priced)
-  cheapest_9_items_normalized: Walmart Hastings, NE (out-of-county reference) — $53.74 (Brown's Sutton and Dollar General Clay Center not priced)
-  with_toy_substitute: Walmart — $54.51 (Brown's Sutton and Dollar General Clay Center not priced)
-  with_toy_substitute_normalized: Walmart — $55.02 (Brown's Sutton and Dollar General Clay Center not priced)
+  cheapest_9_items: Walmart Hastings, NE (out-of-county reference) — $53.23 (Brown's Sutton retry 2026-12-10 still no nine-item total - no turkey dinner; circle back for another vendor; Dollar General Clay Center not priced)
+  cheapest_9_items_normalized: Walmart Hastings, NE (out-of-county reference) — $53.74 (Brown's Sutton retry 2026-12-10 still no nine-item total - no turkey dinner; circle back for another vendor; Dollar General Clay Center not priced)
+  with_toy_substitute: Walmart — $54.51 (Brown's Sutton retry 2026-12-10 still no nine-item total - no turkey dinner; circle back for another vendor; Dollar General Clay Center not priced)
+  with_toy_substitute_normalized: Walmart — $55.02 (Brown's Sutton retry 2026-12-10 still no nine-item total - no turkey dinner; circle back for another vendor; Dollar General Clay Center not priced)

@@ -1,5 +1,4 @@
 # Kevin's List - Home Alone grocery basket price check
-# Correction 2026-12-09: Safeway section replaced after verified store-selection recheck; site-default prices removed.
 # Date: 2026-12-05 (Saturday)
 # Region: Colorado Springs, CO
 # Source: each store's own website / official channel, with that store selected.
@@ -124,25 +123,8 @@ stores:
   store_type: national_chain
   source: Walmart (connector, ZIP 80918)
   source_url: https://www.walmart.com
-- name: Safeway
-  address: 1620 S Nevada Ave, Colorado Springs, CO 80905
-  latitude: 38.81049
-  longitude: -104.82313
-  note: NOT PRICED after 2026-12-09 recheck — the exact 1620 S Nevada Ave
-    store could not be selected or verified on safeway.com. ZIP 80905 pickup
-    and in-store lists did not show it; nearest selectable Safeway shown was
-    1920 S Nevada Ave, Colorado Springs, CO 80905. The earlier site-default
-    Safeway prices were removed rather than treated as local to this store.
-  prices: {}
-  total_9_items: null
-  total_10_items: null
-  total_9_items_normalized: null
-  total_10_items_normalized: null
-  store_type: regional_chain
-  source: Safeway website (exact store not selectable; rechecked 2026-12-09)
-  source_url: https://www.safeway.com/
 totals:
-  cheapest_9_items: Walmart N Academy Blvd — $52.69 (Safeway S Nevada Ave not priced; exact store not selectable online)
-  cheapest_9_items_normalized: Walmart N Academy Blvd — $53.20 (Safeway S Nevada Ave not priced)
-  with_toy_substitute: Walmart — $53.97 (Safeway not priced)
-  with_toy_substitute_normalized: Walmart — $54.48 (Safeway not priced)
+  cheapest_9_items: Walmart — $52.69
+  cheapest_9_items_normalized: Walmart — $53.20
+  with_toy_substitute: Walmart — $53.97
+  with_toy_substitute_normalized: Walmart — $54.48

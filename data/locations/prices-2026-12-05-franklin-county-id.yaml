@@ -121,29 +121,8 @@ stores:
   store_type: national_chain
   source: Walmart (connector, ZIP 83263, fulfilled from North Logan, UT)
   source_url: https://www.walmart.com
-- name: Stokes Market
-  address: 217 S State St, Preston, ID 83263
-  latitude: 42.091084
-  longitude: -111.875447
-  note: NOT PRICED — Stokes Market is the hometown grocery store in Preston
-    (Franklin County seat) and the only full grocery store in the county.
-    Its online storefront is Instacart-powered and returned access denied
-    on text fetch, and the Instacart connector is not connected. Ridley's
-    Family Markets has no Preston location (nearest Ridley's stores are in
-    Hyrum and Tremonton, UT), and no Smith's Food and Drug product pages
-    for the Logan, UT stores were reachable by text fetch. Per the project
-    rules the store was not worked around. A retry with a live browser or
-    a connected Instacart account selecting this store may succeed.
-  prices: {}
-  total_9_items: null
-  total_10_items: null
-  total_9_items_normalized: null
-  total_10_items_normalized: null
-  store_type: local
-  source: Stokes Market website (Instacart-powered storefront, not readable in text fetch, not priced)
-  source_url: http://stokespreston.com/
 totals:
-  cheapest_9_items: Walmart North Logan, UT (out-of-county reference) — $52.64 (Stokes Market Preston not priced)
-  cheapest_9_items_normalized: Walmart North Logan, UT (out-of-county reference) — $53.15 (Stokes Market Preston not priced)
-  with_toy_substitute: Walmart — $53.92 (Stokes Market Preston not priced)
-  with_toy_substitute_normalized: Walmart — $54.43 (Stokes Market Preston not priced)
+  cheapest_9_items: Walmart — $52.64
+  cheapest_9_items_normalized: Walmart — $53.15
+  with_toy_substitute: Walmart — $53.92
+  with_toy_substitute_normalized: Walmart — $54.43

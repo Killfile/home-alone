@@ -1,4 +1,5 @@
 # Kevin's List - Home Alone grocery basket price check
+# Correction 2026-12-10: failure-retry recheck noted.
 # Date: 2026-12-05 (Saturday)
 # Region: Delta County, MI (county seat Escanaba)
 # Source: each store's own website / official channel, with that store selected.
@@ -158,7 +159,7 @@ stores:
   source: Meijer website - not priced (Escanaba store could not be selected; see note)
   source_url: https://www.meijer.com/shopping/store-locator/294.html
 totals:
-  cheapest_9_items: Walmart Escanaba — $52.94 (Meijer not priced)
-  cheapest_9_items_normalized: Walmart Escanaba — $53.45 (Meijer not priced)
+  cheapest_9_items: Walmart Escanaba — $52.94 (Meijer Escanaba retry 2026-12-10 still no nine-item total - no listed name-brand white loaf stocked; circle back for another vendor)
+  cheapest_9_items_normalized: Walmart Escanaba — $53.45 (Meijer Escanaba retry 2026-12-10 still no nine-item total - no listed name-brand white loaf stocked; circle back for another vendor)
   with_toy_substitute: Walmart — $54.22
   with_toy_substitute_normalized: Walmart — $54.73

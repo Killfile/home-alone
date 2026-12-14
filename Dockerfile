@@ -35,6 +35,7 @@ COPY --from=deps /app/node_modules ./node_modules
 COPY src ./src
 COPY public ./public
 COPY package.json ./
+COPY users.json ./users.json
 
 # One-time SEED of the dataset, kept at a path a volume/mount does NOT shadow.
 # Only the runtime's needs are baked: the locations/ dataset and the schema. The

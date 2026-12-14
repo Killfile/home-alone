@@ -1,0 +1,97 @@
+# Kevin's List - Home Alone grocery basket price check
+# Date: 2026-12-09 (Wednesday)
+# Region: Grand Rapids-Wyoming-Kentwood, MI
+# Source: each store's own website / official channel, with that store selected.
+#   Nothing bought. Split from the 2026-12-05 locality file on 2026-12-10
+#   so this file is dated the day these prices were pulled.
+# Basket: the 10 items from Kevin McCallister's grocery run in Home Alone (1990).
+#   In-film total was $19.83 after a $1 coupon. Toy excluded from index.
+#
+date: 2026-12-09
+region: Grand Rapids-Wyoming-Kentwood, MI
+currency: USD
+basket: home-alone-1990
+items:
+- milk-1gal-whole
+- tropicana-oj-52oz
+- wonder-bread-white-loaf
+- kraft-mac-cheese-7.25oz
+- stouffers-turkey-dinner
+- tide-liquid
+- quilted-northern-toilet-paper
+- snuggle-dryer-sheets
+- plastic-wrap-roll
+- toy-soldiers
+excluded_from_index:
+- id: toy-soldiers
+  reason: Substitute toy varies by store; not nationally comparable. Kept in the file
+    for authenticity.
+stores:
+- name: Meijer
+  address: 1540 28th St SE, Grand Rapids, MI 49508
+  latitude: 42.911043
+  longitude: -85.629344
+  note: Meijer (28th and Kalamazoo, 28th St SE, store 311). Priced 2026-12-09 on failure retry with the exact store verified as selected for pickup. 9-item total $56.11 (normalized $56.73).
+  prices:
+    milk-1gal-whole:
+      product: Meijer Whole Milk - 1 Gallon
+      price: 3.58
+      url: https://www.meijer.com/shopping/product/meijer-whole-milk-gallon/7405000018.html
+    tropicana-oj-52oz:
+      product: Tropicana No Pulp Pure Premium Orange Juice - 46 fl oz
+      price: 4.79
+      normalized_price: 5.41
+      normalized_note: 46 fl oz at $4.79 → $0.1041/fl oz × 52 fl oz = $5.41
+      note: No 52 fl oz shown; 46 fl oz closest stocked
+      url: https://www.meijer.com/shopping/product/tropicana-no-pulp-pure-premium-orange-100-juice/4850020571
+    wonder-bread-white-loaf:
+      product: Wonder Bread Round Top Classic White Bread - 20 oz
+      price: 2.49
+      was: 2.99
+      url: https://www.meijer.com/shopping/product/wonder-bread-round-top-classic-white-bread/7225001137
+    kraft-mac-cheese-7.25oz:
+      product: Kraft Original Macaroni and Cheese Dinner - 7.25 oz
+      price: 1.29
+      url: https://www.meijer.com/shopping/product/kraft-original-macaroni-and-cheese-dinner-7-25-oz-box/2100065883
+    stouffers-turkey-dinner:
+      product: Stouffer's Roast Turkey Frozen Dinner - 9.625 oz
+      price: 3.00
+      was: 3.49
+      url: https://www.meijer.com/shopping/product/stouffers-roast-turkey-single-serve-frozen-turkey-dinner-single-frozen-meals/1380010172
+    tide-liquid:
+      product: Tide Liquid Laundry Detergent Original Scent - 100 fl oz
+      price: 16.49
+      url: https://www.meijer.com/shopping/product/tide-liquid-laundry-detergent-original-scent-80-loads-100-fl-oz-boosted-clean-great-for-cold-wash/3077212104
+    quilted-northern-toilet-paper:
+      product: Quilted Northern Soft & Strong Toilet Paper, 12 Mega Rolls, 255 sheets per roll
+      price: 12.99
+      was: 14.69
+      note: 255 sheets per roll × 12 rolls = 3,060 sheets, the reference size, so no normalization is needed
+      url: https://www.meijer.com/shopping/product/quilted-northern-soft-strong-12-mega-roll/4200094676
+    snuggle-dryer-sheets:
+      product: Snuggle Blue Sparkle Dryer Sheets - 120 Count
+      price: 7.99
+      url: https://www.meijer.com/shopping/product/snuggle-blue-sparkle-dryer-sheets/7261324510
+    plastic-wrap-roll:
+      product: Glad Cling N Seal Plastic Food Wrap - 200 sq ft
+      price: 3.49
+      note: National-brand fallback - Saran Wrap 200 sq ft not found, so Glad fallback was used
+      url: https://www.meijer.com/shopping/product/glad-cling-n-seal-plastic-food-wrap/1258770446
+    toy-soldiers:
+      product: Marvel Iron Man Action Figures & Vehicles Toy - 1 Count
+      price: 9.99
+      include_in_index: false
+      note: Substitute toy - Green Army Men shipping-only; excluded from the index
+      url: https://www.meijer.com/shopping/product/marvel-iron-man-and-his-awesome-friends-action-figures-vehicles/501099628873
+  total_9_items: 56.11
+  total_10_items: 66.10
+  total_9_items_normalized: 56.73
+  total_10_items_normalized: 66.72
+  store_type: regional_chain
+  source: Meijer website (1540 28th St SE store selected for pickup; rechecked 2026-12-09)
+  source_url: https://www.meijer.com/
+totals:
+  cheapest_9_items: Meijer — $56.11
+  cheapest_9_items_normalized: Meijer — $56.73
+  with_toy_substitute: Meijer — $66.10
+  with_toy_substitute_normalized: Meijer — $66.72

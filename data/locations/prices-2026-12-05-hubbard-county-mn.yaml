@@ -1,4 +1,5 @@
 # Kevin's List - Home Alone grocery basket price check
+# Correction 2026-12-10: failure-retry recheck noted.
 # Date: 2026-12-05 (Saturday)
 # Region: Hubbard County, MN (county seat Park Rapids)
 # Source: each store's own website / official channel, with that store selected.
@@ -148,7 +149,7 @@ stores:
   source: Coborn's website - prices not reachable by text fetch, not priced
   source_url: https://shop.coborns.com/
 totals:
-  cheapest_9_items: Walmart — $52.94 (Coborn's not priced)
-  cheapest_9_items_normalized: Walmart — $53.45 (Coborn's not priced)
+  cheapest_9_items: Walmart — $52.94 (Coborn's Park Rapids retry 2026-12-10 still no nine-item total - exact store not selectable for pickup; circle back for another vendor)
+  cheapest_9_items_normalized: Walmart — $53.45 (Coborn's Park Rapids retry 2026-12-10 still no nine-item total - exact store not selectable for pickup; circle back for another vendor)
   with_toy_substitute: Walmart — $54.22
   with_toy_substitute_normalized: Walmart — $54.73

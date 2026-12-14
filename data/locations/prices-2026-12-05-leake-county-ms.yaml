@@ -1,4 +1,5 @@
 # Kevin's List - Home Alone grocery basket price check
+# Correction 2026-12-10: failure-retry recheck noted.
 # Date: 2026-12-05 (Saturday)
 # Region: Leake County, MS (county seat Carthage)
 # Source: each store's own website / official channel, with that store selected.
@@ -139,7 +140,7 @@ stores:
   source: Piggly Wiggly website - online shopping routes through Instacart, not priced
   source_url: https://www.thepig.net/click-n-shop/
 totals:
-  cheapest_9_items: Walmart — $53.86 (Piggly Wiggly not priced)
-  cheapest_9_items_normalized: Walmart — $54.37 (Piggly Wiggly not priced)
+  cheapest_9_items: Walmart — $53.86 (Piggly Wiggly Carthage retry 2026-12-10 still no nine-item total - exact store could not be verified online; circle back for another vendor)
+  cheapest_9_items_normalized: Walmart — $54.37 (Piggly Wiggly Carthage retry 2026-12-10 still no nine-item total - exact store could not be verified online; circle back for another vendor)
   with_toy_substitute: Walmart — $55.14
   with_toy_substitute_normalized: Walmart — $55.65

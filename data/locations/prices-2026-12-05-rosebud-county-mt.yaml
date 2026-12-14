@@ -1,4 +1,5 @@
 # Rosebud County, MT — Home Alone basket, priced 2026-12-05
+# Correction 2026-12-10: failure-retry recheck noted.
 # No Walmart in Rosebud County. The nearest Walmart is the Supercenter in
 # Miles City, Custer County, about 42 miles straight-line (roughly 45 miles by
 # road on I-94) east of the county seat, Forsyth. It is priced here as a clearly
@@ -169,7 +170,7 @@ stores:
     total_10_items: null
     total_10_items_normalized: null
 totals:
-  cheapest_9_items: Walmart Miles City — $52.99 (vs Albertsons Miles City — $54.71; both are out-of-county references, not Rosebud County stores)
-  cheapest_9_items_normalized: Walmart Miles City — $53.50 (vs Albertsons Miles City — $59.32; both are out-of-county references, not Rosebud County stores)
+  cheapest_9_items: Walmart Miles City — $52.99 (vs Albertsons Miles City — $54.71; both are out-of-county references, not Rosebud County stores; Picchioni's IGA retry 2026-12-10 still no nine-item total - no online product catalog; circle back for another vendor)
+  cheapest_9_items_normalized: Walmart Miles City — $53.50 (vs Albertsons Miles City — $59.32; both are out-of-county references, not Rosebud County stores; Picchioni's IGA retry 2026-12-10 still no nine-item total - no online product catalog; circle back for another vendor)
   with_toy_substitute: Walmart Miles City — $54.27 (vs Albertsons Miles City — unpriced toy, no 10-item total)
   with_toy_substitute_normalized: Walmart Miles City — $54.78 (vs Albertsons Miles City — unpriced toy, no 10-item total)

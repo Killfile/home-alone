@@ -1,5 +1,4 @@
 # Kevin's List - Home Alone grocery basket price check
-# Correction 2026-12-09: Safeway section replaced after verified store-selection recheck; site-default prices removed.
 # Date: 2026-12-05 (Saturday)
 # Region: Seattle-Tacoma-Bellevue, WA
 # Source: each store's own website / official channel, with that store selected.
@@ -117,25 +116,8 @@ stores:
   store_type: national_chain
   source: Walmart (connector, ZIP 98101)
   source_url: https://www.walmart.com
-- name: Safeway
-  address: 1420 10th Ave, Seattle, WA 98122
-  latitude: 47.61358
-  longitude: -122.31921
-  note: NOT PRICED after 2026-12-09 recheck — the exact 1420 10th Ave store
-    could not be selected or verified on safeway.com. ZIP 98122 pickup and
-    in-store lists began with 1410 E John St, Seattle, WA 98112 and did not
-    show 1420 10th Ave. The earlier site-default Safeway prices were removed
-    rather than treated as local to this store.
-  prices: {}
-  total_9_items: null
-  total_10_items: null
-  total_9_items_normalized: null
-  total_10_items_normalized: null
-  store_type: regional_chain
-  source: Safeway website (exact store not selectable; rechecked 2026-12-09)
-  source_url: https://www.safeway.com/
 totals:
-  cheapest_9_items: Walmart Renton — $53.08 (Safeway 10th Ave not priced; exact store not selectable online)
-  cheapest_9_items_normalized: Walmart Renton — $53.59 (Safeway 10th Ave not priced)
-  with_toy_substitute: Walmart — $54.36 (Safeway not priced)
-  with_toy_substitute_normalized: Walmart — $54.87 (Safeway not priced)
+  cheapest_9_items: Walmart — $53.08
+  cheapest_9_items_normalized: Walmart — $53.59
+  with_toy_substitute: Walmart — $54.36
+  with_toy_substitute_normalized: Walmart — $54.87

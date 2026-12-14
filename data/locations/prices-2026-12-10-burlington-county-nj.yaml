@@ -1,0 +1,100 @@
+# Kevin's List - Home Alone grocery basket price check
+# Date: 2026-12-10 (Thursday)
+# Region: Burlington County, NJ
+# Source: each store's own website / official channel, with that store selected.
+#   Nothing bought. Split from the 2026-12-05 locality file on 2026-12-10
+#   so this file is dated the day these prices were pulled.
+# Basket: the 10 items from Kevin McCallister's grocery run in Home Alone (1990).
+#   In-film total was $19.83 after a $1 coupon. Toy excluded from index.
+#
+date: 2026-12-10
+region: Burlington County, NJ
+currency: USD
+basket: home-alone-1990
+items:
+- milk-1gal-whole
+- tropicana-oj-52oz
+- wonder-bread-white-loaf
+- kraft-mac-cheese-7.25oz
+- stouffers-turkey-dinner
+- tide-liquid
+- quilted-northern-toilet-paper
+- snuggle-dryer-sheets
+- plastic-wrap-roll
+- toy-soldiers
+excluded_from_index:
+- id: toy-soldiers
+  reason: Substitute toy varies by store; not nationally comparable. Kept in the file
+    for authenticity.
+stores:
+- name: ShopRite
+  address: 1817 Mount Holly Rd, Burlington, NJ 08016
+  latitude: 40.053542
+  longitude: -74.84026
+  note: ShopRite of Burlington (Mount Holly Rd). Priced 2026-12-10 on failure retry with the exact store verified as selected for pickup. 9-item total $60.91 (normalized $61.49).
+  prices:
+    milk-1gal-whole:
+      product: Bowl & Basket Whole Milk - 1 Gallon
+      price: 4.29
+      url: https://www.shoprite.com/sm/pickup/rsid/579/product/bowl-&-basket-whole-milk-one-gallon-id-00041190467150
+    tropicana-oj-52oz:
+      product: Tropicana Pure Premium No Pulp Orange Juice - 46 fl oz
+      price: 3.79
+      was: 4.99
+      normalized_price: 4.28
+      normalized_note: 46 fl oz at $3.79 → $0.0824/fl oz × 52 fl oz = $4.28
+      note: No 52 fl oz shown; 46 fl oz closest stocked
+      url: https://www.shoprite.com/sm/pickup/rsid/579/product/tropicana-pure-premium-no-pulp-100-orange-juice-46-fl-oz-id-00048500205716
+    wonder-bread-white-loaf:
+      product: Wonder Classic White Bread - 20 oz
+      price: 3.79
+      url: https://www.shoprite.com/sm/pickup/rsid/579/product/wonder-classic-white-calcium-fortified-enriched-bread-20-oz-id-00072250011372
+    kraft-mac-cheese-7.25oz:
+      product: Kraft Original Mac & Cheese Dinner - 7.25 oz
+      price: 1.29
+      was: 1.49
+      url: https://www.shoprite.com/sm/pickup/rsid/579/product/kraft-original-mac-&-cheese-macaroni-and-cheese-dinner-725-oz-box-id-00021000658831
+    stouffers-turkey-dinner:
+      product: Stouffer's Roast Turkey - 9.625 oz
+      price: 4.19
+      url: https://www.shoprite.com/sm/pickup/rsid/579/product/stouffers-roast-turkey-9-oz-id-00013800101723
+    tide-liquid:
+      product: Tide Liquid Laundry Detergent Original Scent - 100 fl oz
+      price: 17.99
+      url: https://www.shoprite.com/sm/pickup/rsid/579/product/tide-liquid-laundry-detergent-original-scent-80-lds-100-fl-oz-id-00030772121047
+    quilted-northern-toilet-paper:
+      product: Quilted Northern Ultra Soft & Strong Toilet Paper, 12 Mega Rolls, 295 sheets per roll
+      price: 16.99
+      normalized_price: 14.69
+      normalized_note: 3540 sheets at $16.99 → $0.0048/sheets × 3060 sheets = $14.69
+      note: 295 sheets per roll × 12 rolls = 3,540 sheets
+      url: https://www.shoprite.com/sm/pickup/rsid/579/product/quilted-northern-ultra-soft-&-strong-2ply-toilet-paper-12-mega-rolls-295-sheets-per-roll-id-00042000946766
+    snuggle-dryer-sheets:
+      product: Snuggle Blue Sparkle Dryer Sheets - 80 Count
+      price: 4.79
+      normalized_price: 7.18
+      normalized_note: 80 sheets at $4.79 → $0.0599/sheets × 120 sheets = $7.18
+      note: Closest Snuggle count to 120 Count shown
+      url: https://www.shoprite.com/sm/pickup/rsid/579/product/snuggle-blue-sparkle-cuddleup-fresh-dryer-sheets-80-count-id-00072613451111
+    plastic-wrap-roll:
+      product: Saran Cling Plus Clear Plastic Wrap - 200 sq ft
+      price: 3.79
+      url: https://www.shoprite.com/sm/pickup/rsid/579/product/saran-cling-plus-clear-200-sq-ft-plastic-wrap-id-00025700002406
+    toy-soldiers:
+      product: Ja-Ru Plastic Balloons Toy - 2 Count
+      price: 4.99
+      include_in_index: false
+      note: Substitute toy - no Green Army Men/toy soldiers found; excluded from the index
+      url: https://www.shoprite.com/sm/pickup/rsid/579/product/jaru-bloonies-assorted-colors-plastic-balloons-age-6-id-00733046610079
+  total_9_items: 60.91
+  total_10_items: 65.90
+  total_9_items_normalized: 61.49
+  total_10_items_normalized: 66.48
+  store_type: regional_chain
+  source: ShopRite website (1817 Mount Holly Rd store selected for pickup; rechecked 2026-12-10)
+  source_url: https://www.shoprite.com/
+totals:
+  cheapest_9_items: ShopRite — $60.91
+  cheapest_9_items_normalized: ShopRite — $61.49
+  with_toy_substitute: ShopRite — $65.90
+  with_toy_substitute_normalized: ShopRite — $66.48

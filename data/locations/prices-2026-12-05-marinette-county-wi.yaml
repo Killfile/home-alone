@@ -1,4 +1,5 @@
 # Kevin's List - Home Alone grocery basket price check
+# Correction 2026-12-10: failure-retry recheck noted.
 # Date: 2026-12-05 (Saturday)
 # Region: Marinette County, WI (one of the 100 median-population counties;
 #   Wisconsin median county population 42,067; Marinette County 42,574;
@@ -147,7 +148,7 @@ stores:
   source: Jack's Fresh Market (jacksfreshmarket.com shop) - not priced (no online prices; see note)
   source_url: https://www.jacksfreshmarket.com/
 totals:
-  cheapest_9_items: Walmart — $52.25 (Jack's Fresh Market not priced)
-  cheapest_9_items_normalized: Walmart — $52.76 (Jack's Fresh Market not priced)
+  cheapest_9_items: Walmart — $52.25 (Jack's Fresh Market retry 2026-12-10 still no nine-item total - Marinette store not selectable for pickup; circle back for another vendor)
+  cheapest_9_items_normalized: Walmart — $52.76 (Jack's Fresh Market retry 2026-12-10 still no nine-item total - Marinette store not selectable for pickup; circle back for another vendor)
   with_toy_substitute: Walmart — $53.53
   with_toy_substitute_normalized: Walmart — $54.04

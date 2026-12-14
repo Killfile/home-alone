@@ -1,5 +1,4 @@
 # Kevin's List - Home Alone grocery basket price check
-# Correction 2026-12-09: Safeway section replaced after verified store-selection recheck; site-default prices removed.
 # Date: 2026-12-05 (Saturday)
 # Region: Grays Harbor County, WA (county seat Montesano; largest city Aberdeen)
 # Source: each store's own website / official channel, with that store selected.
@@ -108,78 +107,8 @@ stores:
   store_type: national_chain
   source: Walmart (connector, ZIP 98520)
   source_url: https://www.walmart.com
-- name: Safeway
-  address: 221 W Heron St, Aberdeen, WA 98520
-  latitude: 46.972029
-  longitude: -123.818622
-  note: Safeway (W Heron St, Aberdeen). Rechecked 2026-12-09 with the exact store verified as selected for pickup; this replaces the earlier site-default Safeway prices. 9-item total $55.57 (normalized $59.47). Toy unpriced.
-  prices:
-    milk-1gal-whole:
-      product: Lucerne Milk Whole 1 Gallon - 128 fl oz
-      price: 4.09
-      url: https://www.safeway.com/shop/search-results.html?q=Lucerne%20Milk%20Whole%201%20Gallon&tab=products
-    tropicana-oj-52oz:
-      product: Tropicana Pure Premium 100% Orange Juice Original Some Pulp No Sugar Added - 46 fl oz
-      price: 4.99
-      was: 5.49
-      normalized_price: 5.64
-      normalized_note: 46 fl oz at $4.99 → $0.1085/fl oz × 52 fl oz = $5.64
-      note: No 52 fl oz Tropicana shown; closest size 46 fl oz used
-      url: https://www.safeway.com/shop/search-results.html?q=Tropicana%20Pure%20Premium%20orange%20juice%2046&tab=products
-    wonder-bread-white-loaf:
-      product: Wonder Bread Classic White Sandwich Bread - 20 oz
-      price: 4.29
-      url: https://www.safeway.com/shop/search-results.html?q=Wonder%20Bread%20Classic%20White%2020%20Oz&tab=products
-    kraft-mac-cheese-7.25oz:
-      product: Kraft Original Mac & Cheese Macaroni and Cheese Dinner - 7.25 oz
-      price: 1.25
-      was: 1.29
-      url: https://www.safeway.com/shop/pd/kraft-original-mac-and-cheese-macaroni-and-cheese-dinner-7-25-oz/126250016
-    stouffers-turkey-dinner:
-      product: Stouffer's Roast Turkey with Stuffing and Gravy Frozen Meal - 9.625 oz
-      price: 3.99
-      was: 4.49
-      url: https://www.safeway.com/shop/pd/stouffer-s-roast-turkey-with-stuffing-and-gravy-frozen-meal-9-625-oz/148010381
-    tide-liquid:
-      product: Tide Liquid Detergent Original - 80 fl oz
-      price: 12.99
-      was: 13.99
-      normalized_price: 16.24
-      normalized_note: 80 fl oz at $12.99 → $0.1624/fl oz × 100 fl oz = $16.24
-      note: Closest plain Original size to 100 fl oz; digital-coupon price not applied
-      url: https://www.safeway.com/shop/pd/tide-original-liquid-detergent-80-fl-oz/970784194
-    quilted-northern-toilet-paper:
-      product: Quilted Northern Ultra Soft & Strong Bath Tissue, 12 Mega Rolls, 255 sheets per roll
-      price: 13.99
-      was: 18.99
-      note: 255 sheets per roll × 12 rolls = 3,060 sheets, the reference size, so no normalization is needed; digital coupon not applied
-      url: https://www.safeway.com/shop/pd/quilted-northern-ultra-soft-and-strong-bath-tissue-12-mega-rolls-12-rl/971388714
-    snuggle-dryer-sheets:
-      product: Snuggle Dryer Sheets Blue Sparkle - 120 Count
-      price: 4.99
-      note: Digital coupon not applied
-      url: https://www.safeway.com/shop/pd/snuggle-dryer-sheets-blue-sparkle-120-count/970746303
-    plastic-wrap-roll:
-      product: Glad Cling 'N Seal Plastic Food Wrap - 200 sq ft
-      price: 4.99
-      was: 5.49
-      note: National-brand fallback — no Saran Wrap shown for pickup, so the Glad fallback was used per BASKET_SPEC.md
-      url: https://www.safeway.com/shop/pd/glad-cling-n-seal-plastic-food-wrap-200-square-foot-roll/130050215
-    toy-soldiers:
-      product: Toy soldiers (Green Army Men) — none found for pickup
-      price: null
-      include_in_index: false
-      note: Unpriced — no Green Army Men/toy soldiers or equivalent low-cost plastic kid toy shown for pickup at the selected store on 2026-12-09
-      url: https://www.safeway.com/shop/search-results.html?q=green%20army%20men%20toy%20soldiers&tab=products
-  total_9_items: 55.57
-  total_10_items: null
-  total_9_items_normalized: 59.47
-  total_10_items_normalized: null
-  store_type: regional_chain
-  source: Safeway website (221 W Heron St store selected for pickup; rechecked 2026-12-09)
-  source_url: https://www.safeway.com/
 totals:
-  cheapest_9_items: Walmart Aberdeen — $53.12 (vs Safeway Heron St — $55.57)
-  cheapest_9_items_normalized: Walmart Aberdeen — $53.63 (vs Safeway Heron St — $59.47)
-  with_toy_substitute: Walmart — $54.40 (Safeway toy unpriced)
-  with_toy_substitute_normalized: Walmart — $54.91 (Safeway toy unpriced)
+  cheapest_9_items: Walmart — $53.12
+  cheapest_9_items_normalized: Walmart — $53.63
+  with_toy_substitute: Walmart — $54.40
+  with_toy_substitute_normalized: Walmart — $54.91

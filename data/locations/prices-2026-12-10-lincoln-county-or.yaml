@@ -1,0 +1,98 @@
+# Kevin's List - Home Alone grocery basket price check
+# Date: 2026-12-10 (Thursday)
+# Region: Lincoln County, OR
+# Source: each store's own website / official channel, with that store selected.
+#   Nothing bought. Split from the 2026-12-05 locality file on 2026-12-10
+#   so this file is dated the day these prices were pulled.
+# Basket: the 10 items from Kevin McCallister's grocery run in Home Alone (1990).
+#   In-film total was $19.83 after a $1 coupon. Toy excluded from index.
+#
+date: 2026-12-10
+region: Lincoln County, OR
+currency: USD
+basket: home-alone-1990
+items:
+- milk-1gal-whole
+- tropicana-oj-52oz
+- wonder-bread-white-loaf
+- kraft-mac-cheese-7.25oz
+- stouffers-turkey-dinner
+- tide-liquid
+- quilted-northern-toilet-paper
+- snuggle-dryer-sheets
+- plastic-wrap-roll
+- toy-soldiers
+excluded_from_index:
+- id: toy-soldiers
+  reason: Substitute toy varies by store; not nationally comparable. Kept in the file
+    for authenticity.
+stores:
+- name: Fred Meyer
+  address: 150 NE 20th St, Newport, OR 97365
+  latitude: 44.65117
+  longitude: -124.051271
+  note: Fred Meyer (NE 20th St, Newport, store 227). Priced 2026-12-10 on failure retry with the exact store verified as selected for pickup. 9-item total $55.77 (normalized $56.42).
+  prices:
+    milk-1gal-whole:
+      product: Fred Meyer Vitamin D Whole Milk - 1 Gallon
+      price: 1.99
+      was: 3.99
+      url: https://www.fredmeyer.com/p/fred-meyer-vitamin-d-whole-milk-gallon/0001111040190
+    tropicana-oj-52oz:
+      product: Tropicana Original No Pulp Orange Juice - 46 fl oz
+      price: 4.99
+      normalized_price: 5.64
+      normalized_note: 46 fl oz at $4.99 → $0.1085/fl oz × 52 fl oz = $5.64
+      note: No 52 fl oz shown; 46 fl oz closest stocked
+      url: https://www.fredmeyer.com/p/tropicana-original-no-pulp-orange-juice/0004850002025
+    wonder-bread-white-loaf:
+      product: Wonder Classic White Bread - 20 oz
+      price: 2.79
+      url: https://www.fredmeyer.com/p/wonder-classic-white-bread/0007222500428
+    kraft-mac-cheese-7.25oz:
+      product: Kraft Original Mac & Cheese Dinner - 7.25 oz
+      price: 1.25
+      was: 1.29
+      url: https://www.fredmeyer.com/p/kraft-original-mac-cheese-dinner/0002100006583
+    stouffers-turkey-dinner:
+      product: Stouffer's Roast Turkey Frozen Meal - 9.625 oz
+      price: 3.69
+      url: https://www.fredmeyer.com/p/stouffer-s-roast-turkey-frozen-meal/0001380010387
+    tide-liquid:
+      product: Tide Original Liquid Laundry Detergent - 100 fl oz
+      price: 15.99
+      url: https://www.fredmeyer.com/p/tide-original-liquid-laundry-detergent/0003700091166
+    quilted-northern-toilet-paper:
+      product: Quilted Northern Ultra Plush Toilet Paper, 12 Mega Rolls, 255 sheets per roll
+      price: 14.99
+      note: 255 sheets per roll × 12 rolls = 3,060 sheets, the reference size, so no normalization is needed
+      url: https://www.fredmeyer.com/p/quilted-northern-ultra-plush-toilet-paper-mega-roll/0004200087596
+    snuggle-dryer-sheets:
+      product: Snuggle Blue Sparkle Fabric Softener Dryer Sheets - 120 Count
+      price: 5.49
+      was: 5.99
+      url: https://www.fredmeyer.com/p/snuggle-blue-sparkle-fabric-softener-dryer-sheets/0007261300037
+    plastic-wrap-roll:
+      product: Glad Cling N Seal Plastic Food Wrap - 200 sq ft
+      price: 4.59
+      was: 4.79
+      note: National-brand fallback - Saran Wrap not shown, so Glad fallback was used
+      url: https://www.fredmeyer.com/p/glad-cling-n-seal-plastic-food-wrap/0001258770446
+    toy-soldiers:
+      product: Ja-Ru Army Command Soldiers Figurines - 1 Count
+      price: 4.99
+      include_in_index: false
+      note: Excluded from the index
+      url: https://www.fredmeyer.com/p/ja-ru-army-command-soldiers-figurines/0007565601671
+  total_9_items: 55.77
+  total_10_items: 60.76
+  total_9_items_normalized: 56.42
+  total_10_items_normalized: 61.41
+  store_type: regional_chain
+  source: Fred Meyer website (150 NE 20th St store selected for pickup; rechecked 2026-12-10)
+  source_url: https://www.fredmeyer.com/
+totals:
+  cheapest_9_items: Fred Meyer — $55.77
+  cheapest_9_items_normalized: Fred Meyer — $56.42
+  with_toy_substitute: Fred Meyer — $60.76
+  with_toy_substitute_normalized: Fred Meyer — $61.41

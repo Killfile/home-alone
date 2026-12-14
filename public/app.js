@@ -567,7 +567,10 @@ function renderMap(rows, noCoords = [], baseline = null) {
       fillColor: color,
       fillOpacity: 0.95,
     });
-    marker.bindPopup(popupHtml(r, 0), { closeButton: true, maxWidth: 320 });
+    marker.bindPopup(popupHtml(r, 0), {
+      closeButton: true,
+      maxWidth: Math.max(240, Math.min(320, window.innerWidth - 56)),
+    });
     // On open, page to the representative snapshot (the one that drove the
     // marker) and wire the prev/next controls through the in-range snapshots.
     marker.on("popupopen", () => {

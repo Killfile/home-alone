@@ -32,3 +32,4 @@ Thumbs.db
 
 # Local data scratch (keep the dataset in data/, not loose files)
 *.tmp
+users.json

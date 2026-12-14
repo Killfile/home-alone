@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Home Alone — Location Files Admin</title>
+  <link rel="stylesheet" href="/style.css" />
+  <style>
+    .admin-container {
+      max-width: 1200px;
+      margin: 24px auto;
+      padding: 0 24px;
+    }
+    .admin-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      margin-bottom: 24px;
+      box-shadow: var(--shadow);
+    }
+    .admin-header-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .admin-header-row h2 {
+      margin: 0;
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-dim);
+      font-weight: 600;
+    }
+    .badge {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 4px;
+      font-size: 11px;
+      font-family: var(--mono);
+      font-weight: 600;
+    }
+    .badge.success { background: rgba(63, 185, 80, 0.15); color: var(--good); border: 1px solid rgba(63, 185, 80, 0.3); }
+    .badge.error { background: rgba(248, 81, 73, 0.15); color: var(--bad); border: 1px solid rgba(248, 81, 73, 0.3); }
+    
+    .file-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 10px;
+      font-size: 13px;
+    }
+    .file-table th, .file-table td {
+      padding: 8px;
+      border-bottom: 1px solid rgba(42, 54, 68, 0.5);
+    }
+    .file-table th {
+      background: var(--bg-elev);
+      color: var(--text-faint);
+      font-weight: 600;
+      text-align: left;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .file-table tr:hover { background: rgba(74, 163, 255, 0.06); }
+    
+    .btn-primary { background: var(--accent); color: #000; font-weight: 600; border: none; }
+    .btn-primary:hover { background: #60b0ff; }
+    .btn-danger { background: rgba(248, 81, 73, 0.2); color: var(--bad); border: 1px solid rgba(248, 81, 73, 0.4); }
+    .btn-danger:hover { background: rgba(248, 81, 73, 0.3); }
+
+    .form-group {
+      margin-bottom: 16px;
+    }
+    .form-group label {
+      display: block;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-faint);
+      margin-bottom: 4px;
+    }
+    .form-control {
+      width: 100%;
+      background: var(--bg-card);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 6px 10px;
+      font-size: 13px;
+    }
+    textarea.form-control {
+      font-family: var(--mono);
+      min-height: 400px;
+      resize: vertical;
+    }
+    .form-control:focus {
+      outline: none;
+      border-color: var(--accent);
+    }
+    .login-box {
+      max-width: 400px;
+      margin: 80px auto;
+      padding: 24px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+    .actions {
+      display: flex;
+      gap: 8px;
+    }
+    .error-box {
+      background: rgba(248, 81, 73, 0.1);
+      border: 1px solid var(--bad);
+      color: var(--bad);
+      padding: 10px;
+      border-radius: 6px;
+      margin-bottom: 16px;
+      font-size: 13px;
+      white-space: pre-wrap;
+    }
+    .success-box {
+      background: rgba(63, 185, 80, 0.1);
+      border: 1px solid var(--good);
+      color: var(--good);
+      padding: 10px;
+      border-radius: 6px;
+      margin-bottom: 16px;
+      font-size: 13px;
+    }
+    @media (max-width: 640px) {
+      .admin-container { padding: 0 16px; margin: 16px auto; }
+      .admin-card { padding: 16px; }
+      .login-box { margin: 24px 16px; }
+      #upload-form { flex-direction: column; align-items: stretch; }
+      #upload-form .form-group { min-width: 0 !important; }
+      .actions { flex-wrap: wrap; }
+      textarea.form-control { min-height: 300px; }
+      .file-table { font-size: 12px; min-width: 540px; }
+      .file-table td, .file-table th { white-space: nowrap; }
+    }
+  </style>
+</head>
+<body>
+  <header class="app-header">
+    <div class="app-title">
+      <h1>Home Alone Admin</h1>
+      <p class="subtitle">Manage location price files in <code>data/locations/</code></p>
+    </div>
+    <div class="app-meta">
+      <span id="user-display"></span> &nbsp;
+      <button id="logout-btn" class="btn" style="display:none;" type="button">Sign Out</button>
+      <a href="/" class="btn" style="text-decoration:none; display:inline-block; margin-left:8px;">← View Website</a>
+    </div>
+  </header>
+
+  <!-- Login Section -->
+  <div id="login-container" class="login-box" style="display:none;">
+    <h2 style="margin-top:0; font-size:16px; text-transform:uppercase; letter-spacing:0.06em; color:var(--text-dim);">Admin Sign In</h2>
+    <p style="color:var(--text-dim); font-size:13px; margin-bottom:16px;">Authentication against <code>users.json</code></p>
+    <div id="login-error" class="error-box" style="display:none;"></div>
+    <form id="login-form">
+      <div class="form-group">
+        <label for="username">Username</label>
+        <input type="text" id="username" class="form-control" required autocomplete="username" />
+      </div>
+      <div class="form-group">
+        <label for="password">Password</label>
+        <input type="password" id="password" class="form-control" required autocomplete="current-password" />
+      </div>
+      <button type="submit" class="btn btn-primary" style="width:100%; padding:8px;">Sign In</button>
+    </form>
+  </div>
+
+  <!-- Admin Dashboard -->
+  <main id="admin-dashboard" class="admin-container" style="display:none;">
+    <div id="admin-alert" style="display:none;"></div>
+
+    <!-- Upload / New File Card -->
+    <div class="admin-card">
+      <div class="admin-header-row">
+        <h2>Upload New Location YAML File</h2>
+      </div>
+      <p style="color:var(--text-dim); font-size:13px; margin-bottom:14px;">
+        Upload a valid <code>prices-*.yaml</code> file. It will be validated against <code>prices.schema.json</code> before acceptance.
+      </p>
+      <form id="upload-form" style="display:flex; gap:12px; align-items:flex-end; flex-wrap:wrap;">
+        <div class="form-group" style="flex:1; min-width:280px; margin-bottom:0;">
+          <label for="yaml-file">Select YAML File</label>
+          <input type="file" id="yaml-file" accept=".yaml,.yml" class="form-control" required style="cursor:pointer;" />
+        </div>
+        <button type="submit" class="btn btn-primary" style="height:34px;">Upload & Validate</button>
+      </form>
+    </div>
+
+    <!-- Files Management Card -->
+    <div class="admin-card">
+      <div class="admin-header-row">
+        <h2>Managed Files (<span id="file-count">0</span>)</h2>
+        <button id="refresh-files" class="btn" type="button">Refresh List</button>
+      </div>
+      <div class="table-scroll">
+        <table class="file-table">
+          <thead>
+            <tr>
+              <th>Filename</th>
+              <th>Schema Status</th>
+              <th>Size</th>
+              <th>Last Modified</th>
+              <th style="text-align:right;">Actions</th>
+            </tr>
+          </thead>
+          <tbody id="files-tbody">
+            <tr><td colspan="5" style="text-align:center; color:var(--text-faint);">Loading files...</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </main>
+
+  <!-- Edit Modal / Editor Section -->
+  <div id="editor-modal" class="admin-container" style="display:none;">
+    <div class="admin-card" style="border-color:var(--accent);">
+      <div class="admin-header-row">
+        <h2 id="editor-title">Editing File</h2>
+        <div class="actions">
+          <button id="save-file-btn" class="btn btn-primary" type="button">Save & Validate Changes</button>
+          <button id="cancel-edit-btn" class="btn" type="button">Cancel</button>
+        </div>
+      </div>
+      <div id="editor-alert" style="display:none;"></div>
+      <div class="form-group" style="margin-bottom:0;">
+        <label id="editor-filename-label">YAML Content</label>
+        <textarea id="file-editor-content" class="form-control" spellcheck="false"></textarea>
+      </div>
+    </div>
+  </div>
+
+  <footer class="app-footer" style="text-align:center; margin-top:40px;">
+    <span>Home Alone Backend Admin · Secured via <code>users.json</code></span>
+  </footer>
+
+  <script src="/admin.js"></script>
+</body>
+</html>

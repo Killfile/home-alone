@@ -197,27 +197,8 @@ stores:
   store_type: national_chain
   source: Kroger website
   source_url: https://www.kroger.com/
-- name: Food City
-  address: 5941 Kingston Pike, Knoxville, TN 37919
-  latitude: 35.93404
-  longitude: -84.00082
-  note: NOT PRICED — Food City (Kingston Pike). This run had no live
-    browser, so the Kingston Pike store could not be selected on
-    foodcity.com; the shop shows "Select a store to see pricing" for every
-    product and no price without a store selected, on the milk search page
-    fetch and in search-indexed copies, and Instacart is not connected.
-    No Kingston Pike-store price could be verified, so nothing was
-    recorded. A retry with a live browser selecting this store may succeed.
-  prices: {}
-  total_9_items: null
-  total_10_items: null
-  total_9_items_normalized: null
-  total_10_items_normalized: null
-  store_type: regional_chain
-  source: Food City website - not priced (Kingston Pike store could not be selected; see note)
-  source_url: https://www.foodcity.com/
 totals:
-  cheapest_9_items: Walmart Kingston Pike — $52.14 (vs Kroger Kingston Pike — $55.57)
-  cheapest_9_items_normalized: Walmart Kingston Pike — $52.65 (vs Kroger Kingston Pike — $56.19)
-  with_toy_substitute: Walmart — $53.42 (vs Kroger — unpriced toy, no 10-item total)
-  with_toy_substitute_normalized: Walmart — $53.93 (vs Kroger — unpriced toy, no 10-item total)
+  cheapest_9_items: Walmart — $52.14 (vs Kroger — $55.57)
+  cheapest_9_items_normalized: Walmart — $52.65 (vs Kroger — $56.19)
+  with_toy_substitute: Walmart — $53.42
+  with_toy_substitute_normalized: Walmart — $53.93

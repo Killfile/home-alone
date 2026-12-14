@@ -1,0 +1,104 @@
+# Kevin's List - Home Alone grocery basket price check
+# Date: 2026-12-09 (Wednesday)
+# Region: Albany-Schenectady-Troy, NY
+# Source: each store's own website / official channel, with that store selected.
+#   Nothing bought. Split from the 2026-12-05 locality file on 2026-12-10
+#   so this file is dated the day these prices were pulled.
+# Basket: the 10 items from Kevin McCallister's grocery run in Home Alone (1990).
+#   In-film total was $19.83 after a $1 coupon. Toy excluded from index.
+#
+date: 2026-12-09
+region: Albany-Schenectady-Troy, NY
+currency: USD
+basket: home-alone-1990
+items:
+- milk-1gal-whole
+- tropicana-oj-52oz
+- wonder-bread-white-loaf
+- kraft-mac-cheese-7.25oz
+- stouffers-turkey-dinner
+- tide-liquid
+- quilted-northern-toilet-paper
+- snuggle-dryer-sheets
+- plastic-wrap-roll
+- toy-soldiers
+excluded_from_index:
+- id: toy-soldiers
+  reason: Substitute toy varies by store; not nationally comparable. Kept in the file
+    for authenticity.
+stores:
+- name: Price Chopper
+  address: 1706 Western Ave, Albany, NY 12203
+  latitude: 42.68708
+  longitude: -73.8601
+  note: Price Chopper / Market 32 (Guilderland, Western Ave, store 183). Priced 2026-12-09 on failure retry with the exact store verified as selected for pickup. 9-item total $60.01 (normalized $58.88).
+  prices:
+    milk-1gal-whole:
+      product: PICS Vitamin D Whole Milk - 1 Gallon
+      price: 3.79
+      url: https://shop.pricechopper.com/store/price-chopper-ny/products/17652382-pics-vitamin-a-d-milk-1-gl
+    tropicana-oj-52oz:
+      product: Tropicana Pure Premium Orange Juice Original No Pulp - 46 fl oz
+      price: 4.89
+      normalized_price: 5.53
+      normalized_note: 46 fl oz at $4.89 → $0.1063/fl oz × 52 fl oz = $5.53
+      note: No 52 fl oz shown; 46 fl oz closest stocked
+      url: https://shop.pricechopper.com/store/price-chopper-ny/products/48118930-tropicana-100-orange-juice-no-pulp-46-fl-oz
+    wonder-bread-white-loaf:
+      product: Wonder Bread Classic White Sandwich Bread - 20 oz
+      price: 2.99
+      was: 3.99
+      url: https://shop.pricechopper.com/store/price-chopper-ny/products/3425518-wonder-bread-classic-white-bread-20-oz
+    kraft-mac-cheese-7.25oz:
+      product: Kraft Original Mac & Cheese Dinner - 7.25 oz
+      price: 1.79
+      url: https://shop.pricechopper.com/store/price-chopper-ny/products/16850770-kraft-original-macaroni-cheese-dinner-7-25-oz
+    stouffers-turkey-dinner:
+      product: Stouffer's Roast Turkey - 9.625 oz
+      price: 4.89
+      url: https://shop.pricechopper.com/store/price-chopper-ny/products/93288-stouffer-s-roast-turkey-9-625-oz
+    tide-liquid:
+      product: Tide Liquid Detergent Original - 84 fl oz
+      price: 12.99
+      was: 14.99
+      normalized_price: 15.46
+      normalized_note: 84 fl oz at $12.99 → $0.1546/fl oz × 100 fl oz = $15.46
+      note: Closest Tide Original liquid size to 100 fl oz available; listing also showed 80 fl oz
+      url: https://shop.pricechopper.com/store/price-chopper-ny/products/37005256-tide-detergent-original-84-fl-oz
+    quilted-northern-toilet-paper:
+      product: Quilted Northern Ultra Plush Toilet Paper, 12 Mega Rolls, 255 sheets per roll
+      price: 12.99
+      was: 15.99
+      note: 255 sheets per roll × 12 rolls = 3,060 sheets, the reference size, so no normalization is needed
+      url: https://shop.pricechopper.com/store/price-chopper-ny/products/29147348-quilted-northern-bathroom-tissue-unscented-mega-roll-premium-3-ply-255-ea
+    snuggle-dryer-sheets:
+      product: Snuggle Fabric Softener Dryer Sheets Blue Sparkle - 200 Count
+      price: 10.59
+      was: 10.79
+      normalized_price: 6.35
+      normalized_note: 200 sheets at $10.59 → $0.0529/sheets × 120 sheets = $6.35
+      note: 80 Count variant unavailable; 200 Count closest available to 120 Count
+      url: https://shop.pricechopper.com/store/price-chopper-ny/products/125139-snuggle-fabric-softener-blue-sparkle-dryer-sheets-200-ct
+    plastic-wrap-roll:
+      product: Glad Cling 'N Seal Plastic Food Wrap - 200 sq ft
+      price: 5.09
+      note: National-brand fallback - Saran Wrap 200 sq ft not stocked, so Glad fallback was used
+      url: https://shop.pricechopper.com/store/price-chopper-ny/products/41884-glad-clingwrap-plastic-wrap-200-sq-ft
+    toy-soldiers:
+      product: Ja-Ru Magic Grow Capsules Toy - 18 Count
+      price: 3.99
+      include_in_index: false
+      note: Substitute toy - no Green Army Men/toy soldiers found; excluded from the index
+      url: https://shop.pricechopper.com/store/price-chopper-ny/products/523692-ata-distribution-lami-assorted-magic-grow-expanding-foam-capsules-each
+  total_9_items: 60.01
+  total_10_items: 64.00
+  total_9_items_normalized: 58.88
+  total_10_items_normalized: 62.87
+  store_type: regional_chain
+  source: Price Chopper website (1706 Western Ave store selected for pickup; rechecked 2026-12-09)
+  source_url: https://shop.pricechopper.com/
+totals:
+  cheapest_9_items: Price Chopper — $60.01
+  cheapest_9_items_normalized: Price Chopper — $58.88
+  with_toy_substitute: Price Chopper — $64.00
+  with_toy_substitute_normalized: Price Chopper — $62.87

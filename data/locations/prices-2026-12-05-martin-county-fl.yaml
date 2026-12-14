@@ -119,84 +119,8 @@ stores:
   store_type: national_chain
   source: Walmart (connector, ZIP 34997)
   source_url: https://www.walmart.com
-- name: Publix
-  address: 1780 NE Jensen Beach Blvd, Jensen Beach, FL 34957
-  latitude: 27.241392
-  longitude: -80.227516
-  note: Publix Super Market at Ocean Breeze Plaza (store 1350). PRICES ARE THE
-    OFFICIAL PICKUP STOREFRONT PRICES (delivery.publix.com,
-    Instacart-powered), NOT in-store shelf prices — Publix states pickup
-    prices are higher than in-store prices, so this total is not directly
-    comparable to the Walmart shelf total. The storefront prices could not
-    be confirmed as pinned to this specific store; they are the prices shown
-    for this store's area. 9-item total $76.67 (normalized $76.39)
-    FLAG 2026-12-09 - identical-total cluster entry; prices could not be confirmed as pinned to this store, so this total is not location-specific / not comparable until re-pulled with the exact store verified. Added to the retry queue in rollout-failures.md.
-  prices:
-    milk-1gal-whole:
-      product: Publix Milk, Whole, 1 gal, 128 fl oz
-      price: 3.87
-      url: https://delivery.publix.com/store/publix/products/324942-publix-milk-whole-1-ea
-    tropicana-oj-52oz:
-      product: Tropicana Pure Premium 100% Orange Juice Original, No Pulp, No Sugar Added, 46 fl oz
-      price: 5.53
-      normalized_price: 6.25
-      normalized_note: 46 fl oz at $5.53 → $0.1202/fl oz × 52 fl oz = $6.25
-      note: No 52 oz stocked
-      url: https://delivery.publix.com/store/publix/products/48118930-tropicana-100-orange-juice-no-pulp-46-fl-oz
-    wonder-bread-white-loaf:
-      product: Wonder Bread Classic White Sandwich Bread, Sliced White Bread, 20 oz
-      price: 3.65
-      url: https://delivery.publix.com/store/publix/products/3425518-wonder-bread-classic-white-bread-20-oz
-    kraft-mac-cheese-7.25oz:
-      product: Kraft Original Mac & Cheese Macaroni and Cheese Dinner, 7.25 oz
-      price: 1.75
-      url: https://delivery.publix.com/store/publix/products/16850770-kraft-original-macaroni-cheese-dinner-7-25-oz
-    stouffers-turkey-dinner:
-      product: Stouffer's Roast Turkey, 9.625 oz
-      price: 4.13
-      url: https://delivery.publix.com/store/publix/products/93288-stouffer-s-roast-turkey-9-625-oz
-    tide-liquid:
-      product: Tide Liquid Detergent, Original, 105 fl oz, 80 Loads
-      price: 20.99
-      normalized_price: 19.99
-      normalized_note: 105 fl oz at $20.99 → $0.1999/fl oz × 100 fl oz = $19.99
-      note: No 100 fl oz stocked; the 105 fl oz is the closest stocked size
-      url: https://delivery.publix.com/store/publix/products/37005342-tide-liquid-laundry-detergent-105-fl-oz
-    quilted-northern-toilet-paper:
-      product: Quilted Northern Bathroom Tissue, Unscented, Mega Rolls, 2-Ply (Ultra Soft & Strong), 12 Mega Rolls, 255 sheets/roll
-      price: 21.69
-      note: 255 sheets per roll × 12 rolls = 3,060 sheets, the reference size,
-        so no normalization is needed; sheet count as established for this
-        product in the Miami check
-      url: https://delivery.publix.com/store/publix/products/20968710-quilted-northern-bathroom-tissue-mega-rolls-2-ply-12-ea
-    snuggle-dryer-sheets:
-      product: Snuggle Fabric Softener Dryer Sheets, Blue Sparkle, 120 Count
-      price: 9.75
-      url: https://delivery.publix.com/store/publix/products/88861-snuggle-fabric-softener-dryer-sheets-120-ct
-    plastic-wrap-roll:
-      product: Glad Clingwrap Plastic Food Wrap, Winter Edition, 200 sq ft
-      price: 5.31
-      note: National-brand fallback — Saran Wrap is not stocked on the Publix
-        pickup storefront, so the stocked Glad 200 sq ft wrap was used per
-        BASKET_SPEC.md
-      url: https://delivery.publix.com/store/publix/products/23062097-glad-clingwrap-54-200sf-sidekick-ea
-    toy-soldiers:
-      product: Hot Wheels Toy, Nissan, R390 GTI, 1 each
-      price: 1.83
-      include_in_index: false
-      note: Substitute — Green Army Men and toy soldiers returned no results
-        at Publix; this single low-cost toy car was the cheapest
-        kid-appropriate plastic toy
-      url: https://delivery.publix.com/store/publix/products/219981-hot-wheels-toy-surf-n-turf-1-ea
-  total_9_items: 76.67
-  total_10_items: 78.50
-  total_9_items_normalized: 76.39
-  total_10_items_normalized: 78.22
-  store_type: regional_chain
-  source: Publix pickup storefront (delivery.publix.com, Instacart-powered) — Publix states pickup prices are higher than in-store prices
-  source_url: https://delivery.publix.com/store/publix/storefront
 totals:
-  cheapest_9_items: Walmart Stuart — $52.49 (vs Publix Jensen Beach — $76.67)
-  cheapest_9_items_normalized: Walmart Stuart — $53.00 (vs Publix Jensen Beach — $76.39)
-  with_toy_substitute: Walmart — $53.77 (vs Publix — $78.50)
-  with_toy_substitute_normalized: Walmart — $54.28 (vs Publix — $78.22)
+  cheapest_9_items: Walmart — $52.49
+  cheapest_9_items_normalized: Walmart — $53.00
+  with_toy_substitute: Walmart — $53.77
+  with_toy_substitute_normalized: Walmart — $54.28

@@ -1,4 +1,5 @@
 # Kevin's List - Home Alone grocery basket price check
+# Correction 2026-12-10: failure-retry recheck noted.
 # Date: 2026-12-05 (Saturday)
 # Region: Shawano County, WI
 # Source: each store's own website / official channel, with that store selected.
@@ -157,7 +158,7 @@ stores:
   source: Pick 'n Save website - not priced (Shawano store could not be selected; see note)
   source_url: https://www.picknsave.com/
 totals:
-  cheapest_9_items: Walmart Shawano — $53.18 (Pick 'n Save not priced)
-  cheapest_9_items_normalized: Walmart Shawano — $53.69 (Pick 'n Save not priced)
+  cheapest_9_items: Walmart Shawano — $53.18 (Pick 'n Save Shawano retry 2026-12-10 still no nine-item total - exact store not selectable for pickup; circle back for another vendor)
+  cheapest_9_items_normalized: Walmart Shawano — $53.69 (Pick 'n Save Shawano retry 2026-12-10 still no nine-item total - exact store not selectable for pickup; circle back for another vendor)
   with_toy_substitute: Walmart — $54.46
   with_toy_substitute_normalized: Walmart — $54.97

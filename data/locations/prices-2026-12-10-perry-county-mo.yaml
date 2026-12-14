@@ -1,0 +1,102 @@
+# Kevin's List - Home Alone grocery basket price check
+# Date: 2026-12-10 (Thursday)
+# Region: Perry County, MO
+# Source: each store's own website / official channel, with that store selected.
+#   Nothing bought. Split from the 2026-12-05 locality file on 2026-12-10
+#   so this file is dated the day these prices were pulled.
+# Basket: the 10 items from Kevin McCallister's grocery run in Home Alone (1990).
+#   In-film total was $19.83 after a $1 coupon. Toy excluded from index.
+#
+date: 2026-12-10
+region: Perry County, MO
+currency: USD
+basket: home-alone-1990
+items:
+- milk-1gal-whole
+- tropicana-oj-52oz
+- wonder-bread-white-loaf
+- kraft-mac-cheese-7.25oz
+- stouffers-turkey-dinner
+- tide-liquid
+- quilted-northern-toilet-paper
+- snuggle-dryer-sheets
+- plastic-wrap-roll
+- toy-soldiers
+excluded_from_index:
+- id: toy-soldiers
+  reason: Substitute toy varies by store; not nationally comparable. Kept in the file
+    for authenticity.
+stores:
+- name: Schnucks
+  address: 19 S Kingshighway, Cape Girardeau, MO 63703
+  latitude: 37.30525
+  longitude: -89.554
+  note: Schnucks (S Kingshighway, Cape Girardeau, store 702). Priced 2026-12-10 on failure retry with the exact store verified as selected for in-store shopping. 9-item total $58.61 (normalized $63.06).
+  prices:
+    milk-1gal-whole:
+      product: Schnucks Whole Milk - 1 Gallon
+      price: 4.09
+      url: https://schnucks.com/products/41050/schnucks-whole-milk-128-oz
+    tropicana-oj-52oz:
+      product: Tropicana No Pulp Orange Juice - 46 fl oz
+      price: 4.49
+      was: 5.69
+      normalized_price: 5.08
+      normalized_note: 46 fl oz at $4.49 → $0.0976/fl oz × 52 fl oz = $5.08
+      note: No 52 fl oz shown; 46 fl oz closest stocked
+      url: https://schnucks.com/products/130009/tropicana-no-pulp-orange-juice-46-fl-oz
+    wonder-bread-white-loaf:
+      product: Sara Lee Classic White Bread - 20 oz
+      price: 3.99
+      note: National-brand fallback - Wonder not found, so Sara Lee Classic White was used
+      url: https://schnucks.com/products/1385/sara-lee-classic-white-bread-20-oz
+    kraft-mac-cheese-7.25oz:
+      product: Kraft Macaroni & Cheese Dinner Original - 7.25 oz
+      price: 1.39
+      url: https://schnucks.com/products/1128/kraft-macaroni-and-cheese-dinner-original-725-oz
+    stouffers-turkey-dinner:
+      product: Stouffer's Roast Turkey - 9.625 oz
+      price: 4.19
+      url: https://schnucks.com/products/10131/stouffers-roast-turkey-962-oz
+    tide-liquid:
+      product: Tide Original Liquid Laundry Detergent - 80 fl oz
+      price: 12.99
+      normalized_price: 16.24
+      normalized_note: 80 fl oz at $12.99 → $0.1624/fl oz × 100 fl oz = $16.24
+      note: Closest Tide Original liquid size to 100 fl oz found
+      url: https://schnucks.com/products/567677/tide-original-liquid-laundry-detergent-64-ld
+    quilted-northern-toilet-paper:
+      product: Quilted Northern Ultra Soft & Strong Mega Roll Bath Tissue, 12 Rolls, 255 sheets per roll
+      price: 15.99
+      note: 255 sheets per roll × 12 rolls = 3,060 sheets, the reference size, so no normalization is needed
+      url: https://schnucks.com/products/992183/quilted-northern-ultra-soft-and-strong-mega-roll-bath-tissue-12-count
+    snuggle-dryer-sheets:
+      product: Gain Moonlight Breeze Dryer Sheets - 110 Count
+      price: 6.69
+      normalized_price: 7.30
+      normalized_note: 110 sheets at $6.69 → $0.0608/sheets × 120 sheets = $7.30
+      note: National-brand substitute - Snuggle not stocked, so Gain was used; closest count to 120 Count shown
+      url: https://schnucks.com/products/1127282/gain-moonlight-breeze-dryer-sheets-110-count
+    plastic-wrap-roll:
+      product: Glad Clingwrap Plastic Wrap - 200 sq ft
+      price: 4.79
+      note: National-brand fallback - Saran Wrap not found, so Glad fallback was used
+      url: https://schnucks.com/products/1014/glad-clingwrap-200-sf
+    toy-soldiers:
+      product: Nuby Ball Twist Toy - 1 Count
+      price: 6.99
+      include_in_index: false
+      note: Substitute toy - no Green Army Men/toy soldiers found; excluded from the index
+      url: https://schnucks.com/products/1286980/nuby-ball-twist-toy-1-count
+  total_9_items: 58.61
+  total_10_items: 65.60
+  total_9_items_normalized: 63.06
+  total_10_items_normalized: 70.05
+  store_type: regional_chain
+  source: Schnucks website (19 S Kingshighway store selected for in-store shopping; rechecked 2026-12-10)
+  source_url: https://schnucks.com/
+totals:
+  cheapest_9_items: Schnucks — $58.61
+  cheapest_9_items_normalized: Schnucks — $63.06
+  with_toy_substitute: Schnucks — $65.60
+  with_toy_substitute_normalized: Schnucks — $70.05

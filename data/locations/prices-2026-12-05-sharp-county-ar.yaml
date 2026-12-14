@@ -1,4 +1,5 @@
 # Kevin's List - Home Alone grocery basket price check
+# Correction 2026-12-10: failure-retry recheck noted; still no nine-item total, circle back for another vendor.
 # Date: 2026-12-05 (Saturday)
 # Region: Sharp County, AR (county seat Ash Flat)
 # Source: each store's own website / official channel, with that store selected.
@@ -163,7 +164,7 @@ stores:
   source: Harps Food Stores website (Instacart storefront) - store could not be selected, not priced
   source_url: https://shop.harpsfood.com/
 totals:
-  cheapest_9_items: Walmart Ash Flat — $53.04 (Harps not priced)
-  cheapest_9_items_normalized: Walmart Ash Flat — $53.42 (Harps not priced)
-  with_toy_substitute: Walmart — $54.32 (Harps not priced)
-  with_toy_substitute_normalized: Walmart — $54.70 (Harps not priced)
+  cheapest_9_items: Walmart Ash Flat — $53.04 (Harps retry 2026-12-10 still no nine-item total - exact store not selectable for pickup; circle back for another vendor)
+  cheapest_9_items_normalized: Walmart Ash Flat — $53.42 (Harps retry 2026-12-10 still no nine-item total - exact store not selectable for pickup; circle back for another vendor)
+  with_toy_substitute: Walmart — $54.32 (Harps retry 2026-12-10 still no nine-item total - exact store not selectable for pickup; circle back for another vendor)
+  with_toy_substitute_normalized: Walmart — $54.70 (Harps retry 2026-12-10 still no nine-item total - exact store not selectable for pickup; circle back for another vendor)

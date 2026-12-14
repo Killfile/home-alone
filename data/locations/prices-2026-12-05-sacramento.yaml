@@ -1,5 +1,4 @@
 # Kevin's List - Home Alone grocery basket price check
-# Correction 2026-12-09: Safeway section replaced after verified store-selection recheck; site-default prices removed.
 # Date: 2026-12-05 (Saturday)
 # Region: Sacramento-Roseville-Folsom, CA
 # Source: each store's own website / official channel, with that store selected.
@@ -126,26 +125,8 @@ stores:
   store_type: national_chain
   source: Walmart (connector, ZIP 95815)
   source_url: https://www.walmart.com
-- name: Safeway
-  address: 2310 Arden Way, Sacramento, CA 95825
-  latitude: 38.59593
-  longitude: -121.40996
-  note: NOT PRICED after 2026-12-09 recheck — the exact 2310 Arden Way store
-    could not be selected or verified on safeway.com. ZIP 95825 pickup list
-    showed 3320 Arden Way, Sacramento, CA 95825 and other stores, but not
-    2310 Arden Way; the in-store list likewise did not show it. The earlier
-    site-default Safeway prices were removed rather than treated as local to
-    this store.
-  prices: {}
-  total_9_items: null
-  total_10_items: null
-  total_9_items_normalized: null
-  total_10_items_normalized: null
-  store_type: regional_chain
-  source: Safeway website (exact store not selectable; rechecked 2026-12-09)
-  source_url: https://www.safeway.com/
 totals:
-  cheapest_9_items: Walmart North Highlands — $53.18 (Safeway Arden Way not priced; exact store not selectable online)
-  cheapest_9_items_normalized: Walmart North Highlands — $53.69 (Safeway Arden Way not priced)
-  with_toy_substitute: Walmart — $54.46 (Safeway not priced)
-  with_toy_substitute_normalized: Walmart — $54.97 (Safeway not priced)
+  cheapest_9_items: Walmart — $53.18
+  cheapest_9_items_normalized: Walmart — $53.69
+  with_toy_substitute: Walmart — $54.46
+  with_toy_substitute_normalized: Walmart — $54.97

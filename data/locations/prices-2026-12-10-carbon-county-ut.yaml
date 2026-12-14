@@ -1,0 +1,105 @@
+# Kevin's List - Home Alone grocery basket price check
+# Date: 2026-12-10 (Thursday)
+# Region: Carbon County, UT
+# Source: each store's own website / official channel, with that store selected.
+#   Nothing bought. Split from the 2026-12-05 locality file on 2026-12-10
+#   so this file is dated the day these prices were pulled.
+# Basket: the 10 items from Kevin McCallister's grocery run in Home Alone (1990).
+#   In-film total was $19.83 after a $1 coupon. Toy excluded from index.
+#
+date: 2026-12-10
+region: Carbon County, UT
+currency: USD
+basket: home-alone-1990
+items:
+- milk-1gal-whole
+- tropicana-oj-52oz
+- wonder-bread-white-loaf
+- kraft-mac-cheese-7.25oz
+- stouffers-turkey-dinner
+- tide-liquid
+- quilted-northern-toilet-paper
+- snuggle-dryer-sheets
+- plastic-wrap-roll
+- toy-soldiers
+excluded_from_index:
+- id: toy-soldiers
+  reason: Substitute toy varies by store; not nationally comparable. Kept in the file
+    for authenticity.
+stores:
+- name: Lin's Marketplace
+  address: 760 W Price River Dr, Price, UT 84501
+  latitude: 39.599765
+  longitude: -110.823981
+  note: Lin's Marketplace (W Price River Dr, Price). Priced 2026-12-10 on failure retry with the exact store verified as selected for pickup. 9-item total $54.68 (normalized $60.46).
+  prices:
+    milk-1gal-whole:
+      product: That's Smart Whole Milk - 1 Gallon
+      price: 3.49
+      was: 3.79
+      url: https://shop.linsgrocery.com/store/lins-fresh-market/products/20180776-that-s-smart-milk-1-gl
+    tropicana-oj-52oz:
+      product: Tropicana Pure Premium Orange Juice Original No Pulp - 46 fl oz
+      price: 4.79
+      normalized_price: 5.41
+      normalized_note: 46 fl oz at $4.79 → $0.1041/fl oz × 52 fl oz = $5.41
+      note: 52 fl oz variant out of stock; 46 fl oz closest stocked
+      url: https://shop.linsgrocery.com/store/lins-fresh-market/products/48118930-tropicana-100-orange-juice-no-pulp-46-fl-oz
+    wonder-bread-white-loaf:
+      product: Wonder Bread Classic White Sandwich Bread - 20 oz
+      price: 3.29
+      was: 3.99
+      url: https://shop.linsgrocery.com/store/lins-fresh-market/products/3425518-wonder-bread-classic-white-bread-20-oz
+    kraft-mac-cheese-7.25oz:
+      product: Kraft Original Mac & Cheese Dinner - 7.25 oz
+      price: 1.25
+      was: 1.99
+      url: https://shop.linsgrocery.com/store/lins-fresh-market/products/16850770-kraft-original-macaroni-cheese-dinner-7-25-oz
+    stouffers-turkey-dinner:
+      product: Stouffer's Roast Turkey - 9.625 oz
+      price: 3.00
+      was: 3.79
+      url: https://shop.linsgrocery.com/store/lins-fresh-market/products/93288-stouffer-s-roast-turkey-9-625-oz
+    tide-liquid:
+      product: Tide Liquid Laundry Detergent Original - 84 fl oz
+      price: 12.99
+      normalized_price: 15.46
+      normalized_note: 84 fl oz at $12.99 → $0.1546/fl oz × 100 fl oz = $15.46
+      note: Closest Tide Original liquid size to 100 fl oz found
+      url: https://shop.linsgrocery.com/store/lins-fresh-market/products/37005355-tide-original-high-efficiency-ultra-stain-release-liquid-detergent-84-fl-oz
+    quilted-northern-toilet-paper:
+      product: Quilted Northern Ultra Soft & Strong Toilet Paper, 12 Mega Rolls, 255 sheets per roll
+      price: 14.99
+      note: 255 sheets per roll × 12 rolls = 3,060 sheets, the reference size, so no normalization is needed
+      url: https://shop.linsgrocery.com/store/lins-fresh-market/products/96596837-quilted-northern-ultra-soft-strong-unscented-255-2ply-sheets-per-roll-bathroom-tissue-12-each
+    snuggle-dryer-sheets:
+      product: Downy Fabric Softener Dryer Sheets April Fresh - 120 Count
+      price: 8.19
+      note: National-brand substitute - Snuggle dryer sheets not stocked, so Downy was used
+      url: https://shop.linsgrocery.com/store/lins-fresh-market/products/70669-downy-april-fresh-fabric-softener-dryer-sheets-120-0-ct
+    plastic-wrap-roll:
+      product: Saran Premium Wrap Plastic Film - 100 sq ft
+      price: 2.69
+      was: 2.89
+      normalized_price: 5.38
+      normalized_note: 100 sq ft at $2.69 → $0.0269/sq ft × 200 sq ft = $5.38
+      note: Saran Wrap 200 sq ft not stocked; closest Saran size
+      url: https://shop.linsgrocery.com/store/lins-fresh-market/products/72573-saran-premium-100-sq-ft
+    toy-soldiers:
+      product: Hot Wheels Toy Car - 1 Count
+      price: 1.99
+      include_in_index: false
+      note: Substitute toy - no Green Army Men/toy soldiers found; excluded from the index
+      url: https://shop.linsgrocery.com/store/lins-fresh-market/products/219981-hot-wheels-toy-surf-n-turf-1-ea
+  total_9_items: 54.68
+  total_10_items: 56.67
+  total_9_items_normalized: 60.46
+  total_10_items_normalized: 62.45
+  store_type: regional_chain
+  source: Lin's Marketplace website (760 W Price River Dr store selected for pickup; rechecked 2026-12-10)
+  source_url: https://shop.linsgrocery.com/
+totals:
+  cheapest_9_items: Lin's Marketplace — $54.68
+  cheapest_9_items_normalized: Lin's Marketplace — $60.46
+  with_toy_substitute: Lin's Marketplace — $56.67
+  with_toy_substitute_normalized: Lin's Marketplace — $62.45

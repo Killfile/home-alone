@@ -133,24 +133,6 @@ stores:
   store_type: national_chain
   source: Walmart (connector, ZIP 84078) — out-of-county reference, Vernal UT
   source_url: https://www.walmart.com
-- name: Stewart's Marketplace
-  address: 245 W Highway 40, Roosevelt, UT 84066
-  latitude: 40.28945
-  longitude: -109.99528
-  note: NOT PRICED — the family-owned local grocer in Roosevelt. Its online
-    shop (shop.stewartsmarketplace.com) is a JavaScript app whose pages
-    render only a promotional banner in a text fetch, with no products,
-    prices, or store selection, and no Stewart's product pages surfaced in
-    the search index. Per the project rules it was not worked around. A
-    retry with a live browser selecting this store may succeed.
-  prices: {}
-  total_9_items: null
-  total_10_items: null
-  total_9_items_normalized: null
-  total_10_items_normalized: null
-  store_type: local
-  source: Stewart's Marketplace website - shop is a JavaScript app, not priced
-  source_url: https://shop.stewartsmarketplace.com/
 - name: Davis Food & Drug
   address: 750 E 200 N, Roosevelt, UT 84066
   latitude: 40.301674
@@ -171,7 +153,7 @@ stores:
   source: Davis Food & Drug website - Instacart Storefront app, not priced
   source_url: https://www.davisfoodanddrug.com/
 totals:
-  cheapest_9_items: Walmart Vernal — $52.64 (Stewart's and Davis not priced)
-  cheapest_9_items_normalized: Walmart Vernal — $53.15 (Stewart's and Davis not priced)
-  with_toy_substitute: Walmart — $53.92 (Stewart's and Davis not priced)
-  with_toy_substitute_normalized: Walmart — $54.43 (Stewart's and Davis not priced)
+  cheapest_9_items: Walmart — $52.64 (vs Davis Food & Drug no nine-item total)
+  cheapest_9_items_normalized: Walmart — $53.15 (vs Davis Food & Drug no nine-item total)
+  with_toy_substitute: Walmart — $53.92
+  with_toy_substitute_normalized: Walmart — $54.43

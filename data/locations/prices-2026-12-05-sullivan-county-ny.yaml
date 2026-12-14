@@ -1,4 +1,5 @@
 # Kevin's List - Home Alone grocery basket price check
+# Correction 2026-12-10: failure-retry recheck noted.
 # Date: 2026-12-05 (Saturday)
 # Region: Sullivan County, NY (county seat Monticello)
 # Source: each store's own website / official channel, with that store selected.
@@ -147,7 +148,7 @@ stores:
   source: ShopRite website - not priced
   source_url: https://www.shoprite.com/
 totals:
-  cheapest_9_items: Walmart — $53.04 (ShopRite not priced)
-  cheapest_9_items_normalized: Walmart — $53.55 (ShopRite not priced)
+  cheapest_9_items: Walmart — $53.04 (ShopRite Monticello retry 2026-12-10 still no nine-item total - exact store not selectable for pickup; circle back for another vendor)
+  cheapest_9_items_normalized: Walmart — $53.55 (ShopRite Monticello retry 2026-12-10 still no nine-item total - exact store not selectable for pickup; circle back for another vendor)
   with_toy_substitute: Walmart — $54.32
   with_toy_substitute_normalized: Walmart — $54.83

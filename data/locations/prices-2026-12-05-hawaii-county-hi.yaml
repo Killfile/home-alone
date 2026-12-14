@@ -1,5 +1,4 @@
 # Kevin's List - Home Alone grocery basket price check
-# Correction 2026-12-09: Safeway section replaced after verified store-selection recheck; site-default prices removed.
 # Date: 2026-12-05 (Saturday)
 # Region: Hawaii County, HI (county seat Hilo)
 # Source: each store's own website / official channel, with that store selected.
@@ -139,25 +138,8 @@ stores:
   store_type: national_chain
   source: Walmart (connector, ZIP 96720)
   source_url: https://www.walmart.com
-- name: Safeway
-  address: 111 E Puainako St, Hilo, HI 96720
-  latitude: 19.69727
-  longitude: -155.06348
-  note: NOT PRICED after 2026-12-09 recheck — the exact 111 E Puainako St
-    store could not be selected or verified on safeway.com. ZIP 96720 pickup
-    and in-store lists did not show it; nearest selectable pickup address shown
-    was 381 E Makaala St, Hilo, HI 96720. The earlier site-default Safeway
-    prices were removed rather than treated as local to this store.
-  prices: {}
-  total_9_items: null
-  total_10_items: null
-  total_9_items_normalized: null
-  total_10_items_normalized: null
-  store_type: regional_chain
-  source: Safeway website (exact store not selectable; rechecked 2026-12-09)
-  source_url: https://www.safeway.com/
 totals:
-  cheapest_9_items: No store has a 9-item total (Walmart Hilo bread unpriced; Safeway Hilo exact store not selectable online)
-  cheapest_9_items_normalized: No store has a normalized 9-item total
-  with_toy_substitute: No 10-item total
-  with_toy_substitute_normalized: No 10-item total
+  cheapest_9_items: null
+  cheapest_9_items_normalized: null
+  with_toy_substitute: null
+  with_toy_substitute_normalized: null

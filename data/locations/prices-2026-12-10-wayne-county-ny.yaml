@@ -1,0 +1,100 @@
+# Kevin's List - Home Alone grocery basket price check
+# Date: 2026-12-10 (Thursday)
+# Region: Wayne County, NY
+# Source: each store's own website / official channel, with that store selected.
+#   Nothing bought. Split from the 2026-12-05 locality file on 2026-12-10
+#   so this file is dated the day these prices were pulled.
+# Basket: the 10 items from Kevin McCallister's grocery run in Home Alone (1990).
+#   In-film total was $19.83 after a $1 coupon. Toy excluded from index.
+#
+date: 2026-12-10
+region: Wayne County, NY
+currency: USD
+basket: home-alone-1990
+items:
+- milk-1gal-whole
+- tropicana-oj-52oz
+- wonder-bread-white-loaf
+- kraft-mac-cheese-7.25oz
+- stouffers-turkey-dinner
+- tide-liquid
+- quilted-northern-toilet-paper
+- snuggle-dryer-sheets
+- plastic-wrap-roll
+- toy-soldiers
+excluded_from_index:
+- id: toy-soldiers
+  reason: Substitute toy varies by store; not nationally comparable. Kept in the file
+    for authenticity.
+stores:
+- name: Wegmans
+  address: 800 West Miller St, Newark, NY 14513
+  latitude: 43.044885
+  longitude: -77.111842
+  note: Wegmans (West Miller St, Newark). Priced 2026-12-10 on failure retry with the exact store verified as selected for in-store shopping. 9-item total $51.01 (normalized $55.27).
+  prices:
+    milk-1gal-whole:
+      product: Wegmans Vitamin D Whole Milk - 1 Gallon
+      price: 2.99
+      url: https://www.wegmans.com/shop/product/94427
+    tropicana-oj-52oz:
+      product: Tropicana Pure Premium No Pulp Orange Juice - 46 fl oz
+      price: 4.29
+      normalized_price: 4.85
+      normalized_note: 46 fl oz at $4.29 → $0.0933/fl oz × 52 fl oz = $4.85
+      note: No 52 fl oz shown; 46 fl oz closest stocked
+      url: https://www.wegmans.com/shop/product/13276
+    wonder-bread-white-loaf:
+      product: Wonder White Bread - 20 oz
+      price: 3.19
+      url: https://www.wegmans.com/shop/product/11930
+    kraft-mac-cheese-7.25oz:
+      product: Kraft Original Flavor Macaroni & Cheese Dinner - 7.25 oz
+      price: 1.29
+      url: https://www.wegmans.com/shop/product/10285
+    stouffers-turkey-dinner:
+      product: Stouffer's Roast Turkey Breast & Gravy - 9.625 oz
+      price: 3.79
+      url: https://www.wegmans.com/shop/product/11335
+    tide-liquid:
+      product: Tide Ultra Concentrated Original Liquid Laundry Detergent - 80 fl oz
+      price: 12.99
+      normalized_price: 16.24
+      normalized_note: 80 fl oz at $12.99 → $0.1624/fl oz × 100 fl oz = $16.24
+      note: Closest Tide Original liquid size to 100 fl oz found
+      url: https://www.wegmans.com/shop/search?query=Tide%20liquid%20original
+    quilted-northern-toilet-paper:
+      product: Quilted Northern Ultra Plush Toilet Paper, 12 Mega Rolls, 255 sheets per roll
+      price: 13.49
+      note: 255 sheets per roll × 12 rolls = 3,060 sheets, the reference size, so no normalization is needed
+      url: https://www.wegmans.com/shop/search?query=Quilted%20Northern
+    snuggle-dryer-sheets:
+      product: Bounce Dryer Sheets French Lavender - 110 Count
+      price: 4.99
+      normalized_price: 5.44
+      normalized_note: 110 sheets at $4.99 → $0.0454/sheets × 120 sheets = $5.44
+      note: National-brand substitute - Snuggle dryer sheets not stocked, so Bounce was used; closest count to 120 Count shown
+      url: https://www.wegmans.com/shop/product/102415
+    plastic-wrap-roll:
+      product: Glad Cling 'N Seal Clear Plastic Wrap - 200 sq ft
+      price: 3.99
+      note: National-brand fallback - Saran Wrap not found, so Glad fallback was used
+      url: https://www.wegmans.com/shop/search?query=Glad%20Cling%20Seal
+    toy-soldiers:
+      product: Kinder Joy Treat and Toy - 1 Count
+      price: 2.19
+      include_in_index: false
+      note: Substitute toy - no Green Army Men/toy soldiers found; excluded from the index
+      url: https://www.wegmans.com/shop/product/722107
+  total_9_items: 51.01
+  total_10_items: 53.20
+  total_9_items_normalized: 55.27
+  total_10_items_normalized: 57.46
+  store_type: regional_chain
+  source: Wegmans website (800 West Miller St store selected for in-store shopping; rechecked 2026-12-10)
+  source_url: https://www.wegmans.com/
+totals:
+  cheapest_9_items: Wegmans — $51.01
+  cheapest_9_items_normalized: Wegmans — $55.27
+  with_toy_substitute: Wegmans — $53.20
+  with_toy_substitute_normalized: Wegmans — $57.46

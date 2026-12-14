@@ -7,13 +7,15 @@
 // ============================================================================
 
 import express from "express";
+import { resolve } from "node:path";
 import { config, assertDataExists } from "./config.js";
 import { createApiRouter, HttpError } from "./api.js";
+import { createAdminRouter } from "./admin.js";
 
 export function createServer() {
   const app = express();
 
-  app.use(express.json());
+  app.use(express.json({ limit: "5mb" }));
 
   // Simple request log (log only API traffic; call next() exactly once).
   app.use((req, _res, next) => {
@@ -25,9 +27,13 @@ export function createServer() {
 
   // API under /api.
   app.use("/api", createApiRouter());
+  app.use("/api/admin", createAdminRouter());
 
-  // Static frontend.
+  // Static frontend and admin pages.
   app.use(express.static(config.publicDir));
+  app.get("/admin", (req, res) => {
+    res.sendFile(resolve(config.publicDir, "admin.html"));
+  });
 
   // 404 for unknown API routes.
   app.use("/api", (_req, res) => {

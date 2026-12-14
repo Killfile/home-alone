@@ -1,0 +1,102 @@
+# Kevin's List - Home Alone grocery basket price check
+# Date: 2026-12-10 (Thursday)
+# Region: Converse County, WY
+# Source: each store's own website / official channel, with that store selected.
+#   Nothing bought. Split from the 2026-12-05 locality file on 2026-12-10
+#   so this file is dated the day these prices were pulled.
+# Basket: the 10 items from Kevin McCallister's grocery run in Home Alone (1990).
+#   In-film total was $19.83 after a $1 coupon. Toy excluded from index.
+#
+date: 2026-12-10
+region: Converse County, WY
+currency: USD
+basket: home-alone-1990
+items:
+- milk-1gal-whole
+- tropicana-oj-52oz
+- wonder-bread-white-loaf
+- kraft-mac-cheese-7.25oz
+- stouffers-turkey-dinner
+- tide-liquid
+- quilted-northern-toilet-paper
+- snuggle-dryer-sheets
+- plastic-wrap-roll
+- toy-soldiers
+excluded_from_index:
+- id: toy-soldiers
+  reason: Substitute toy varies by store; not nationally comparable. Kept in the file
+    for authenticity.
+stores:
+- name: Safeway
+  address: 1900 E Richards St, Douglas, WY 82633
+  latitude: 42.744417
+  longitude: -105.361721
+  note: Safeway (E Richards St, Douglas). Priced 2026-12-10 on failure retry with the exact store verified as selected for pickup. 9-item total $59.51 (normalized $63.48).
+  prices:
+    milk-1gal-whole:
+      product: Lucerne Whole Milk - 1 Gallon
+      price: 4.29
+      url: https://www.safeway.com/shop/pd/lucerne-milk-whole-1-gallon-128-fl-oz/136010121
+    tropicana-oj-52oz:
+      product: Tropicana Pure Premium No Pulp Orange Juice - 46 fl oz
+      price: 5.49
+      normalized_price: 6.21
+      normalized_note: 46 fl oz at $5.49 → $0.1193/fl oz × 52 fl oz = $6.21
+      note: No 52 fl oz shown; 46 fl oz closest stocked
+      url: https://www.safeway.com/shop/pd/tropicana-pure-premium-no-pulp-orange-juice-46-fl-oz/108010104
+    wonder-bread-white-loaf:
+      product: Sara Lee Classic White Bread - 20 oz
+      price: 3.99
+      note: National-brand fallback - Wonder not listed, so Sara Lee Classic White was used
+      url: https://www.safeway.com/shop/pd/sara-lee-bread-classic-white-20-oz/149020101
+    kraft-mac-cheese-7.25oz:
+      product: Kraft Original Mac & Cheese - 7.25 oz
+      price: 1.29
+      was: 1.39
+      url: https://www.safeway.com/shop/pd/kraft-macaroni-cheese-original-flavor-7-25-oz/111010001
+    stouffers-turkey-dinner:
+      product: Stouffer's Roast Turkey - 9.625 oz
+      price: 3.99
+      url: https://www.safeway.com/shop/pd/stouffer-s-roast-turkey-9-625-oz/118060027
+    tide-liquid:
+      product: Tide Liquid Detergent Original - 80 fl oz
+      price: 12.99
+      normalized_price: 16.24
+      normalized_note: 80 fl oz at $12.99 → $0.1624/fl oz × 100 fl oz = $16.24
+      note: Closest Tide Original liquid size to 100 fl oz found
+      url: https://www.safeway.com/shop/pd/tide-liquid-detergent-original-80-fl-oz/115090030
+    quilted-northern-toilet-paper:
+      product: Quilted Northern Ultra Soft & Strong Toilet Paper - 12 Mega Rolls
+      price: 16.99
+      was: 17.99
+      note: Sheets per roll not shown, so this item is not normalized
+      url: https://www.safeway.com/shop/pd/quilted-northern-toilet-paper-ultra-soft-strong-12-mega-rolls/109040006
+    snuggle-dryer-sheets:
+      product: Snuggle Blue Sparkle Dryer Sheets - 120 Count
+      price: 4.99
+      url: https://www.safeway.com/shop/pd/snuggle-fabric-softener-dryer-sheets-blue-sparkle-120-count/115070006
+    plastic-wrap-roll:
+      product: Glad Cling 'N Seal Plastic Wrap - 200 sq ft
+      price: 5.49
+      was: 5.99
+      note: National-brand fallback - Saran Wrap not listed, so Glad fallback was used
+      url: https://www.safeway.com/shop/pd/glad-cling-n-seal-plastic-wrap-200-sq-ft/118010002
+    toy-soldiers:
+      product: Hot Wheels Basic Toy Car - 1 Count
+      price: 1.25
+      was: 1.89
+      include_in_index: false
+      note: Substitute toy - no Green Army Men/toy soldiers found; excluded from the index
+      url: https://www.safeway.com/shop/pd/mattel-hot-wheels-basic-car-each/970328528
+  total_9_items: 59.51
+  total_10_items: 60.76
+  total_9_items_normalized: 63.48
+  total_10_items_normalized: 64.73
+  store_type: regional_chain
+  source: Safeway website (1900 E Richards St store selected for pickup; rechecked 2026-12-10)
+  source_url: https://www.safeway.com/
+totals:
+  cheapest_9_items: Safeway — $59.51
+  cheapest_9_items_normalized: Safeway — $63.48
+  with_toy_substitute: Safeway — $60.76
+  with_toy_substitute_normalized: Safeway — $64.73

@@ -1,4 +1,5 @@
 # Kevin's List - Home Alone grocery basket price check
+# Correction 2026-12-10: failure-retry recheck noted; still no nine-item total, circle back for another vendor.
 # Date: 2026-12-05 (Saturday)
 # Region: Fremont County, ID (median-population county; county seat St. Anthony)
 # Source: each store's own website / official channel, with that store selected.
@@ -172,7 +173,7 @@ stores:
   source: Walmart (connector, ZIP 83440)
   source_url: https://www.walmart.com
 totals:
-  cheapest_9_items: Walmart Rexburg (OUTSIDE county) — $53.65 (Broulim's St. Anthony and Dave's Jubilee Ashton not priced)
-  cheapest_9_items_normalized: Walmart Rexburg (OUTSIDE county) — $54.16 (Broulim's St. Anthony and Dave's Jubilee Ashton not priced)
+  cheapest_9_items: Walmart Rexburg (OUTSIDE county) — $53.65 (Broulim's St. Anthony retry 2026-12-10 still no nine-item total - exact store not selectable for pickup; circle back for another vendor)
+  cheapest_9_items_normalized: Walmart Rexburg (OUTSIDE county) — $54.16 (Broulim's St. Anthony retry 2026-12-10 still no nine-item total - exact store not selectable for pickup; circle back for another vendor)
   with_toy_substitute: Walmart Rexburg — $54.93
   with_toy_substitute_normalized: Walmart Rexburg — $55.44

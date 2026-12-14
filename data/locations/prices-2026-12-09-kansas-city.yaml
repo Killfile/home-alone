@@ -1,0 +1,102 @@
+# Kevin's List - Home Alone grocery basket price check
+# Date: 2026-12-09 (Wednesday)
+# Region: Kansas City, MO-KS
+# Source: each store's own website / official channel, with that store selected.
+#   Nothing bought. Split from the 2026-12-05 locality file on 2026-12-10
+#   so this file is dated the day these prices were pulled.
+# Basket: the 10 items from Kevin McCallister's grocery run in Home Alone (1990).
+#   In-film total was $19.83 after a $1 coupon. Toy excluded from index.
+#
+date: 2026-12-09
+region: Kansas City, MO-KS
+currency: USD
+basket: home-alone-1990
+items:
+- milk-1gal-whole
+- tropicana-oj-52oz
+- wonder-bread-white-loaf
+- kraft-mac-cheese-7.25oz
+- stouffers-turkey-dinner
+- tide-liquid
+- quilted-northern-toilet-paper
+- snuggle-dryer-sheets
+- plastic-wrap-roll
+- toy-soldiers
+excluded_from_index:
+- id: toy-soldiers
+  reason: Substitute toy varies by store; not nationally comparable. Kept in the file
+    for authenticity.
+stores:
+- name: Hy-Vee
+  address: 5330 NW 64th St, Kansas City, MO 64151
+  latitude: 39.21148
+  longitude: -94.641658
+  note: Hy-Vee (Kansas City #3, NW 64th St, store 1322). Priced 2026-12-09 on failure retry with the exact store verified as selected. 9-item total $59.19 (normalized $63.20).
+  prices:
+    milk-1gal-whole:
+      product: Hy-Vee Vitamin D Milk - 1 Gallon
+      price: 5.99
+      url: https://www.hy-vee.com/aisles-online/p/23934/hy-vee-vitamin-d-milk
+    tropicana-oj-52oz:
+      product: Tropicana Pure Premium Original No Pulp 100% Orange Juice - 46 fl oz
+      price: 3.88
+      was: 4.98
+      normalized_price: 4.39
+      normalized_note: 46 fl oz at $3.88 → $0.0843/fl oz × 52 fl oz = $4.39
+      note: No 52 fl oz shown; 46 fl oz closest stocked
+      url: https://www.hy-vee.com/aisles-online/p/3976876/tropicana-pure-premium-original-no-pulp-100-orange-juice
+    wonder-bread-white-loaf:
+      product: Wonder Bread Classic White Bread - 20 oz
+      price: 2.69
+      was: 3.99
+      url: https://www.hy-vee.com/aisles-online/p/3867741/wonder-bread-classic-white-bread
+    kraft-mac-cheese-7.25oz:
+      product: Kraft Original Macaroni & Cheese Dinner - 7.25 oz
+      price: 1.24
+      note: Duplicate listing at $2.58 also shown; first listing price recorded
+      url: https://www.hy-vee.com/aisles-online/p/41912/kraft-original-flavor-dinners-dry
+    stouffers-turkey-dinner:
+      product: Stouffer's Roast Turkey - 9.625 oz
+      price: 3.99
+      url: https://www.hy-vee.com/aisles-online/p/37676/stouffers-roast-turkey
+    tide-liquid:
+      product: Tide Original Liquid Laundry Detergent - 100 fl oz
+      price: 15.94
+      note: Product title says 100 fl oz; size field said 105 fl oz
+      url: https://www.hy-vee.com/aisles-online/p/3826954/tide-original-liquid-laundry-detergent-80-loads-100-fl-oz
+    quilted-northern-toilet-paper:
+      product: Quilted Northern Ultra Soft & Strong Toilet Paper, 12 Mega Rolls, 255 sheets per roll
+      price: 13.88
+      was: 15.88
+      note: 255 sheets per roll × 12 rolls = 3,060 sheets, the reference size, so no normalization is needed
+      url: https://www.hy-vee.com/aisles-online/p/4234892/quilted-northern-ultra-soft-and-strong-toilet-paper-12-mega-rolls
+    snuggle-dryer-sheets:
+      product: Snuggle Fabric Softener Dryer Sheets Blue Sparkle - 80 Count
+      price: 6.99
+      normalized_price: 10.49
+      normalized_note: 80 sheets at $6.99 → $0.0874/sheets × 120 sheets = $10.49
+      note: Only count shown; closest available to 120 Count
+      url: https://www.hy-vee.com/aisles-online/p/37953/snuggle-fabric-softener-dryer-sheets-blue-sparkle
+    plastic-wrap-roll:
+      product: Glad Cling 'N Seal Plastic Food Wrap - 200 sq ft
+      price: 4.59
+      note: National-brand fallback - Saran Wrap 200 sq ft not listed, so Glad fallback was used; duplicate $4.49 listing also shown
+      url: https://www.hy-vee.com/aisles-online/p/38236/glad-clingn-seal-plastic-food-wrap
+    toy-soldiers:
+      product: Toysmith Balloon Dogs - 1 Count
+      price: 2.50
+      include_in_index: false
+      note: Substitute toy - no Green Army Men/toy soldiers found; excluded from the index
+      url: https://www.hy-vee.com/aisles-online/p/3508877/toysmith-balloon-dogs
+  total_9_items: 59.19
+  total_10_items: 61.69
+  total_9_items_normalized: 63.20
+  total_10_items_normalized: 65.70
+  store_type: regional_chain
+  source: Hy-Vee Aisles Online website (5330 NW 64th St store selected; rechecked 2026-12-09)
+  source_url: https://www.hy-vee.com/
+totals:
+  cheapest_9_items: Hy-Vee — $59.19
+  cheapest_9_items_normalized: Hy-Vee — $63.20
+  with_toy_substitute: Hy-Vee — $61.69
+  with_toy_substitute_normalized: Hy-Vee — $65.70

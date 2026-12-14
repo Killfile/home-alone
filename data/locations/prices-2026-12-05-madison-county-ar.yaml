@@ -130,32 +130,8 @@ stores:
   store_type: national_chain
   source: Walmart (connector, ZIP 72740)
   source_url: https://www.walmart.com
-- name: Harps Food Stores
-  address: 115 Lee St, Huntsville, AR 72740
-  latitude: 36.086442
-  longitude: -93.732445
-  note: NOT PRICED — Harps Food Store 133. Its online shop is an Instacart
-    storefront (shop.harpsfood.com) that requires a ZIP code and a store
-    selection in its JavaScript app before showing any products or prices;
-    a text fetch renders only the ZIP entry page, and no Harps product pages
-    surfaced in the search index. Instacart is not connected and no live
-    browser was available on this run, so no Harps price could be pinned to
-    the Huntsville store. Per the project rules it was not worked around.
-    Huntsville Pantry (562 N Parrott Dr, Huntsville) was checked as the
-    substitute local store and has no online shop or product prices at all
-    (Facebook page only, specialty bulk foods and deli). A retry with a live
-    browser selecting the Huntsville store in the Harps Instacart storefront
-    may succeed.
-  prices: {}
-  total_9_items: null
-  total_10_items: null
-  total_9_items_normalized: null
-  total_10_items_normalized: null
-  store_type: regional_chain
-  source: Harps Food Stores website (Instacart storefront) - store could not be selected, not priced
-  source_url: https://shop.harpsfood.com/
 totals:
-  cheapest_9_items: Walmart Huntsville — $55.18 (Harps not priced)
-  cheapest_9_items_normalized: Walmart Huntsville — $53.71 (Harps not priced)
-  with_toy_substitute: Walmart — $56.46 (Harps not priced)
-  with_toy_substitute_normalized: Walmart — $54.99 (Harps not priced)
+  cheapest_9_items: Walmart — $55.18
+  cheapest_9_items_normalized: Walmart — $53.71
+  with_toy_substitute: Walmart — $56.46
+  with_toy_substitute_normalized: Walmart — $54.99

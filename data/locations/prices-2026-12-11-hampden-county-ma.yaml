@@ -1,0 +1,98 @@
+# Kevin's List - Home Alone grocery basket price check
+# Date: 2026-12-11 (Friday)
+# Region: Hampden County, MA
+# Source: each store's own website / official channel, with that store selected.
+#   Nothing bought.
+# Basket: the 10 items from Kevin McCallister's grocery run in Home Alone (1990).
+#   In-film total was $19.83 after a $1 coupon. Toy excluded from index.
+#
+date: 2026-12-11
+region: Hampden County, MA
+currency: USD
+basket: home-alone-1990
+items:
+- milk-1gal-whole
+- tropicana-oj-52oz
+- wonder-bread-white-loaf
+- kraft-mac-cheese-7.25oz
+- stouffers-turkey-dinner
+- tide-liquid
+- quilted-northern-toilet-paper
+- snuggle-dryer-sheets
+- plastic-wrap-roll
+- toy-soldiers
+excluded_from_index:
+- id: toy-soldiers
+  reason: Substitute toy varies by store; not nationally comparable. Kept in the file
+    for authenticity.
+stores:
+- name: Stop & Shop
+  address: 1600 Boston Rd, Springfield, MA 01129
+  latitude: 42.1439
+  longitude: -72.49007
+  store_type: regional_chain
+  note: Stop & Shop (Boston Rd, Springfield). Re-pulled 2026-12-11 with the exact store verified as selected for pickup, replacing the identical-total flagged entry. 9-item total $60.41 (normalized $63.68; Quilted Northern 9-count not normalized, no sheet count).
+  source: Stop & Shop website (1600 Boston Rd store selected for pickup; rechecked 2026-12-11)
+  source_url: https://stopandshop.com/
+  prices:
+    milk-1gal-whole:
+      product: Stop & Shop Vitamin D Whole Milk - 1 gallon
+      price: 4.69
+      url: https://stopandshop.com/product/stop-shop-vitamin-d-whole-milk-1-gallon/58049
+    tropicana-oj-52oz:
+      product: Tropicana Pure Premium No Pulp 100% Orange Juice - 46 fl oz
+      price: 4.79
+      normalized_price: 5.41
+      normalized_note: "46 fl oz at $4.79 \u2192 $0.1041/fl oz \xD7 52 fl oz = $5.41"
+      note: No 52 oz stocked for pickup
+      url: https://stopandshop.com/product/tropicana-pure-premium-no-pulp-100-orange-juice-46-oz-btl/366047
+    wonder-bread-white-loaf:
+      product: Wonder Classic White Bread Sliced - 20 oz
+      price: 3.99
+      url: https://stopandshop.com/product/wonder-classic-white-bread-sliced-20-oz-pkg/35923
+    kraft-mac-cheese-7.25oz:
+      product: Kraft Original Macaroni & Cheese Dinner - 7.25 oz
+      price: 1.39
+      url: https://stopandshop.com/product/kraft-original-macaroni-cheese-dinner-7-25-oz-box/364
+    stouffers-turkey-dinner:
+      product: Stouffer's Classic Roast Turkey - 9.625 oz
+      price: 4.49
+      note: Listing rounds size to 9.62 oz
+      url: https://stopandshop.com/product/stouffers-classic-roast-turkey-9-62-oz-box/361
+    tide-liquid:
+      product: Tide Original Scent Liquid Laundry Detergent - 100 fl oz
+      price: 18.99
+      url: https://stopandshop.com/product/tide-original-scent-liquid-laundry-detergent-100-oz-btl/3799
+    quilted-northern-toilet-paper:
+      product: Quilted Northern Ultra Soft & Strong Mega Rolls - 9 Count
+      price: 11.99
+      was: 13.99
+      note: Closest count to 12 stocked; sheets per roll not shown; not normalized
+      url: https://stopandshop.com/product/quilted-northern-ultra-soft-strong-mega-rolls-9-ct-pkg/32903
+    snuggle-dryer-sheets:
+      product: Snuggle Blue Sparkle Dryer Sheets - 80 Count
+      price: 5.29
+      normalized_price: 7.94
+      normalized_note: "80 sheets at $5.29 \u2192 $0.0661/sheets \xD7 120 sheets = $7.94"
+      note: Closest count to 120 stocked
+      url: https://stopandshop.com/product/snuggle-blue-sparkle-dryer-sheets-80-ct-box/101
+    plastic-wrap-roll:
+      product: Glad Cling'N Seal Clear Food Wrap - 200 sq ft
+      price: 4.79
+      note: Saran not stocked; Glad national-brand fallback
+      url: https://stopandshop.com/product/glad-clingn-seal-clear-food-wrap-200-sq-ft/554
+    toy-soldiers:
+      product: Matchbox Sky Busters - 1 Count
+      price: 3.99
+      include_in_index: false
+      note: Substitute toy; no Green Army Men found
+      url: https://stopandshop.com/product/matchbox-sky-busters-1-ct-pkg/369
+  total_9_items: 60.41
+  total_9_items_normalized: 63.68
+  total_10_items: 64.4
+  total_10_items_normalized: 67.67
+totals:
+  cheapest_9_items: Stop & Shop — $60.41
+  cheapest_9_items_normalized: Stop & Shop — $63.68
+  with_toy_substitute: Stop & Shop — $64.40
+  with_toy_substitute_normalized: Stop & Shop — $67.67

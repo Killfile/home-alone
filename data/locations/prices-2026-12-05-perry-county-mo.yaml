@@ -127,26 +127,6 @@ stores:
   store_type: national_chain
   source: Walmart (connector, ZIP 63775)
   source_url: https://www.walmart.com
-- name: Schnucks
-  address: 19 S Kingshighway, Cape Girardeau, MO 63703
-  latitude: 37.30525
-  longitude: -89.554
-  note: NOT PRICED — there is no Schnucks in Perry County; this is the
-    nearest Schnucks, store 702 in Cape Girardeau County, about 25 miles
-    from Perryville, recorded here as the out-of-county regional reference.
-    Its shop is a JavaScript app whose milk category page renders no
-    products or prices in a text fetch, and no Schnucks product pages
-    surfaced in the search index, so no prices were reachable. No bot
-    check was defeated and no human was involved. A retry with a live
-    browser selecting the Cape Girardeau store may succeed.
-  prices: {}
-  total_9_items: null
-  total_10_items: null
-  total_9_items_normalized: null
-  total_10_items_normalized: null
-  store_type: regional_chain
-  source: Schnucks website - not priced, JS shop with no prices by text fetch
-  source_url: https://schnucks.com/
 - name: Rozier's Food Centre
   address: 217 N Main St, Perryville, MO 63775
   latitude: 37.72723
@@ -166,7 +146,7 @@ stores:
   source: Rozier's website - not priced, no online shop or per-item prices
   source_url: https://www.roziersgrocery.com/
 totals:
-  cheapest_9_items: Walmart Perryville — $52.30 (Schnucks and Rozier's not priced)
-  cheapest_9_items_normalized: Walmart Perryville — $52.81 (Schnucks and Rozier's not priced)
-  with_toy_substitute: Walmart — $53.58 (Schnucks and Rozier's not priced)
-  with_toy_substitute_normalized: Walmart — $54.09 (Schnucks and Rozier's not priced)
+  cheapest_9_items: Walmart — $52.30 (vs Rozier's Food Centre no nine-item total)
+  cheapest_9_items_normalized: Walmart — $52.81 (vs Rozier's Food Centre no nine-item total)
+  with_toy_substitute: Walmart — $53.58
+  with_toy_substitute_normalized: Walmart — $54.09

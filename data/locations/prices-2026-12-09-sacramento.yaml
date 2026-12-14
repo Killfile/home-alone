@@ -1,0 +1,52 @@
+# Kevin's List - Home Alone grocery basket price check
+# Date: 2026-12-09 (Wednesday)
+# Region: Sacramento-Roseville-Folsom, CA
+# Source: each store's own website / official channel, with that store selected.
+#   Nothing bought. Split from the 2026-12-05 locality file on 2026-12-10
+#   so this file is dated the day these prices were pulled.
+# Basket: the 10 items from Kevin McCallister's grocery run in Home Alone (1990).
+#   In-film total was $19.83 after a $1 coupon. Toy excluded from index.
+#
+date: 2026-12-09
+region: Sacramento-Roseville-Folsom, CA
+currency: USD
+basket: home-alone-1990
+items:
+- milk-1gal-whole
+- tropicana-oj-52oz
+- wonder-bread-white-loaf
+- kraft-mac-cheese-7.25oz
+- stouffers-turkey-dinner
+- tide-liquid
+- quilted-northern-toilet-paper
+- snuggle-dryer-sheets
+- plastic-wrap-roll
+- toy-soldiers
+excluded_from_index:
+- id: toy-soldiers
+  reason: Substitute toy varies by store; not nationally comparable. Kept in the file
+    for authenticity.
+stores:
+- name: Safeway
+  address: 2310 Arden Way, Sacramento, CA 95825
+  latitude: 38.59593
+  longitude: -121.40996
+  note: NOT PRICED after 2026-12-09 recheck — the exact 2310 Arden Way store
+    could not be selected or verified on safeway.com. ZIP 95825 pickup list
+    showed 3320 Arden Way, Sacramento, CA 95825 and other stores, but not
+    2310 Arden Way; the in-store list likewise did not show it. The earlier
+    site-default Safeway prices were removed rather than treated as local to
+    this store.
+  prices: {}
+  total_9_items: null
+  total_10_items: null
+  total_9_items_normalized: null
+  total_10_items_normalized: null
+  store_type: regional_chain
+  source: Safeway website (exact store not selectable; rechecked 2026-12-09)
+  source_url: https://www.safeway.com/
+totals:
+  cheapest_9_items: null
+  cheapest_9_items_normalized: null
+  with_toy_substitute: null
+  with_toy_substitute_normalized: null

@@ -1,4 +1,5 @@
 # Kevin's List - Home Alone grocery basket price check
+# Correction 2026-12-10: failure-retry recheck noted.
 # Date: 2026-12-05 (Saturday)
 # Region: Grant County, KS (county seat Ulysses)
 # Source: each store's own website / official channel, with that store selected.
@@ -165,7 +166,7 @@ stores:
   source: Dollar General website - assortment gaps, not priced
   source_url: https://www.dollargeneral.com/store-directory/ks/ulysses/1377
 totals:
-  cheapest_9_items: Walmart Garden City — $53.78 (Lowe's Market and Dollar General not priced)
-  cheapest_9_items_normalized: Walmart Garden City — $54.29 (Lowe's Market and Dollar General not priced)
+  cheapest_9_items: Walmart Garden City — $53.78 (Lowe's Market retry 2026-12-10 still no nine-item total - exact store could not be verified online; circle back for another vendor; Dollar General not priced)
+  cheapest_9_items_normalized: Walmart Garden City — $54.29 (Lowe's Market retry 2026-12-10 still no nine-item total - exact store could not be verified online; circle back for another vendor; Dollar General not priced)
   with_toy_substitute: Walmart — $55.06
   with_toy_substitute_normalized: Walmart — $55.57

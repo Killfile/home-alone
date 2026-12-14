@@ -1,4 +1,5 @@
 # Pierce County, ND — Home Alone basket, priced 2026-12-05
+# Correction 2026-12-10: failure-retry recheck noted.
 # There is no Walmart in Pierce County. The nearest Walmart is the
 # Supercenter in Bottineau, Bottineau County, about 37 miles straight-line
 # northwest of the county seat, Rugby. It is priced here as a clearly flagged
@@ -143,7 +144,7 @@ stores:
   source: Family Dollar website - no store-pinned prices reachable, not priced
   source_url: https://www.familydollar.com/
 totals:
-  cheapest_9_items: Walmart Bottineau — $52.92 (out-of-county reference; no in-county store priced)
-  cheapest_9_items_normalized: Walmart Bottineau — $53.43 (out-of-county reference; no in-county store priced)
+  cheapest_9_items: Walmart Bottineau — $52.92 (out-of-county reference; Leevers Foods Rugby retry 2026-12-10 still no nine-item total - no online product catalog; circle back for another vendor)
+  cheapest_9_items_normalized: Walmart Bottineau — $53.43 (out-of-county reference; Leevers Foods Rugby retry 2026-12-10 still no nine-item total - no online product catalog; circle back for another vendor)
   with_toy_substitute: Walmart Bottineau — $54.20
   with_toy_substitute_normalized: Walmart Bottineau — $54.71

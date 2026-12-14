@@ -1,4 +1,5 @@
 # Kevin's List - Home Alone grocery basket price check
+# Correction 2026-12-10: failure-retry recheck noted.
 # Date: 2026-12-05 (Saturday)
 # Region: San Miguel County, NM (one of the 100 median-population counties;
 #   county seat Las Vegas, NM)
@@ -146,7 +147,7 @@ stores:
   source: Super Save website - not priced (no online shop or per-item prices; see note)
   source_url: https://www.mysupersave.com/
 totals:
-  cheapest_9_items: Walmart Las Vegas — $53.00 (Super Save unpriced)
-  cheapest_9_items_normalized: Walmart Las Vegas — $53.51 (Super Save unpriced)
-  with_toy_substitute: Walmart — $54.28 (Super Save unpriced)
-  with_toy_substitute_normalized: Walmart — $54.79 (Super Save unpriced)
+  cheapest_9_items: Walmart Las Vegas — $53.00 (Super Save retry 2026-12-10 still no nine-item total - no online product catalog; circle back for another vendor)
+  cheapest_9_items_normalized: Walmart Las Vegas — $53.51 (Super Save retry 2026-12-10 still no nine-item total - no online product catalog; circle back for another vendor)
+  with_toy_substitute: Walmart — $54.28 (Super Save retry 2026-12-10 still no nine-item total - no online product catalog; circle back for another vendor)
+  with_toy_substitute_normalized: Walmart — $54.79 (Super Save retry 2026-12-10 still no nine-item total - no online product catalog; circle back for another vendor)

@@ -1,0 +1,99 @@
+# Kevin's List - Home Alone grocery basket price check
+# Date: 2026-12-11 (Friday)
+# Region: Hancock County, ME
+# Source: each store's own website / official channel, with that store selected.
+#   Nothing bought.
+# Basket: the 10 items from Kevin McCallister's grocery run in Home Alone (1990).
+#   In-film total was $19.83 after a $1 coupon. Toy excluded from index.
+#
+date: 2026-12-11
+region: Hancock County, ME
+currency: USD
+basket: home-alone-1990
+items:
+- milk-1gal-whole
+- tropicana-oj-52oz
+- wonder-bread-white-loaf
+- kraft-mac-cheese-7.25oz
+- stouffers-turkey-dinner
+- tide-liquid
+- quilted-northern-toilet-paper
+- snuggle-dryer-sheets
+- plastic-wrap-roll
+- toy-soldiers
+excluded_from_index:
+- id: toy-soldiers
+  reason: Substitute toy varies by store; not nationally comparable. Kept in the file
+    for authenticity.
+stores:
+- name: Hannaford
+  address: 225 High St, Suite 1, Ellsworth, ME 04605
+  latitude: 44.531049
+  longitude: -68.409042
+  store_type: regional_chain
+  note: Hannaford (High St, Ellsworth). Re-pulled 2026-12-11 with the exact store verified as selected for pickup, replacing the identical-total flagged entry. 9-item total $53.31 (normalized $60.10; Quilted Northern 9-count not normalized, no sheet count). Toy unpriced.
+  source: Hannaford website (225 High St store selected for pickup; rechecked 2026-12-11)
+  source_url: https://hannaford.com/
+  prices:
+    milk-1gal-whole:
+      product: Hannaford Vitamin C & D Whole Milk - 1 gallon
+      price: 4.92
+      url: https://hannaford.com/product/hannaford-vitamin-c-d-whole-milk-1-gallon/58049
+    tropicana-oj-52oz:
+      product: Tropicana Pure Premium No Pulp 100% Orange Juice - 46 fl oz
+      price: 4.39
+      normalized_price: 4.96
+      normalized_note: "46 fl oz at $4.39 \u2192 $0.0954/fl oz \xD7 52 fl oz = $4.96"
+      note: No 52 oz stocked for pickup
+      url: https://hannaford.com/product/tropicana-pure-premium-no-pulp-100-orange-juice-46-oz-btl/366047
+    wonder-bread-white-loaf:
+      product: Wonder Classic White Bread Sliced - 20 oz
+      price: 3.29
+      url: https://hannaford.com/product/wonder-classic-white-bread-sliced-20-oz-pkg/35923
+    kraft-mac-cheese-7.25oz:
+      product: Kraft Original Macaroni & Cheese Dinner - 7.25 oz
+      price: 1.25
+      url: https://hannaford.com/product/kraft-macaroni-cheese-dinner-7-25-oz-box/364
+    stouffers-turkey-dinner:
+      product: Stouffer's Classic Roast Turkey - 9.625 oz
+      price: 3.5
+      note: Listing rounds size to 9.62 oz
+      url: https://hannaford.com/product/stouffers-classic-roast-turkey-9-62-oz-box/361
+    tide-liquid:
+      product: Tide Original Scent Liquid Laundry Detergent - 80 fl oz
+      price: 14.49
+      normalized_price: 18.11
+      normalized_note: "80 fl oz at $14.49 \u2192 $0.1811/fl oz \xD7 100 fl oz = $18.11"
+      note: Closest Tide Original size to 100 fl oz stocked
+      url: https://hannaford.com/product/tide-original-scent-liquid-laundry-detergent-80-oz-btl/36667
+    quilted-northern-toilet-paper:
+      product: Quilted Northern Ultra Soft & Strong Mega Rolls - 9 Count
+      price: 11.99
+      note: Closest count to 12 stocked; sheets per roll not shown; not normalized
+      url: https://hannaford.com/product/quilted-northern-ultra-soft-strong-mega-rolls-9-ct-pkg/32903
+    snuggle-dryer-sheets:
+      product: Snuggle Blue Sparkle Dryer Sheets - 80 Count
+      price: 5.19
+      normalized_price: 7.79
+      normalized_note: "80 sheets at $5.19 \u2192 $0.0649/sheets \xD7 120 sheets = $7.79"
+      note: Closest count to 120 stocked
+      url: https://hannaford.com/product/snuggle-blue-sparkle-dryer-sheets-80-ct-box/101
+    plastic-wrap-roll:
+      product: Glad Cling'N Seal Clear Food Wrap - 200 sq ft
+      price: 4.29
+      note: Saran not stocked; Glad national-brand fallback
+      url: https://hannaford.com/product/glad-clingn-seal-clear-food-wrap-200-sq-ft/554
+    toy-soldiers:
+      product: null
+      price: null
+      include_in_index: false
+      note: No Green Army Men or equivalently low-cost substitute toy found
+  total_9_items: 53.31
+  total_9_items_normalized: 60.1
+  total_10_items: null
+  total_10_items_normalized: null
+totals:
+  cheapest_9_items: Hannaford — $53.31
+  cheapest_9_items_normalized: Hannaford — $60.10
+  with_toy_substitute: null
+  with_toy_substitute_normalized: null

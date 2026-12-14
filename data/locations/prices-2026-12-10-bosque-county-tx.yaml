@@ -1,0 +1,106 @@
+# Kevin's List - Home Alone grocery basket price check
+# Date: 2026-12-10 (Thursday)
+# Region: Bosque County, TX
+# Source: each store's own website / official channel, with that store selected.
+#   Nothing bought. Split from the 2026-12-05 locality file on 2026-12-10
+#   so this file is dated the day these prices were pulled.
+# Basket: the 10 items from Kevin McCallister's grocery run in Home Alone (1990).
+#   In-film total was $19.83 after a $1 coupon. Toy excluded from index.
+#
+date: 2026-12-10
+region: Bosque County, TX
+currency: USD
+basket: home-alone-1990
+items:
+- milk-1gal-whole
+- tropicana-oj-52oz
+- wonder-bread-white-loaf
+- kraft-mac-cheese-7.25oz
+- stouffers-turkey-dinner
+- tide-liquid
+- quilted-northern-toilet-paper
+- snuggle-dryer-sheets
+- plastic-wrap-roll
+- toy-soldiers
+excluded_from_index:
+- id: toy-soldiers
+  reason: Substitute toy varies by store; not nationally comparable. Kept in the file
+    for authenticity.
+stores:
+- name: Brookshire's
+  address: 900 FM 3220, Clifton, TX 76634
+  latitude: 31.79234
+  longitude: -97.58635
+  note: Brookshire's (FM 3220, Clifton, store 92). Priced 2026-12-10 on failure retry with the exact store verified as selected for pickup. 9-item total $59.37 (normalized $65.33).
+  prices:
+    milk-1gal-whole:
+      product: That's Smart Whole Milk - 1 Gallon
+      price: 4.69
+      url: https://www.brookshires.com/sm/pickup/rsid/92/product/thats-smart-thats-smart-whole-milk-1-gallon-id-00193476000015
+    tropicana-oj-52oz:
+      product: Tropicana Orange Juice Original Pure Premium - 46 fl oz
+      price: 4.99
+      was: 5.29
+      normalized_price: 5.64
+      normalized_note: 46 fl oz at $4.99 → $0.1085/fl oz × 52 fl oz = $5.64
+      note: No 52 fl oz shown; 46 fl oz closest stocked
+      url: https://www.brookshires.com/sm/pickup/rsid/92/product/tropicana-orange-juice-orginal-chilled-juices-pure-premium-46-fluid-ounce-id-00048500205716
+    wonder-bread-white-loaf:
+      product: Nature's Own Perfectly Crafted Thick White Bread - 22 oz
+      price: 4.79
+      normalized_price: 4.35
+      normalized_note: 22 oz at $4.79 → $0.2177/oz × 20 oz = $4.35
+      note: National-brand fallback - Wonder not found, so Nature's Own white loaf was used
+      url: https://www.brookshires.com/sm/pickup/rsid/92/product/natures-own-perfectly-crafted-sliced-thick-white-artisian-bread-22-ounce-id-00072250020749
+    kraft-mac-cheese-7.25oz:
+      product: Kraft Original Flavor Macaroni & Cheese Dinner - 7.25 oz
+      price: 1.25
+      was: 1.79
+      url: https://www.brookshires.com/sm/pickup/rsid/92/product/kraft-original-flavor-macaroni-&-cheese-dinner-725-ounce-id-00021000658831
+    stouffers-turkey-dinner:
+      product: Stouffer's Roast Turkey Frozen Meal - 9.625 oz
+      price: 3.99
+      was: 4.99
+      url: https://www.brookshires.com/sm/pickup/rsid/92/product/stouffers-roast-turkey-frozen-meal-963-ounce-id-00013800101723
+    tide-liquid:
+      product: Tide Original Liquid Laundry Detergent - 80 fl oz
+      price: 12.99
+      was: 13.99
+      normalized_price: 16.24
+      normalized_note: 80 fl oz at $12.99 → $0.1624/fl oz × 100 fl oz = $16.24
+      note: Closest Tide Original liquid size to 100 fl oz found
+      url: https://www.brookshires.com/sm/pickup/rsid/92/product/tide-original-liquid-laundry-detergent-80-ounce-id-00030772121108
+    quilted-northern-toilet-paper:
+      product: Quilted Northern Toilet Paper, 12 Mega Rolls, 255 sheets per roll
+      price: 16.99
+      was: 19.99
+      note: 255 sheets per roll × 12 rolls = 3,060 sheets, the reference size, so no normalization is needed
+      url: https://www.brookshires.com/sm/pickup/rsid/92/product/quilted-northern-toilet-paper-323-square-foot-id-00042000946766
+    snuggle-dryer-sheets:
+      product: Snuggle Blue Sparkle Dryer Sheets - 80 Count
+      price: 4.99
+      normalized_price: 7.49
+      normalized_note: 80 sheets at $4.99 → $0.0624/sheets × 120 sheets = $7.49
+      note: Closest Snuggle count to 120 Count shown
+      url: https://www.brookshires.com/sm/pickup/rsid/92/product/snuggle-blue-sparkle-dryer-sheets-80-count-id-00072613451111
+    plastic-wrap-roll:
+      product: Glad Cling 'N Seal Plastic Food Wrap - 200 sq ft
+      price: 4.69
+      note: National-brand fallback - Saran Wrap not found, so Glad fallback was used
+      url: https://www.brookshires.com/sm/pickup/rsid/92/product/glad-cling-n-seal-plastic-food-wrap-200-square-foot-id-00012587000205
+    toy-soldiers:
+      price: null
+      include_in_index: false
+      note: No suitable toy soldiers or low-cost plastic toy found; excluded from the index
+  total_9_items: 59.37
+  total_10_items: null
+  total_9_items_normalized: 65.33
+  total_10_items_normalized: null
+  store_type: regional_chain
+  source: Brookshire's website (900 FM 3220 store selected for pickup; rechecked 2026-12-10)
+  source_url: https://www.brookshires.com/
+totals:
+  cheapest_9_items: Brookshire's — $59.37
+  cheapest_9_items_normalized: Brookshire's — $65.33
+  with_toy_substitute: null
+  with_toy_substitute_normalized: null

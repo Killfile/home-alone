@@ -1,4 +1,5 @@
 # Kevin's List - Home Alone grocery basket price check
+# Correction 2026-12-10: failure-retry recheck noted.
 # Date: 2026-12-05 (Saturday)
 # Region: Texas County, OK (county seat Guymon)
 # Source: each store's own website / official channel, with that store selected.
@@ -142,7 +143,7 @@ stores:
   source: Homeland website - store closed, not priced
   source_url: https://homelandstores.com/
 totals:
-  cheapest_9_items: Walmart — $53.98 (Homeland not priced)
-  cheapest_9_items_normalized: Walmart — $54.49 (Homeland not priced)
+  cheapest_9_items: Walmart — $53.98 (Homeland Guymon closed; retry 2026-12-10 still no nine-item total; circle back for another vendor)
+  cheapest_9_items_normalized: Walmart — $54.49 (Homeland Guymon closed; retry 2026-12-10 still no nine-item total; circle back for another vendor)
   with_toy_substitute: Walmart — $55.26
   with_toy_substitute_normalized: Walmart — $55.77

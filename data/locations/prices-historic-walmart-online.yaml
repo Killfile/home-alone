@@ -1,0 +1,78 @@
+# Kevin's List - Historic pricings of the Home Alone basket
+# Split from prices-historic.yaml on 2026-12-05: one file per store.
+# These are OTHER people's pricings, collected for the time axis. They are NOT
+# like-for-like with Kevin's List price checks: baskets vary by store, brand,
+# size and coupon, tax is sometimes included and sometimes not.
+# The toy is flagged include_in_index: false wherever it appears, per the
+# basket spec - kept for authenticity, excluded from national comparisons.
+# Walmart online (Walmart.com / Walmart app), chain-level.
+# The 2024 and 2025 Clarke entries are Walmart.com pricings done from Pullman,
+# WA - Pullman is where the index author is based, not a store visited.
+
+date_compiled: 2026-12-05
+basket: home-alone-1990
+currency: USD
+store: Walmart (online)
+entries:
+- date: '2024-12-24'
+  who: Prof. Christopher Clarke (@econchrisclarke, Instagram)
+  source: Instagram reel
+  source_url: https://www.instagram.com/reel/DD8Tk84ploD/
+  store: Walmart.com, Pullman WA
+  address: null
+  latitude: null
+  longitude: null
+  store_type: online
+  total: 42.36
+  total_note: Was $42.78 in 2023, -1.0%
+  items: null
+  note: Annual "Home Alone Inflation Index" spreadsheet; size/shrinkflation-adjusted. Tide 92 oz became
+    84 oz at about $12.97-12.99; milk and Army Men deflated, OJ and turkey dinner rose.
+  verification: index
+- date: '2025-12-25'
+  who: Prof. Christopher Clarke (@econchrisclarke, Instagram)
+  source: Instagram reel
+  source_url: https://www.instagram.com/reel/DStA7EyEbG1/
+  store: Walmart.com, Pullman WA
+  address: null
+  latitude: null
+  longitude: null
+  store_type: online
+  total: 42.54
+  total_note: Including tax
+  items: null
+  note: Same annual index; Tropicana OJ $3.94 in 2023 became $9.91; frozen dinner shrank from 11.85 oz;
+    basket as share of median monthly earnings 1.11% (1990) to 0.81% (2025). Note - the known list attributes
+    $42.54 to 2026 via HumanProgress; the Instagram summary dates it Dec 2025.
+  verification: index
+- date: '2026-11-23'
+  who: Brittany Ladner (Facebook/Instagram)
+  source: Facebook post
+  source_url: https://www.facebook.com/bladner24/posts/pfbid02kZgjZxoedm3VnSXJViyTuWjMthEQp4djHe4qHf9qfCZRLUA56zZCfefSTxs2Ri3Bl
+  store: Walmart (app)
+  address: null
+  latitude: null
+  longitude: null
+  store_type: online
+  total: 60.46
+  total_note: Down from $60.96
+  items:
+    wonder-bread-white-loaf:
+      product: Wonder Bread Classic White
+      price: 2.47
+  note: App-cart screenshot; Wonder Bread $2.47 is the only item price visible in the summary.
+  verification: index
+- date: '2026-12-05'
+  who: Texas Homesteader (Facebook/Instagram)
+  source: Facebook post
+  source_url: https://www.facebook.com/TxHomesteader/posts/pfbid0qLm3cMLkcRvgfKKVkwTx82cTzFMoDJJHdTaQ3EU66ncbDepFwdAbhvuEtAV3miz3l
+  store: Walmart
+  address: null
+  latitude: null
+  longitude: null
+  store_type: national_chain
+  total: 50.04
+  total_note: $47.54 after cash back; +139.74% vs 1990
+  items: null
+  note: Infographic, no per-item prices. Same graphic reposted by Donnie Caves the same day.
+  verification: index

@@ -1,4 +1,5 @@
 # Kevin's List - Home Alone grocery basket price check
+# Correction 2026-12-10: failure-retry recheck noted.
 # Date: 2026-12-05 (Saturday)
 # Region: Adair County, OK (county seat Stilwell)
 # Source: each store's own website / official channel, with that store selected.
@@ -144,7 +145,7 @@ stores:
   source: Harps Food Stores website
   source_url: https://www.harpsfood.com/
 totals:
-  cheapest_9_items: Walmart Stilwell — $53.62 (Harps not priced)
-  cheapest_9_items_normalized: Walmart Stilwell — $54.13 (Harps not priced)
-  with_toy_substitute: Walmart — $54.90 (Harps not priced)
-  with_toy_substitute_normalized: Walmart — $55.41 (Harps not priced)
+  cheapest_9_items: Walmart Stilwell — $53.62 (Harps Stilwell retry 2026-12-10 still no nine-item total - exact store not selectable for pickup; circle back for another vendor)
+  cheapest_9_items_normalized: Walmart Stilwell — $54.13 (Harps Stilwell retry 2026-12-10 still no nine-item total - exact store not selectable for pickup; circle back for another vendor)
+  with_toy_substitute: Walmart — $54.90 (Harps Stilwell retry 2026-12-10 still no nine-item total - exact store not selectable for pickup; circle back for another vendor)
+  with_toy_substitute_normalized: Walmart — $55.41 (Harps Stilwell retry 2026-12-10 still no nine-item total - exact store not selectable for pickup; circle back for another vendor)

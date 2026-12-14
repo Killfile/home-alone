@@ -1,0 +1,171 @@
+# Kevin's List - Home Alone grocery basket price check
+# Date: 2026-12-10 (Thursday)
+# Region: Evangeline Parish, LA
+# Source: each store's own website / official channel, with that store selected.
+#   Nothing bought.
+# Basket: the 10 items from Kevin McCallister's grocery run in Home Alone (1990).
+#   In-film total was $19.83 after a $1 coupon. Toy excluded from index.
+#
+date: 2026-12-10
+region: Evangeline Parish, LA
+currency: USD
+basket: home-alone-1990
+items:
+- milk-1gal-whole
+- tropicana-oj-52oz
+- wonder-bread-white-loaf
+- kraft-mac-cheese-7.25oz
+- stouffers-turkey-dinner
+- tide-liquid
+- quilted-northern-toilet-paper
+- snuggle-dryer-sheets
+- plastic-wrap-roll
+- toy-soldiers
+excluded_from_index:
+- id: toy-soldiers
+  reason: Substitute toy varies by store; not nationally comparable. Kept in the file
+    for authenticity.
+stores:
+- name: Super 1 Foods
+  address: 1800 W Laurel Ave, Eunice, LA 70535
+  latitude: 30.497213
+  longitude: -92.434535
+  note: Super 1 Foods (W Laurel Ave, Eunice, store 637). Priced 2026-12-10 on failure retry with the exact store verified as selected for pickup. 9-item total $60.92 (normalized $59.27).
+  prices:
+    milk-1gal-whole:
+      product: Brookshire's Whole Milk - 1 Gallon
+      price: 4.88
+      url: https://www.super1foods.com/sm/pickup/rsid/637/product/brookshires-whole-milk-1-gallon-id-00092825040705
+    tropicana-oj-52oz:
+      product: Tropicana Pure Premium Orange Juice - 46 fl oz
+      price: 4.98
+      was: 5.28
+      normalized_price: 5.63
+      normalized_note: 46 fl oz at $4.98 → $0.1083/fl oz × 52 fl oz = $5.63
+      note: No 52 fl oz shown; 46 fl oz closest stocked
+      url: https://www.super1foods.com/sm/pickup/rsid/637/product/tropicana-orange-juice-orginal-chilled-juices-pure-premium-46-fluid-ounce-id-00048500205716
+    wonder-bread-white-loaf:
+      product: Nature's Own White Bread - 20 oz
+      price: 3.98
+      note: National-brand fallback - Wonder not found, so Nature's Own white loaf was used
+      url: https://www.super1foods.com/sm/pickup/rsid/637/product/natures-own-whitewheat-sliced-healthy-white-bread-20-ounce-id-00072250017398
+    kraft-mac-cheese-7.25oz:
+      product: Kraft Original Flavor Macaroni & Cheese Dinner - 7.25 oz
+      price: 1.48
+      url: https://www.super1foods.com/sm/pickup/rsid/637/product/kraft-original-flavor-macaroni-&-cheese-dinner-725-ounce-id-00021000658831
+    stouffers-turkey-dinner:
+      product: Stouffer's Roast Turkey Frozen Meal - 9.625 oz
+      price: 3.98
+      was: 4.48
+      url: https://www.super1foods.com/sm/pickup/rsid/637/product/stouffers-roast-turkey-frozen-meal-963-ounce-id-00013800101723
+    tide-liquid:
+      product: Tide Original Liquid Laundry Detergent - 80 fl oz
+      price: 12.98
+      was: 14.48
+      normalized_price: 16.23
+      normalized_note: 80 fl oz at $12.98 → $0.1623/fl oz × 100 fl oz = $16.23
+      note: Closest Tide Original liquid size to 100 fl oz found
+      url: https://www.super1foods.com/sm/pickup/rsid/637/product/tide-original-liquid-laundry-detergent-80-ounce-id-00030772121108
+    quilted-northern-toilet-paper:
+      product: Quilted Northern Ultra Soft & Strong Toilet Paper, 18 Mega Rolls, 295 sheets per roll
+      price: 18.98
+      normalized_price: 10.94
+      normalized_note: 5310 sheets at $18.98 → $0.0036/sheets × 3060 sheets = $10.94
+      note: 12 Mega Rolls not stocked; 295 sheets per roll × 18 rolls = 5,310 sheets
+      url: https://www.super1foods.com/sm/pickup/rsid/637/product/quilted-northern-tissue-ultra-soft-&-strong-toilet-paper-18-mega-rolls-5310-count-id-00042000945738
+    snuggle-dryer-sheets:
+      product: Snuggle Blue Sparkle Dryer Sheets - 80 Count
+      price: 4.98
+      normalized_price: 7.47
+      normalized_note: 80 sheets at $4.98 → $0.0623/sheets × 120 sheets = $7.47
+      note: Closest Snuggle count to 120 Count shown
+      url: https://www.super1foods.com/sm/pickup/rsid/637/product/snuggle-blue-sparkle-dryer-sheets-80-count-id-00072613451111
+    plastic-wrap-roll:
+      product: Glad Cling 'N Seal Plastic Food Wrap - 200 sq ft
+      price: 4.68
+      note: National-brand fallback - Saran Wrap not found, so Glad fallback was used
+      url: https://www.super1foods.com/sm/pickup/rsid/637/product/glad-cling-n-seal-plastic-food-wrap-200-square-foot-id-00012587000205
+    toy-soldiers:
+      product: Munchkin Safety Bath Ducky Toy - 1 Count
+      price: 3.98
+      include_in_index: false
+      note: Substitute toy - no Green Army Men/toy soldiers found; excluded from the index
+      url: https://www.super1foods.com/sm/pickup/rsid/637/product/munchkin-white-hot-safety-bath-ducky-1-each-id-00735282310010
+  total_9_items: 60.92
+  total_10_items: 64.90
+  total_9_items_normalized: 59.27
+  total_10_items_normalized: 63.25
+  store_type: regional_chain
+  source: Super 1 Foods website (1800 W Laurel Ave store selected for pickup; rechecked 2026-12-10)
+  source_url: https://www.super1foods.com/
+- name: Albertsons
+  address: 2863 Ambassador Caffery, Lafayette, LA 70506
+  latitude: 30.198224
+  longitude: -92.074011
+  store_type: regional_chain
+  note: "Albertsons (Ambassador Caffery, Lafayette) \u2014 OUT-OF-COUNTY reference for Evangeline Parish. Re-pulled 2026-12-10 with the exact store verified as selected for pickup, replacing the identical-total flagged entry. 9-item total $57.85 (normalized $61.74). Lucerne milk priced; cheaper Value Corner whole milk ($4.39) was also listed."
+  source: Albertsons website (2863 Ambassador Caffery store selected for pickup; rechecked 2026-12-10)
+  source_url: https://www.albertsons.com/
+  prices:
+    milk-1gal-whole:
+      product: Lucerne Milk Whole - 1 gal
+      price: 4.89
+      url: https://www.albertsons.com/shop/pd/lucerne-milk-whole-1-gal/136010121
+    tropicana-oj-52oz:
+      product: Tropicana Pure Premium No Pulp Orange Juice - 46 fl oz
+      price: 4.99
+      normalized_price: 5.64
+      normalized_note: "46 fl oz at $4.99 \u2192 $0.1085/fl oz \xD7 52 fl oz = $5.64"
+      note: No 52 oz stocked for pickup
+      url: https://www.albertsons.com/shop/pd/tropicana-pure-premium-no-pulp-orange-juice-46-fl-oz/149010020
+    wonder-bread-white-loaf:
+      product: Wonder Classic White Bread - 20 oz
+      price: 4.29
+      url: https://www.albertsons.com/shop/pd/wonder-classic-white-bread-20-oz/960016501
+    kraft-mac-cheese-7.25oz:
+      product: Kraft Original Macaroni & Cheese Dinner - 7.25 oz
+      price: 1.25
+      url: https://www.albertsons.com/shop/pd/kraft-original-macaroni-cheese-dinner-7-25-oz/960048914
+    stouffers-turkey-dinner:
+      product: Stouffer's Roast Turkey - 9.625 oz
+      price: 3.99
+      url: https://www.albertsons.com/shop/pd/stouffer-s-roast-turkey-9-625-oz/960094651
+    tide-liquid:
+      product: Tide Original Liquid Detergent - 80 fl oz
+      price: 12.97
+      was: 14.99
+      normalized_price: 16.21
+      normalized_note: "80 fl oz at $12.97 \u2192 $0.1621/fl oz \xD7 100 fl oz = $16.21"
+      note: Closest Tide Original liquid size to 100 fl oz found; Tide Simply not priced (budget subline)
+      url: https://www.albertsons.com/shop/pd/tide-original-liquid-detergent-80-fl-oz/970784194
+    quilted-northern-toilet-paper:
+      product: Quilted Northern Ultra Soft & Strong Bath Tissue 12 Mega Rolls - 255 sheets per roll
+      price: 15.99
+      url: https://www.albertsons.com/shop/pd/quilted-northern-ultra-soft-and-strong-bath-tissue-12-mega-rolls-12-rl/971388714
+      was: 16.99
+    snuggle-dryer-sheets:
+      product: Snuggle Blue Sparkle Dryer Sheets - 120 Count
+      price: 4.99
+      url: https://www.albertsons.com/shop/pd/snuggle-blue-sparkle-dryer-sheets-120-ct/960082713
+      was: 5.99
+    plastic-wrap-roll:
+      product: Glad Cling'N Seal Plastic Wrap - 200 sq ft
+      price: 4.49
+      note: Saran not stocked; Glad national-brand fallback
+      url: https://www.albertsons.com/shop/pd/glad-cling-n-seal-plastic-wrap-200-sq-ft/960102651
+      was: 4.99
+    toy-soldiers:
+      product: Mattel Hot Wheels Basic Car - 1 Count
+      price: 1.49
+      include_in_index: false
+      note: Substitute toy; no Green Army Men found
+      url: https://www.albertsons.com/shop/pd/mattel-hot-wheels-basic-car-each/970328528
+  total_9_items: 57.85
+  total_9_items_normalized: 61.74
+  total_10_items: 59.34
+  total_10_items_normalized: 63.23
+totals:
+  cheapest_9_items: Albertsons — $57.85 (vs Super 1 Foods — $60.92)
+  cheapest_9_items_normalized: Super 1 Foods — $59.27 (vs Albertsons — $61.74)
+  with_toy_substitute: Albertsons — $59.34 (vs Super 1 Foods — $64.90)
+  with_toy_substitute_normalized: Albertsons — $63.23 (vs Super 1 Foods — $63.25)

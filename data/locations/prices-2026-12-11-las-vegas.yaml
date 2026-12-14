@@ -1,0 +1,99 @@
+# Kevin's List - Home Alone grocery basket price check
+# Date: 2026-12-11 (Friday)
+# Region: Las Vegas-Henderson-North Las Vegas, NV
+# Source: each store's own website / official channel, with that store selected.
+#   Nothing bought.
+# Basket: the 10 items from Kevin McCallister's grocery run in Home Alone (1990).
+#   In-film total was $19.83 after a $1 coupon. Toy excluded from index.
+#
+date: 2026-12-11
+region: Las Vegas-Henderson-North Las Vegas, NV
+currency: USD
+basket: home-alone-1990
+items:
+- milk-1gal-whole
+- tropicana-oj-52oz
+- wonder-bread-white-loaf
+- kraft-mac-cheese-7.25oz
+- stouffers-turkey-dinner
+- tide-liquid
+- quilted-northern-toilet-paper
+- snuggle-dryer-sheets
+- plastic-wrap-roll
+- toy-soldiers
+excluded_from_index:
+- id: toy-soldiers
+  reason: Substitute toy varies by store; not nationally comparable. Kept in the file
+    for authenticity.
+stores:
+- name: Albertsons
+  address: 7271 S Eastern Ave, Las Vegas, NV 89119
+  latitude: 36.05819
+  longitude: -115.12017
+  store_type: regional_chain
+  note: Albertsons (S Eastern Ave, Las Vegas). Re-pulled 2026-12-11 with the exact store verified as selected for in-store shopping (exact store not offered for pickup in selector; in-store prices), replacing the identical-total flagged entry. 9-item total $65.41 (normalized $63.02).
+  source: Albertsons website (7271 S Eastern Ave store selected for in-store shopping; rechecked 2026-12-11)
+  source_url: https://www.albertsons.com/
+  prices:
+    milk-1gal-whole:
+      product: Lucerne Milk Whole - 1 gallon
+      price: 3.49
+      url: https://www.albertsons.com/shop/pd/lucerne-milk-whole-1-gallon-128-fl-oz/136010121
+    tropicana-oj-52oz:
+      product: Tropicana Pure Premium Orange Juice No Pulp - 46 fl oz
+      price: 5.49
+      normalized_price: 6.21
+      normalized_note: "46 fl oz at $5.49 \u2192 $0.1193/fl oz \xD7 52 fl oz = $6.21"
+      note: No 52 oz stocked in-store
+      url: https://www.albertsons.com/shop/pd/tropicana-pure-premium-orange-juice-no-pulp-46-fl-oz/960006030
+    wonder-bread-white-loaf:
+      product: Wonder Bread Classic White Sandwich Bread - 20 oz
+      price: 4.49
+      url: https://www.albertsons.com/shop/pd/wonder-bread-classic-white-sandwich-bread-sliced-white-bread-20-oz/960331993
+    kraft-mac-cheese-7.25oz:
+      product: Kraft Macaroni & Cheese Dinner Original - 7.25 oz
+      price: 0.99
+      url: https://www.albertsons.com/shop/pd/kraft-macaroni-cheese-dinner-original-7-25-oz/960047056
+    stouffers-turkey-dinner:
+      product: Stouffer's Frozen Roast Turkey with Stuffing and Mashed Potatoes - 9.625 oz
+      price: 4.49
+      url: https://www.albertsons.com/shop/pd/stouffers-frozen-roast-turkey-with-stuffing-and-mashed-potatoes-9-625-oz/960046997
+    tide-liquid:
+      product: Tide Original Liquid Laundry Detergent - 118.4 fl oz
+      price: 19.99
+      was: 20.99
+      normalized_price: 16.88
+      normalized_note: "118.4 fl oz at $19.99 \u2192 $0.1688/fl oz \xD7 100 fl oz = $16.88"
+      note: Closest Tide Original size to 100 fl oz stocked; title says 125 fl oz, shown size 118.4 fl oz used for normalization, flagged
+      url: https://www.albertsons.com/shop/pd/tide-liquid-laundry-detergent-original-scent-125-fl-oz/960307760
+    quilted-northern-toilet-paper:
+      product: Quilted Northern Ultra Soft & Strong Toilet Paper Mega Rolls - 12 Count
+      price: 16.99
+      was: 20.99
+      note: Sheets per roll not shown; not normalized
+      url: https://www.albertsons.com/shop/pd/quilted-northern-ultra-soft-strong-toilet-paper-mega-rolls-12-count/960293993
+    snuggle-dryer-sheets:
+      product: Snuggle Fabric Softener Dryer Sheets Blue Sparkle - 120 Count
+      price: 4.99
+      url: https://www.albertsons.com/shop/pd/snuggle-fabric-softener-dryer-sheets-blue-sparkle-120-count/960088074
+    plastic-wrap-roll:
+      product: Glad Cling'N Seal Plastic Food Wrap - 200 sq ft
+      price: 4.49
+      was: 4.99
+      note: Saran not stocked; Glad national-brand fallback
+      url: https://www.albertsons.com/shop/pd/glad-cling-n-seal-plastic-food-wrap-200-sq-ft/960062062
+    toy-soldiers:
+      product: Mattel Hero City Vehicles Matchbox Cars - 1 Count
+      price: 1.25
+      include_in_index: false
+      note: Substitute toy; no Green Army Men found
+      url: https://www.albertsons.com/shop/pd/mattel-hero-city-vehicles-matchbox-cars-ea/970329629
+  total_9_items: 65.41
+  total_9_items_normalized: 63.02
+  total_10_items: 66.66
+  total_10_items_normalized: 64.27
+totals:
+  cheapest_9_items: Albertsons — $65.41
+  cheapest_9_items_normalized: Albertsons — $63.02
+  with_toy_substitute: Albertsons — $66.66
+  with_toy_substitute_normalized: Albertsons — $64.27

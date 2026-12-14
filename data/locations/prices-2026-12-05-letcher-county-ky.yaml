@@ -129,30 +129,8 @@ stores:
   store_type: national_chain
   source: Walmart (connector, ZIP 41858)
   source_url: https://www.walmart.com
-- name: Food City
-  address: 251 Medical Plaza Lane, Whitesburg, KY 41858
-  latitude: 37.12507
-  longitude: -82.842785
-  note: NOT PRICED — Food City (Whitesburg Store 436). This run had no live
-    browser, so the Whitesburg store could not be selected on
-    foodcity.com; the shop shows "Select a store to see pricing" for every
-    product and no price without a store selected, on the store page fetch
-    and in search-indexed copies, and Instacart is not connected.
-    Save-A-Lot (136 Parkway Plaza Loop, Whitesburg) was checked as the
-    substitute and publishes no per-item prices (weekly ad only), so it
-    could not be priced either. No Food City price could be verified, so
-    nothing was recorded. A retry with a live browser selecting this store
-    may succeed.
-  prices: {}
-  total_9_items: null
-  total_10_items: null
-  total_9_items_normalized: null
-  total_10_items_normalized: null
-  store_type: regional_chain
-  source: Food City website - not priced (Whitesburg store could not be selected; see note)
-  source_url: https://www.foodcity.com/
 totals:
-  cheapest_9_items: Walmart Whitesburg — $52.66 (Food City unpriced)
-  cheapest_9_items_normalized: Walmart Whitesburg — $53.08 (Food City unpriced)
-  with_toy_substitute: Walmart — $53.94 (Food City unpriced)
-  with_toy_substitute_normalized: Walmart — $54.36 (Food City unpriced)
+  cheapest_9_items: Walmart — $52.66
+  cheapest_9_items_normalized: Walmart — $53.08
+  with_toy_substitute: Walmart — $53.94
+  with_toy_substitute_normalized: Walmart — $54.36

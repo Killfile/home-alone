@@ -1,4 +1,5 @@
 # Kevin's List - Home Alone grocery basket price check
+# Correction 2026-12-10: failure-retry recheck noted.
 # Date: 2026-12-05 (Saturday)
 # Region: Huron County, OH (county seat Norwalk)
 # Source: each store's own website / official channel, with that store selected.
@@ -212,7 +213,7 @@ stores:
   source: Schild's IGA website - not priced (no online pricing; see note)
   source_url: http://schildsigamarketplace.com/
 totals:
-  cheapest_9_items: Walmart Norwalk — $52.79 (vs Kroger Sandusky — $54.01, out-of-county reference)
-  cheapest_9_items_normalized: Walmart Norwalk — $53.30 (vs Kroger Sandusky — $54.63, out-of-county reference)
+  cheapest_9_items: Walmart Norwalk — $52.79 (vs Kroger Sandusky — $54.01, out-of-county reference; Schild's IGA retry 2026-12-10 still no nine-item total - no online product catalog; circle back for another vendor)
+  cheapest_9_items_normalized: Walmart Norwalk — $53.30 (vs Kroger Sandusky — $54.63, out-of-county reference; Schild's IGA retry 2026-12-10 still no nine-item total - no online product catalog; circle back for another vendor)
   with_toy_substitute: Walmart — $54.07 (Kroger toy not priced)
   with_toy_substitute_normalized: Walmart — $54.58 (Kroger toy not priced)

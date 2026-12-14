@@ -1,4 +1,5 @@
 # Kevin's List - Home Alone grocery basket price check
+# Correction 2026-12-10: failure-retry recheck noted.
 # Date: 2026-12-05 (Saturday)
 # Region: Wabaunsee County, KS (county seat Alma)
 # Source: each store's own website / official channel, with that store selected.
@@ -159,7 +160,7 @@ stores:
   source: Dollar General website - assortment gaps, not priced
   source_url: https://www.dollargeneral.com/store-directory/ks/alma/17378
 totals:
-  cheapest_9_items: Walmart Manhattan — $52.70 (Alma Food Mart and Dollar General not priced)
-  cheapest_9_items_normalized: Walmart Manhattan — $53.21 (Alma Food Mart and Dollar General not priced)
+  cheapest_9_items: Walmart Manhattan — $52.70 (Alma Food Mart retry 2026-12-10 still no nine-item total - exact store could not be verified online; circle back for another vendor; Dollar General not priced)
+  cheapest_9_items_normalized: Walmart Manhattan — $53.21 (Alma Food Mart retry 2026-12-10 still no nine-item total - exact store could not be verified online; circle back for another vendor; Dollar General not priced)
   with_toy_substitute: Walmart — $53.98
   with_toy_substitute_normalized: Walmart — $54.49

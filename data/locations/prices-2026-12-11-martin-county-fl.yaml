@@ -1,0 +1,98 @@
+# Kevin's List - Home Alone grocery basket price check
+# Date: 2026-12-11 (Friday)
+# Region: Martin County, FL
+# Source: each store's own website / official channel, with that store selected.
+#   Nothing bought.
+# Basket: the 10 items from Kevin McCallister's grocery run in Home Alone (1990).
+#   In-film total was $19.83 after a $1 coupon. Toy excluded from index.
+#
+date: 2026-12-11
+region: Martin County, FL
+currency: USD
+basket: home-alone-1990
+items:
+- milk-1gal-whole
+- tropicana-oj-52oz
+- wonder-bread-white-loaf
+- kraft-mac-cheese-7.25oz
+- stouffers-turkey-dinner
+- tide-liquid
+- quilted-northern-toilet-paper
+- snuggle-dryer-sheets
+- plastic-wrap-roll
+- toy-soldiers
+excluded_from_index:
+- id: toy-soldiers
+  reason: Substitute toy varies by store; not nationally comparable. Kept in the file
+    for authenticity.
+stores:
+- name: Publix
+  address: 1780 NE Jensen Beach Blvd, Jensen Beach, FL 34957
+  latitude: 27.241392
+  longitude: -80.227516
+  store_type: regional_chain
+  note: Publix (NE Jensen Beach Blvd, Jensen Beach, store 1350). Re-pulled 2026-12-11 with the exact store verified as selected for pickup via Instacart-powered pickup storefront, flagged may exceed shelf prices, replacing the identical-total flagged entry. 9-item total $69.57 (normalized $73.75).
+  source: Publix delivery.publix.com Instacart-powered pickup storefront (1780 NE Jensen Beach Blvd store selected for pickup; rechecked 2026-12-11)
+  source_url: https://delivery.publix.com/store/publix/storefront
+  prices:
+    milk-1gal-whole:
+      product: Publix Milk Whole - 1 gal
+      price: 4.41
+      url: https://delivery.publix.com/store/publix/products/324942-publix-milk-whole-1-ea
+    tropicana-oj-52oz:
+      product: Tropicana Pure Premium 100% Orange Juice Original No Pulp - 46 fl oz
+      price: 4.43
+      was: 5.69
+      normalized_price: 5.01
+      normalized_note: "46 fl oz at $4.43 \u2192 $0.0963/fl oz \xD7 52 fl oz = $5.01"
+      note: No 52 oz stocked for pickup
+      url: https://delivery.publix.com/store/publix/products/48118930-tropicana-100-orange-juice-no-pulp-46-fl-oz
+    wonder-bread-white-loaf:
+      product: Wonder Bread Classic White Bread - 20 oz
+      price: 3.51
+      note: Buy one get one free shown; shelf price recorded
+      url: https://delivery.publix.com/store/publix/products/3425518-wonder-bread-classic-white-bread-20-oz
+    kraft-mac-cheese-7.25oz:
+      product: Kraft Original Macaroni & Cheese Dinner - 7.25 oz
+      price: 1.93
+      url: https://delivery.publix.com/store/publix/products/16850770-kraft-original-macaroni-cheese-dinner-7-25-oz
+    stouffers-turkey-dinner:
+      product: Stouffer's Roast Turkey - 9.625 oz
+      price: 3.83
+      url: https://delivery.publix.com/store/publix/products/93288-stouffer-s-roast-turkey-9-625-oz
+    tide-liquid:
+      product: Tide Liquid Detergent Original - 80 fl oz
+      price: 14.39
+      was: 18.29
+      normalized_price: 17.99
+      normalized_note: "80 fl oz at $14.39 \u2192 $0.1799/fl oz \xD7 100 fl oz = $17.99"
+      note: Closest Tide Original size to 100 fl oz stocked; listing 80 fl oz, URL slug says 84 fl oz, flagged
+      url: https://delivery.publix.com/store/publix/products/37005277-tide-original-liquid-laundry-detergent-84-fl-oz
+    quilted-northern-toilet-paper:
+      product: Quilted Northern Bathroom Tissue Mega Rolls 2-Ply - 12 Count
+      price: 22.39
+      note: Sheets per roll not shown; not normalized
+      url: https://delivery.publix.com/store/publix/products/20968710-quilted-northern-bathroom-tissue-mega-rolls-2-ply-12-ea
+    snuggle-dryer-sheets:
+      product: Snuggle Fabric Softener Dryer Sheets Blue Sparkle - 120 Count
+      price: 10.09
+      url: https://delivery.publix.com/store/publix/products/88861-snuggle-fabric-softener-dryer-sheets-120-ct
+    plastic-wrap-roll:
+      product: Saran Cling Plus Clear Plastic Wrap - 200 sq ft
+      price: 4.59
+      url: https://delivery.publix.com/store/publix/products/120523-saran-plastic-wrap-clear-200-square-feet-1-ea
+    toy-soldiers:
+      product: Hot Wheels Toy Nissan R390 GTI - 1 Count
+      price: 1.83
+      include_in_index: false
+      note: Substitute toy; no Green Army Men found
+      url: https://delivery.publix.com/store/publix/products/219981-hot-wheels-toy-surf-n-turf-1-ea
+  total_9_items: 69.57
+  total_9_items_normalized: 73.75
+  total_10_items: 71.4
+  total_10_items_normalized: 75.58
+totals:
+  cheapest_9_items: Publix — $69.57
+  cheapest_9_items_normalized: Publix — $73.75
+  with_toy_substitute: Publix — $71.40
+  with_toy_substitute_normalized: Publix — $75.58

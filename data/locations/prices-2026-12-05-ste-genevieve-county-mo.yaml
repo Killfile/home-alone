@@ -1,4 +1,5 @@
 # Kevin's List - Home Alone grocery basket price check
+# Correction 2026-12-10: failure-retry recheck noted.
 # Date: 2026-12-05 (Saturday)
 # Region: Ste. Genevieve County, MO
 # Source: each store's own website / official channel, with that store selected.
@@ -143,7 +144,7 @@ stores:
   source: Rozier's Country Mart website
   source_url: http://www.roziersgrocery.com/Ste%20Genevieve.aspx
 totals:
-  cheapest_9_items: Walmart Farmington — $53.58 (only priced store; Rozier's Country Mart unpriced)
-  cheapest_9_items_normalized: Walmart Farmington — $54.09 (only priced store; Rozier's Country Mart unpriced)
+  cheapest_9_items: Walmart Farmington — $53.58 (only priced store; Rozier's Country Mart retry 2026-12-10 still no nine-item total - no online product catalog; circle back for another vendor)
+  cheapest_9_items_normalized: Walmart Farmington — $54.09 (only priced store; Rozier's Country Mart retry 2026-12-10 still no nine-item total - no online product catalog; circle back for another vendor)
   with_toy_substitute: Walmart — $54.86 (only priced store)
   with_toy_substitute_normalized: Walmart — $55.37 (only priced store)
