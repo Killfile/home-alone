@@ -279,7 +279,8 @@ async function refresh() {
     renderRank(rank.rows);
     renderItems(items);
     renderTimeseries(series);
-    renderMap(rank.rows, rank.noCoords, rank.baseline);
+    renderNoCoordsTable(rank.rows, rank.noCoords);
+    renderMap(rank.rows, rank.baseline);
   } catch (err) {
     console.error(err);
     showError(err.message);
@@ -542,14 +543,13 @@ function initMap() {
   renderLegend();
 }
 
-function renderMap(rows, noCoords = [], baseline = null) {
+function renderMap(rows, baseline = null) {
   if (!markerLayer) return;
   markerLayer.clearLayers();
   markers.clear();
 
   if (!rows.length) {
     renderLegend(null);
-    renderNoCoords([]);
     return;
   }
 
@@ -589,37 +589,49 @@ function renderMap(rows, noCoords = [], baseline = null) {
   }
 
   renderLegend(baseline);
-  renderNoCoords(noCoords);
 }
 
-// Render the "No coordinates" overlay: ranked rows that have a total but no
-// lat/lng, so the map can't plot them. Surfaced as a list rather than dropped.
-function renderNoCoords(noCoords) {
-  const host = $("no-coords");
-  if (!host) return;
+// Render the "Without coordinates" pane under the map: ranked rows that have
+// a total but no lat/lng, so the map can't plot them. They stay visible here
+// (and in "Ranked by total") rather than being silently dropped. The leading
+// "#" is each row's position in the full ranked list, not its position within
+// this subset; rows aren't clickable — there is no marker to fly to.
+function renderNoCoordsTable(rows, noCoords) {
+  const pane = $("no-coords-pane");
+  const body = $("no-coords-body");
+  const title = $("no-coords-title");
+  if (!pane || !body) return;
   if (!noCoords || !noCoords.length) {
-    host.hidden = true;
-    host.innerHTML = "";
+    pane.hidden = true;
+    body.innerHTML = "";
+    // The map column shrank; let Leaflet re-measure before it next paints.
+    if (map) setTimeout(() => map.invalidateSize(), 0);
     return;
   }
-  host.hidden = false;
-  host.innerHTML =
-    '<div class="noc-title">No coordinates</div>' +
-    '<div class="noc-list">' +
-    noCoords
-      .map((r) => {
-        const where = r.label || (r.state ? `${r.name}, ${r.state}` : r.name);
-        return (
-          `<div class="noc-row" data-id="${esc(r.id)}">` +
-          `<span class="noc-where">${esc(where)}</span>` +
-          `<span class="noc-store">${esc(r.store || "—")}</span>` +
-          `<span class="noc-date">${esc(r.date)}</span>` +
-          `<span class="noc-total">${money(r.total, r.currency)}</span>` +
-          `</div>`
-        );
-      })
-      .join("") +
-    "</div>";
+  const rankById = new Map((rows || []).map((r, i) => [r.id, i + 1]));
+  if (title) title.textContent = `Without coordinates (${noCoords.length})`;
+  body.innerHTML = noCoords
+    .map((r) => {
+      const where = r.label
+        ? esc(r.label)
+        : r.state
+          ? `${esc(r.name)}, ${esc(r.state)}`
+          : esc(r.name);
+      const rank = rankById.get(r.id);
+      return (
+        `<tr>` +
+        `<td class="col-rank">${rank != null ? rank : "—"}</td>` +
+        `<td class="col-loc">${where}</td>` +
+        `<td class="col-store">${esc(r.store || "—")}</td>` +
+        `<td class="col-date">${esc(r.date)}</td>` +
+        `<td class="col-total rank-total">${money(r.total, r.currency)}</td>` +
+        `</tr>`
+      );
+    })
+    .join("");
+  pane.hidden = false;
+  // The map column grew; let Leaflet re-measure before it next paints.
+  if (map) setTimeout(() => map.invalidateSize(), 0);
 }
 
 function flyTo(id) {

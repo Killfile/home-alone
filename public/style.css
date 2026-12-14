@@ -176,8 +176,16 @@ html, body {
   align-items: stretch;
   min-width: 0;
 }
+/* Left column: map on top, "without coordinates" pane beneath it. */
+.map-column {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-width: 0;
+}
 .map-wrap {
   position: relative;
+  flex: 1 1 auto;
   border: 1px solid var(--border);
   border-radius: var(--radius);
   overflow: hidden;
@@ -231,60 +239,14 @@ html, body {
   font-family: var(--mono);
 }
 
-/* ---- "No coordinates" overlay: ranked stores with a total but no lat/lng ---- */
-.no-coords {
-  position: absolute;
-  top: 14px;
-  right: 14px;
-  z-index: 500;
-  max-width: 320px;
-  max-height: 60%;
-  overflow-y: auto;
-  background: rgba(15, 20, 25, 0.88);
-  border: 1px solid var(--border);
-  border-radius: 8px;
-  padding: 10px 12px;
-  font-size: 11px;
-  color: var(--text-dim);
-  backdrop-filter: blur(4px);
-}
-.no-coords .noc-title {
-  font-weight: 600;
-  color: var(--text);
-  margin-bottom: 6px;
-}
-.no-coords .noc-list {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-}
-.no-coords .noc-row {
-  display: grid;
-  grid-template-columns: 1fr auto;
-  grid-template-areas:
-    "where total"
-    "store date";
-  gap: 0 8px;
-  align-items: baseline;
-}
-.no-coords .noc-where {
-  grid-area: where;
-  color: var(--text);
-  font-weight: 500;
-}
-.no-coords .noc-total {
-  grid-area: total;
-  font-family: var(--mono);
-  color: var(--text);
-}
-.no-coords .noc-store {
-  grid-area: store;
-  color: var(--text-dim);
-}
-.no-coords .noc-date {
-  grid-area: date;
-  font-family: var(--mono);
+/* ---- "Without coordinates" pane (under the map) ---- */
+/* Tabular list of ranked stores with a total but no lat/lng. Reuses the
+   rank-table column styling; rows aren't clickable (no marker to fly to). */
+.no-coords-table tbody tr { cursor: default; }
+.pane-note {
+  margin: 10px 0 0;
   color: var(--text-faint);
+  font-size: 11px;
 }
 
 /* ---- Panel ---- */
@@ -475,15 +437,6 @@ tbody tr:hover { background: rgba(74, 163, 255, 0.06); }
   .card .value { font-size: 20px; }
   .layout { padding: 0 16px 16px; }
   .panel-section { padding: 12px; }
-  /* Keep the no-coordinates overlay from swallowing the whole map. */
-  .no-coords {
-    top: 10px;
-    right: 10px;
-    max-width: min(240px, calc(100% - 68px));
-    max-height: 42%;
-    padding: 8px 10px;
-    font-size: 10px;
-  }
   .legend { left: 10px; bottom: 10px; padding: 8px 10px; font-size: 10px; }
   .legend .scale-ends { font-size: 10px; }
   .app-footer { padding: 10px 16px 16px; }
@@ -491,6 +444,6 @@ tbody tr:hover { background: rgba(74, 163, 255, 0.06); }
 
 @media (max-width: 400px) {
   /* At ~320px there isn't room for all five rank columns; the store is
-     still shown in the location popup and the no-coordinates overlay. */
+     still shown in the location popup and the without-coordinates pane. */
   .rank-table .col-store { display: none; }
 }

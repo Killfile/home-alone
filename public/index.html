@@ -50,11 +50,34 @@
 
   <!-- Main content: map + side panel -->
   <main class="layout">
-    <section class="map-wrap">
-      <div id="map"></div>
-      <div class="legend" id="legend"></div>
-      <div class="no-coords" id="no-coords" hidden></div>
-    </section>
+    <div class="map-column">
+      <section class="map-wrap">
+        <div id="map"></div>
+        <div class="legend" id="legend"></div>
+      </section>
+
+      <!-- Stores with a priced total but no lat/lng: they can't be plotted,
+           so they get their own tabular pane under the map instead of
+           silently dropping out of the ranked list / overlaying the map. -->
+      <section class="panel-section no-coords-pane" id="no-coords-pane" hidden aria-label="Stores without coordinates">
+        <h2 id="no-coords-title">Without coordinates</h2>
+        <div class="table-scroll">
+          <table class="rank-table no-coords-table" id="no-coords-table">
+            <thead>
+              <tr>
+                <th class="col-rank">#</th>
+                <th class="col-loc">Location</th>
+                <th class="col-store">Store</th>
+                <th class="col-date">Date</th>
+                <th class="col-total">Total</th>
+              </tr>
+            </thead>
+            <tbody id="no-coords-body"></tbody>
+          </table>
+        </div>
+        <p class="pane-note">Priced stores with no latitude/longitude in the dataset — they appear in “Ranked by total” but can't be plotted on the map.</p>
+      </section>
+    </div>
 
     <aside class="panel">
       <section class="panel-section">
