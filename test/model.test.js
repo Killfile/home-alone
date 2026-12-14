@@ -275,14 +275,23 @@ test("filterLocations: multi-select state array matches ANY of its values", () =
   assert.equal(filterLocations(ds, { state: [] }).length, 2);
 });
 
-test("filterLocations: multi-select store array matches ANY (substring, case-insensitive)", () => {
+test("filterLocations: multi-select store array matches ANY (exact, case-insensitive)", () => {
   const ds = makeDataset();
-  assert.equal(filterLocations(ds, { store: ["kroger", "grand food"] }).length, 2);
+  assert.equal(filterLocations(ds, { store: ["kroger", "GRAND FOOD CENTER"] }).length, 2);
   assert.equal(filterLocations(ds, { store: [] }).length, 2);
   // Combined state/store arrays intersect (any-of within each field).
   const rows = filterLocations(ds, { state: ["IL", "CT"], store: ["Kroger"] });
   assert.equal(rows.length, 1);
   assert.equal(rows[0].location.id, "06035");
+});
+
+test("filterLocations: store filter is exact, not substring", () => {
+  const ds = makeDataset();
+  // "Grand" is a prefix of "Grand Food Center" but not the store's exact name.
+  assert.equal(filterLocations(ds, { store: "Grand" }).length, 0);
+  assert.equal(filterLocations(ds, { store: "Grand Food Center" }).length, 1);
+  // Selecting a base name must not sweep in suffixed variants.
+  assert.equal(filterLocations(ds, { store: "Kroger" }).length, 1);
 });
 
 test("filterLocations: filters by kind", () => {

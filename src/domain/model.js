@@ -119,8 +119,8 @@ export function locationTotalAsOf(location, asOf) {
  * @param {string|string[]} [query.state] — two-letter state code(s); an array
  *   matches ANY of them (multi-select). A single string works as before.
  * @param {string} [query.currency] — ISO 4217 code
- * @param {string|string[]} [query.store] — store name(s); substring match on
- *   store name, ANY-of when an array is given (multi-select).
+ * @param {string|string[]} [query.store] — store name(s); exact match
+ *   on store name (case-insensitive), ANY-of when an array is given (multi-select).
  * @param {string} [query.kind] — "price-check" | "historic"; restrict to one kind
  * @returns {Array<{location: object, snapshot: object, inRange: object[], total: number}>}
  *   Each entry pairs the location with its representative snapshot and the full
@@ -157,8 +157,8 @@ export function filterLocations(dataset, query = {}) {
 
     if (query.currency && snapshot.currency !== query.currency) continue;
     if (stores.length) {
-      const storeName = (snapshot.store || "").toLowerCase();
-      if (!stores.some((t) => storeName.includes(t.toLowerCase()))) continue;
+      const storeName = (snapshot.store || "").trim().toLowerCase();
+      if (!stores.some((t) => storeName === t.toLowerCase())) continue;
     }
 
     out.push({ location, snapshot, inRange, total: snapshot.total });
