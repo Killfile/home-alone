@@ -27,13 +27,13 @@ To finish wiring up the deployment pipeline, perform the following steps in your
 ### 1. HCP Terraform Setup (State Backend)
 1. Log in to [HCP Terraform](https://app.terraform.io/).
 2. Create an Organization (e.g., `your-org-name`).
-3. Create a Workspace named `home-alone-production` (configured for API-driven or version-controlled workflow; API-driven is ideal since GitHub Actions drives it).
+3. Create a Workspace named `home-alone-production` (configured for API-driven or version-controlled workflow; API-driven is ideal since GitHub Actions drives it). *(This is the HCP Terraform remote-state workspace; it is separate from any Railway workspace.)*
 4. Generate a User or Team API Token for HCP Terraform.
 
 ### 2. Railway Setup (Platform Account)
 1. Log in to [Railway](https://railway.app/).
-2. Generate an Account or Workspace Token (`RAILWAY_TOKEN`).
-   *(Note: The `railway_project` resource requires an account or workspace token, not a project-scoped token).*
+2. Generate an Account Token (`RAILWAY_TOKEN`).
+   *(Note: Your account is on the Hobby plan and has no workspaces, so create the token with "No workspace" selected. The `railway_project` resource requires an account token, not a project-scoped token.)*
 
 ### 3. Generate Production Admin Credentials
 Run the authentication script locally to generate the credentials JSON for production:
@@ -51,7 +51,7 @@ In your GitHub repository (`Killfile/home-alone`), go to **Settings > Secrets an
 
 * **Repository Secrets (`Secrets` tab):**
   * `TF_API_TOKEN`: Your HCP Terraform API token.
-  * `RAILWAY_TOKEN`: Your Railway account or workspace token.
+  * `RAILWAY_TOKEN`: Your Railway account token (created with "No workspace" selected).
   * `ADMIN_USERS_JSON`: The exact JSON contents of `users.json` generated in step 3 (e.g. `{"username":"admin","password_hash":"pbkdf2_sha256$..."}`).
 
 ### 5. GitHub Actions Permissions

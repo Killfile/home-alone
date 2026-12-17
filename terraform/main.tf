@@ -16,6 +16,9 @@ terraform {
   }
 }
 
+# The provider reads its credential from RAILWAY_TOKEN (an account or
+# workspace token). This account is on the Hobby plan and has no workspaces,
+# so use an account token created with "No workspace" selected.
 provider "railway" {}
 
 variable "admin_users_json" {

@@ -23,11 +23,11 @@ An agent or developer resuming this task needs the following human-actionable wi
 
 1. **HCP Terraform Setup:**
    - Create an HCP Terraform organization.
-   - Create a workspace named `home-alone-production`.
+   - Create a workspace named `home-alone-production`. *(This is the HCP Terraform remote-state workspace; it is separate from any Railway workspace.)*
    - Generate an HCP Terraform API Token.
 
 2. **Railway Setup:**
-   - Generate a Railway **Account or Workspace Token** (`RAILWAY_TOKEN`). *Note: Do not use a project-scoped token, as `railway_project` requires workspace/account permissions.*
+   - Generate a Railway **Account Token** (`RAILWAY_TOKEN`). *Note: Your account is on the Hobby plan and has no workspaces — create the token with "No workspace" selected. Do not use a project-scoped token, as `railway_project` requires account permissions.*
    - Install/authorize the Railway GitHub App on the `Killfile/home-alone` repository so `source.github` and `check_suites` can hook into GitHub.
 
 3. **Production Credentials:**
@@ -38,7 +38,7 @@ An agent or developer resuming this task needs the following human-actionable wi
    - **Variables:** `TF_CLOUD_ORGANIZATION` (your HCP org name)
    - **Secrets:**
      - `TF_API_TOKEN` (HCP Terraform token)
-     - `RAILWAY_TOKEN` (Railway workspace token)
+     - `RAILWAY_TOKEN` (Railway account token, created with "No workspace" selected)
      - `ADMIN_USERS_JSON` (JSON contents from step 3)
    - **Workflow Permissions:** Ensure *Read and write permissions* are enabled under Settings > Actions > General.
 
