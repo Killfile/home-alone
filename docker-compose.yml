@@ -21,3 +21,9 @@ services:
       PORT: "3000"
     volumes:
       - ./data:/app/data
+      # Local-dev only: admin credentials. The production image no longer
+      # bakes users.json in (it's gitignored, so clean CI/Railway builds fail
+      # on a COPY) — production reads AUTH_USERS_JSON from a Railway secret
+      # provisioned by Terraform. Mounting it here keeps `docker compose`
+      # behaviour unchanged locally.
+      - ./users.json:/app/users.json:ro
