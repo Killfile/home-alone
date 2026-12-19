@@ -25,8 +25,9 @@ FROM node:20-alpine AS runtime
 WORKDIR /app
 ENV NODE_ENV=production
 
-# Run as an unprivileged user.
-RUN addgroup -S app && adduser -S app -G app
+# Run as an unprivileged user and install su-exec for dropping privileges from root in entrypoint.
+RUN addgroup -S app && adduser -S app -G app \
+    && apk add --no-cache su-exec
 
 # Installed dependencies from the deps stage.
 COPY --from=deps /app/node_modules ./node_modules
@@ -57,7 +58,7 @@ RUN mkdir -p /app/data && chown app:app /app/data
 ENV PORT=3000
 EXPOSE 3000
 
-USER app
+# (Container starts as root; entrypoint.sh seeds /app/data, chowns it to app:app, and drops privileges via su-exec app)
 
 # Health check: Node 18+ ships a global fetch, so no extra tooling is needed.
 HEALTHCHECK --interval=30s --timeout=5s --start-period=10s --retries=3 \
