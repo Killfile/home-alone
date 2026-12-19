@@ -1,3 +1,5 @@
+# Terraform module for hosting home-alone on Railway
+
 terraform {
   required_version = ">= 1.11"
 
