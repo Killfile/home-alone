@@ -35,7 +35,8 @@ COPY --from=deps /app/node_modules ./node_modules
 COPY src ./src
 COPY public ./public
 COPY package.json ./
-COPY users.json ./users.json
+# (users.json is excluded in Docker builds; production admin credentials come
+# from the AUTH_USERS_JSON environment variable provided via Terraform/Railway secret.)
 
 # One-time SEED of the dataset, kept at a path a volume/mount does NOT shadow.
 # Only the runtime's needs are baked: the locations/ dataset and the schema. The
