@@ -39,5 +39,8 @@ else
   echo "[entrypoint] store $DATA_DIR already has data; using it as-is"
 fi
 
-# Hand off to the app. exec replaces the shell so signals reach node directly.
-exec "$@"
+# Ensure the data directory and contents are owned by the app user
+chown -R app:app "$DATA_DIR"
+
+# Hand off to the app as user 'app'. su-exec drops root privileges.
+exec su-exec app "$@"
