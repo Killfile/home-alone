@@ -37,6 +37,16 @@ To finish wiring up the deployment pipeline, perform the following steps in your
 1. Log in to [Railway](https://railway.app/).
 2. Generate an Account Token (`RAILWAY_TOKEN`).
    *(Note: Your account is on the Hobby plan and has no workspaces, so create the token with "No workspace" selected. The `railway_project` resource requires an account token, not a project-scoped token.)*
+3. **Create the project in the Railway dashboard** (required on Hobby: there are no workspaces, so the provider cannot create the project — Railway's `projectCreate` mutation requires a `workspaceId`).
+   - Create a project named `home-alone` with description `Home Alone grocery cost map (managed by Terraform)` and a default environment named `production` (match the `railway_project.app` arguments in `terraform/main.tf` so the import produces no drift).
+   - Note the project ID (shown in the project URL, e.g. `proj-xxxx`).
+4. **Import the project into Terraform state** (the `terraform import` command runs locally, so set the provider credentials in your local shell first: `RAILWAY_TOKEN` from the account token, and `TF_VAR_admin_users_json` from the `ADMIN_USERS_JSON` secret value (or the `users.json` content, see section 3); also make sure the HCP Terraform CLI is initialized with `TF_CLOUD_ORGANIZATION` set).
+   ```bash
+   cd terraform
+   terraform init -input=false
+   terraform import 'railway_project.app' '<project_id>'
+   ```
+   This populates the project in state (id, workspace_id, default_environment_id). After that, plan/apply (which run remotely) create the volume and service in the project's default environment.
 
 ### 3. Generate Production Admin Credentials
 Run the authentication script locally to generate the credentials JSON for production:

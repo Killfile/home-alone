@@ -31,6 +31,13 @@ An agent or developer resuming this task needs the following human-actionable wi
 
 2. **Railway Setup:**
    - Generate a Railway **Account Token** (`RAILWAY_TOKEN`). *Note: Your account is on the Hobby plan and has no workspaces — create the token with "No workspace" selected. Do not use a project-scoped token, as `railway_project` requires account permissions.*
+   - **Create the project in the Railway dashboard** (required on Hobby: there are no workspaces, so the provider cannot create the project — Railway's `projectCreate` requires a `workspaceId`). Create a project named `home-alone` with description `Home Alone grocery cost map (managed by Terraform)` and a default environment named `production` (match the `railway_project.app` arguments in `main.tf`). Note the project ID.
+   - **Import the project into Terraform state** (the `terraform import` command runs locally, so export `RAILWAY_TOKEN` and `TF_VAR_admin_users_json` in your local shell first; init the HCP Terraform CLI with `TF_CLOUD_ORGANIZATION` set):
+     ```bash
+     cd terraform
+     terraform init -input=false
+     terraform import 'railway_project.app' '<project_id>'
+     ```
    - Install/authorize the Railway GitHub App on the `Killfile/home-alone` repository so `source.github` and `check_suites` can hook into GitHub.
 
 3. **Production Credentials:**

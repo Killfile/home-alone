@@ -33,6 +33,11 @@ variable "region" {
   description = "Railway region for the service and its volume (must match; a volume only mounts in its own region)"
 }
 
+# NOTE: on accounts with no workspaces (the Hobby plan), the provider cannot
+# create this project: Railway's projectCreate requires a workspaceId.
+# Create the project in the Railway dashboard (name "home-alone",
+# description below, default environment "production") and import it:
+#   terraform import railway_project.app <project_id>
 resource "railway_project" "app" {
   name                     = "home-alone"
   description              = "Home Alone grocery cost map (managed by Terraform)"
