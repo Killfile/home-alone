@@ -65,15 +65,12 @@ jobs:
         env:
           TF_CLOUD_ORGANIZATION: ${{ vars.TF_CLOUD_ORGANIZATION }}
           TF_API_TOKEN: ${{ secrets.TF_API_TOKEN }}
-          RAILWAY_TOKEN: ${{ secrets.RAILWAY_TOKEN }}
-          ADMIN_USERS_JSON: ${{ secrets.ADMIN_USERS_JSON }}
         run: |
-          if [ -n "$TF_CLOUD_ORGANIZATION" ] && [ -n "$TF_API_TOKEN" ] \
-             && [ -n "$RAILWAY_TOKEN" ] && [ -n "$ADMIN_USERS_JSON" ]; then
+          if [ -n "$TF_CLOUD_ORGANIZATION" ] && [ -n "$TF_API_TOKEN" ]; then
             echo "wired=true" >> "$GITHUB_OUTPUT"
           else
             echo "wired=false" >> "$GITHUB_OUTPUT"
-            echo "::warning::Railway pipeline secrets/vars are not all set yet (TF_CLOUD_ORGANIZATION var, TF_API_TOKEN, RAILWAY_TOKEN, ADMIN_USERS_JSON secrets). See DEPLOY.md — plan skipped."
+            echo "::warning::HCP Terraform org var and TF_API_TOKEN secret are not set. See DEPLOY.md — plan skipped."
           fi
       - name: terraform init
         if: steps.wiring.outputs.wired == 'true'
@@ -87,11 +84,10 @@ jobs:
         working-directory: terraform
         env:
           TF_CLOUD_ORGANIZATION: ${{ vars.TF_CLOUD_ORGANIZATION }}
-          RAILWAY_TOKEN: ${{ secrets.RAILWAY_TOKEN }}
-          TF_VAR_admin_users_json: ${{ secrets.ADMIN_USERS_JSON }}
         run: |
-          terraform plan -no-color -input=false -out=tfplan
-          terraform show -no-color tfplan > plan.txt
+          # The plan runs remotely in HCP Terraform (cloud{} backend), so no
+          # local plan file is produced; capture the streamed remote plan.
+          terraform plan -no-color -input=false > plan.txt 2>&1
       - name: Comment plan on PR
         if: steps.wiring.outputs.wired == 'true' && github.event_name == 'pull_request'
         uses: actions/github-script@v7
@@ -138,15 +134,12 @@ jobs:
         env:
           TF_CLOUD_ORGANIZATION: ${{ vars.TF_CLOUD_ORGANIZATION }}
           TF_API_TOKEN: ${{ secrets.TF_API_TOKEN }}
-          RAILWAY_TOKEN: ${{ secrets.RAILWAY_TOKEN }}
-          ADMIN_USERS_JSON: ${{ secrets.ADMIN_USERS_JSON }}
         run: |
-          if [ -n "$TF_CLOUD_ORGANIZATION" ] && [ -n "$TF_API_TOKEN" ] \
-             && [ -n "$RAILWAY_TOKEN" ] && [ -n "$ADMIN_USERS_JSON" ]; then
+          if [ -n "$TF_CLOUD_ORGANIZATION" ] && [ -n "$TF_API_TOKEN" ]; then
             echo "wired=true" >> "$GITHUB_OUTPUT"
           else
             echo "wired=false" >> "$GITHUB_OUTPUT"
-            echo "::warning::Railway pipeline secrets/vars are not all set yet (TF_CLOUD_ORGANIZATION var, TF_API_TOKEN, RAILWAY_TOKEN, ADMIN_USERS_JSON secrets). See DEPLOY.md — apply skipped."
+            echo "::warning::HCP Terraform org var and TF_API_TOKEN secret are not set. See DEPLOY.md — apply skipped."
           fi
       - name: terraform init
         if: steps.wiring.outputs.wired == 'true'
@@ -159,6 +152,4 @@ jobs:
         working-directory: terraform
         env:
           TF_CLOUD_ORGANIZATION: ${{ vars.TF_CLOUD_ORGANIZATION }}
-          RAILWAY_TOKEN: ${{ secrets.RAILWAY_TOKEN }}
-          TF_VAR_admin_users_json: ${{ secrets.ADMIN_USERS_JSON }}
         run: terraform apply -auto-approve -input=false

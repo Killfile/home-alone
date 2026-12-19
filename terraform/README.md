@@ -24,6 +24,9 @@ An agent or developer resuming this task needs the following human-actionable wi
 1. **HCP Terraform Setup:**
    - Create an HCP Terraform organization.
    - Create a workspace named `home-alone-production`. *(This is the HCP Terraform remote-state workspace; it is separate from any Railway workspace.)*
+   - In that workspace, add the variables the remote apply needs (applies run in HCP Terraform, so credentials must be set here, not in the GitHub Actions job env):
+     - Environment variable: `RAILWAY_TOKEN` (sensitive) — your Railway account token (created with "No workspace" selected).
+     - Terraform variable: `admin_users_json` (sensitive) — the exact JSON contents of `users.json` from step 3.
    - Generate an HCP Terraform API Token.
 
 2. **Railway Setup:**
@@ -32,14 +35,16 @@ An agent or developer resuming this task needs the following human-actionable wi
 
 3. **Production Credentials:**
    - Run `python3 generate_auth.py -u admin` locally to generate `users.json`.
-   - Keep the raw JSON content ready for the GitHub secret.
+   - Keep the raw JSON content ready for the HCP Terraform workspace variable (step 1) and, if running Terraform locally, for the GitHub secret.
 
 4. **GitHub Repository Settings (Settings > Secrets and variables > Actions):**
    - **Variables:** `TF_CLOUD_ORGANIZATION` (your HCP org name)
    - **Secrets:**
      - `TF_API_TOKEN` (HCP Terraform token)
-     - `RAILWAY_TOKEN` (Railway account token, created with "No workspace" selected)
-     - `ADMIN_USERS_JSON` (JSON contents from step 3)
+     - `RAILWAY_TOKEN` (Railway account token; only used if running Terraform locally — the remote apply gets it from the HCP workspace environment variable in step 1)
+     - `ADMIN_USERS_JSON` (JSON contents from step 3; only used if running Terraform locally — the remote apply gets it from the HCP workspace Terraform variable in step 1)
+
+   *(Note: because the Terraform apply runs remotely in HCP Terraform, the `RAILWAY_TOKEN` and `ADMIN_USERS_JSON` GitHub secrets are not used by the remote run — set them as the HCP workspace variables described in step 1.)*
    - **Workflow Permissions:** Ensure *Read and write permissions* are enabled under Settings > Actions > General.
 
 5. **First Deployment Verification:**
