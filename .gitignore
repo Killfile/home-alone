@@ -32,4 +32,19 @@ Thumbs.db
 
 # Local data scratch (keep the dataset in data/, not loose files)
 *.tmp
+.opencode/handoff.md
 users.json
+
+# Terraform (state is remote in HCP Terraform; never commit state or secrets.
+# .terraform.lock.hcl IS committed on purpose.)
+terraform/.terraform/
+terraform/*.tfstate
+terraform/*.tfstate.*
+terraform/*.tfplan
+terraform/plan.txt
+terraform/crash.log
+terraform/crash.*.log
+terraform/*.tfvars
+terraform/*.tfvars.json
+!terraform/.terraform.lock.hcl
+
