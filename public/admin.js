@@ -142,21 +142,23 @@ async function loadFiles() {
   }
 }
 
-// Upload form submit
+// Upload form submit — bulk upload via /api/admin/files/bulk. Files are
+// processed serially server-side; each file's result is reported
+// individually so one failure does not halt the batch.
 $("upload-form").addEventListener("submit", async (e) => {
   e.preventDefault();
   const fileInput = $("yaml-file");
-  if (!fileInput.files.length) return;
+  const files = Array.from(fileInput.files || []);
+  if (!files.length) return;
 
-  const file = fileInput.files[0];
   const formData = new FormData();
-  formData.append("file", file);
+  for (const file of files) formData.append("files", file);
 
   const alertHost = $("admin-alert");
   alertHost.style.display = "none";
 
   try {
-    const res = await fetch(`${API_ADMIN}/files`, {
+    const res = await fetch(`${API_ADMIN}/files/bulk`, {
       method: "POST",
       headers: {
         "Authorization": `Bearer ${localStorage.getItem("auth_token")}`,
@@ -170,8 +172,20 @@ $("upload-form").addEventListener("submit", async (e) => {
       throw new Error(msg);
     }
 
-    alertHost.className = "success-box";
-    alertHost.textContent = `Successfully uploaded and validated ${data.filename}!`;
+    const results = Array.isArray(data.results) ? data.results : [];
+    const created = results.filter((r) => r.ok).length;
+    const failed = results.filter((r) => !r.ok).length;
+    let summary = `Uploaded ${created} file(s), failed ${failed}.`;
+    const failures = results.filter((r) => !r.ok);
+    if (failures.length) {
+      const lines = failures.map((r) =>
+        `  ${r.filename}: ${r.error}` + (r.details ? "\n    " + r.details.join("\n    ") : "")
+      );
+      summary += "\nFailed files:\n" + lines.join("\n");
+    }
+
+    alertHost.className = failed ? "error-box" : "success-box";
+    alertHost.textContent = summary;
     alertHost.style.display = "block";
     fileInput.value = "";
     loadFiles();
@@ -181,6 +195,27 @@ $("upload-form").addEventListener("submit", async (e) => {
     alertHost.style.display = "block";
   }
 });
+
+// Drag & drop support on the dropzone.
+const dropzone = $("file-dropzone");
+if (dropzone) {
+  dropzone.addEventListener("click", () => $("yaml-file").click());
+  dropzone.addEventListener("dragover", (e) => {
+    e.preventDefault();
+    dropzone.classList.add("dragover");
+  });
+  dropzone.addEventListener("dragleave", () => {
+    dropzone.classList.remove("dragover");
+  });
+  dropzone.addEventListener("drop", (e) => {
+    e.preventDefault();
+    dropzone.classList.remove("dragover");
+    const input = $("yaml-file");
+    const dt = new DataTransfer();
+    for (const f of Array.from(e.dataTransfer.files)) dt.items.add(f);
+    input.files = dt.files;
+  });
+}
 
 // Edit file
 window.editFile = async function(filename) {

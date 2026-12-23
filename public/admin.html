@@ -46,6 +46,21 @@
     .badge.success { background: rgba(63, 185, 80, 0.15); color: var(--good); border: 1px solid rgba(63, 185, 80, 0.3); }
     .badge.error { background: rgba(248, 81, 73, 0.15); color: var(--bad); border: 1px solid rgba(248, 81, 73, 0.3); }
     
+    #file-dropzone {
+      border: 2px dashed var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      text-align: center;
+      color: var(--text-dim);
+      font-size: 13px;
+      cursor: pointer;
+      margin-bottom: 14px;
+      transition: border-color 0.15s ease, color 0.15s ease;
+    }
+    #file-dropzone.dragover {
+      border-color: var(--good);
+      color: var(--good);
+    }
     .file-table {
       width: 100%;
       border-collapse: collapse;
@@ -184,17 +199,18 @@
     <!-- Upload / New File Card -->
     <div class="admin-card">
       <div class="admin-header-row">
-        <h2>Upload New Location YAML File</h2>
+        <h2>Upload New Location YAML Files (bulk)</h2>
       </div>
       <p style="color:var(--text-dim); font-size:13px; margin-bottom:14px;">
-        Upload a valid <code>prices-*.yaml</code> file. It will be validated against <code>prices.schema.json</code> before acceptance.
+        Upload one or more valid <code>prices-*.yaml</code> files. Each file is validated against <code>prices.schema.json</code> before acceptance; files are processed serially and a single failure does not halt the rest of the batch.
       </p>
-      <form id="upload-form" style="display:flex; gap:12px; align-items:flex-end; flex-wrap:wrap;">
+      <div id="file-dropzone" title="Drag &amp; drop .yaml/.yml files here, or click to select">Drag &amp; drop .yaml/.yml files here, or click to select (multiple)</div>
+      <form id="upload-form" style="display:flex; gap:12px; align-items:flex-end; flex-wrap:wrap; margin-top:8px;">
         <div class="form-group" style="flex:1; min-width:280px; margin-bottom:0;">
-          <label for="yaml-file">Select YAML File</label>
-          <input type="file" id="yaml-file" accept=".yaml,.yml" class="form-control" required style="cursor:pointer;" />
+          <label for="yaml-file">Select YAML Files</label>
+          <input type="file" id="yaml-file" accept=".yaml,.yml" multiple class="form-control" style="cursor:pointer;" />
         </div>
-        <button type="submit" class="btn btn-primary" style="height:34px;">Upload & Validate</button>
+        <button type="submit" class="btn btn-primary" style="height:34px;">Upload Files</button>
       </form>
     </div>
 

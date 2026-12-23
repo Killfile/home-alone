@@ -17,6 +17,14 @@ const upload = multer({
   limits: { fileSize: 2 * 1024 * 1024 }, // 2MB limit for YAML files
 });
 
+// Multer instance for bulk uploads: field "files", up to 500 files.
+// Same 2MB per-file limit as the single upload; a file over the limit
+// aborts the whole request (multer-level limit).
+const uploadBulk = multer({
+  storage: multer.memoryStorage(),
+  limits: { fileSize: 2 * 1024 * 1024 },
+});
+
 const YAML_OPTIONS = { schema: yaml.JSON_SCHEMA };
 
 export function createAdminRouter() {
@@ -86,6 +94,35 @@ export function createAdminRouter() {
       files: [{ file: filename, raw: rawDoc }]
     };
     return validateRaw(testRaw, { schemaDir: config.schemaDir });
+  }
+
+  // Ingest one uploaded file (filename + content): parse, validate against
+  // the schema, and write it into data/locations. Returns { ok: true,
+  // filename } on success, or { ok: false, error, details? } on failure.
+  // Shared by the single-file and bulk upload endpoints.
+  async function ingestUploadedFile({ filename, content }) {
+    if (!filename || (!filename.endsWith(".yaml") && !filename.endsWith(".yml"))) {
+      return { ok: false, error: "Filename must end with .yaml or .yml" };
+    }
+    if (filename.includes("..") || filename.includes("/") || filename.includes("\\")) {
+      return { ok: false, error: "Invalid filename" };
+    }
+    let parsed;
+    try {
+      parsed = yaml.load(content, YAML_OPTIONS);
+    } catch (err) {
+      return { ok: false, error: `YAML parse error: ${err.message}` };
+    }
+    if (!parsed || typeof parsed !== "object") {
+      return { ok: false, error: "YAML content must be an object mapping" };
+    }
+    const val = validateDoc(filename, parsed);
+    if (!val.ok) {
+      return { ok: false, error: "Schema validation failed", details: val.errors };
+    }
+    const full = join(locationsDir, filename);
+    await writeFile(full, content, "utf8");
+    return { ok: true, filename };
   }
 
   // GET /api/admin/files — list all files in data/locations
@@ -161,37 +198,55 @@ export function createAdminRouter() {
         return res.status(400).json({ error: "No file uploaded or content provided" });
       }
 
-      if (!filename.endsWith(".yaml") && !filename.endsWith(".yml")) {
-        return res.status(400).json({ error: "Filename must end with .yaml or .yml" });
+      const result = await ingestUploadedFile({ filename, content });
+      if (!result.ok) {
+        const body = { error: result.error };
+        if (result.details) body.details = result.details;
+        return res.status(400).json(body);
       }
-
-      // Parse and validate
-      let parsed;
-      try {
-        parsed = yaml.load(content, YAML_OPTIONS);
-      } catch (err) {
-        return res.status(400).json({ error: `YAML parse error: ${err.message}` });
-      }
-
-      if (!parsed || typeof parsed !== "object") {
-        return res.status(400).json({ error: "YAML content must be an object mapping" });
-      }
-
-      const val = validateDoc(filename, parsed);
-      if (!val.ok) {
-        return res.status(400).json({
-          error: "Schema validation failed",
-          details: val.errors
-        });
-      }
-
-      const full = join(locationsDir, filename);
-      await writeFile(full, content, "utf8");
 
       // Reload dataset cache
       reloadDataset();
 
-      res.json({ success: true, filename });
+      res.json({ success: true, filename: result.filename });
+    } catch (err) {
+      next(err);
+    }
+  });
+
+  // POST /api/admin/files/bulk — create multiple new files via upload.
+  // Files are processed serially (one at a time); each file is validated
+  // independently, and a single failure is reported per file without
+  // halting the rest of the batch.
+  router.post("/files/bulk", requireAuth, uploadBulk.array("files", 500), async (req, res, next) => {
+    try {
+      const files = req.files || [];
+      if (!files.length) {
+        return res.status(400).json({ error: "No files uploaded" });
+      }
+      const results = [];
+      for (const file of files) {
+        // Serial: process one file at a time; record the outcome and continue.
+        const result = await ingestUploadedFile({
+          filename: file.originalname,
+          content: file.buffer.toString("utf8"),
+        });
+        if (result.ok) {
+          results.push({ filename: result.filename, ok: true });
+        } else {
+          const entry = { filename: file.originalname, ok: false, error: result.error };
+          if (result.details) entry.details = result.details;
+          results.push(entry);
+        }
+      }
+      if (results.some((r) => r.ok)) {
+        reloadDataset();
+      }
+      res.json({
+        results,
+        created: results.filter((r) => r.ok).length,
+        failed: results.filter((r) => !r.ok).length,
+      });
     } catch (err) {
       next(err);
     }
