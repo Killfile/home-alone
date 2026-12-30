@@ -8,6 +8,10 @@ terraform {
       source  = "lachieh/railway"
       version = "~> 0.1.0"
     }
+    aws = {
+      source  = "hashicorp/aws"
+      version = "~> 5.0"
+    }
   }
 
   cloud {

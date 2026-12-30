@@ -53,6 +53,8 @@ In your GitHub repository (`Killfile/home-alone`), go to **Settings > Secrets an
   * `TF_API_TOKEN`: Your HCP Terraform API token.
   * `RAILWAY_TOKEN`: Your Railway account token (created with "No workspace" selected).
   * `ADMIN_USERS_JSON`: The exact JSON contents of `users.json` generated in step 3 (e.g. `{"username":"admin","password_hash":"pbkdf2_sha256$..."}`).
+  * `AWS_ACCESS_KEY_ID`: Access key ID of the AWS credentials for the account that owns the `cleaner.codes` Route53 zone (the same default-profile credentials used locally).
+  * `AWS_SECRET_ACCESS_KEY`: Secret access key for the same AWS credentials.
 
 ### 5. GitHub Actions Permissions
 Ensure your repository's GitHub Actions permissions allow PR comments and workflow triggers:
