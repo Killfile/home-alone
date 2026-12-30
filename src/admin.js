@@ -33,6 +33,9 @@ export function createAdminRouter() {
   // Simple token-based session store in memory
   const sessions = new Map(); // token -> username
 
+  // Brute force backoff tracking: IP -> { attempts, lockedUntil }
+  const loginAttempts = new Map();
+
   // Middleware to check authentication
   function requireAuth(req, res, next) {
     const authHeader = req.headers.authorization;
@@ -56,14 +59,27 @@ export function createAdminRouter() {
 
   // POST /api/admin/login
   router.post("/login", (req, res) => {
+    const ip = req.ip || req.headers["x-forwarded-for"] || "unknown";
+    const now = Date.now();
+
+    const record = loginAttempts.get(ip);
+    if (record && record.lockedUntil > now) {
+      const waitSec = Math.ceil((record.lockedUntil - now) / 1000);
+      return res.status(429).json({ error: `Too many failed login attempts. Please try again in ${waitSec} seconds.` });
+    }
+
     const { username, password } = req.body || {};
     const user = loadUsers();
-    if (!user || user.username !== username) {
+    if (!user || user.username !== username || !verifyPassword(password || "", user.password_hash)) {
+      const attempts = (record ? record.attempts : 0) + 1;
+      // Exponential backoff: e.g., 2s, 4s, 8s, 16s, 32s, capped at 60s
+      const delayMs = Math.min(60000, 1000 * Math.pow(2, attempts));
+      loginAttempts.set(ip, { attempts, lockedUntil: now + delayMs });
       return res.status(401).json({ error: "Invalid username or password" });
     }
-    if (!verifyPassword(password || "", user.password_hash)) {
-      return res.status(401).json({ error: "Invalid username or password" });
-    }
+
+    // Successful login — clear failure count for IP
+    loginAttempts.delete(ip);
 
     const token = crypto.randomUUID();
     sessions.set(token, username);

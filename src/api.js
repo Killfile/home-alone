@@ -79,7 +79,18 @@ export function createApiRouter() {
     };
   }
 
-  // Liveness probe (no data load).
+// Cache for default summary / rank / catalog views to protect against traffic spikes.
+  // TTL: 60 seconds. Only caches requests without complex filter/date params (default view).
+  let defaultViewCache = {
+    summary: null,
+    rank: null,
+    timestamp: 0,
+  };
+  const CACHE_TTL_MS = 60000;
+
+  function isDefaultQuery(q) {
+    return !q.from && !q.to && !q.state && !q.currency && !q.store && !q.order && !q.locationId;
+  }
   router.get("/health", (req, res) => {
     res.json({ status: "ok", time: new Date().toISOString() });
   });
@@ -125,7 +136,15 @@ export function createApiRouter() {
   router.get("/summary", async (req, res, next) => {
     try {
       const ds = await getDataset();
+      const now = Date.now();
+      if (isDefaultQuery(req.query) && defaultViewCache.summary && (now - defaultViewCache.timestamp < CACHE_TTL_MS)) {
+        return res.json(defaultViewCache.summary);
+      }
       const result = summary(ds, domainQuery(req.query, ds.meta.latestDate));
+      if (isDefaultQuery(req.query)) {
+        defaultViewCache.summary = result;
+        defaultViewCache.timestamp = now;
+      }
       res.json(result);
     } catch (err) {
       next(err);
@@ -169,6 +188,11 @@ export function createApiRouter() {
   router.get("/rank", async (req, res, next) => {
     try {
       const ds = await getDataset();
+      const now = Date.now();
+      if (isDefaultQuery(req.query) && defaultViewCache.rank && (now - defaultViewCache.timestamp < CACHE_TTL_MS)) {
+        return res.json(defaultViewCache.rank);
+      }
+
       const order = req.query.order === "asc" ? "asc" : "desc";
       // The baseline is national (state/store-agnostic) so a marker's color is
       // absolute and comparable across views; the ranked rows are still filtered
@@ -198,14 +222,20 @@ export function createApiRouter() {
       // a total but no coordinates, surfaced as a "No coordinates" list instead
       // of being silently dropped.
       const { noCoords } = partitionByCoords(full);
-      res.json({
+      const responsePayload = {
         rows: full.map(serialize),
         noCoords: noCoords.map(serialize),
         // The national baseline the colors are measured against: median / min /
         // max + stdev + currency, plus the active `stops` (value-space, RGB
         // colors) and `domain: [min, max]` the legend renders the gradient from.
         baseline: base,
-      });
+      };
+
+      if (isDefaultQuery(req.query)) {
+        defaultViewCache.rank = responsePayload;
+        defaultViewCache.timestamp = now;
+      }
+      res.json(responsePayload);
     } catch (err) {
       next(err);
     }
@@ -234,6 +264,9 @@ export function createApiRouter() {
   router.post("/reload", async (req, res, next) => {
     try {
       reloadDataset();
+      defaultViewCache.summary = null;
+      defaultViewCache.rank = null;
+      defaultViewCache.timestamp = 0;
       const ds = await getDataset();
       res.json({ reloaded: true, locationCount: ds.meta.locationCount });
     } catch (err) {
