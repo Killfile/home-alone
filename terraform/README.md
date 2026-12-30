@@ -10,6 +10,8 @@ This directory contains the Infrastructure as Code (IaC) configuration for deplo
   - Uses `source.github` with `check_suites = true` so Railway deploys on pushes to `main`, gated on passing CI (`.github/workflows/ci.yml`).
   - Secret variable `AUTH_USERS_JSON` passes production admin credentials as a write-only secret (Terraform >= 1.11 syntax), which `src/auth.js` loads at runtime.
   - Deliberately omits `service_domains` (so a domain generated in the Railway dashboard persists across applies) and `wait_for_deployment` (avoids deadlock with Railway's `check_suites` gate).
+- **`terraform/dns.tf`:**
+  - Creates the `home-alone.cleaner.codes` CNAME in the `cleaner.codes` Route53 zone, pointing at the Railway service domain `web-production-d7da693f.up.railway.app`.
 - **Workflows (`.github/workflows/`):**
   - `ci.yml`: Runs tests, dataset validation, Docker build, and container smoke test on every PR/push to `main`.
   - `terraform.yml`: Path-filtered to `terraform/**`. Runs `terraform plan` on PRs (posting the plan as a comment) and `terraform apply` on pushes to `main`.
@@ -40,6 +42,7 @@ An agent or developer resuming this task needs the following human-actionable wi
      - `TF_API_TOKEN` (HCP Terraform token)
      - `RAILWAY_TOKEN` (Railway account token, created with "No workspace" selected)
      - `ADMIN_USERS_JSON` (JSON contents from step 3)
+     - `AWS_ACCESS_KEY_ID` / `AWS_SECRET_ACCESS_KEY` (AWS credentials for the account owning the `cleaner.codes` Route53 zone)
    - **Workflow Permissions:** Ensure *Read and write permissions* are enabled under Settings > Actions > General.
 
 5. **First Deployment Verification:**

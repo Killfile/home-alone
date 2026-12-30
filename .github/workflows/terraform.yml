@@ -3,7 +3,9 @@ name: Terraform (Railway)
 # Infrastructure changes only. App code deploys through Railway's own GitHub
 # trigger (source.github + check_suites, gated on the CI workflow) whenever a
 # PR merges to main; this workflow manages the Railway project/service/volume
-# definition itself, so it runs only when terraform/** changes:
+# definition itself (including the Route53 DNS record for
+# home-alone.cleaner.codes in terraform/dns.tf), so it runs only when
+# terraform/** changes:
 #   pull request  -> terraform plan (posted as a PR comment)
 #   merge to main -> terraform apply
 #   manual        -> choose plan or apply
@@ -67,13 +69,16 @@ jobs:
           TF_API_TOKEN: ${{ secrets.TF_API_TOKEN }}
           RAILWAY_TOKEN: ${{ secrets.RAILWAY_TOKEN }}
           ADMIN_USERS_JSON: ${{ secrets.ADMIN_USERS_JSON }}
+          AWS_ACCESS_KEY_ID: ${{ secrets.AWS_ACCESS_KEY_ID }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
         run: |
           if [ -n "$TF_CLOUD_ORGANIZATION" ] && [ -n "$TF_API_TOKEN" ] \
-             && [ -n "$RAILWAY_TOKEN" ] && [ -n "$ADMIN_USERS_JSON" ]; then
+             && [ -n "$RAILWAY_TOKEN" ] && [ -n "$ADMIN_USERS_JSON" ] \
+             && [ -n "$AWS_ACCESS_KEY_ID" ] && [ -n "$AWS_SECRET_ACCESS_KEY" ]; then
             echo "wired=true" >> "$GITHUB_OUTPUT"
           else
             echo "wired=false" >> "$GITHUB_OUTPUT"
-            echo "::warning::Railway pipeline secrets/vars are not all set yet (TF_CLOUD_ORGANIZATION var, TF_API_TOKEN, RAILWAY_TOKEN, ADMIN_USERS_JSON secrets). See DEPLOY.md — plan skipped."
+            echo "::warning::Pipeline secrets/vars are not all set yet (TF_CLOUD_ORGANIZATION var, TF_API_TOKEN, RAILWAY_TOKEN, ADMIN_USERS_JSON, AWS_ACCESS_KEY_ID, AWS_SECRET_ACCESS_KEY secrets). See DEPLOY.md — plan skipped."
           fi
       - name: terraform init
         if: steps.wiring.outputs.wired == 'true'
@@ -89,6 +94,8 @@ jobs:
           TF_CLOUD_ORGANIZATION: ${{ vars.TF_CLOUD_ORGANIZATION }}
           RAILWAY_TOKEN: ${{ secrets.RAILWAY_TOKEN }}
           TF_VAR_admin_users_json: ${{ secrets.ADMIN_USERS_JSON }}
+          AWS_ACCESS_KEY_ID: ${{ secrets.AWS_ACCESS_KEY_ID }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
         run: |
           terraform plan -no-color -input=false -out=tfplan
           terraform show -no-color tfplan > plan.txt
@@ -140,13 +147,16 @@ jobs:
           TF_API_TOKEN: ${{ secrets.TF_API_TOKEN }}
           RAILWAY_TOKEN: ${{ secrets.RAILWAY_TOKEN }}
           ADMIN_USERS_JSON: ${{ secrets.ADMIN_USERS_JSON }}
+          AWS_ACCESS_KEY_ID: ${{ secrets.AWS_ACCESS_KEY_ID }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
         run: |
           if [ -n "$TF_CLOUD_ORGANIZATION" ] && [ -n "$TF_API_TOKEN" ] \
-             && [ -n "$RAILWAY_TOKEN" ] && [ -n "$ADMIN_USERS_JSON" ]; then
+             && [ -n "$RAILWAY_TOKEN" ] && [ -n "$ADMIN_USERS_JSON" ] \
+             && [ -n "$AWS_ACCESS_KEY_ID" ] && [ -n "$AWS_SECRET_ACCESS_KEY" ]; then
             echo "wired=true" >> "$GITHUB_OUTPUT"
           else
             echo "wired=false" >> "$GITHUB_OUTPUT"
-            echo "::warning::Railway pipeline secrets/vars are not all set yet (TF_CLOUD_ORGANIZATION var, TF_API_TOKEN, RAILWAY_TOKEN, ADMIN_USERS_JSON secrets). See DEPLOY.md — apply skipped."
+            echo "::warning::Pipeline secrets/vars are not all set yet (TF_CLOUD_ORGANIZATION var, TF_API_TOKEN, RAILWAY_TOKEN, ADMIN_USERS_JSON, AWS_ACCESS_KEY_ID, AWS_SECRET_ACCESS_KEY secrets). See DEPLOY.md — apply skipped."
           fi
       - name: terraform init
         if: steps.wiring.outputs.wired == 'true'
@@ -161,4 +171,6 @@ jobs:
           TF_CLOUD_ORGANIZATION: ${{ vars.TF_CLOUD_ORGANIZATION }}
           RAILWAY_TOKEN: ${{ secrets.RAILWAY_TOKEN }}
           TF_VAR_admin_users_json: ${{ secrets.ADMIN_USERS_JSON }}
+          AWS_ACCESS_KEY_ID: ${{ secrets.AWS_ACCESS_KEY_ID }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
         run: terraform apply -auto-approve -input=false
