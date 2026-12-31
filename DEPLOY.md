@@ -8,7 +8,8 @@ This document describes the deployment pipeline for **Home Alone**, migrating to
 
 1. **App Source Code & CI (`.github/workflows/ci.yml`)**
    - Runs on every PR and push to `main`.
-   - Executes unit tests (`npm test`), validates dataset files against the JSON schema (`npm run validate`), builds the production Docker image, and smoke-tests the health check endpoint.
+   - Executes unit tests with coverage (`npm run test:coverage`; c8 writes `coverage/lcov.info` plus an HTML report), validates dataset files against the JSON schema (`npm run validate`), builds the production Docker image, and smoke-tests the health check endpoint.
+   - The coverage report is uploaded as a workflow artifact (`code-coverage`) and, on PRs, summarized in a "Code coverage" comment on the PR.
    - **Railway Integration:** The Railway service uses `source.github` with `check_suites = true`. This means Railway automatically triggers a deployment on every push to `main`, but **gates it on this CI workflow passing**.
 
 2. **Infrastructure IaC (`terraform/` & `.github/workflows/terraform.yml`)**

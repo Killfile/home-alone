@@ -81,6 +81,7 @@ npm install
 npm start          # http://localhost:3000
 npm run dev        # same, with --watch
 npm test           # node:test suites (mapping + domain)
+npm run test:coverage  # same tests, with c8 coverage (text + lcov)
 npm run validate   # check every data file against prices.schema.json
 ```
 

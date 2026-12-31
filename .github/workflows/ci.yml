@@ -13,6 +13,7 @@ on:
 
 permissions:
   contents: read
+  pull-requests: write
 
 jobs:
   test:
@@ -31,8 +32,56 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
-      - name: Run unit tests
-        run: npm test
+      - name: Run unit tests with coverage
+        run: npm run test:coverage
+
+      - name: Upload coverage report
+        uses: actions/upload-artifact@v4
+        with:
+          name: code-coverage
+          path: coverage/
+          if-no-files-found: error
+
+      - name: Comment coverage on PR
+        if: github.event_name == 'pull_request'
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const fs = require('fs');
+            const text = fs.readFileSync('coverage/lcov.info', 'utf8');
+            let lf = 0;
+            let lh = 0;
+            for (const line of text.split('\n')) {
+              if (line.startsWith('LF:')) {
+                lf += parseInt(line.slice(3), 10);
+              } else if (line.startsWith('LH:')) {
+                lh += parseInt(line.slice(3), 10);
+              }
+            }
+            const pct = lf > 0 ? ((lh / lf) * 100).toFixed(1) : 'n/a';
+            const body = '#### Code coverage\n\nLine coverage: ' + pct + '% (' + lh + '/' + lf + ' lines)';
+            const { data: comments } = await github.rest.issues.listComments({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              issue_number: context.issue.number,
+            });
+            const marker = '#### Code coverage';
+            const existing = comments.find((c) => c.body && c.body.includes(marker));
+            if (existing) {
+              await github.rest.issues.updateComment({
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                comment_id: existing.id,
+                body,
+              });
+            } else {
+              await github.rest.issues.createComment({
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                issue_number: context.issue.number,
+                body,
+              });
+            }
 
       - name: Validate dataset against schema
         run: npm run validate

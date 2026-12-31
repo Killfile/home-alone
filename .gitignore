@@ -7,6 +7,9 @@ build/
 out/
 *.tsbuildinfo
 
+# Code coverage output (c8)
+coverage/
+
 # Environment
 .env
 .env.*
