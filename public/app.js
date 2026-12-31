@@ -92,7 +92,6 @@ function buildQuery() {
   if (state.filters.from) q.set("from", state.filters.from);
   if (state.filters.to) q.set("to", state.filters.to);
   for (const v of state.filters.state || []) q.append("state", v);
-  if (state.filters.currency) q.set("currency", state.filters.currency);
   for (const v of state.filters.store || []) q.append("store", v);
   const s = q.toString();
   return s ? `?${s}` : "";
@@ -167,18 +166,14 @@ function populateFilters() {
   }
   applyDefaultRange();
 
-  // State + store are multi-select checkbox dropdowns; currency stays a
-  // plain single-select. Options are the distinct values in the full dataset.
+  // State + store are multi-select checkbox dropdowns.
+  // Options are the distinct values in the full dataset.
   const states = distinct(state.locations.map((l) => l.state).filter(Boolean));
-  const currencies = distinct(
-    state.locations.flatMap((l) => l.snapshots.map((s) => s.currency).filter(Boolean))
-  );
   const stores = distinct(
     state.locations.flatMap((l) => l.snapshots.map((s) => s.store).filter(Boolean))
   );
 
   fillMultiList("state", states);
-  fillSelect($("f-currency"), "All currencies", currencies, (v) => v);
   fillMultiList("store", stores);
   updateMultiControl("state");
   updateMultiControl("store");
@@ -380,8 +375,8 @@ function distinct(arr) {
 }
 
 function wireEvents() {
-  // Single-value controls: dates + currency.
-  for (const id of ["f-date-from", "f-date-to", "f-currency"]) {
+  // Single-value controls: dates.
+  for (const id of ["f-date-from", "f-date-to"]) {
     $(id).addEventListener("change", onFilterChange);
   }
 
@@ -423,10 +418,8 @@ function wireEvents() {
 
   $("f-reset").addEventListener("click", () => {
     closeAllMultiPanels();
-    $("f-currency").value = "";
     applyDefaultRange(); // date pickers -> 30-day lookback, mirrors state.filters
     state.filters.state = [];
-    state.filters.currency = null;
     state.filters.store = [];
     updateMultiControl("state");
     updateMultiControl("store");
@@ -434,11 +427,10 @@ function wireEvents() {
   });
 }
 
-// Date/currency changed: keep the multi-select arrays as they are.
+// Date changed: keep the multi-select arrays as they are.
 function onFilterChange() {
   state.filters.from = $("f-date-from").value || null;
   state.filters.to = $("f-date-to").value || null;
-  state.filters.currency = $("f-currency").value || null;
   refreshNow();
 }
 
@@ -490,7 +482,6 @@ async function refresh() {
     renderRank(rank.rows);
     renderItems(items);
     renderTimeseries(series);
-    renderNoCoordsTable(rank.rows, rank.noCoords);
     renderMap(rank.rows, rank.baseline);
   } catch (err) {
     console.error(err);
@@ -828,48 +819,7 @@ function renderMap(rows, baseline = null) {
   renderLegend(baseline);
 }
 
-// Render the "Without coordinates" pane under the map: ranked rows that have
-// a total but no lat/lng, so the map can't plot them. They stay visible here
-// (and in "Ranked by total") rather than being silently dropped. The leading
-// "#" is each row's position in the full ranked list, not its position within
-// this subset; rows aren't clickable — there is no marker to fly to.
-function renderNoCoordsTable(rows, noCoords) {
-  const pane = $("no-coords-pane");
-  const body = $("no-coords-body");
-  const title = $("no-coords-title");
-  if (!pane || !body) return;
-  if (!noCoords || !noCoords.length) {
-    pane.hidden = true;
-    body.innerHTML = "";
-    // The map column shrank; let Leaflet re-measure before it next paints.
-    if (map) setTimeout(() => map.invalidateSize(), 0);
-    return;
-  }
-  const rankById = new Map((rows || []).map((r, i) => [r.id, i + 1]));
-  if (title) title.textContent = `Without coordinates (${noCoords.length})`;
-  body.innerHTML = noCoords
-    .map((r) => {
-      const where = r.label
-        ? esc(r.label)
-        : r.state
-          ? `${esc(r.name)}, ${esc(r.state)}`
-          : esc(r.name);
-      const rank = rankById.get(r.id);
-      return (
-        `<tr>` +
-        `<td class="col-rank">${rank != null ? rank : "—"}</td>` +
-        `<td class="col-loc">${where}</td>` +
-        `<td class="col-store">${esc(r.store || "—")}</td>` +
-        `<td class="col-date">${esc(r.date)}</td>` +
-        `<td class="col-total rank-total">${money(r.total, r.currency)}</td>` +
-        `</tr>`
-      );
-    })
-    .join("");
-  pane.hidden = false;
-  // The map column grew; let Leaflet re-measure before it next paints.
-  if (map) setTimeout(() => map.invalidateSize(), 0);
-}
+
 
 function flyTo(id) {
   const marker = markers.get(id);

@@ -370,15 +370,7 @@ html, body {
   font-family: var(--mono);
 }
 
-/* ---- "Without coordinates" pane (under the map) ---- */
-/* Tabular list of ranked stores with a total but no lat/lng. Reuses the
-   rank-table column styling; rows aren't clickable (no marker to fly to). */
-.no-coords-table tbody tr { cursor: default; }
-.pane-note {
-  margin: 10px 0 0;
-  color: var(--text-faint);
-  font-size: 11px;
-}
+
 
 /* ---- Panel ---- */
 .panel {
