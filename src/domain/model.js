@@ -247,26 +247,46 @@ export function summary(dataset, query = {}) {
   }
   const stats = summarize(priced.map((r) => r.total));
 
-  // The extreme labels name the snapshot that set them, by its own date.
+  // The lowest and highest summary boxes/extremes must be strictly limited
+  // to stores with valid geolocation coordinates (lat != null && lng != null).
+  // If no geolocated priced locations exist, fall back to all priced locations.
+  const geolocatedPriced = priced.filter(
+    (r) => r.location.lat != null && r.location.lng != null
+  );
+  const targetPriced = geolocatedPriced.length > 0 ? geolocatedPriced : priced;
+  const extremeStats = summarize(targetPriced.map((r) => r.total));
+
   let maxLabel = null;
   let minLabel = null;
   let maxLocationId = null;
   let minLocationId = null;
-  for (const r of priced) {
-    const store = r.snapshot.store || r.location.name;
-    const label = `${store} · ${locationLabel(r.location)} (${r.snapshot.date})`;
-    if (r.total === stats.highest) {
-      maxLabel = label;
-      maxLocationId = r.location.id;
-    }
-    if (r.total === stats.lowest) {
-      minLabel = label;
-      minLocationId = r.location.id;
+
+  if (extremeStats.highest != null && extremeStats.lowest != null) {
+    for (const r of targetPriced) {
+      const store = r.snapshot.store || r.location.name;
+      const label = `${store} · ${locationLabel(r.location)} (${r.snapshot.date})`;
+      if (r.total === extremeStats.highest) {
+        maxLabel = label;
+        maxLocationId = r.location.id;
+      }
+      if (r.total === extremeStats.lowest) {
+        minLabel = label;
+        minLocationId = r.location.id;
+      }
     }
   }
 
   const currency = priced[0]?.snapshot.currency ?? "USD";
-  return { ...stats, maxLabel, minLabel, maxLocationId, minLocationId, currency };
+  return {
+    ...stats,
+    highest: extremeStats.highest,
+    lowest: extremeStats.lowest,
+    maxLabel,
+    minLabel,
+    maxLocationId,
+    minLocationId,
+    currency,
+  };
 }
 
 /**
