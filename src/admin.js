@@ -25,6 +25,11 @@ const uploadBulk = multer({
   limits: { fileSize: 2 * 1024 * 1024 },
 });
 
+// Total request size cap for bulk uploads. Representative data files are
+// ~6.6KB each; allow a generous total (10MB) so normal batches pass while
+// preventing memory exhaustion from many large files in one request.
+const MAX_BULK_TOTAL_BYTES = 10 * 1024 * 1024;
+
 const YAML_OPTIONS = { schema: yaml.JSON_SCHEMA };
 
 export function createAdminRouter() {
@@ -239,6 +244,11 @@ export function createAdminRouter() {
       const files = req.files || [];
       if (!files.length) {
         return res.status(400).json({ error: "No files uploaded" });
+      }
+      // Total request size cap: sum of file buffer sizes.
+      const totalBytes = files.reduce((sum, f) => sum + (f.buffer ? f.buffer.length : 0), 0);
+      if (totalBytes > MAX_BULK_TOTAL_BYTES) {
+        return res.status(413).json({ error: `Total request size exceeds ${MAX_BULK_TOTAL_BYTES / (1024 * 1024)}MB` });
       }
       const results = [];
       for (const file of files) {

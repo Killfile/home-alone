@@ -7,6 +7,7 @@
 // ============================================================================
 
 import express from "express";
+import rateLimit from "express-rate-limit";
 import { resolve } from "node:path";
 import { config, assertDataExists } from "./config.js";
 import { createApiRouter, HttpError } from "./api.js";
@@ -16,6 +17,21 @@ export function createServer() {
   const app = express();
 
   app.use(express.json({ limit: "5mb" }));
+
+  // Public API rate limit: max 60 requests per minute per IP. Admin routes
+  // are skipped (they have their own auth session and login backoff).
+  const apiRateLimiter = rateLimit({
+    windowMs: 60_000,
+    limit: 60,
+    standardHeaders: "draft-7",
+    legacyHeaders: false,
+  });
+  app.use((req, res, next) => {
+    if (!req.path.startsWith("/api/admin")) {
+      return apiRateLimiter(req, res, next);
+    }
+    next();
+  });
 
   // Simple request log (log only API traffic; call next() exactly once).
   app.use((req, _res, next) => {
