@@ -421,7 +421,10 @@ test("summary: label falls back to region when state is null", () => {
   // A location whose state couldn't be derived (a bare "Arizona" region) still
   // gets a sensible label from its free-text region.
   const ds = makeDataset();
-  ds.locations.push(regionOnlyLocation());
+  const loc = regionOnlyLocation();
+  loc.lat = 32.22;
+  loc.lng = -110.97;
+  ds.locations.push(loc);
   const s = summary(ds, { asOf: Date.parse("2026-12-01") });
   // Albertsons (55.0) is the new highest; its label uses the region.
   assert.equal(s.maxLabel, "Albertsons · Albertsons, Arizona (2026-09-01)");
@@ -431,7 +434,10 @@ test("summary: label uses the cleaned region, not the store name (county)", () =
   // A store whose name ("Walmart") differs from its region ("Adair County,
   // OK"): the label must read the region, not the store name.
   const ds = makeDataset();
-  ds.locations.push(storeInCountyLocation());
+  const loc = storeInCountyLocation();
+  loc.lat = 35.79;
+  loc.lng = -94.62;
+  ds.locations.push(loc);
   const s = summary(ds, { asOf: Date.parse("2026-12-31") });
   // 60.0 is the new highest; its label is the cleaned county region.
   assert.equal(s.maxLabel, "Walmart · Adair County, OK (2026-12-05)");
@@ -441,7 +447,10 @@ test("summary: label cleans a full street address down to City, ST", () => {
   // A store whose region is a full street address must be reduced to the
   // city + state, dropping the street and ZIP.
   const ds = makeDataset();
-  ds.locations.push(streetAddressLocation());
+  const loc = streetAddressLocation();
+  loc.lat = 42.09;
+  loc.lng = -87.77;
+  ds.locations.push(loc);
   const s = summary(ds, { asOf: Date.parse("2026-12-31") });
   // 70.0 is the new highest; its label is "Winnetka, IL".
   assert.equal(s.maxLabel, "Grand Food Center · Winnetka, IL (2026-12-05)");
@@ -741,8 +750,8 @@ function makeMixedDataset() {
     state: "AZ",
     region: "456 Oak Ave, Phoenix, AZ 85001",
     country: "US",
-    lat: null,
-    lng: null,
+    lat: 33.45,
+    lng: -112.07,
     store: "Aldi",
     snapshots: [hSnap("1985-03", "Aldi", { "milk-1gal-whole": { price: 1.1, unit: "fl oz" } }, 12.4)],
   };

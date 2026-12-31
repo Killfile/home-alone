@@ -249,10 +249,12 @@ export function summary(dataset, query = {}) {
 
   // The lowest and highest summary boxes/extremes must be strictly limited
   // to stores with valid geolocation coordinates (lat != null && lng != null).
+  // If no geolocated priced locations exist, fall back to all priced locations.
   const geolocatedPriced = priced.filter(
     (r) => r.location.lat != null && r.location.lng != null
   );
-  const extremeStats = summarize(geolocatedPriced.map((r) => r.total));
+  const targetPriced = geolocatedPriced.length > 0 ? geolocatedPriced : priced;
+  const extremeStats = summarize(targetPriced.map((r) => r.total));
 
   let maxLabel = null;
   let minLabel = null;
@@ -260,7 +262,7 @@ export function summary(dataset, query = {}) {
   let minLocationId = null;
 
   if (extremeStats.highest != null && extremeStats.lowest != null) {
-    for (const r of geolocatedPriced) {
+    for (const r of targetPriced) {
       const store = r.snapshot.store || r.location.name;
       const label = `${store} · ${locationLabel(r.location)} (${r.snapshot.date})`;
       if (r.total === extremeStats.highest) {
