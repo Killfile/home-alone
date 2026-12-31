@@ -677,8 +677,8 @@ function regionOnlyLocation() {
     state: null,
     region: "Arizona",
     country: "US",
-    lat: null,
-    lng: null,
+    lat: 32.22,
+    lng: -110.97,
     store: "Albertsons",
     snapshots: [pcSnap("2026-09-01", "Albertsons", { "milk-1gal-whole": { price: 3.0, unit: "fl oz" } }, 55.0)],
   };
@@ -694,8 +694,8 @@ function storeInCountyLocation() {
     state: "OK",
     region: "Adair County, OK",
     country: "US",
-    lat: null,
-    lng: null,
+    lat: 35.79,
+    lng: -94.62,
     store: "Walmart",
     snapshots: [pcSnap("2026-12-05", "Walmart", { "milk-1gal-whole": { price: 3.5, unit: "fl oz" } }, 60.0)],
   };
@@ -711,8 +711,8 @@ function streetAddressLocation() {
     state: "IL",
     region: "606 Green Bay Rd, Winnetka, IL 60093",
     country: "US",
-    lat: null,
-    lng: null,
+    lat: 42.09,
+    lng: -87.77,
     store: "Grand Food Center",
     snapshots: [pcSnap("2026-12-05", "Grand Food Center", { "milk-1gal-whole": { price: 2.99, unit: "fl oz" } }, 70.0)],
   };
