@@ -358,8 +358,8 @@ test("summary: highest, lowest, average, median over the filtered set", () => {
   assert.ok(Math.abs(s.average - (50.7 + 49.2) / 2) < 1e-9);
   assert.ok(Math.abs(s.median - (50.7 + 49.2) / 2) < 1e-9);
   // Labels are "Name, ST (date)".
-  assert.equal(s.maxLabel, "Winnetka, IL (2026-11-20)");
-  assert.equal(s.minLabel, "West Hartford, CT (2026-11-01)");
+  assert.equal(s.maxLabel, "Grand Food Center · Winnetka, IL (2026-11-20)");
+  assert.equal(s.minLabel, "Kroger · West Hartford, CT (2026-11-01)");
   assert.equal(s.currency, "USD");
 });
 
@@ -394,7 +394,7 @@ test("summary: defaults to price-check only when no date is chosen", () => {
   // historic figure is excluded even though it exists in the dataset.
   const pc = summary(ds, {});
   assert.equal(pc.count, 1);
-  assert.equal(pc.maxLabel, "Winnetka, IL (2026-11-20)");
+  assert.equal(pc.maxLabel, "Grand Food Center · Winnetka, IL (2026-11-20)");
 });
 
 test("summary: an explicit date spans every kind (historic included)", () => {
@@ -407,14 +407,14 @@ test("summary: an explicit date spans every kind (historic included)", () => {
   // 1990-06-01: only the 1985 historic figure exists yet.
   const old = summary(ds, { asOf: Date.parse("1990-06-01") });
   assert.equal(old.count, 1);
-  assert.equal(old.maxLabel, "Phoenix, AZ (1985-03)");
+  assert.equal(old.maxLabel, "Aldi · Phoenix, AZ (1985-03)");
 });
 
 test("summary: an explicit kind still wins over the date-driven default", () => {
   const ds = makeMixedDataset();
   const hist = summary(ds, { asOf: Date.parse("2026-12-01"), kind: "historic" });
   assert.equal(hist.count, 1);
-  assert.equal(hist.maxLabel, "Phoenix, AZ (1985-03)");
+  assert.equal(hist.maxLabel, "Aldi · Phoenix, AZ (1985-03)");
 });
 
 test("summary: label falls back to region when state is null", () => {
@@ -424,7 +424,7 @@ test("summary: label falls back to region when state is null", () => {
   ds.locations.push(regionOnlyLocation());
   const s = summary(ds, { asOf: Date.parse("2026-12-01") });
   // Albertsons (55.0) is the new highest; its label uses the region.
-  assert.equal(s.maxLabel, "Albertsons, Arizona (2026-09-01)");
+  assert.equal(s.maxLabel, "Albertsons · Albertsons, Arizona (2026-09-01)");
 });
 
 test("summary: label uses the cleaned region, not the store name (county)", () => {
@@ -434,7 +434,7 @@ test("summary: label uses the cleaned region, not the store name (county)", () =
   ds.locations.push(storeInCountyLocation());
   const s = summary(ds, { asOf: Date.parse("2026-12-31") });
   // 60.0 is the new highest; its label is the cleaned county region.
-  assert.equal(s.maxLabel, "Adair County, OK (2026-12-05)");
+  assert.equal(s.maxLabel, "Walmart · Adair County, OK (2026-12-05)");
 });
 
 test("summary: label cleans a full street address down to City, ST", () => {
@@ -444,7 +444,7 @@ test("summary: label cleans a full street address down to City, ST", () => {
   ds.locations.push(streetAddressLocation());
   const s = summary(ds, { asOf: Date.parse("2026-12-31") });
   // 70.0 is the new highest; its label is "Winnetka, IL".
-  assert.equal(s.maxLabel, "Winnetka, IL (2026-12-05)");
+  assert.equal(s.maxLabel, "Grand Food Center · Winnetka, IL (2026-12-05)");
 });
 
 // A range [from, to] aggregates EVERY in-range snapshot of every location
@@ -460,8 +460,8 @@ test("summary: a range aggregates every in-range snapshot", () => {
   assert.ok(Math.abs(s.average - 200) < 1e-9);
   assert.ok(Math.abs(s.median - 200) < 1e-9);
   // Labels name the snapshot that set the extremes, by its own date.
-  assert.equal(s.maxLabel, "Winnetka, IL (2026-03-01)");
-  assert.equal(s.minLabel, "Winnetka, IL (2026-01-01)");
+  assert.equal(s.maxLabel, "X · Winnetka, IL (2026-03-01)");
+  assert.equal(s.minLabel, "X · Winnetka, IL (2026-01-01)");
 });
 
 test("summary: a range spans every kind (historic included)", () => {
