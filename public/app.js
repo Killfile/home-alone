@@ -570,12 +570,14 @@ function renderCards(s) {
       label: "Highest",
       value: money(s.highest, cur),
       sub: s.maxLabel || "—",
+      locationId: s.maxLocationId,
     },
     {
       cls: "lowest",
       label: "Lowest",
       value: money(s.lowest, cur),
       sub: s.minLabel || "—",
+      locationId: s.minLocationId,
     },
     {
       cls: "average",
@@ -591,15 +593,29 @@ function renderCards(s) {
     },
   ];
   host.innerHTML = cards
-    .map(
-      (c) =>
+    .map((c) => {
+      const pinHtml = c.locationId
+        ? ` <button type="button" class="card-pin" data-id="${esc(c.locationId)}" title="Zoom to location" aria-label="Zoom to location">` +
+          `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>` +
+          `</button>`
+        : "";
+      return (
         `<div class="card ${c.cls}">` +
         `<div class="label">${esc(c.label)}</div>` +
         `<div class="value">${c.value}</div>` +
-        `<div class="sub">${esc(c.sub)}</div>` +
+        `<div class="sub">${esc(c.sub)}${pinHtml}</div>` +
         `</div>`
-    )
+      );
+    })
     .join("");
+
+  host.querySelectorAll(".card-pin").forEach((btn) => {
+    btn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      const id = btn.getAttribute("data-id");
+      if (id) flyTo(id);
+    });
+  });
 }
 
 // ---------------------------------------------------------------------------

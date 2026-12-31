@@ -274,6 +274,25 @@ html, body {
   color: var(--text-dim);
   margin-top: 4px;
   min-height: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.card-pin {
+  background: none;
+  border: none;
+  padding: 2px;
+  margin-left: 4px;
+  cursor: pointer;
+  color: var(--text-faint);
+  display: inline-flex;
+  align-items: center;
+  border-radius: 4px;
+  transition: color 0.15s ease, background 0.15s ease;
+}
+.card-pin:hover {
+  color: var(--accent);
+  background: var(--bg-hover, rgba(255, 255, 255, 0.05));
 }
 .card.highest .value { color: var(--bad); }
 .card.lowest .value { color: var(--good); }

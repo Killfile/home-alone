@@ -224,7 +224,8 @@ export function kindDefault(query = {}) {
  * @param {object} [query] — same shape as filterLocations
  * @returns {{
  *   count:number, highest:number, lowest:number, average:number, median:number,
- *   stdev:number, maxLabel:string|null, minLabel:string|null, currency:string
+ *   stdev:number, maxLabel:string|null, minLabel:string|null,
+ *   maxLocationId:string|null, minLocationId:string|null, currency:string
  * }}
  */
 export function summary(dataset, query = {}) {
@@ -249,13 +250,23 @@ export function summary(dataset, query = {}) {
   // The extreme labels name the snapshot that set them, by its own date.
   let maxLabel = null;
   let minLabel = null;
+  let maxLocationId = null;
+  let minLocationId = null;
   for (const r of priced) {
-    if (r.total === stats.highest) maxLabel = locationLabel(r.location) + ` (${r.snapshot.date})`;
-    if (r.total === stats.lowest) minLabel = locationLabel(r.location) + ` (${r.snapshot.date})`;
+    const store = r.snapshot.store || r.location.name;
+    const label = `${store} · ${locationLabel(r.location)} (${r.snapshot.date})`;
+    if (r.total === stats.highest) {
+      maxLabel = label;
+      maxLocationId = r.location.id;
+    }
+    if (r.total === stats.lowest) {
+      minLabel = label;
+      minLocationId = r.location.id;
+    }
   }
 
   const currency = priced[0]?.snapshot.currency ?? "USD";
-  return { ...stats, maxLabel, minLabel, currency };
+  return { ...stats, maxLabel, minLabel, maxLocationId, minLocationId, currency };
 }
 
 /**
