@@ -168,9 +168,13 @@ function populateFilters() {
 
   // State + store are multi-select checkbox dropdowns.
   // Options are the distinct values in the full dataset.
+  // Stores are only offered when they have at least one geo-coded (plottable)
+  // location; otherwise the store filter could never match a plot-able
+  // result.
   const states = distinct(state.locations.map((l) => l.state).filter(Boolean));
+  const geolocated = state.locations.filter((l) => l.lat != null && l.lng != null);
   const stores = distinct(
-    state.locations.flatMap((l) => l.snapshots.map((s) => s.store).filter(Boolean))
+    geolocated.flatMap((l) => l.snapshots.map((s) => s.store).filter(Boolean))
   );
 
   fillMultiList("state", states);
