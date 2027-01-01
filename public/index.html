@@ -46,10 +46,7 @@
         <div class="multi-list" id="f-state-list" role="group" aria-labelledby="f-state-caption"></div>
       </div>
     </div>
-    <label class="filter">
-      <span>Currency</span>
-      <select id="f-currency"></select>
-    </label>
+
     <div class="filter multi-filter" data-key="store">
       <span id="f-store-caption">Store</span>
       <button type="button" class="multi-toggle" id="f-store-toggle" aria-haspopup="true" aria-expanded="false" aria-controls="f-store-panel" aria-label="Filter by store">
@@ -79,27 +76,7 @@
         <div class="legend" id="legend"></div>
       </section>
 
-      <!-- Stores with a priced total but no lat/lng: they can't be plotted,
-           so they get their own tabular pane under the map instead of
-           silently dropping out of the ranked list / overlaying the map. -->
-      <section class="panel-section no-coords-pane" id="no-coords-pane" hidden aria-label="Stores without coordinates">
-        <h2 id="no-coords-title">Without coordinates</h2>
-        <div class="table-scroll">
-          <table class="rank-table no-coords-table" id="no-coords-table">
-            <thead>
-              <tr>
-                <th class="col-rank">#</th>
-                <th class="col-loc">Location</th>
-                <th class="col-store">Store</th>
-                <th class="col-date">Date</th>
-                <th class="col-total">Total</th>
-              </tr>
-            </thead>
-            <tbody id="no-coords-body"></tbody>
-          </table>
-        </div>
-        <p class="pane-note">Priced stores with no latitude/longitude in the dataset — they appear in “Ranked by total” but can't be plotted on the map.</p>
-      </section>
+
     </div>
 
     <aside class="panel">
