@@ -919,12 +919,15 @@ function popupHtml(row, index) {
 }
 
 // Wire the prev/next controls in the open popup to page through the location's
-// in-range snapshots, re-rendering the popup content on each step.
+// in-range snapshots, re-rendering the popup content on each step. Clicks on
+// the pager buttons must not bubble to the map container: Leaflet closes an
+// open popup on map click (closePopupOnClick), so without stopping propagation
+// the popup would vanish the moment you page to the previous record.
 function wirePopup(marker, row) {
   const el = marker.getPopup().getElement();
   if (!el) return;
   el.querySelectorAll("[data-act]").forEach((btn) => {
-    btn.addEventListener("click", () => {
+    btn.addEventListener("click", (e) => {
       if (!state.popup) return;
       const snaps = inRangeSnapshots(state.locationById.get(row.id));
       if (!snaps.length) return;
@@ -934,6 +937,9 @@ function wirePopup(marker, row) {
       state.popup.index = idx;
       marker.setPopupContent(popupHtml(row, idx));
       wirePopup(marker, row);
+      // Keep the popup open: the click happened inside the popup, not on the
+      // map, so don't let it propagate to the map's click handling.
+      e.stopPropagation();
     });
   });
 }
